@@ -1,8 +1,8 @@
 import type { MarketCompany, MarketSeries } from '../../shared/types/market'
 export const previewCompanies: MarketCompany[] = Array.from({ length: 20 }, (_, i) => ({
   id: `preview-${i + 1}`,
-  name: `Firma ${String(i + 1).padStart(2, '0')}`,
-  ticker: `AKT${String(i + 1).padStart(2, '0')}`,
+  name: i === 11 ? 'Minimal Indsats & Vækst A/S' : `Firma ${String(i + 1).padStart(2, '0')}`,
+  ticker: i === 11 ? 'MIV' : `AKT${String(i + 1).padStart(2, '0')}`,
   logo: null,
   initialPrice: [1, 2, 3, 4, 5, 7, 10, 13, 16, 20, 25, 30, 38, 45, 52, 60, 70, 80, 90, 100][i]!,
   risk: (['low', 'medium', 'high'] as const)[i % 3]!,

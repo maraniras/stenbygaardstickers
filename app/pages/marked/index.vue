@@ -178,8 +178,14 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             v-for="c in movers"
             :key="c.id"
             :to="{ path: `/marked/firma/${c.id}`, query }"
-            ><MarketLogo :company="c" /><b>{{ c.ticker }}</b
-            ><MarketRiskBadge :risk="c.risk" /><span
+            ><div class="mover-heading">
+              <b>{{ c.ticker }}</b
+              ><MarketLogo :company="c" />
+            </div>
+            <MarketRiskBadge :risk="c.risk" />
+            <span class="mover-name">{{ c.name }}</span
+            ><span
+              class="mover-change"
               :class="{
                 positive: (m.movement(c.id) ?? 0) >= 0,
                 negative: (m.movement(c.id) ?? 0) < 0,
