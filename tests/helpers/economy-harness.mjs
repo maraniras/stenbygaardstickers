@@ -47,6 +47,10 @@ export function setup(redisEnabled = false, extra = []) {
       if (!hash) hashes.set(keys[0], (hash = new Map()))
       if ((hash.get(args[0]) ?? '') !== args[1]) return 0
       hash.set(args[0], args[2])
+      if (keys[0] === 'economy' && keys[1] === 'economy-public') {
+        if (!hashes.has(keys[1])) hashes.set(keys[1], new Map())
+        hashes.get(keys[1]).set(args[0], args[4])
+      }
       return 1
     },
   })

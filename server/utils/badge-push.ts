@@ -17,10 +17,7 @@ interface Typed {
 }
 
 async function badgeLookup(): Promise<Lookup> {
-  const approved = (await listStickers()).filter((s) => s.status === 'approved').map(publicSticker)
-  const stickers = withDistance(approved)
-  const ratings = ratingsEnabled ? await getRatings() : {}
-  const comments = await commentStats()
+  const { stickers, ratings, comments } = await economyContext()
   const economy = await publicEconomies()
   return (name) => badgesFor(name, stickers, ratings, { comments, economy })
 }

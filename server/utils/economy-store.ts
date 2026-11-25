@@ -5,13 +5,15 @@ import { publicWordleStats } from './wordle-stats'
 import { adventStats } from '../../shared/utils/advent-badges'
 import { boxesAchievements } from '../../shared/utils/boxes-badges'
 import { crosswordHelpPurchaseCount } from '../../shared/utils/crossword-badges'
+import { gameDay, previousGameDay } from '../../shared/utils/game-day'
 
 export const ECONOMY_CAS = `if ARGV[4] and ARGV[4] ~= '' then
 local clock = redis.call('TIME')
 if tonumber(clock[1]) * 1000 + math.floor(tonumber(clock[2]) / 1000) >= tonumber(ARGV[4]) then return -1 end
 end
 if (redis.call('HGET', KEYS[1], ARGV[1]) or '') ~= ARGV[2] then return 0 end
-redis.call('HSET', KEYS[1], ARGV[1], ARGV[3]); return 1`
+redis.call('HSET', KEYS[1], ARGV[1], ARGV[3])
+redis.call('HSET', KEYS[2], ARGV[1], ARGV[5]); return 1`
 const localQueues = new Map<string, Promise<void>>()
 export function freshEconomy(): EconomyRecord {
   return {
@@ -69,8 +71,13 @@ export async function mutateEconomy<T>(
           statusMessage: 'Indsatserne er låst. Vent på næste runde.',
         })
       const next = JSON.stringify(record)
-      if (!options.skipUnchanged || next !== raw)
+      if (!options.skipUnchanged || next !== raw) {
         await useStorage('data').setItem(`economy:${encodeURIComponent(key)}`, next)
+        await useStorage('data').setItem(
+          `economy-public:${encodeURIComponent(key)}`,
+          publicEconomyEntry(record),
+        )
+      }
       return { record, result }
     } finally {
       release()
@@ -89,8 +96,14 @@ export async function mutateEconomy<T>(
       return { record, result }
     const committed = await redisEval(
       ECONOMY_CAS,
-      ['economy'],
-      [key, raw, next, options.before === undefined ? '' : String(options.before)],
+      ['economy', 'economy-public'],
+      [
+        key,
+        raw,
+        next,
+        options.before === undefined ? '' : String(options.before),
+        JSON.stringify(publicEconomyEntry(record)),
+      ],
     )
     if (committed === -1)
       throw createError({
@@ -123,6 +136,79 @@ export function publicEconomy(record: EconomyRecord): EconomyPublic {
     slots: record.slotGame?.stats,
     roulette: record.rouletteGame?.stats,
   }
+}
+interface PublicEconomyEntry {
+  wallet: EconomyPublic
+  pendingRevealAt?: number
+  legacyStickerRewards?: true
+}
+function publicEconomyEntry(record: EconomyRecord): PublicEconomyEntry {
+  return {
+    wallet: {
+      ...publicEconomy(record),
+      ...(record.wordleStats
+        ? { wordle: { ...publicWordleStats(record)!, streak: record.wordleStats.streak } }
+        : {}),
+    },
+    ...(record.rouletteGame?.pending
+      ? { pendingRevealAt: roulettePendingRevealsAt(record.rouletteGame.pending) }
+      : {}),
+    ...(!record.stickerRewards && Object.keys(record.claims).some((id) => id.startsWith('sticker:'))
+      ? { legacyStickerRewards: true as const }
+      : {}),
+  }
+}
+/** Time-dependent streak expiry is projected at read time, without reading private games. */
+export function publicEconomyFromEntry(entry: PublicEconomyEntry): EconomyPublic {
+  const wallet = structuredClone(entry.wallet)
+  if (
+    wallet.wordle &&
+    (!wallet.wordle.lastWinDay || wallet.wordle.lastWinDay < previousGameDay(gameDay()))
+  )
+    wallet.wordle.streak = 0
+  return wallet
+}
+let publicReady = false
+let publicPreparing: Promise<void> | undefined
+/** Backfill once. Each account passes through CAS, so concurrent trades cannot be overwritten. */
+async function preparePublicEconomies() {
+  if (publicReady) return
+  if (!publicPreparing)
+    publicPreparing = (async () => {
+      const marker = redisEnabled
+        ? (await redis([['GET', 'economy-public-ready:v1']]))[0]
+        : await useStorage('data').getItem('economy-public-ready:v1')
+      if (marker !== '1') {
+        for (const name of Object.keys(await allEconomyRecords()))
+          await mutateEconomy(name, () => {})
+        if (redisEnabled) await redis([['SET', 'economy-public-ready:v1', '1']])
+        else await useStorage('data').setItem('economy-public-ready:v1', '1')
+      }
+      publicReady = true
+    })().finally(() => {
+      publicPreparing = undefined
+    })
+  return publicPreparing
+}
+export async function readPublicEconomyEntries(): Promise<Record<string, PublicEconomyEntry>> {
+  await preparePublicEconomies()
+  if (redisEnabled) {
+    const [flat] = (await redis([['HGETALL', 'economy-public']])) as [string[]]
+    const entries: Record<string, PublicEconomyEntry> = {}
+    for (let i = 0; i < flat.length; i += 2) entries[flat[i]!] = JSON.parse(flat[i + 1]!)
+    return entries
+  }
+  await Promise.all(localQueues.values())
+  const storage = useStorage('data'),
+    keys = await storage.getKeys('economy-public:')
+  return Object.fromEntries(
+    await Promise.all(
+      keys.map(async (key) => [
+        decodeURIComponent(key.slice('economy-public:'.length)),
+        await storage.getItem<PublicEconomyEntry>(key),
+      ]),
+    ),
+  )
 }
 export async function allEconomyRecords(): Promise<Record<string, EconomyRecord>> {
   if (!redisEnabled) {

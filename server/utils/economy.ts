@@ -5,8 +5,12 @@ import { prepareCasinoDay } from './casino-limit'
 import { boxesAchievements } from '../../shared/utils/boxes-badges'
 import { settleStickerRewards } from './sticker-rewards'
 import { NEW_YEAR_GIFT, newYearGiftAvailable } from '../../shared/utils/new-year-gift'
+import { createRewardContextRead } from './reward-context-cache'
+import { readPublicEconomyEntries, publicEconomyFromEntry } from './economy-store'
 
-export async function economyContext() {
+const contextRead = createRewardContextRead<Awaited<ReturnType<typeof loadEconomyContext>>>()
+
+async function loadEconomyContext() {
   const stickers = withDistance(
     (await listStickers()).filter((s) => s.status === 'approved').map(publicSticker),
   )
@@ -15,6 +19,9 @@ export async function economyContext() {
     commentStats(),
   ])
   return { stickers, ratings, comments }
+}
+export function economyContext() {
+  return contextRead(loadEconomyContext)
 }
 export type EconomyContext = Awaited<ReturnType<typeof economyContext>>
 export function creditBananas(
@@ -128,25 +135,17 @@ export async function syncAllEconomies(names?: string[]) {
   for (const user of users) await syncEconomy(user.name, context)
 }
 export async function publicEconomies() {
-  const records = await allEconomyRecords()
-  const legacy = Object.entries(records).filter(
-    ([, record]) =>
-      !record.stickerRewards && Object.keys(record.claims).some((id) => id.startsWith('sticker:')),
-  )
-  if (legacy.length) {
-    const context = await economyContext()
-    for (const [name] of legacy) records[name] = await syncEconomy(name, context)
-  }
+  const entries = await readPublicEconomyEntries()
+  const legacy = Object.values(entries).some((entry) => entry.legacyStickerRewards)
+  const context = legacy ? await economyContext() : undefined
   return Object.fromEntries(
     await Promise.all(
-      Object.entries(records).map(async ([name, original]) => {
-        let record = original
-        if (
-          record.rouletteGame?.pending &&
-          Date.now() >= roulettePendingRevealsAt(record.rouletteGame.pending)
-        )
-          record = (await mutateEconomy(name, () => {})).record
-        return [name, publicEconomy(record)]
+      Object.entries(entries).map(async ([name, entry]) => {
+        if (entry.legacyStickerRewards)
+          return [name, publicEconomy(await syncEconomy(name, context))]
+        if (entry.pendingRevealAt !== undefined && Date.now() >= entry.pendingRevealAt)
+          return [name, publicEconomy((await mutateEconomy(name, () => {})).record)]
+        return [name, publicEconomyFromEntry(entry)]
       }),
     ),
   )
