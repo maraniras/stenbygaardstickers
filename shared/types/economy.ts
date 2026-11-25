@@ -47,6 +47,7 @@ export interface WheelRun {
   jackpotAmount?: number
 }
 export interface EconomyRecord extends EconomyPublic {
+  market?: import('./market').MarketAccount
   /** Private, durable paid cells. Stored with the debit in the same atomic wallet update. */
   crosswordLetterPurchases?: Record<string, string[]>
   /** Private durable snapshots prevent country rewards resetting after deletion or edits. */

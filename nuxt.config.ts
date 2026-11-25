@@ -20,7 +20,7 @@ export default defineNuxtConfig({
       { baseName: 'seed', dir: fileURLToPath(new URL('./app/data/stickers', import.meta.url)) },
     ],
   },
-  css: ['leaflet/dist/leaflet.css', '~/assets/main.css'],
+  css: ['leaflet/dist/leaflet.css', '~/assets/main.css', '~/assets/market.css'],
   app: {
     // Ikke Nuxts standard "/_nuxt/": nogle browsere har gemt en HTML-side under gamle
     // /_nuxt/-filnavne (se server/middleware/missing-assets.ts). Ny mappe = nye adresser.

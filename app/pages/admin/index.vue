@@ -7,6 +7,7 @@ const sections = [
   { id: 'jul', title: 'Jul', icon: '🎄', description: 'Kalender, pakkeleg og beskeder' },
   { id: 'stickers', title: 'Stickers', icon: '📍', description: 'Godkendelser og kommentarer' },
   { id: 'casino', title: 'Casino', icon: '🎲', description: 'Spil og indstillinger' },
+  { id: 'marked', title: 'Aktiemarked', icon: '📈', description: 'Firmaer, logoer og åbningstid' },
   { id: 'krydsord', title: 'Krydsord', icon: '🧩', description: 'Starttider, facit og deltagere' },
   { id: 'brugere', title: 'Brugere', icon: '👥', description: 'Profiler og enheder' },
   { id: 'system', title: 'System', icon: '⚙️', description: 'Version, backup og drift' },
@@ -212,6 +213,7 @@ function submitted(s: StoredSticker) {
         <AdminPush
       /></template>
       <AdminJackSettings v-else-if="section.id === 'casino'" />
+      <AdminMarket v-else-if="section.id === 'marked'" />
       <AdminUsers v-else-if="section.id === 'brugere'" />
       <template v-else-if="section.id === 'jul'">
         <NuxtLink
