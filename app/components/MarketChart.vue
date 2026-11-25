@@ -109,6 +109,10 @@ function toggle(id: string) {
     : [...hidden.value, id]
   active.value = null
 }
+function selectAll(selected: boolean) {
+  hidden.value = selected ? [] : props.series.map((s) => s.id)
+  active.value = null
+}
 function selectRange(id: string) {
   range.value = id
   active.value = null
@@ -209,7 +213,11 @@ function selectRange(id: string) {
         v-else
         class="empty-chart"
       >
-        Kursgrafen begynder, når markedet åbner.
+        {{
+          series.length > 1 && !visible.length
+            ? 'Vælg mindst ét firma for at vise grafen.'
+            : 'Kursgrafen begynder, når markedet åbner.'
+        }}
       </p>
     </div>
     <p
@@ -238,6 +246,20 @@ function selectRange(id: string) {
       class="chart-legend"
     >
       <summary>Firmaer på grafen · {{ visible.length }}/{{ series.length }}</summary>
+      <div class="legend-actions">
+        <button
+          :disabled="visible.length === series.length"
+          @click="selectAll(true)"
+        >
+          Vælg alle
+        </button>
+        <button
+          :disabled="!visible.length"
+          @click="selectAll(false)"
+        >
+          Fravælg alle
+        </button>
+      </div>
       <div>
         <button
           v-for="(s, i) in series"
@@ -351,5 +373,12 @@ text {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+}
+.legend-actions {
+  margin: 4px 0 10px;
+}
+.chart-legend button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 </style>
