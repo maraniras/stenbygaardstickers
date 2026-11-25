@@ -179,7 +179,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             :key="c.id"
             :to="{ path: `/marked/firma/${c.id}`, query }"
             ><MarketLogo :company="c" /><b>{{ c.ticker }}</b
-            ><span
+            ><MarketRiskBadge :risk="c.risk" /><span
               :class="{
                 positive: (m.movement(c.id) ?? 0) >= 0,
                 negative: (m.movement(c.id) ?? 0) < 0,
@@ -257,7 +257,8 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
         <NuxtLink :to="{ path: `/marked/firma/${c.id}`, query }"
           ><MarketLogo :company="c" /><span
             ><b>{{ c.name }}</b
-            ><small>{{ c.ticker }}</small></span
+            ><small>{{ c.ticker }}</small
+            ><MarketRiskBadge :risk="c.risk" /></span
           ><span class="company-price"
             ><b>{{ marketNumber(m.price(c.id)) }} 🍌</b
             ><small

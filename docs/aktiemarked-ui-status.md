@@ -14,6 +14,7 @@ Bygget på `codex/v3.0-aktiemarked`. Ikke frigivet på main eller produktion.
 - Køb afrundes op til hele bananer for hele ordren samlet. Hele aktier er fortsat påkrævet. Købsafrundingen skal også bruges af den kommende servermotor; handel er stadig låst.
 - Firmagrafen viser bananer og procentafkast samtidig med to skalaer, uden visningsvælger. Porteføljen viser både samlet afkast og et særskilt afkast for den valgte grafperiode.
 - Bananlageret linker til markedet og viser værdien af aktiebeholdningen separat fra de disponible bananer.
+- Risikobadges med tekst og signalbjælker: grøn/lav, gul/mellem og orange/høj. Vises i firmalister, på firmasiden og i firmaadministrationen.
 
 ## Demo og afgrænsning
 
@@ -24,7 +25,7 @@ Uden demo er grafer og historik tomme, indtil den rigtige motor tilkobles. Hande
 ## Mangler før lancering
 
 - Brugerens endelige 20 firmaer, tickers og logoer.
-- Produktionsmotor baseret på det uændrede tag `aktiealgoritme-v1`, inkl. baggrundsberegning hvert 15. minut, kompakt kurshistorik og adgang ved åbningstidspunktet.
+- Produktionsmotor baseret på det uændrede tag `aktiealgoritme-v1`, inkl. baggrundsberegning hvert 15. minut, skrivning til det nye historiklager og adgang ved åbningstidspunktet.
 - Atomisk køb/salg med wallets, beholdninger, gebyr og transaktionshistorik; robust håndtering af samtidige handler og gentagne forespørgsler.
 - Rigtige portfoliohistorikker korrigeret for ind- og udbetalinger, så procentkurven ikke tæller køb som afkast.
 - Tilslutning af den rigtige motor til firma-, portefølje- og investorgrafer samt endelig kontrol af Redis-forbruget.
@@ -35,4 +36,15 @@ Algoritmens reference og regler er bevaret i `docs/aktiemarked-algoritme-v1.md`.
 
 De tidligere produktnoter nævnte 72 timers minutpunkter. Det er afløst af brugerens senere ønske om grafer op til et år. Demoen genererer syv dages eksempeldata med ti minutters mellemrum, men gemmer ingen rigtig kurshistorik.
 
-Retention og komprimering til den kommende motor er endnu ikke implementeret. Et muligt lagerdesign er minutpunkter i syv dage, kvarterspunkter op til 30 dage, timepunkter op til et år og dagspunkter derefter. Det er et forslag, ikke en eksisterende lagerpolitik eller et godkendt krav.
+Lager og læse-API er nu implementeret. Den kommende motor skal kalde `appendMarketPrices` med op til 1.440 minutpunkter per batch, højst ét døgn og 20 firmaer. API'et er internt; der er ingen offentlig skriveadgang. Motoren er endnu ikke tilkoblet, så der opsamles endnu ikke rigtige kurser.
+
+- Alle firmaer samles i gzip-komprimerede UTC-dagsblokke. Minutoffset og pris lagres som kompakte talpar uden gentaget timestamp og feltnavne.
+- Tre opløsninger opdateres ved skrivning: ét punkt per minut i 7 dage, sidste kendte minut i hvert kvarter i 30 dage og sidste kendte minut per time i 365 dage.
+- Læsning vælger opløsning efter punktets alder. Minutpunkter anvendes til og med 7-døgnsgrænsen, kvarterspunkter til og med 30 døgn, timepunkter til og med 365 døgn. Ældre data medtages ikke.
+- Redis-blokke udløber automatisk ved UTC-døgnets slutning plus retention; den fysiske sletning kan derfor ligge op til et døgn senere end den rullende læsegrænse. Lokal filstorage rydder tilsvarende ud højst én gang per UTC-døgn.
+- De tre opløsninger overlapper i lageret, så der ikke behøves et særskilt, risikabelt komprimeringsjob ved hver aldersgrænse. Der er højst cirka 405 dagsnøgler for hele markedet.
+- Ét MGET via den eksisterende Redis EVAL-wrapper læser alle nødvendige dagsnøgler og bevarer Preview-prefix på hver nøgle. Samtidige skrivninger bruger atomisk compare-and-set på alle berørte blokke i Redis. Samme batch kan gentages uden ekstra skrivning; uenige kurser for samme bevarede minut afvises.
+- `/api/market/history?range=7d` (og de øvrige tilgængelige perioder) returnerer højst 720 punkter per firma. Første/sidste punkt og lokale toppe/bunde bevares ved udtynding. Samtidige læsninger af samme periode deles, og resultatet caches i 15 sekunder i serverprocessen. Historik skjules før åbningstidspunktet.
+- Tilslutning af læse-API'et til de rigtige grafer hører sammen med tilslutning af motoren. Demoens kurver er fortsat syntetiske; gemte kurser og demo blandes ikke.
+
+Det tidligere overslag på 6,5 MB var rå talpar for de valgte aldersintervaller, ikke en garanteret Redis-størrelse. Faktisk lager afhænger af gzip, base64, overlappende opløsninger og nøgleoverhead. Der gemmes ikke dagspunkter efter ét år i denne version.

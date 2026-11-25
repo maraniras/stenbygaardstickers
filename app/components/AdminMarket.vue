@@ -165,7 +165,8 @@ async function logo(event: Event) {
         >
           <MarketLogo :company="company" /><span
             ><b>{{ company.name }}</b
-            ><small>{{ company.ticker }} · {{ company.initialPrice }} 🍌</small></span
+            ><small>{{ company.ticker }} · {{ company.initialPrice }} 🍌</small
+            ><MarketRiskBadge :risk="company.risk" /></span
           ><button
             class="chip"
             @click="edit(company)"

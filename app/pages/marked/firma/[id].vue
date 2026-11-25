@@ -41,8 +41,7 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
         </div>
         <div class="firm-price">{{ marketNumber(m.price(company.id)) }} 🍌</div>
         <p class="market-subtle">
-          {{ m.demo.value ? 'Eksempelkurs' : 'Startkurs' }} · Risiko:
-          {{ { low: 'Lav', medium: 'Mellem', high: 'Høj' }[company.risk] }}
+          {{ m.demo.value ? 'Eksempelkurs' : 'Startkurs' }} <MarketRiskBadge :risk="company.risk" />
         </p>
         <MarketChart
           :series="chart"
