@@ -11,6 +11,9 @@ Bygget på `codex/v3.0-aktiemarked`. Ikke frigivet på main eller produktion.
 - `/marked/portefolje/[name]`: offentlig beholdning for aktive brugere, som ejer aktier.
 - `/admin?section=marked`: opret/redigér op til 20 firmaer med navn, ticker, logo, startkurs og risiko. Separat åbningstid i dansk tid. Versionskontrol forhindrer, at samtidige admins overskriver hinanden.
 - Favoritter gemmes på brugerens økonomipost. Deaktiverede brugere udelades af investorlisten.
+- Køb afrundes op til hele bananer for hele ordren samlet. Hele aktier er fortsat påkrævet. Købsafrundingen skal også bruges af den kommende servermotor; handel er stadig låst.
+- Firmagrafen viser bananer og procentafkast samtidig med to skalaer, uden visningsvælger. Porteføljen viser både samlet afkast og et særskilt afkast for den valgte grafperiode.
+- Bananlageret linker til markedet og viser værdien af aktiebeholdningen separat fra de disponible bananer.
 
 ## Demo og afgrænsning
 
@@ -27,3 +30,9 @@ Uden demo er grafer og historik tomme, indtil den rigtige motor tilkobles. Hande
 - Tilslutning af den rigtige motor til firma-, portefølje- og investorgrafer samt endelig kontrol af Redis-forbruget.
 
 Algoritmens reference og regler er bevaret i `docs/aktiemarked-algoritme-v1.md`.
+
+## Kurshistorik
+
+De tidligere produktnoter nævnte 72 timers minutpunkter. Det er afløst af brugerens senere ønske om grafer op til et år. Demoen genererer syv dages eksempeldata med ti minutters mellemrum, men gemmer ingen rigtig kurshistorik.
+
+Retention og komprimering til den kommende motor er endnu ikke implementeret. Et muligt lagerdesign er minutpunkter i syv dage, kvarterspunkter op til 30 dage, timepunkter op til et år og dagspunkter derefter. Det er et forslag, ikke en eksisterende lagerpolitik eller et godkendt krav.

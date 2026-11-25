@@ -22,6 +22,37 @@ function rules() {
   )
   return exports
 }
+test('buy orders round the complete cost up to whole bananas, including very cheap shares', () => {
+  const a = rules()
+  assert.equal(a.marketBuyTotal(3, 1.14), 4)
+  assert.equal(a.marketBuyTotal(4, 1.14), 5)
+  assert.equal(a.marketBuyTotal(100, 0.28), 28)
+  assert.equal(a.marketBuyTotal(1, 0.001), 1)
+  assert.equal(a.marketBuyTotal(5, 2), 10)
+  for (const [quantity, price] of [
+    [0, 2],
+    [1.5, 2],
+    [1, 0],
+    [1, NaN],
+  ])
+    assert.throws(() => a.marketBuyTotal(quantity, price))
+})
+test('period return uses exactly the same filtered points as the chart', () => {
+  const a = rules(),
+    end = Date.parse('2026-11-25T12:00:00Z')
+  const points = [
+    { at: end - 7 * 86400000, value: 100 },
+    { at: end - 86400000, value: 120 },
+    { at: end - 3600000, value: 150 },
+    { at: end, value: 180 },
+  ]
+  assert.equal(a.marketPeriodChange(points, '7d').percent, 80)
+  assert.equal(a.marketPeriodChange(points, '24h').percent, 50)
+  assert.ok(Math.abs(a.marketPeriodChange(points, '1h').percent - 20) < 1e-10)
+  assert.equal(a.marketPeriodChange(points, '1h').amount, 30)
+  assert.equal(a.marketPeriodPoints(points, '1h').length, 2)
+  assert.equal(a.marketPeriodChange([], '7d'), null)
+})
 test('market accepts whole shares only and keeps long time ranges unavailable before enough history', () => {
   const a = rules()
   for (const n of [1, 2, 1000000]) assert.equal(a.wholeShares(n), true)

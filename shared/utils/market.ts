@@ -1,4 +1,4 @@
-import type { MarketCompany, MarketConfig } from '../types/market'
+import type { MarketCompany, MarketConfig, MarketPoint } from '../types/market'
 export const MARKET_MAX_COMPANIES = 20
 export const MARKET_RANGES = [
   { id: '1h', label: '1 time', days: 1 / 24 },
@@ -18,6 +18,27 @@ export function marketRanges(opensAt: string | null, now = Date.now()) {
 }
 export function wholeShares(value: unknown) {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 1 && value <= 1000000
+}
+/** Round the complete buy order up, never each share separately. */
+export function marketBuyTotal(quantity: number, price: number) {
+  if (!wholeShares(quantity) || !Number.isFinite(price) || price <= 0)
+    throw Error('Ugyldigt antal eller kurs')
+  const total = quantity * price
+  if (!Number.isFinite(total) || total > Number.MAX_SAFE_INTEGER) throw Error('Ugyldigt beløb')
+  // Ignore binary floating-point noise at whole-banana boundaries.
+  return Math.ceil(total - Number.EPSILON * total * 4)
+}
+export function marketPeriodPoints(points: MarketPoint[], range: string) {
+  const days = MARKET_RANGES.find((r) => r.id === range)?.days ?? 7
+  const end = points.at(-1)?.at
+  return end === undefined ? [] : points.filter((p) => p.at >= end - days * 86400000)
+}
+export function marketPeriodChange(points: MarketPoint[], range: string) {
+  const selected = marketPeriodPoints(points, range)
+  const first = selected[0],
+    last = selected.at(-1)
+  if (!first || !last || first.value <= 0) return null
+  return { amount: last.value - first.value, percent: (last.value / first.value - 1) * 100 }
 }
 export function cleanMarketConfig(input: unknown, revision: number): MarketConfig {
   const body = input as Partial<MarketConfig> | null

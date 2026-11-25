@@ -1,7 +1,13 @@
 <script setup lang="ts">
+import { marketNumber } from '../../utils/marketPreview'
 useHead({ title: 'Dit bananlager · Stenbygaard Stickers' })
 const { name, ready } = useUser()
 const { state, error, loading, reload } = useEconomy()
+const market = useMarket({ includePortfolios: false })
+const marketLink = computed(() => ({
+  path: '/marked',
+  query: market.demo.value ? { demo: '1' } : {},
+}))
 const visibleCount = ref(20)
 const history = computed(() => state.value?.history.slice(0, 250) ?? [])
 const visibleHistory = computed(() => history.value.slice(0, visibleCount.value))
@@ -60,6 +66,32 @@ const time = (at: string) =>
         :balance="state.wallet.balance"
         :peak="state.wallet.peakBalance"
       />
+      <NuxtLink
+        :to="marketLink"
+        class="market-holdings"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M4 4v16h16M7 14l4-4 4 3 5-7M16 6h4v4" />
+        </svg>
+        <span
+          ><b>Din aktieportefølje</b
+          ><small>{{
+            market.demo.value ? 'Demoportefølje' : 'Aktiernes samlede værdi'
+          }}</small></span
+        >
+        <strong>{{ market.busy.value ? '…' : marketNumber(market.value.value) + ' 🍌' }}</strong
+        ><span aria-hidden="true">→</span>
+      </NuxtLink>
+      <p
+        v-if="market.error.value"
+        class="hint"
+      >
+        Porteføljeværdien kunne ikke hentes. <button @click="market.refresh">Prøv igen</button>
+      </p>
       <section class="earn">
         <h2>Sådan fylder du lageret</h2>
         <p>
@@ -138,6 +170,37 @@ const time = (at: string) =>
 }
 h2 {
   font-size: 18px;
+}
+.market-holdings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+}
+.market-holdings svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.market-holdings small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.market-holdings strong {
+  margin-left: auto;
 }
 .earn {
   margin-top: 20px;

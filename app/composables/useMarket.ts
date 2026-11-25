@@ -1,6 +1,6 @@
 import type { MarketAccount, MarketConfig, MarketHolding } from '../../shared/types/market'
 import { marketPreviewSeries, previewCompanies } from '../utils/marketPreview'
-export function useMarket() {
+export function useMarket(options: { includePortfolios?: boolean } = {}) {
   const route = useRoute(),
     { name } = useUser()
   const demo = computed(() => import.meta.dev && route.query.demo === '1')
@@ -63,10 +63,12 @@ export function useMarket() {
               headers: { 'x-user-token': userToken() },
             })
           : Promise.resolve(null),
-        $fetch<typeof portfolios.value>('/api/market/portfolios'),
+        options.includePortfolios === false
+          ? Promise.resolve(null)
+          : $fetch<typeof portfolios.value>('/api/market/portfolios'),
       ])
       if (owner === name.value) account.value = a
-      portfolios.value = p
+      if (p) portfolios.value = p
     } catch (err: any) {
       error.value = err?.data?.statusMessage || 'Kunne ikke hente aktiemarkedet. Prøv igen.'
     } finally {

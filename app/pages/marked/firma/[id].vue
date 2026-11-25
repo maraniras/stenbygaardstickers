@@ -49,6 +49,7 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
           :opens-at="m.config.value?.opensAt"
           label="Kursudvikling"
           initial-mode="price"
+          dual-scale
         />
         <div class="trade-buttons">
           <button

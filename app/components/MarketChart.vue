@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MarketSeries } from '../../shared/types/market'
-import { marketRanges } from '../../shared/utils/market'
+import { marketRanges, marketPeriodPoints, marketPeriodChange } from '../../shared/utils/market'
 import { marketNumber, marketPercent } from '../utils/marketPreview'
 const props = withDefaults(
   defineProps<{
@@ -8,14 +8,23 @@ const props = withDefaults(
     opensAt?: string | null
     initialMode?: 'percent' | 'indexed' | 'price'
     label: string
+    dualScale?: boolean
   }>(),
-  { opensAt: null, initialMode: 'percent' },
+  { opensAt: null, initialMode: 'percent', dualScale: false },
 )
-const mode = ref(props.initialMode),
-  range = ref('7d'),
+const mode = ref(props.dualScale ? 'price' : props.initialMode),
   box = ref<HTMLElement>(),
   width = ref(360),
   active = ref<number | null>(null)
+const range = defineModel<string>('range', { default: '7d' })
+const rightPadding = computed(() => (props.dualScale ? 64 : 14))
+const plotWidth = computed(() => width.value - 54 - rightPadding.value)
+const selectedPoints = computed(() =>
+  marketPeriodPoints(props.series[0]?.points ?? [], range.value),
+)
+const baseline = computed(() => selectedPoints.value[0]?.value ?? 0)
+const periodChange = computed(() => marketPeriodChange(props.series[0]?.points ?? [], range.value))
+const toPercent = (value: number) => (baseline.value > 0 ? (value / baseline.value - 1) * 100 : 0)
 const hidden = ref<string[]>([])
 const colors = ['#3b9f72', '#d7a641', '#698add', '#bc78b7', '#d16e65', '#579fa8']
 let observer: ResizeObserver | undefined
@@ -28,12 +37,10 @@ onMounted(() => {
 onBeforeUnmount(() => observer?.disconnect())
 const ranges = computed(() => marketRanges(props.opensAt))
 const visible = computed(() => {
-  const days = ranges.value.find((r) => r.id === range.value)?.days ?? 7
   return props.series
     .filter((s) => !hidden.value.includes(s.id))
     .map((s) => {
-      const end = s.points.at(-1)?.at ?? Date.now()
-      const points = s.points.filter((p) => p.at >= end - days * 86400000)
+      const points = marketPeriodPoints(s.points, range.value)
       const start = points[0]?.value ?? 0
       return {
         ...s,
@@ -65,12 +72,16 @@ const bounds = computed(() => {
   }
 })
 const x = (at: number) =>
-  54 +
-  ((at - bounds.value.start) / (bounds.value.end - bounds.value.start || 1)) * (width.value - 68)
+  54 + ((at - bounds.value.start) / (bounds.value.end - bounds.value.start || 1)) * plotWidth.value
 const y = (v: number) =>
   14 + ((bounds.value.max - v) / (bounds.value.max - bounds.value.min || 1)) * 154
 const path = (s: MarketSeries) => s.points.map((p) => `${x(p.at)},${y(p.value)}`).join(' ')
-const valueLabel = (v: number) => (mode.value === 'percent' ? marketPercent(v) : marketNumber(v))
+const valueLabel = (v: number) =>
+  props.dualScale
+    ? `${marketNumber(v)} 🍌 · ${marketPercent(toPercent(v))}`
+    : mode.value === 'percent'
+      ? marketPercent(v)
+      : marketNumber(v)
 const sample = computed(
   () =>
     visible.value[0]?.points[
@@ -88,7 +99,7 @@ function hover(event: PointerEvent) {
   if (!box.value) return
   const fraction = Math.max(
     0,
-    Math.min(1, (event.clientX - box.value.getBoundingClientRect().left - 54) / (width.value - 68)),
+    Math.min(1, (event.clientX - box.value.getBoundingClientRect().left - 54) / plotWidth.value),
   )
   active.value = Math.round(fraction * ((visible.value[0]?.points.length ?? 1) - 1))
 }
@@ -108,6 +119,7 @@ function selectRange(id: string) {
     <div class="chart-heading">
       <b>{{ label }}</b
       ><select
+        v-if="!dualScale"
         v-model="mode"
         aria-label="Grafens visning"
       >
@@ -116,6 +128,13 @@ function selectRange(id: string) {
         <option value="price">Bananer</option>
       </select>
     </div>
+    <p
+      v-if="dualScale && periodChange"
+      class="chart-readout"
+    >
+      <b>{{ marketPercent(periodChange.percent) }}</b> · {{ marketNumber(periodChange.amount) }} 🍌
+      i perioden
+    </p>
     <div
       ref="box"
       class="chart-plot"
@@ -124,7 +143,7 @@ function selectRange(id: string) {
         v-if="visible.some((s) => s.points.length)"
         :viewBox="`0 0 ${width} 200`"
         role="img"
-        :aria-label="`${label}, ${mode === 'price' ? 'bananer' : mode === 'percent' ? 'procentafkast' : 'indeks 100'}`"
+        :aria-label="`${label}, ${dualScale ? 'bananer og procentafkast' : mode === 'price' ? 'bananer' : mode === 'percent' ? 'procentafkast' : 'indeks 100'}`"
         @pointermove="hover"
         @pointerleave="active = null"
       >
@@ -134,7 +153,7 @@ function selectRange(id: string) {
         >
           <line
             x1="54"
-            :x2="width - 14"
+            :x2="width - rightPadding"
             :y1="14 + (n * 154) / 3"
             :y2="14 + (n * 154) / 3"
             class="grid"
@@ -146,6 +165,13 @@ function selectRange(id: string) {
           >
             {{ marketNumber(bounds.max - (n * (bounds.max - bounds.min)) / 3, 1)
             }}{{ mode === 'percent' ? '%' : '' }}
+          </text>
+          <text
+            v-if="dualScale"
+            :x="width - rightPadding + 7"
+            :y="18 + (n * 154) / 3"
+          >
+            {{ marketNumber(toPercent(bounds.max - (n * (bounds.max - bounds.min)) / 3), 1) }}%
           </text>
         </g>
         <polyline
@@ -164,7 +190,7 @@ function selectRange(id: string) {
           {{ dateLabel(bounds.start) }}
         </text>
         <text
-          :x="width - 14"
+          :x="width - rightPadding"
           y="192"
           text-anchor="end"
         >

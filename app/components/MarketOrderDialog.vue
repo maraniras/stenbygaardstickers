@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MarketCompany } from '../../shared/types/market'
-import { wholeShares } from '../../shared/utils/market'
+import { marketBuyTotal, wholeShares } from '../../shared/utils/market'
 import { marketNumber } from '../utils/marketPreview'
 const props = defineProps<{
   company: MarketCompany
@@ -16,7 +16,11 @@ const valid = computed(
     wholeShares(quantity.value) && (props.side === 'buy' || Number(quantity.value) <= props.owned),
 )
 const gross = computed(() =>
-  valid.value ? Math.round(Number(quantity.value) * props.price * 100) / 100 : 0,
+  valid.value
+    ? props.side === 'buy'
+      ? marketBuyTotal(Number(quantity.value), props.price)
+      : Math.round(Number(quantity.value) * props.price * 100) / 100
+    : 0,
 )
 const fee = computed(() =>
   valid.value && props.side === 'sell' && props.owned > 0
@@ -85,6 +89,7 @@ const fee = computed(() =>
           <dd>{{ marketNumber(gross - fee) }} 🍌</dd>
         </div>
       </dl>
+      <p v-if="side === 'buy'">Den samlede købspris rundes op til hele bananer.</p>
       <p class="notice">
         Forhåndsvisning af handel. Markedet er ikke åbent, og der trækkes ingen bananer.
       </p>

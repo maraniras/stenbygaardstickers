@@ -51,6 +51,22 @@
   text-align: right;
   font-weight: 750;
 }
+.portfolio-period {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  margin: 12px 0;
+  border-block: 1px solid var(--hairline);
+  font-size: 13px;
+}
+.portfolio-period > span {
+  color: var(--muted);
+}
+.portfolio-period > b {
+  font-size: 20px;
+}
 .market-page small {
   display: block;
   font-size: 11px;

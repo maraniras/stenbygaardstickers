@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { marketNumber, marketPercent } from '../../utils/marketPreview'
+import { MARKET_RANGES, marketPeriodChange } from '../../../shared/utils/market'
 useHead({ title: 'Aktiemarked · Stenbygaard Stickers' })
 const m = useMarket(),
   { state } = useEconomy(),
@@ -58,6 +59,13 @@ const movers = computed(() => {
   ]
 })
 const gain = computed(() => (m.cost.value > 0 ? (m.value.value / m.cost.value - 1) * 100 : 0))
+const portfolioRange = ref('7d')
+const periodLabel = computed(
+  () => MARKET_RANGES.find((r) => r.id === portfolioRange.value)?.label ?? '7 dage',
+)
+const periodGain = computed(() =>
+  marketPeriodChange(portfolioSeries.value[0]?.points ?? [], portfolioRange.value),
+)
 const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'portfolio'))
 </script>
 <template>
@@ -104,14 +112,30 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
       ><section class="market-card portfolio">
         <span class="eyebrow">{{ m.demo.value ? 'Demoportefølje' : 'Din portefølje' }}</span>
         <div class="portfolio-total">
-          <h2 :class="{ positive: gain > 0, negative: gain < 0 }">{{ marketPercent(gain) }}</h2>
+          <div>
+            <h2 :class="{ positive: gain > 0, negative: gain < 0 }">{{ marketPercent(gain) }}</h2>
+            <small>Samlet afkast</small>
+          </div>
           <span>{{ marketNumber(m.value.value) }} 🍌<small>Aktiernes samlede værdi</small></span>
         </div>
         <p class="market-subtle">
           {{ m.holdings.value.length }} firmaer ·
           {{ marketNumber(m.value.value - m.cost.value) }} 🍌 i urealiseret afkast
         </p>
+        <div
+          class="portfolio-period"
+          aria-live="polite"
+        >
+          <span>Afkast · {{ periodLabel }}</span>
+          <b
+            v-if="periodGain"
+            :class="{ positive: periodGain.percent > 0, negative: periodGain.percent < 0 }"
+            >{{ marketPercent(periodGain.percent) }}</b
+          >
+          <b v-else>—</b>
+        </div>
         <MarketChart
+          v-model:range="portfolioRange"
           :series="portfolioSeries"
           :opens-at="m.config.value?.opensAt"
           label="Porteføljens udvikling"
