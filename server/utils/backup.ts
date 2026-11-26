@@ -9,10 +9,12 @@ import { readMarketConfig } from './market-config'
 import { readJackShuffleMode } from './jack-settings'
 import { recordOperation } from './operations'
 import { readFeatureConfig } from '../domains/platform/features'
+import { pendingEconomyEffects } from '../domains/economy/effects'
 
 const KEEP = 30
 
 export interface Backup {
+  effects?: Record<string, string>
   features?: Awaited<ReturnType<typeof readFeatureConfig>>
   journal?: Record<string, import('../../shared/types/economy').BananaTransaction[]>
   schemaVersion?: 2
@@ -70,6 +72,7 @@ export async function createBackup(): Promise<Backup> {
     casino: { shuffleMode: await readJackShuffleMode() },
     features: await readFeatureConfig(),
     journal: await allEconomyJournals(),
+    effects: await pendingEconomyEffects(),
   }
 }
 

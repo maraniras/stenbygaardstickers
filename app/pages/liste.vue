@@ -13,7 +13,7 @@ const visible = computed(() =>
   ),
 )
 const stats = computed(() => statsFor(visible.value))
-const allPeople = ref(false)
+const allPeople = useViewState('explore-people-expanded', () => false)
 function filterPerson(name = '') {
   const { by: _, ...query } = route.query
   router.replace({ path: '/liste', query: name ? { ...query, by: name } : query })

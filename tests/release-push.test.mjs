@@ -1,3 +1,4 @@
+import { outboxSupport } from './helpers/outbox-support.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import vm from 'node:vm'
@@ -5,6 +6,11 @@ import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 
 function load(path, context) {
+  if (path === 'server/utils/badge-push.ts') {
+    const original = context.require ?? (() => ({}))
+    const support = outboxSupport(context)
+    context.require = (id) => (id.includes('notification-outbox') ? support : original(id))
+  }
   const exports = {}
   vm.runInNewContext(
     ts.transpileModule(readFileSync(path, 'utf8'), {

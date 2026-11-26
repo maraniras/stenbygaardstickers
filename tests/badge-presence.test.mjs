@@ -1,3 +1,4 @@
+import { outboxSupport } from './helpers/outbox-support.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import vm from 'node:vm'
@@ -6,6 +7,11 @@ import ts from 'typescript'
 import { ref, watch, nextTick } from 'vue'
 
 function load(path, context) {
+  if (path === 'server/utils/badge-push.ts') {
+    const original = context.require ?? (() => ({}))
+    const support = outboxSupport(context)
+    context.require = (id) => (id.includes('notification-outbox') ? support : original(id))
+  }
   const exports = {}
   const source = readFileSync(path, 'utf8').replaceAll('import.meta.hot', 'false')
   vm.runInNewContext(

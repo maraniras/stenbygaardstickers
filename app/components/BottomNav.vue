@@ -20,6 +20,7 @@ const tab = computed(() => {
     route.path === '/notifikationer' ||
     route.path === '/aktivitet' ||
     route.path === '/nyheder' ||
+    route.path === '/praemier' ||
     route.path.startsWith('/admin') ||
     (name.value && route.path === personUrl(name.value))
   )

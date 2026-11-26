@@ -173,6 +173,16 @@ function selectMode(value: 'name' | 'code') {
       </header>
 
       <AppSettingsLinks />
+      <NuxtLink
+        class="card link-row"
+        to="/praemier"
+        ><span class="icon">🎁</span>
+        <div>
+          <h2>Mine præmier</h2>
+          <p class="hint">Vundne præmier og udleveringsstatus</p>
+        </div>
+        <span aria-hidden="true">›</span></NuxtLink
+      >
 
       <NuxtLink
         class="card link-row"

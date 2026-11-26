@@ -5,7 +5,7 @@ import type { AdventDraw } from './advent-draw'
 /** Admin-only summary; reading it never creates a draw or opens a door. */
 export function adventPhysicalWinners(
   draw: AdventDraw | undefined,
-  wallets: Record<string, EconomyRecord>,
+  wallets: Record<string, Pick<EconomyRecord, 'advent'>>,
 ): AdventPhysicalWinner[] {
   if (!draw) return []
   const owners = new Map(Object.entries(wallets).map(([name, wallet]) => [nameKey(name), wallet]))

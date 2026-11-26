@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { restoreContentScroll } from './utils/restoreScroll'
 const { unlocked } = useUnlock()
 const { ready, failed, reload } = useStickers()
 
@@ -21,7 +22,8 @@ const mapView = computed(() => router.currentRoute.value.path === '/')
 const requiresStickers = computed(() =>
   /^(\/$|\/liste$|\/lande$|\/sticker\/|\/person\/)/.test(router.currentRoute.value.path),
 )
-const saved = new Map<string, number>()
+const saved = useViewState<Record<string, number>>('scroll-positions', () => ({}))
+let stopRestore = () => {}
 let back = false
 let previousPath = ''
 if (import.meta.client)
@@ -29,17 +31,25 @@ if (import.meta.client)
     back = true
   })
 router.beforeEach((_to, from) => {
+  stopRestore()
   previousPath = from.path
-  if (content.value) saved.set(from.fullPath, content.value.scrollTop)
+  if (content.value) {
+    saved.value = {
+      ...Object.fromEntries(Object.entries(saved.value).slice(-49)),
+      [from.fullPath]: content.value.scrollTop,
+    }
+  }
 })
 useNuxtApp().hook('page:finish', () => {
-  if (content.value)
-    content.value.scrollTop =
+  if (content.value) {
+    const target =
       back ||
-      (['/', '/liste'].includes(router.currentRoute.value.path) &&
-        !['/', '/liste'].includes(previousPath))
-        ? (saved.get(router.currentRoute.value.fullPath) ?? 0)
+      (['/', '/liste', '/marked', '/rangliste'].includes(router.currentRoute.value.path) &&
+        router.currentRoute.value.path !== previousPath)
+        ? (saved.value[router.currentRoute.value.fullPath] ?? 0)
         : 0
+    stopRestore = restoreContentScroll(content.value, target)
+  }
   back = false
 })
 </script>

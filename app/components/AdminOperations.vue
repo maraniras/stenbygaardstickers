@@ -14,6 +14,14 @@ async function load() {
     busy.value = false
   }
 }
+async function retryOutbox() {
+  try {
+    await $fetch('/api/admin/outbox/retry', { method: 'POST' })
+    await load()
+  } catch {
+    error.value = 'Kunne ikke klargøre genforsøg.'
+  }
+}
 const events = computed(
   () =>
     status.value?.events.filter(
@@ -113,6 +121,18 @@ onMounted(load)
         Den daglige backup mangler eller er over 36 timer gammel.
       </p>
       <h3>Planlagte opgaver</h3>
+      <p v-if="status.outbox">
+        Baggrundskø: {{ status.outbox.effects }} badgeopdateringer ·
+        {{ status.outbox.pending }} beskeder afventer · {{ status.outbox.failed }} beskeder kræver
+        genforsøg.
+      </p>
+      <button
+        v-if="status.outbox?.failed"
+        class="chip"
+        @click="retryOutbox"
+      >
+        Klargør genforsøg
+      </button>
       <p v-if="!status.jobs?.length">
         Ingen kørsler registreret endnu. Kontrollen begynder med denne version.
       </p>

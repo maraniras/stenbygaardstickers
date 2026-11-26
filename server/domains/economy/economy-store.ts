@@ -6,26 +6,39 @@ import { adventStats } from '../../../shared/utils/advent-badges'
 import { boxesAchievements } from '../../../shared/utils/boxes-badges'
 import { crosswordHelpPurchaseCount } from '../../../shared/utils/crossword-badges'
 import { gameDay, previousGameDay } from '../../../shared/utils/game-day'
-import { splitEconomy, joinEconomy, newJournalEntries, type StoredWallet } from './storage-layout'
+import {
+  splitEconomy,
+  joinEconomy,
+  newJournalEntries,
+  transactionKey,
+  type StoredWallet,
+} from './storage-layout'
+import { withLocalEconomyLock, waitForLocalEconomy, waitForLocalEconomies } from './local-lock'
+import { hydrateJournal } from './journal'
 
 export const ECONOMY_CAS = `if ARGV[4] and ARGV[4] ~= '' then
 local clock = redis.call('TIME')
 if tonumber(clock[1]) * 1000 + math.floor(tonumber(clock[2]) / 1000) >= tonumber(ARGV[4]) then return -1 end
 end
 if (redis.call('HGET', KEYS[1], ARGV[1]) or '') ~= ARGV[2] then return 0 end
-for i=2,#KEYS do
+for i=2,4 do
   local kind=redis.call('TYPE',KEYS[i]).ok
   if kind ~= 'none' and kind ~= 'hash' then return -2 end
 end
+local indexType=redis.call('TYPE',KEYS[5]).ok
+if indexType ~= 'none' and indexType ~= 'zset' then return -2 end
+local effectType=redis.call('TYPE',KEYS[6]).ok
+if effectType ~= 'none' and effectType ~= 'hash' then return -2 end
 local journal=cjson.decode(ARGV[7])
 redis.call('HSET', KEYS[1], ARGV[1], ARGV[3])
 redis.call('HSET', KEYS[2], ARGV[1], ARGV[5])
 redis.call('HSET', KEYS[3], ARGV[1], ARGV[6])
 for _, item in ipairs(journal) do
   redis.call('HSETNX', KEYS[4], item[1], cjson.encode(item[2]))
+  redis.call('ZADD',KEYS[5],0,item[3])
 end
+if ARGV[8] ~= '' then redis.call('HSET',KEYS[6],ARGV[1],ARGV[8]) end
 return 1`
-const localQueues = new Map<string, Promise<void>>()
 export function freshEconomy(): EconomyRecord {
   return {
     version: 1,
@@ -51,8 +64,44 @@ async function economyRaw(key: string) {
 }
 export async function readEconomy(name: string): Promise<EconomyRecord | undefined> {
   const key = nameKey(name)
-  if (!redisEnabled) await localQueues.get(key)
+  if (!redisEnabled) await waitForLocalEconomy(key)
   return (await economySnapshot(key)).record
+}
+/** Read-only projection. All writes still load and compare the full authoritative account. */
+export async function readEconomySlice<K extends keyof EconomyRecord>(
+  name: string,
+  fields: readonly K[],
+): Promise<Pick<EconomyRecord, K> | undefined> {
+  if (!redisEnabled) {
+    const record = await readEconomy(name)
+    return record
+      ? (Object.fromEntries(
+          fields.filter((k) => record[k] !== undefined).map((k) => [k, record[k]]),
+        ) as Pick<EconomyRecord, K>)
+      : undefined
+  }
+  const result = (await redisEval(
+    `-- economy-slice
+local raw=redis.call('HGET',KEYS[1],ARGV[1]);if not raw then return {} end
+local wallet=cjson.decode(raw);if wallet.storageVersion ~= 2 then return {raw,''} end
+local rawGames=redis.call('HGET',KEYS[2],ARGV[1]);if not rawGames then return redis.error_reply('missing games') end
+local saved=cjson.decode(rawGames);if saved.revision ~= wallet.gameRevision then return redis.error_reply('game revision mismatch') end
+if not saved.encoded then return {raw,rawGames} end
+local result={raw,'encoded'};for _,field in ipairs(cjson.decode(ARGV[2])) do table.insert(result,saved.data[field] or false) end
+return result`,
+    ['economy', 'economy-games'],
+    [nameKey(name), JSON.stringify(fields)],
+  )) as string[]
+  if (!result.length) return undefined
+  const base = JSON.parse(result[0]!),
+    fallback = result[1] && result[1] !== 'encoded' ? JSON.parse(result[1]!).data : {}
+  return Object.fromEntries(
+    fields.flatMap((field, i) => {
+      if (Object.hasOwn(base, field)) return [[field, base[field]]]
+      if (result[1] === 'encoded') return result[i + 2] ? [[field, JSON.parse(result[i + 2]!)]] : []
+      return fallback[field] !== undefined ? [[field, fallback[field]]] : []
+    }),
+  ) as Pick<EconomyRecord, K>
 }
 async function economySnapshot(key: string) {
   for (let attempt = 0; attempt < 8; attempt++) {
@@ -76,19 +125,33 @@ async function economySnapshot(key: string) {
 export async function economyJournal(name: string) {
   const key = nameKey(name)
   if (!redisEnabled) {
-    await localQueues.get(key)
+    await waitForLocalEconomy(key)
     const raw = await economyRaw(key)
     if (!raw) return []
     const saved = JSON.parse(raw) as StoredWallet
     return Object.values(
-      saved.localJournal ?? Object.fromEntries((saved.history ?? []).map((t, i) => [i, t])),
+      await hydrateJournal(
+        name,
+        saved.localJournal ??
+          Object.fromEntries((saved.history ?? []).map((t) => [transactionKey(t), t])),
+      ),
     )
   }
   const [flat] = (await redis([['HGETALL', `economy-journal:${key}`]])) as [string[]]
   if (!flat.length) return (await readEconomy(name))?.history ?? []
-  return flat
-    .filter((_, i) => i % 2 === 1)
-    .map((item) => JSON.parse(item) as import('../../../shared/types/economy').BananaTransaction)
+  return Object.values(
+    await hydrateJournal(
+      name,
+      Object.fromEntries(
+        flat
+          .filter((_, i) => i % 2 === 0)
+          .map((id, i) => [
+            id,
+            flat[i * 2 + 1]!.startsWith('@') ? flat[i * 2 + 1]! : JSON.parse(flat[i * 2 + 1]!),
+          ]),
+      ),
+    ),
+  )
 }
 export async function allEconomyJournals(): Promise<
   Record<string, import('../../../shared/types/economy').BananaTransaction[]>
@@ -110,15 +173,7 @@ export async function mutateEconomy<T>(
 ): Promise<{ record: EconomyRecord; result: T }> {
   const key = nameKey(name)
   if (!redisEnabled) {
-    const previous = localQueues.get(key) ?? Promise.resolve()
-    let release = () => {}
-    const gate = new Promise<void>((resolve) => {
-      release = resolve
-    })
-    const tail = previous.then(() => gate)
-    localQueues.set(key, tail)
-    await previous
-    try {
+    return withLocalEconomyLock(key, async () => {
       const { record: before, stored } = await economySnapshot(key)
       const record: EconomyRecord = before ? structuredClone(before) : freshEconomy()
       if (record.rouletteGame?.pending) await settleRouletteRecord(record)
@@ -131,13 +186,26 @@ export async function mutateEconomy<T>(
       const next = JSON.stringify(record)
       if (!options.skipUnchanged || next !== JSON.stringify(before)) {
         const split = splitEconomy(record)
+        const fresh = newJournalEntries(before, record, stored?.storageVersion === 2)
+        const legacy =
+          stored?.storageVersion !== 2
+            ? await useStorage('data').getItem<
+                import('../../../shared/types/economy').BananaTransaction[]
+              >(`economy-journal-legacy:${encodeURIComponent(key)}`)
+            : undefined
         const journal = {
+          ...Object.fromEntries((legacy ?? []).map((t) => [transactionKey(t), t])),
           ...stored?.localJournal,
-          ...Object.fromEntries(newJournalEntries(before, record, stored?.storageVersion === 2)),
+          ...Object.fromEntries(fresh.map(([id, item]) => [id, item])),
         }
         await useStorage('data').setItem(
           `economy:${encodeURIComponent(key)}`,
-          JSON.stringify({ ...split.wallet, localGames: split.games, localJournal: journal }),
+          JSON.stringify({
+            ...split.wallet,
+            localGames: split.games,
+            localJournal: journal,
+            localEffect: fresh.length ? split.wallet.gameRevision : stored?.localEffect,
+          }),
         )
         await useStorage('data').setItem(
           `economy-public:${encodeURIComponent(key)}`,
@@ -145,10 +213,7 @@ export async function mutateEconomy<T>(
         )
       }
       return { record, result }
-    } finally {
-      release()
-      if (localQueues.get(key) === tail) localQueues.delete(key)
-    }
+    })
   }
   for (let attempt = 0; attempt < 16; attempt++) {
     const { raw, record: before, stored } = await economySnapshot(key)
@@ -163,7 +228,14 @@ export async function mutateEconomy<T>(
     const split = splitEconomy(record)
     const committed = await redisEval(
       ECONOMY_CAS,
-      ['economy', 'economy-public', 'economy-games', `economy-journal:${key}`],
+      [
+        'economy',
+        'economy-public',
+        'economy-games',
+        `economy-journal:${key}`,
+        `economy-journal-index:${key}`,
+        'economy-effects',
+      ],
       [
         key,
         raw,
@@ -172,6 +244,9 @@ export async function mutateEconomy<T>(
         JSON.stringify(publicEconomyEntry(record)),
         JSON.stringify(split.games),
         JSON.stringify(newJournalEntries(before, record, stored?.storageVersion === 2)),
+        newJournalEntries(before, record, stored?.storageVersion === 2).length
+          ? split.wallet.gameRevision!
+          : '',
       ],
     )
     if (committed === -1)
@@ -272,7 +347,7 @@ export async function readPublicEconomyEntries(): Promise<Record<string, PublicE
     for (let i = 0; i < flat.length; i += 2) entries[flat[i]!] = JSON.parse(flat[i + 1]!)
     return entries
   }
-  await Promise.all(localQueues.values())
+  await waitForLocalEconomies()
   const storage = useStorage('data'),
     keys = await storage.getKeys('economy-public:')
   return Object.fromEntries(

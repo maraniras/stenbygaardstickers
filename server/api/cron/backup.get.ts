@@ -3,6 +3,7 @@
 // tilfældigt kald ikke kan fylde lageret op.
 import { cleanupUploads } from '../../utils/upload-guard'
 import { trackJob } from '../../domains/platform/jobs'
+import { maintainJournals, recoverBackgroundTasks } from '../../domains/platform/maintenance'
 export default defineEventHandler(async (event) => {
   const secret = process.env.CRON_SECRET
   if (secret) {
@@ -19,9 +20,11 @@ export default defineEventHandler(async (event) => {
     await syncBadges()
     return storeBackup(event)
   })
-  const cleanup = cleanupUploads(event, false).catch(() =>
-    recordOperation('Upload', 'error', 'Den automatiske uploadoprydning fejlede'),
-  )
+  const cleanup = (async () => {
+    await cleanupUploads(event, false)
+    await maintainJournals(event)
+    await recoverBackgroundTasks()
+  })().catch(() => recordOperation('Upload', 'error', 'Den automatiske uploadoprydning fejlede'))
   if (event.waitUntil) event.waitUntil(cleanup)
   else await cleanup
   return backup

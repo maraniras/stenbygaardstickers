@@ -8,6 +8,10 @@
 // spammer. Hver type kan slås fra under Notifikationer (user.notify).
 
 const RESEND_MS = 24 * 3600_000
+import {
+  queueUserNotifications,
+  drainUserNotifications,
+} from '../domains/platform/notification-outbox'
 const MAX_SINGLE = 3
 
 type Lookup = (name: string) => Badge[]
@@ -85,15 +89,18 @@ export async function notifyUser(
   try {
     const found = await findUser(name)
     if (found?.user.deactivatedAt) return
-    if (found && activity) await saveActivity(found.key, [{ type, message }])
-    if (found && wants(found.user.notify, type))
-      await pushToUser(found.key, found.user, [{ type, message }])
+    if (found) {
+      await updateUser(found.key, (user) =>
+        queueUserNotifications(user, [{ type, message }], new Date(), activity),
+      )
+      await deliverQueuedUserNotifications(found.key)
+    }
   } catch (err) {
     console.error('Kunne ikke sende besked', err)
   }
 }
 
-async function pushToUser(key: string, user: UserRecord, messages: Typed[]) {
+async function pushToUser(key: string, user: UserRecord, messages: Typed[], strict = false) {
   const devices = Object.entries(user.devices).filter(([, device]) => device.push)
   const subs = devices.flatMap(([, device]) => (device.push ? [device.push] : []))
   if (!subs.length || !messages.length) return
@@ -105,7 +112,8 @@ async function pushToUser(key: string, user: UserRecord, messages: Typed[]) {
   )
   const gone = new Set<string>()
   for (const { type, message } of messages)
-    for (const e of await sendPush(type === 'badges' ? background : subs, message)) gone.add(e)
+    for (const e of await sendPush(type === 'badges' ? background : subs, message, { strict }))
+      gone.add(e)
   if (gone.size) {
     await updateUser(key, (u) => {
       for (const d of Object.values(u.devices))
@@ -131,7 +139,7 @@ export async function mutedEndpoints(type: NotifyType) {
 }
 
 /** Finder nye og mistede badges og nye levels for alle brugere og sender besked */
-export async function syncBadges(names?: string[]) {
+export async function syncBadges(names?: string[], options: { strict?: boolean } = {}) {
   try {
     await syncAllEconomies(names)
     const keys = names ? new Set(names.map(nameKey)) : undefined
@@ -226,19 +234,21 @@ export async function syncBadges(names?: string[]) {
         // Ryd gamle stempler
         for (const [k, at] of Object.entries(u.notifiedAt))
           if (now - Date.parse(at) > RESEND_MS) delete u.notifiedAt[k]
+        queueUserNotifications(u, out, new Date(now))
       })
       if (updated) {
-        await saveActivity(key, out)
-        await pushToUser(
-          key,
-          updated,
-          out.filter((o) => wants(updated.notify, o.type)),
-        )
+        await deliverQueuedUserNotifications(key)
       }
     }
   } catch (err) {
     console.error('Kunne ikke tjekke badges', err)
+    if (options.strict) throw err
   }
+}
+export async function deliverQueuedUserNotifications(key: string) {
+  return drainUserNotifications(key, (user, job) =>
+    pushToUser(key, user, [{ type: job.type, message: job.message }], true),
+  )
 }
 
 /** Kører syncBadges efter svaret, hvis platformen kan (Vercel), ellers venter vi på den */

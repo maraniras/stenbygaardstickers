@@ -1,7 +1,10 @@
 import type { Backup } from './backup'
 import { splitEconomy, transactionKey } from '../domains/economy/storage-layout'
 /** Local unstorage layout; the supplied destination must be empty. No production restore route. */
-export function backupRestoreEntries(backup: Backup): Record<string, unknown> {
+export function backupRestoreEntries(
+  backup: Backup,
+  layout: 'current' | 'legacy' = 'current',
+): Record<string, unknown> {
   if (
     !backup ||
     !Number.isFinite(Date.parse(backup.createdAt)) ||
@@ -41,13 +44,21 @@ export function backupRestoreEntries(backup: Backup): Record<string, unknown> {
     if (!Number.isSafeInteger(record.balance) || record.balance < 0 || !record.claims)
       throw Error('Ugyldig saldo i backup')
     const split = splitEconomy(record)
-    entries[`economy:${encodeURIComponent(name)}`] = {
-      ...split.wallet,
-      localGames: split.games,
-      localJournal: Object.fromEntries(
-        (backup.journal?.[name] ?? record.history).map((t) => [transactionKey(t), t]),
-      ),
-    }
+    entries[`economy:${encodeURIComponent(name)}`] =
+      layout === 'legacy'
+        ? structuredClone(record)
+        : {
+            ...split.wallet,
+            localGames: split.games,
+            localJournal: Object.fromEntries(
+              (backup.journal?.[name] ?? record.history).map((t) => [transactionKey(t), t]),
+            ),
+            localEffect: backup.effects?.[name],
+          }
+    // Keep audit history separately even when older code only reads the last 250.
+    if (layout === 'legacy')
+      entries[`economy-journal-legacy:${encodeURIComponent(name)}`] =
+        backup.journal?.[name] ?? record.history
   }
   if (backup.games) {
     entries['games:secret'] = backup.games.secret
@@ -79,8 +90,9 @@ export async function restoreBackupToEmptyStore(
     setItem: (key: string, value: any) => Promise<unknown>
     getItem: (key: string) => Promise<unknown>
   },
+  layout: 'current' | 'legacy' = 'current',
 ) {
-  const entries = backupRestoreEntries(backup)
+  const entries = backupRestoreEntries(backup, layout)
   if ((await destination.getKeys()).length)
     throw Error('Gendannelsestesten kræver et tomt, isoleret lager')
   for (const [key, value] of Object.entries(entries))
@@ -90,6 +102,7 @@ export async function restoreBackupToEmptyStore(
       throw Error('Gendannelsestesten fejlede')
   return {
     verified: true as const,
+    layout,
     keys: Object.keys(entries).length,
     users: backup.users!.length,
     stickers: backup.stickers.length,

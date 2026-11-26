@@ -129,7 +129,11 @@ export interface PushMessage {
 }
 
 /** Sender til en række abonnementer. Giver endpoints tilbage, som telefonen har opgivet. */
-export async function sendPush(subs: PushSubscription[], message: PushMessage) {
+export async function sendPush(
+  subs: PushSubscription[],
+  message: PushMessage,
+  options: { strict?: boolean } = {},
+) {
   const gone: string[] = []
   let failed = 0
   if (!subs.length) return gone
@@ -158,6 +162,7 @@ export async function sendPush(subs: PushSubscription[], message: PushMessage) {
       'error',
       `${failed} pushleveringer fejlede; andre enheder blev forsøgt.`,
     )
+  if (failed && options.strict) throw Error('En eller flere pushleveringer skal forsøges igen')
   return gone
 }
 

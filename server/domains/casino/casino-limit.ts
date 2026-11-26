@@ -3,15 +3,19 @@ import type { CasinoDailyLimit } from '../../../shared/types/casino'
 import { CASINO_DAILY_LOSS_LIMIT } from '../../../shared/utils/casino'
 import { gameDay, nextGameReset } from '../../../shared/utils/game-day'
 
-function reservedJackStake(record: EconomyRecord) {
+type BudgetRecord = Pick<
+  EconomyRecord,
+  'bananjack' | 'rouletteGame' | 'history' | 'jackDailyWagers' | 'slotGame' | 'casinoDaily'
+>
+function reservedJackStake(record: BudgetRecord) {
   return record.bananjack?.status === 'playing' ? record.bananjack.staked : 0
 }
-function reservedStake(record: EconomyRecord) {
+function reservedStake(record: BudgetRecord) {
   return reservedJackStake(record) + (record.rouletteGame?.pending?.total ?? 0)
 }
 /** One-time migration: legacy gross counters are complete even if history was trimmed.
  * Only known casino payouts reduce them; unrelated credits never fund the limit. */
-function legacyNetLoss(record: EconomyRecord, day: string) {
+function legacyNetLoss(record: BudgetRecord, day: string) {
   const entries = record.history.filter((entry) => {
     if (!/^(bananjack|slots):/.test(entry.id)) return false
     const at = new Date(entry.at)
@@ -40,11 +44,11 @@ function legacyNetLoss(record: EconomyRecord, day: string) {
     : 0
   return jack + slots - payouts - pending
 }
-function netLossToday(record: EconomyRecord, day: string) {
+function netLossToday(record: BudgetRecord, day: string) {
   if (record.casinoDaily) return record.casinoDaily.day === day ? record.casinoDaily.netLoss : 0
   return legacyNetLoss(record, day)
 }
-export function casinoDailyLimit(record: EconomyRecord, now = new Date()): CasinoDailyLimit {
+export function casinoDailyLimit(record: BudgetRecord, now = new Date()): CasinoDailyLimit {
   const netLoss = netLossToday(record, gameDay(now)),
     reserved = reservedStake(record)
   return {

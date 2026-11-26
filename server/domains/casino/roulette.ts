@@ -278,7 +278,17 @@ export async function rouletteView(
   onSettled?: () => Promise<void>,
 ): Promise<RouletteView> {
   const secret = await gameSecret()
-  let record = name ? await readEconomy(name) : undefined
+  let record = name
+    ? await readEconomySlice(name, [
+        'balance',
+        'casinoDaily',
+        'rouletteGame',
+        'bananjack',
+        'slotGame',
+        'history',
+        'jackDailyWagers',
+      ] as const)
+    : undefined
   if (name && !record) record = await syncEconomy(name)
   if (
     name &&

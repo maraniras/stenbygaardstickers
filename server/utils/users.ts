@@ -19,6 +19,10 @@ interface UserDevice {
 }
 
 export interface UserRecord {
+  pendingNotifications?: Record<
+    string,
+    import('../domains/platform/notification-outbox').QueuedNotification
+  >
   /** Admin deactivation is reversible; the reserved name and all profile data remain. */
   deactivatedAt?: string
   activity?: ActivityItem[]

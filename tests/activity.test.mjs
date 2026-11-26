@@ -1,3 +1,4 @@
+import { outboxSupport } from './helpers/outbox-support.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import vm from 'node:vm'
@@ -7,6 +8,11 @@ import ts from 'typescript'
 import { computed, ref, watch, nextTick } from 'vue'
 
 function load(file, context = {}) {
+  if (file === 'server/utils/badge-push.ts') {
+    const original = context.require ?? createRequire(import.meta.url)
+    const support = outboxSupport(context)
+    context.require = (id) => (id.includes('notification-outbox') ? support : original(id))
+  }
   const exports = {}
   const source = readFileSync(file, 'utf8').replaceAll('import.meta.client', 'true')
   vm.runInNewContext(
@@ -87,7 +93,7 @@ test('personal activity is saved with push muted or no subscriptions, without se
   const a = load('server/utils/badge-push.ts', context)
   await a.notifyUser('Nicole', message, 'tags')
   await a.notifyUser('Nicole', message, 'replies')
-  assert.equal(saved.length, 2)
+  assert.equal(user.activity.length, 2)
   assert.equal(pushes.length, 0)
 })
 

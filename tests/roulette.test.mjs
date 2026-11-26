@@ -700,7 +700,14 @@ test('Redis deadline protocol passes fourth ARGV, handles -1 and guards with ser
     assert.equal(script, a.ECONOMY_CAS)
     assert.deepEqual(
       [...keys],
-      ['economy', 'economy-public', 'economy-games', 'economy-journal:test'],
+      [
+        'economy',
+        'economy-public',
+        'economy-games',
+        'economy-journal:test',
+        'economy-journal-index:test',
+        'economy-effects',
+      ],
     )
     assert.equal(args[3], String(BASE + 20_000))
     assert.equal(JSON.parse(args[2]).balance, 123)

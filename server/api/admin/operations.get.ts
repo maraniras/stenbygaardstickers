@@ -1,10 +1,11 @@
 import { operationEvents } from '../../utils/operations'
 import { CROSSWORDS, CROSSWORD_IDS } from '../../../shared/utils/crosswords'
 import { jobHealth, evaluateJob } from '../../domains/platform/jobs'
+import { pendingEconomyEffects } from '../../domains/economy/effects'
 export default defineEventHandler(async (event) => {
   requireAdmin(event)
   setHeader(event, 'Cache-Control', 'no-store')
-  const [events, backups, push, puzzles, jobs] = await Promise.allSettled([
+  const [events, backups, push, puzzles, jobs, outbox] = await Promise.allSettled([
     operationEvents(),
     listBackups(event),
     seasonalPushStatus(),
@@ -20,14 +21,31 @@ export default defineEventHandler(async (event) => {
       }),
     ),
     jobHealth(),
+    (async () => {
+      const users = await listUsers(),
+        queued = users.flatMap((u) => Object.values(u.pendingNotifications ?? {}))
+      return {
+        pending: queued.filter((j) => !j.failed).length,
+        failed: queued.filter((j) => j.failed).length,
+        effects: Object.keys(await pendingEconomyEffects()).length,
+      }
+    })(),
   ])
   return {
     at: new Date().toISOString(),
+    outbox: outbox.status === 'fulfilled' ? outbox.value : null,
     events: events.status === 'fulfilled' ? events.value : [],
-    errors: [events, backups, push, puzzles, jobs]
+    errors: [events, backups, push, puzzles, jobs, outbox]
       .map((v, i) =>
         v.status === 'rejected'
-          ? ['Driftslog', 'Backups', 'Julebeskeder', 'Krydsordsbeskeder', 'Opgavekontrol'][i]
+          ? [
+              'Driftslog',
+              'Backups',
+              'Julebeskeder',
+              'Krydsordsbeskeder',
+              'Opgavekontrol',
+              'Baggrundskø',
+            ][i]
           : null,
       )
       .filter(Boolean),

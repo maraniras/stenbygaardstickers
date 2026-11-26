@@ -42,6 +42,15 @@ export function setup(redisEnabled = false, extra = []) {
         throw Error(cmd)
       }),
     redisEval: async (_script, keys, args) => {
+      if (_script.includes('-- economy-slice')) {
+        const raw = hashes.get(keys[0])?.get(args[0])
+        if (!raw) return []
+        const games = hashes.get(keys[1])?.get(args[0]),
+          parsed = JSON.parse(games ?? '{}')
+        return parsed.encoded
+          ? [raw, 'encoded', ...JSON.parse(args[1]).map((k) => parsed.data[k] ?? null)]
+          : [raw, games ?? '']
+      }
       if (_script.includes('-- economy-snapshot'))
         return [
           hashes.get(keys[0])?.get(args[0]) ?? null,

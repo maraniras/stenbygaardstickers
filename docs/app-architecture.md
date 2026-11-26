@@ -61,10 +61,10 @@ beløb. Journalen er et revisionsspor; den replayes ikke automatisk som saldo.
 Lokalt ligger grundkonto, spil og journal i én fil, så penge og spil ikke kræver
 flere separate filskrivninger. Den offentlige projektion kan genopbygges.
 
-Journalens storage vokser med aktivitet. Den er ikke en gratis, uendelig log;
-stor fremtidig spilaktivitet bør ledsages af måling og evt. arkivering af ældre
-perioder. Admins historik viser alle journalposter; brugerens normale visning
-bevarer den korte historik.
+Journalens storage vokser med aktivitet. Admin henter 100 poster ad gangen og
+kan søge videre i ældre sider. Poster over 90 dage kan arkiveres krypteret i Blob;
+indeks og korte referencer bliver i Redis. Brugerens normale visning bevarer den
+korte historik. Se [drift og gendannelse](v3-release-rehearsal.md).
 
 ## Admin giver bananer
 

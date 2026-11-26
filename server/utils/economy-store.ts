@@ -3,6 +3,7 @@ export {
   ECONOMY_CAS,
   freshEconomy,
   readEconomy,
+  readEconomySlice,
   economyJournal,
   allEconomyJournals,
   mutateEconomy,

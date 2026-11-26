@@ -5,9 +5,9 @@ useHead({ title: 'Aktiemarked · Stenbygaard Stickers' })
 const m = useMarket(),
   { walletState: state } = useEconomy(),
   route = useRoute()
-const filter = ref('all'),
-  search = ref(''),
-  sort = ref('name')
+const filter = useViewState('market-filter', () => 'all'),
+  search = useViewState('market-search', () => ''),
+  sort = useViewState('market-sort', () => 'name')
 const query = computed(() => (m.demo.value ? { demo: '1' } : {}))
 const portfolioSeries = computed(() =>
   m.demo.value
@@ -59,7 +59,7 @@ const movers = computed(() => {
   ]
 })
 const gain = computed(() => (m.cost.value > 0 ? (m.value.value / m.cost.value - 1) * 100 : 0))
-const portfolioRange = ref('7d')
+const portfolioRange = useViewState('market-portfolio-range', () => '7d')
 const periodLabel = computed(
   () => MARKET_RANGES.find((r) => r.id === portfolioRange.value)?.label ?? '7 dage',
 )

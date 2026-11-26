@@ -7,6 +7,24 @@ const data = ref<AdminTransactions>()
 const pending = ref(true)
 const error = ref('')
 const search = ref('')
+const moreBusy = ref(false)
+const archiving = ref(false),
+  archiveMessage = ref('')
+async function archiveOld() {
+  archiving.value = true
+  archiveMessage.value = ''
+  try {
+    const result = await $fetch<{ archived: number }>(
+      `/api/admin/users/${encodeURIComponent(props.name)}/journal-archive`,
+      { method: 'POST' },
+    )
+    archiveMessage.value = `${result.archived} ældre poster er arkiveret. De kan stadig findes i historikken.`
+  } catch {
+    archiveMessage.value = 'Arkivering kunne ikke gennemføres. Historikken er bevaret.'
+  } finally {
+    archiving.value = false
+  }
+}
 const amount = ref<number | null>(null),
   reason = ref(''),
   granting = ref(false),
@@ -85,27 +103,54 @@ const when = (iso: string) =>
     dateStyle: 'medium',
     timeStyle: 'short',
   })
-async function load() {
+async function load(more = false) {
   const request = ++revision
-  pending.value = true
+  pending.value = !more && !data.value
+  moreBusy.value = more
   error.value = ''
-  data.value = undefined
-  search.value = ''
   try {
     const result = await $fetch<AdminTransactions>(
       `/api/admin/users/${encodeURIComponent(props.name)}/transactions`,
+      {
+        query: {
+          limit: 100,
+          search: search.value,
+          cursor: more ? data.value?.nextCursor : undefined,
+        },
+      },
     )
-    if (request === revision) data.value = result
+    if (request === revision)
+      data.value =
+        more && data.value
+          ? { ...result, history: [...data.value.history, ...result.history] }
+          : result
   } catch (err: any) {
     if (request === revision)
       error.value = err?.data?.statusMessage || 'Kunne ikke hente transaktionerne.'
   } finally {
-    if (request === revision) pending.value = false
+    if (request === revision) {
+      pending.value = false
+      moreBusy.value = false
+    }
   }
 }
-watch(() => props.name, load, { immediate: true })
+watch(
+  () => props.name,
+  () => {
+    search.value = ''
+    data.value = undefined
+    void load()
+  },
+  { immediate: true },
+)
+let searchTimer: ReturnType<typeof setTimeout> | undefined
+watch(search, () => {
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(() => void load(), 300)
+})
 onBeforeUnmount(() => {
   revision++
+  clearTimeout(searchTimer)
 })
 </script>
 
@@ -140,7 +185,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="chip"
-          @click="load"
+          @click="load()"
         >
           Prøv igen
         </button>
@@ -150,8 +195,22 @@ onBeforeUnmount(() => {
           Nuværende saldo <strong>{{ number(data.balance) }} 🍌</strong>
         </p>
         <p class="hint">
-          Alle {{ data.history.length }} gemte transaktioner · nyeste først. Journalen bevarer nye
-          transaktioner fremover samt den tidligere gemte historik. Tidspunkter er dansk tid.
+          Viser {{ data.history.length }} af {{ data.total ?? data.history.length }} gemte
+          transaktioner · nyeste først. Journalen bevarer nye transaktioner fremover samt den
+          tidligere gemte historik. Tidspunkter er dansk tid.
+        </p>
+        <button
+          class="chip"
+          :disabled="archiving"
+          @click="archiveOld"
+        >
+          {{ archiving ? 'Arkiverer…' : 'Arkivér poster ældre end 90 dage' }}
+        </button>
+        <p
+          v-if="archiveMessage"
+          role="status"
+        >
+          {{ archiveMessage }}
         </p>
         <form
           class="grant-form"
@@ -219,11 +278,19 @@ onBeforeUnmount(() => {
           class="hint"
         >
           {{
-            data.history.length
+            search
               ? 'Ingen transaktioner matcher din søgning.'
               : 'Brugeren har ingen gemte banantransaktioner.'
           }}
         </p>
+        <button
+          v-if="data.nextCursor"
+          class="chip"
+          :disabled="moreBusy"
+          @click="load(true)"
+        >
+          {{ moreBusy ? 'Henter…' : search ? 'Søg videre i ældre poster' : 'Vis 100 flere' }}
+        </button>
       </template>
     </section>
   </AppDialog>

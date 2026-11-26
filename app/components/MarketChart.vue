@@ -12,11 +12,23 @@ const props = withDefaults(
   }>(),
   { opensAt: null, initialMode: 'percent', dualScale: false },
 )
-const mode = ref(props.dualScale ? 'price' : props.initialMode),
-  box = ref<HTMLElement>(),
+const route = useRoute()
+const mode = useViewState(
+  () => `${route.path}:chart:${props.label}:mode`,
+  () => (props.dualScale ? 'price' : props.initialMode),
+)
+const box = ref<HTMLElement>(),
   width = ref(360),
   active = ref<number | null>(null)
 const range = defineModel<string>('range', { default: '7d' })
+const savedRange = useViewState(
+  () => `${route.path}:chart:${props.label}:range`,
+  () => '7d',
+)
+if (range.value === '7d') range.value = savedRange.value
+watch(range, (value) => {
+  if (value) savedRange.value = value
+})
 const rightPadding = computed(() => (props.dualScale ? 64 : 14))
 const plotWidth = computed(() => width.value - 54 - rightPadding.value)
 const selectedPoints = computed(() =>
@@ -25,7 +37,10 @@ const selectedPoints = computed(() =>
 const baseline = computed(() => selectedPoints.value[0]?.value ?? 0)
 const periodChange = computed(() => marketPeriodChange(props.series[0]?.points ?? [], range.value))
 const toPercent = (value: number) => (baseline.value > 0 ? (value / baseline.value - 1) * 100 : 0)
-const hidden = ref<string[]>([])
+const hidden = useViewState<string[]>(
+  () => `${route.path}:chart:${props.label}:hidden`,
+  () => [],
+)
 const colors = ['#3b9f72', '#d7a641', '#698add', '#bc78b7', '#d16e65', '#579fa8']
 let observer: ResizeObserver | undefined
 onMounted(() => {

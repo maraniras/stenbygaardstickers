@@ -1,0 +1,218 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { setup } from './helpers/economy-harness.mjs'
+import { startTestRedis, connectRedis } from './helpers/real-redis.mjs'
+
+test('real Redis executes account Lua, concurrent credits, deadline guards, journal pages and encrypted archives', async (t) => {
+  const server = await startTestRedis()
+  if (!server) {
+    t.skip('Set REDIS_TEST_SERVER on Windows; CI requires real Redis')
+    return
+  }
+  const client = await connectRedis(server.port),
+    prefix = `test:${randomUUID()}:`
+  t.after(async () => {
+    const keys = await client.command(['KEYS', `${prefix}*`])
+    if (keys.length) await client.command(['DEL', ...keys])
+    client.close()
+    await server.stop()
+  })
+  function harness() {
+    const h = setup(true, [
+      'server/domains/economy/admin-grants.ts',
+      'server/domains/casino/roulette.ts',
+      'server/domains/economy/journal.ts',
+      'server/utils/users.ts',
+      'server/domains/platform/notification-outbox.ts',
+      'server/domains/economy/effects.ts',
+    ])
+    h.api.redis = async (commands) =>
+      Promise.all(
+        commands.map(([command, key, ...args]) => client.command([command, prefix + key, ...args])),
+      )
+    h.api.redisEval = (script, keys, args) =>
+      client.command(['EVAL', script, keys.length, ...keys.map((k) => prefix + k), ...args])
+    h.api.gameSecret = async () => 'isolated-test-secret'
+    h.api.blobEnabled = false
+    h.api.blobFolder = ''
+    return h
+  }
+  const first = harness(),
+    second = harness(),
+    a = first.api,
+    b = second.api
+  const grant = a.validateBananaGrant({
+    id: 'redis-integration-grant',
+    amount: 500,
+    reason: 'Test',
+  })
+  await Promise.all(
+    Array.from({ length: 12 }, (_, i) =>
+      (i % 2 ? a : b).mutateEconomy('Test', (r) => a.applyBananaGrant(r, grant)),
+    ),
+  )
+  assert.equal((await a.readEconomy('Test')).balance, 500)
+  assert.equal((await a.economyJournal('Test')).length, 1)
+  await a.mutateEconomy('Test', (r) => {
+    r.market = { favorites: [], holdings: [], history: [] }
+    r.advent = { secret: {} }
+  })
+  const part = await a.readEconomySlice('Test', ['market', 'balance'])
+  assert.ok(Array.isArray(part.market.holdings))
+  assert.ok(Array.isArray(part.market.history))
+  assert.equal(part.advent, undefined)
+  const before = JSON.stringify(await a.readEconomy('Test'))
+  await assert.rejects(
+    a.mutateEconomy('Test', (r) => a.creditBananas(r, 'never', 999, 'No'), {
+      before: Date.now() - 1,
+    }),
+    (e) => e.statusCode === 409,
+  )
+  assert.equal(JSON.stringify(await a.readEconomy('Test')), before)
+  assert.equal(
+    (await a.economyJournal('Test')).some((t) => t.id === 'never'),
+    false,
+  )
+  const old = new Date(Date.now() - 120 * 86400000)
+  for (let batch = 0; batch < 3; batch++)
+    await a.mutateEconomy('Test', (r) => {
+      for (let i = 0; i < 100; i++)
+        a.creditBananas(
+          r,
+          `old-${batch}-${i}`,
+          1,
+          `Historik ${i}`,
+          new Date(old.getTime() + batch * 100 + i),
+        )
+    })
+  const page = await a.readJournalPage('Test', { limit: 100 })
+  assert.equal(page.history.length, 100)
+  assert.equal(page.total, 301)
+  const page2 = await a.readJournalPage('Test', { limit: 100, cursor: page.nextCursor })
+  assert.equal(
+    page2.history.some((t) => page.history.some((p) => p.id === t.id)),
+    false,
+  )
+  const result = await a.archiveJournal('Test', {})
+  assert.equal(result.archived, 300)
+  assert.equal((await a.economyJournal('Test')).length, 301)
+  const archivedPage = await a.readJournalPage('Test', { limit: 100, cursor: page.nextCursor })
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(archivedPage.history)),
+    JSON.parse(JSON.stringify(page2.history)),
+  )
+  const envelope = await client.command(['HGET', prefix + 'economy', 'test'])
+  assert.equal(
+    JSON.parse(envelope).history.some((t) => t.id === 'old-0-0'),
+    false,
+    'old full rows leave the recent-history wallet',
+  )
+  const otherPrefix = `other:${randomUUID()}:`
+  assert.equal(await client.command(['HGET', otherPrefix + 'economy', 'test']), null)
+  await t.test(
+    'accepted wagers and payouts commit exactly once across concurrent writers',
+    async () => {
+      const initial = (await a.readEconomy('Test')).balance,
+        start = new Date((Math.floor(Date.now() / 30000) + 1) * 30000),
+        round = a.rouletteRoundId(start)
+      const request = a.cleanRouletteRequest({
+        id: 'integration-roulette-once',
+        round,
+        revision: 0,
+        bets: [{ spot: `n:${a.rouletteNumber(round, 'isolated-test-secret')}`, amount: 50 }],
+      })
+      await Promise.all(
+        Array.from({ length: 8 }, () =>
+          a.mutateEconomy('Test', (r) => a.placeRouletteBets(r, request, start), {
+            before: a.rouletteLocksAt(round),
+          }),
+        ),
+      )
+      assert.equal((await a.readEconomy('Test')).balance, initial - 50)
+      const NativeDate = a.Date,
+        clock = start.getTime() + 26000
+      a.Date = class extends Date {
+        constructor(...args) {
+          super(...(args.length ? args : [clock]))
+        }
+        static now() {
+          return clock
+        }
+      }
+      try {
+        await Promise.all(Array.from({ length: 8 }, () => a.mutateEconomy('Test', () => {})))
+      } finally {
+        a.Date = NativeDate
+      }
+      const settled = await a.readEconomy('Test')
+      assert.equal(settled.balance, initial + 1750)
+      assert.equal(settled.rouletteGame.stats.rounds, 1)
+      assert.equal(settled.rouletteGame.history.length, 1)
+    },
+  )
+  await t.test(
+    'user state and pending notification share the real user CAS; failures remain retryable',
+    async () => {
+      await client.command([
+        'HSET',
+        prefix + 'users',
+        'test',
+        JSON.stringify({
+          name: 'Test',
+          createdAt: new Date().toISOString(),
+          devices: {},
+          badgeKeys: [],
+        }),
+      ])
+      const now = new Date(),
+        message = { title: 'Ny badge', body: 'Test', url: '/praemier', tag: 'test-badge' }
+      await a.updateUser('test', (user) => {
+        user.badgeKeys = ['earned']
+        a.queueUserNotifications(user, [{ type: 'badges', message }], now)
+      })
+      let user = JSON.parse(await client.command(['HGET', prefix + 'users', 'test']))
+      assert.equal(user.badgeKeys[0], 'earned')
+      assert.equal(Object.keys(user.pendingNotifications).length, 1)
+      await a.drainUserNotifications(
+        'test',
+        async () => {
+          throw Error('temporary network failure')
+        },
+        now,
+      )
+      user = JSON.parse(await client.command(['HGET', prefix + 'users', 'test']))
+      assert.equal(Object.keys(user.pendingNotifications).length, 1)
+      let deliveries = 0
+      const later = new Date(now.getTime() + 61000)
+      await Promise.all([
+        a.drainUserNotifications(
+          'test',
+          async () => {
+            deliveries++
+          },
+          later,
+        ),
+        b.drainUserNotifications(
+          'test',
+          async () => {
+            deliveries++
+          },
+          later,
+        ),
+      ])
+      assert.equal(deliveries, 1)
+      user = JSON.parse(await client.command(['HGET', prefix + 'users', 'test']))
+      assert.equal(Object.keys(user.pendingNotifications).length, 0)
+      const pending = await a.pendingEconomyEffects(),
+        revision = pending.test
+      assert.ok(revision)
+      await a.mutateEconomy('Test', (r) => a.creditBananas(r, 'new-effect', 1, 'New effect'))
+      await a.acknowledgeEconomyEffect('test', revision)
+      const latest = await a.pendingEconomyEffects()
+      assert.notEqual(latest.test, revision)
+      await a.acknowledgeEconomyEffect('test', latest.test)
+      assert.equal((await a.pendingEconomyEffects()).test, undefined)
+    },
+  )
+})

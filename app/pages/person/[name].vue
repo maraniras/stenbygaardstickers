@@ -14,7 +14,10 @@ const { commentStats } = useCommentStats()
 const { people: economy } = useEconomy()
 const { name: me, isMe, markSeen } = useUser()
 const router = useRouter()
-const profileTab = ref('overview')
+const profileTab = useViewState(
+  () => `profile:${route.params.name}:tab`,
+  () => 'overview',
+)
 const name = computed(() => String(route.params.name))
 const list = computed(() => stickersBy(name.value))
 const displayName = computed(
@@ -52,8 +55,14 @@ const openedBadge = computed(() =>
       }).find((b) => b.id === openBadge.value)
     : undefined,
 )
-const badgeTab = ref<'earned' | 'missing'>('earned')
-const category = ref<BadgeCategory>('all')
+const badgeTab = useViewState<'earned' | 'missing'>(
+  () => `profile:${route.params.name}:badge-tab`,
+  () => 'earned',
+)
+const category = useViewState<BadgeCategory>(
+  () => `profile:${route.params.name}:badge-category`,
+  () => 'all',
+)
 const missingBadges = computed(() => badges.value.filter((b) => !b.earned))
 const shownBadges = computed(() =>
   badgeTab.value === 'earned'
@@ -179,6 +188,12 @@ watch(
         :person="displayName"
         :own="isMe(displayName)"
       />
+      <NuxtLink
+        v-if="isMe(displayName)"
+        class="chip"
+        to="/praemier"
+        >Mine præmier →</NuxtLink
+      >
       <WordleProfileStats
         v-if="wordleStats?.played"
         :stats="wordleStats"

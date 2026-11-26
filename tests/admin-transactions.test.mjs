@@ -9,6 +9,16 @@ function route({ wallet, exists = true } = {}) {
     headers = {},
     context = {
       exports: {},
+      require: () => ({
+        readJournalPage: async () => ({
+          history: [...(wallet?.history ?? [])]
+            .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+            .slice(0, 100),
+          total: wallet?.history.length ?? 0,
+          nextCursor: null,
+        }),
+      }),
+      getQuery: () => ({}),
       defineEventHandler: (handler) => handler,
       requireAdmin: (event) => {
         if (!event.admin) throw Object.assign(new Error('Admin required'), { statusCode: 401 })
@@ -21,7 +31,7 @@ function route({ wallet, exists = true } = {}) {
         calls.push(['user', name])
         return exists ? { user: { name: 'Nicole', devices: { secret: 'hidden' } } } : undefined
       },
-      readEconomy: async (name) => {
+      readEconomySlice: async (name) => {
         calls.push(['wallet', name])
         return wallet
       },
@@ -61,9 +71,9 @@ test('admin gets all saved transactions newest first, without private wallet fie
   const result = await h.call({ admin: true, name: 'nIcOlE' })
   assert.equal(result.name, 'Nicole')
   assert.equal(result.balance, 1234)
-  assert.equal(result.history.length, 250)
+  assert.equal(result.history.length, 100)
   assert.equal(result.history[0].id, '249')
-  assert.equal(result.history.at(-1).id, '0')
+  assert.equal(result.history.at(-1).id, '150')
   assert.equal(h.headers['Cache-Control'], 'no-store')
   assert.equal(JSON.stringify(result).includes('secret'), false)
   assert.equal(JSON.stringify(wallet), before)
