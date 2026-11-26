@@ -1,0 +1,112 @@
+{
+  "createdAt": "2026-11-26",
+  "assets": [
+    {
+      "id": "admin-gift",
+      "name": "Sugardaddy",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game, badge Sugardaddy, for receiving bananas from admin. Match a premium playful glossy sculpted 3D mobile game icon set: jewel purple enamel, warm polished gold, rich yellow bananas, subtle emerald accents, soft upper-left studio light, excellent silhouette readable at 64px. Subject: one friendly curved whole golden-yellow banana character wearing stylish dark sunglasses and a small purple velvet jacket, extending a gloved hand offering a small bunch of three curved yellow bananas as a generous gift. Compact bust-length composition, complete subject centered in a square, 10 percent clear transparent padding. Clearly bananas, not money notes. Genuinely transparent alpha background, no floor, no rectangular backdrop, no medal rim or circular border because the app supplies its own tier ring. No letters, text, digits, labels, watermarks, logos, confetti or detached tiny floating debris. One icon only, no contact sheet.",
+      "icon": "public/badges/custom/admin-gift.webp",
+      "full": "public/badges/full/admin-gift.webp"
+    },
+    {
+      "id": "crossword-completions",
+      "name": "Krydsord",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: An open thick emerald-green crossword puzzle book with polished gold corner bindings, a large sharpened golden-yellow pencil laid diagonally across its right pages, and a neat inset grid of ivory square cells with five emerald cells visibly filled. No letter characters. A small gold laurel sprig integrated with the lower corner. Celebrates completing many crossword puzzles. Make it distinct from a magical spellbook: a recognizable crossword grid and ordinary pencil are the focal point.",
+      "icon": "public/badges/custom/crossword-completions.webp",
+      "full": "public/badges/full/crossword-completions.webp"
+    },
+    {
+      "id": "market-buy",
+      "name": "Aktionær",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: A substantial rolled cream share certificate with a raised gold banana medallion seal, tucked into a small open purple enamel shopping basket with a golden handle. One thick sculpted emerald arrow curves downward into the basket, clearly conveying acquisition. Not a banknote, no written text or dollar sign. The certificate, basket and inward arrow form one cohesive compact icon.",
+      "icon": "public/badges/custom/market-buy.webp",
+      "full": "public/badges/full/market-buy.webp"
+    },
+    {
+      "id": "market-sell",
+      "name": "Solgt!",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: A substantial cream share certificate with a raised gold banana medallion seal emerging from an open purple enamel document tray, with one thick polished gold arrow pointing outward and up-right and two emerald-edged gold banana coins beside the tray. Clearly handing over an owned share in exchange for coins. Distinguish from buying: no shopping basket and an outward arrow.",
+      "icon": "public/badges/custom/market-sell.webp",
+      "full": "public/badges/full/market-sell.webp"
+    },
+    {
+      "id": "market-profit",
+      "name": "Grønne tal",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: Three broad ascending emerald-green glossy chart bars on a small polished gold base. A thick smooth gold arrow rises diagonally across the bars. A single clearly curved whole golden-yellow banana rests proudly on the tallest bar. Clean readable positive-return symbol, no extra tiny coins or faces.",
+      "icon": "public/badges/custom/market-profit.webp",
+      "full": "public/badges/full/market-profit.webp"
+    },
+    {
+      "id": "market-loss",
+      "name": "Lærepenge",
+      "generator": "image_gen (built-in)",
+      "prompt": "undefinedA small glossy lavender-purple piggy bank with gold feet looking mildly disappointed, beside a short descending red chart arrow and one fallen gold banana coin. Playful gentle losing-trade achievement, not ruined or distressed. The pig, downward red arrow and coin form one compact cohesive silhouette. No broken pig, no cracks, no text.",
+      "editPrompt": "Use case: precise-object-edit / background-extraction. Edit target: supplied lavender piggy-bank icon. Change ONLY this: remove the pale oval ground and ground shadow beneath the piggy bank and coin, replace it with genuine transparent alpha. Keep the pig, expression, ears, gold feet, red descending arrow, gold coin with banana emblem, highlights, proportions and self-shadowing unchanged. Whole icon centered in square with comfortable 10 percent transparent padding. No floor, no oval pedestal, no ground shadow, no rectangular backdrop, no words or extra elements.",
+      "icon": "public/badges/custom/market-loss.webp",
+      "full": "public/badges/full/market-loss.webp"
+    },
+    {
+      "id": "market-profit-tiers",
+      "name": "Store afkast",
+      "generator": "image_gen (built-in)",
+      "prompt": "undefinedOne unmistakably banana-shaped rocket launching diagonally up-right: curved golden-yellow banana body, purple enamel tail fins, small emerald round window and warm orange exhaust integrated into a compact base of three chunky ascending emerald chart bars. A small silver crescent moon behind the nose suggests reaching the moon. It must read as a BANANA ROCKET, not a human or a real weapon. Upward momentum, outstanding stock returns. No numbers or percentages.",
+      "editPrompt": "Use case: background-extraction / precise-object-edit. Edit target: this banana rocket image. Convert it into ONE genuinely transparent production achievement ICON matching the same original glossy gold, purple, emerald 3D design. Preserve the banana rocket body, purple fins, green window, the three ascending emerald chart bars, rising gold arrow, and a SHORT compact orange rocket exhaust. REMOVE THE ENTIRE SPACE BACKGROUND, all stars, all sky, ALL CLOUDS, ALL fog, floor, atmospheric haze and ambient glow. Remove the moon too to simplify the small icon. No rectangular background or faint colored matte anywhere; transparent alpha must extend between separated parts. Recompose these preserved main objects as a compact isolated square icon with 10 percent transparent padding. The app supplies its own medal frame. No text, no border, no starfield, no clouds.",
+      "icon": "public/badges/custom/market-profit-tiers.webp",
+      "full": "public/badges/full/market-profit-tiers.webp"
+    },
+    {
+      "id": "market-big-loss",
+      "name": "Den halve banan",
+      "generator": "image_gen (built-in)",
+      "prompt": "undefinedAn unmistakable thick curved golden-yellow banana snapped cleanly in its middle into two separate curved halves, showing pale cream banana flesh at both cut ends, arranged as one compact drooping crescent. Behind it, one chunky glossy red financial arrow plunges down-right. Tiny purple portfolio base below. Clearly a half-value banana investment, funny rather than disgusting; no liquid, rot, bruised skin, faces or blood. Distinguish from an opened banana peel.",
+      "editPrompt": "Use case: precise-object-edit / background-extraction. Edit target: supplied broken-banana icon. Keep the two recognizable curved yellow banana halves, cream cut ends, and large descending red arrow in their existing glossy sculpted 3D style. DELETE the entire purple pedestal, ALL writing and the -50% sign, ALL white ground oval and ground shadow, ALL background glow and haze. Output ONLY the two yellow banana halves and red arrow as a compact isolated square achievement icon on truly transparent alpha, with 10 percent empty padding. No replacement pedestal, no text, no number, no banner, no shadow on a floor. Preserve material and colors of the banana and arrow.",
+      "icon": "public/badges/custom/market-big-loss.webp",
+      "full": "public/badges/full/market-big-loss.webp"
+    },
+    {
+      "id": "market-paper-hands",
+      "name": "Papirhænder",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: Two sculpted white origami-paper hands with unmistakable folded triangular paper creases, opening nervously and letting go of a single small cream share certificate embossed with a gold banana seal. A tiny purple-and-gold hourglass nestled beneath the paper hands signals selling very quickly. Hands visibly made from PAPER, not flesh, not gloves. Compact symmetrical composition, no letters or numerals.",
+      "icon": "public/badges/custom/market-paper-hands.webp",
+      "full": "public/badges/full/market-paper-hands.webp"
+    },
+    {
+      "id": "market-concentration",
+      "name": "Alle æg i én kurv",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: Three miniature woven baskets arranged in a compact triangle: the large central purple-and-gold wicker basket overflows with polished golden eggs, while the two much smaller side baskets each contain just one tiny ivory egg. The central basket holds almost everything. On its front is a tiny embossed curved banana emblem. Dominant central basket with the two side baskets still clearly visible, representing investments in at least three firms with nearly all value concentrated in one. No percentages, no numbers.",
+      "icon": "public/badges/custom/market-concentration.webp",
+      "full": "public/badges/full/market-concentration.webp"
+    },
+    {
+      "id": "market-companies",
+      "name": "Spred risikoen",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: An open deep-purple portfolio briefcase with polished gold corner fittings containing five chunky jewel-colored miniature company buildings of distinct heights and shapes, mainly emerald, teal and purple with gold roofs. Three large buildings and two smaller buildings form a clear compact skyline. Small gold linked nodes integrated along the briefcase front convey a diversified portfolio. No city background, no signs, text or numbers. Five firms in one cohesive miniature icon.",
+      "icon": "public/badges/custom/market-companies.webp",
+      "full": "public/badges/full/market-companies.webp"
+    },
+    {
+      "id": "market-holding",
+      "name": "Diamanthænder",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: Two strong translucent pale icy-blue DIAMOND HANDS with broad polished crystal facets holding tightly around one whole curved golden-yellow banana. A compact antique purple-and-gold clock sits immediately behind their grip with a plain ivory dial and two gold hands, no digits or tick text. Diamond hands and the yellow banana are the focus; steady patient ownership through time. Symmetrical solid silhouette, no floating crystal shards, no arrows, no extra gems.",
+      "icon": "public/badges/custom/market-holding.webp",
+      "full": "public/badges/full/market-holding.webp"
+    },
+    {
+      "id": "market-magnate",
+      "name": "Bananmagnat",
+      "generator": "image_gen (built-in)",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production achievement icon for the Danish Stenbygaard Stickers game. Premium playful glossy sculpted 3D mobile game icon matching the existing rich purple-and-gold banana vault and emerald crossword book: rounded substantial forms, polished warm gold, jewel purple enamel and emerald accents, curved yellow bananas where relevant, soft upper-left studio lighting, subtle material texture, excellent distinct silhouette legible at 64px. Center complete subject in square with 10 percent transparent padding. Genuinely transparent alpha background, no floor or cast shadow on a plane, no rectangular backdrop, no enclosing medal rim, circular frame or banner; the app supplies its own tier ring. No words, letters, numerals, labels, watermark, brand logos, confetti or detached tiny decorative debris. One icon only, not a grid. Subject: A proud wealthy curved golden-yellow banana tycoon character wearing a dark purple top hat with a gold band and a small emerald jewel, a gold monocle and a purple velvet cape. Standing bust-length beside three substantial stacks of gold coins embossed with tiny banana silhouettes, one gloved hand resting on a polished gold cane. Friendly smug achievement expression, premium toy-like 3D, distinct from the sunglasses-wearing generous Sugardaddy: this character has a top hat and monocle and is proudly accumulating wealth. No currency symbols, no letters, no numerals.",
+      "icon": "public/badges/custom/market-magnate.webp",
+      "full": "public/badges/full/market-magnate.webp"
+    }
+  ]
+}

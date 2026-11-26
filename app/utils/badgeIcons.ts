@@ -2,8 +2,24 @@
 // Fluent-filer er160px WebP; egne motiver i custom/ er op til256px med alpha. Filnavnet er badge-id'et; jubilæer og "Årets Dengse" deler et
 // ikon hver. Alle nuværende badges har eget motiv; indlæsningsfejl falder tilbage til flag/emoji.
 const SHARED: Record<string, string> = { jubilee: 'jubilee', year: 'year' }
+const NEW_DESIGN_ART = new Set([
+  'admin-gift',
+  'crossword-completions',
+  'market-buy',
+  'market-sell',
+  'market-profit',
+  'market-loss',
+  'market-profit-tiers',
+  'market-big-loss',
+  'market-paper-hands',
+  'market-concentration',
+  'market-companies',
+  'market-holding',
+  'market-magnate',
+])
 
 const CUSTOM = new Set([
+  ...NEW_DESIGN_ART,
   'crossword-help',
   'wordle-wins',
   'wordle-streak',
@@ -114,7 +130,7 @@ const CUSTOM = new Set([
 ])
 
 export function badgeZoomIcon(id: string) {
-  if (id === 'crossword-help') return '/badges/full/crossword-help.webp'
+  if (id === 'crossword-help' || NEW_DESIGN_ART.has(id)) return `/badges/full/${id}.webp`
   return badgeIcon(id)
 }
 
