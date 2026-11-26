@@ -7,6 +7,8 @@ import { settleStickerRewards } from './sticker-rewards'
 import { NEW_YEAR_GIFT, newYearGiftAvailable } from '../../../shared/utils/new-year-gift'
 import { createRewardContextRead } from './reward-context-cache'
 import { readPublicEconomyEntries, publicEconomyFromEntry } from './economy-store'
+import { syncRecordedAchievements } from './new-achievements'
+import { syncMarketAchievements } from '../market/market-achievements'
 
 const contextRead = createRewardContextRead<Awaited<ReturnType<typeof loadEconomyContext>>>()
 
@@ -38,6 +40,7 @@ export function creditBananas(
   record.peakBalance = Math.max(record.peakBalance, record.balance)
   record.history.unshift({ id, amount, label, at: now.toISOString() })
   record.history = record.history.slice(0, 250)
+  if (id.startsWith('admin-grant:')) record.adminGiftReceivedAt ??= now.toISOString()
   return true
 }
 /** Idempotent migration + future rewards. Wallet is never erased on logout. */
@@ -47,6 +50,8 @@ export function settleEconomy(
   context: EconomyContext,
   now = new Date(),
 ) {
+  syncRecordedAchievements(record, now)
+  syncMarketAchievements(record, now)
   const boxes = boxesAchievements(record)
   if (boxes) record.boxesAchievements = boxes
   prepareCasinoDay(record, now)

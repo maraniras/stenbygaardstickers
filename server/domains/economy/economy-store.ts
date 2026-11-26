@@ -16,6 +16,7 @@ import {
 import { withLocalEconomyLock, waitForLocalEconomy, waitForLocalEconomies } from './local-lock'
 import { hydrateJournal } from './journal'
 import { migrateBadgeBalance } from './badge-balance'
+import { historicalCrosswordCompletions, syncRecordedAchievements } from './new-achievements'
 
 export const ECONOMY_CAS = `if ARGV[4] and ARGV[4] ~= '' then
 local clock = redis.call('TIME')
@@ -275,6 +276,14 @@ export function publicEconomy(record: EconomyRecord): EconomyPublic {
   const advent = adventStats(record)
   const boxes = boxesAchievements(record)
   return {
+    adminGiftReceived:
+      !!record.adminGiftReceivedAt ||
+      Object.keys(record.claims).some((id) => id.startsWith('admin-grant:')),
+    crosswordCompletedCount: new Set([
+      ...Object.keys(record.crosswordCompletions ?? {}),
+      ...Object.keys(record.crosswordWins ?? {}),
+    ]).size,
+    ...(record.marketProgress ? { marketAchievements: { ...record.marketProgress.stats } } : {}),
     ...(record.badgeBalance ? { badgeBalance: record.badgeBalance } : {}),
     crosswordHelpPurchases: crosswordHelpPurchaseCount(record),
     ...(record.crosswordWins ? { crosswordWins: record.crosswordWins } : {}),
@@ -330,13 +339,20 @@ async function preparePublicEconomies() {
   if (!publicPreparing)
     publicPreparing = (async () => {
       const marker = redisEnabled
-        ? (await redis([['GET', 'economy-public-ready:badge-balance-v2']]))[0]
-        : await useStorage('data').getItem('economy-public-ready:badge-balance-v2')
+        ? (await redis([['GET', 'economy-public-ready:new-badges-v1']]))[0]
+        : await useStorage('data').getItem('economy-public-ready:new-badges-v1')
       if (marker !== '1') {
+        const completed = await historicalCrosswordCompletions()
         for (const name of Object.keys(await allEconomyRecords()))
-          await mutateEconomy(name, () => {})
-        if (redisEnabled) await redis([['SET', 'economy-public-ready:badge-balance-v2', '1']])
-        else await useStorage('data').setItem('economy-public-ready:badge-balance-v2', '1')
+          await mutateEconomy(name, (record) => {
+            record.crosswordCompletions = {
+              ...completed[nameKey(name)],
+              ...record.crosswordCompletions,
+            }
+            syncRecordedAchievements(record)
+          })
+        if (redisEnabled) await redis([['SET', 'economy-public-ready:new-badges-v1', '1']])
+        else await useStorage('data').setItem('economy-public-ready:new-badges-v1', '1')
       }
       publicReady = true
     })().finally(() => {

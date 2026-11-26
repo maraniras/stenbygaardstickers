@@ -17,6 +17,7 @@ import {
   legacyTierPointIncrements,
 } from './badge-balance'
 import { LEGACY_SINGLE_POINTS } from './badge-balance-legacy'
+import { newBadges } from './new-badges'
 import { economyBadges } from './economy-badges'
 import { jackBadges } from './jackBadges'
 import { slotBadges } from './slotBadges'
@@ -803,6 +804,7 @@ export function badgesFor(
     ...wordleBadges(wallet),
     ...jackBadges(wallet),
     ...slotBadges(wallet),
+    ...(!opts.legacyPoints ? newBadges(wallet) : []),
   ]
   if (!opts.history) return score(badges, wallet, opts.legacyPoints)
 

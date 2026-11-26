@@ -20,6 +20,9 @@ export interface BananaTransaction {
   at: string
 }
 export interface EconomyPublic {
+  adminGiftReceived?: boolean
+  crosswordCompletedCount?: number
+  marketAchievements?: import('./market-achievements').MarketAchievements
   /** Fixed once at the balance upgrade. New accounts start with a zero bonus. */
   badgeBalance?: { version: 2; bonus: number; at?: string }
   /** Aggregate only; purchased coordinates and letters remain private. */
@@ -49,6 +52,9 @@ export interface WheelRun {
   jackpotAmount?: number
 }
 export interface EconomyRecord extends EconomyPublic {
+  adminGiftReceivedAt?: string
+  crosswordCompletions?: Record<string, string>
+  marketProgress?: import('./market-achievements').MarketProgress
   market?: import('./market').MarketAccount
   /** Private, durable paid cells. Stored with the debit in the same atomic wallet update. */
   crosswordLetterPurchases?: Record<string, string[]>

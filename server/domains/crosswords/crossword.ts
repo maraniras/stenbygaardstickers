@@ -8,6 +8,7 @@ import {
   type CrosswordLetterShop,
 } from '../../../shared/utils/crossword-letters'
 import type { EconomyRecord } from '../../../shared/types/economy'
+import { recordCrosswordCompletion } from '../economy/new-achievements'
 import {
   MARVEL_COLUMNS,
   MARVEL_ROWS,
@@ -557,22 +558,24 @@ export async function settleCrosswordCompletion(state: CrosswordState, name: str
   const id = state.id || ID
   const definition = crosswordDefinition(id)
   const finished = state.finished[`u:${nameKey(name)}`]
-  if (
-    !finished ||
-    !definition.completionPrize ||
-    (state.winner && nameKey(state.winner.name) === nameKey(name))
-  )
-    return false
+  if (!finished) return false
   const receipt = `crossword:${id}:completed`
-  if ((await readEconomy(name))?.claims[receipt]) return false
-  const { result } = await mutateEconomy(name, (wallet) =>
-    creditBananas(
-      wallet,
-      receipt,
-      definition.completionPrize,
-      definition.title + ' · gennemført',
-      new Date(finished.at),
-    ),
-  )
+  const existing = await readEconomy(name)
+  const prize =
+    state.winner && nameKey(state.winner.name) === nameKey(name) ? 0 : definition.completionPrize
+  if (existing?.crosswordCompletions?.[id] && (!prize || existing.claims[receipt])) return false
+  const { result } = await mutateEconomy(name, (wallet) => {
+    const added = recordCrosswordCompletion(wallet, id, finished.at)
+    const paid =
+      !!prize &&
+      creditBananas(
+        wallet,
+        receipt,
+        prize,
+        definition.title + ' · gennemført',
+        new Date(finished.at),
+      )
+    return added || paid
+  })
   return result
 }

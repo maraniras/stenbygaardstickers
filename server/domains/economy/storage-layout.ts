@@ -4,6 +4,8 @@ import type { EconomyRecord, BananaTransaction } from '../../../shared/types/eco
 const GAME_FIELDS = [
   'days',
   'market',
+  'marketProgress',
+  'crosswordCompletions',
   'crosswordLetterPurchases',
   'adventPlans',
   'adventGifts',

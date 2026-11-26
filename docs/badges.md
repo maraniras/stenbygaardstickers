@@ -216,4 +216,31 @@ Spildøgnet skifter kl. 04 dansk tid. Tabte/oversprungne døgn bryder den aktuel
 
 Hvert betalt, unikt bogstav tæller én gang. Gratis morgenhjælp, genforsøg og admin-preview tæller ikke. Optællingen bruger de permanente købsbilag, ikke den begrænsede transaktionshistorik. Trinmotivet viser Emil på en børnecykel med støttehjul og sut; medaljekanten følger trinnet.
 
-Næste ledige nummer: **x119**
+## Nye badges i 3.0
+
+Point nedenfor er den samlede pointværdi på det opnåede niveau. Bananer gives
+én gang pr. niveau. Motiverne findes i `public/badges/custom` og i fuld størrelse
+i `public/badges/full`.
+
+| Nr. | Badge (id) | Krav | Bananer | Point i alt |
+| --- | --- | --- | --- | --- |
+| x119 | Sugardaddy (`admin-gift`) | Modtag bananer fra admin | 25 | 1 |
+| x120 | Ordkløver → Den menneskelige ordbog (`crossword-completions`) | Gennemfør 3 / 5 / 10 / 15 / 25 forskellige krydsord | 100 / 150 / 250 / 400 / 750 | 2 / 3 / 5 / 7 / 10 |
+| x121 | Aktionær (`market-buy`) | Første køb | 25 | 1 |
+| x122 | Solgt! (`market-sell`) | Første salg | 25 | 1 |
+| x123 | Grønne tal (`market-profit`) | Sælg med mindst 5 % nettofortjeneste | 50 | 2 |
+| x124 | Lærepenge (`market-loss`) | Sælg med mindst 5 % nettotab | 25 | 1 |
+| x125 | God forretning → Til månen (`market-profit-tiers`) | Sælg med 50 / 100 / 250 / 500 / 1000 % nettofortjeneste | 100 / 150 / 250 / 400 / 750 | 3 / 4 / 6 / 8 / 10 |
+| x126 | Den halve banan (`market-big-loss`) | Sælg med mindst 50 % nettotab | 50 | 2 |
+| x127 | Papirhænder (`market-paper-hands`) | Sælg en aktie købt for mindre end en time siden | 25 | 1 |
+| x128 | Alle æg i én kurv (`market-concentration`) | Ej mindst 3 firmaer, mindst 90 % af aktieværdien i ét og mindst 1000 bananer investeret | 100 | 3 |
+| x129 | Flere kurve → Hele butikken (`market-companies`) | Køb i 3 / 5 / 10 / 15 / 20 forskellige firmaer gennem tiden | 50 / 75 / 150 / 250 / 400 | 2 / 3 / 4 / 6 / 8 |
+| x130 | Is i maven → Familien arver den (`market-holding`) | Behold mindst en købt aktie i 2 uger / 1 / 3 / 6 måneder / 1 år | 50 / 100 / 200 / 400 / 750 | 2 / 3 / 5 / 8 / 12 |
+| x131 | Bananmagnat (`market-magnate`) | Samlet realiseret nettofortjeneste 500 / 1000 / 5000 / 10000 / 25000, tab modregnet | 50 / 100 / 200 / 400 / 750 | 2 / 3 / 5 / 8 / 12 |
+
+Admin-gaver og gennemførte krydsord importeres fra varige bilag og registrerede
+gennemførelser. Genforsøg tæller ikke flere gange. Markedsbadges bruger kun
+serverbekræftede handler; demoen tæller ikke. Ejertid følger de resterende
+købspartier (FIFO), med kalendermåneder, og tidligere opnåede niveauer bevares.
+
+Næste ledige nummer: **x132**

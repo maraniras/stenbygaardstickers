@@ -39,5 +39,9 @@ Illustrationsændringer og fjernelse af uønsket baggrund er udført med image_g
 De oprindelige genereringer bevares; endelige PNG-kopier findes også lokalt i den
 git-ignorerede mappe `.data/new-badge-source-final`.
 
-Dette er grafik og lokal designpreview. Reglerne for nye badges, nummerering,
-kontotildelinger, point og udbetalinger aktiveres ikke af denne ændring.
+De 13 badgeserier er nu koblet til badgekataloget, profilkategorier, point,
+engangsbelønninger og de eksisterende badgevisninger. Numre: x119–x131.
+Admin-gaver og gennemførte krydsord tæller også historisk. Markedsstatistik
+opdateres af den interne funktion til afvikling af serverbekræftede handler.
+Den offentlige handelsrute er fortsat lukket, indtil den rigtige kursmotor er
+koblet på; demo-handler giver ingen badges.

@@ -17,6 +17,6 @@ export default defineEventHandler(async (event) => {
   await settleCrosswordWinner(state)
   if (correct) await settleCrosswordCompletion(state, user.name)
   await notifyCrosswordWinnerLater(event, state)
-  if (correct && state.winner?.name === user.name) await syncBadgesLater(event, [user.name])
+  if (correct) await syncBadgesLater(event, [user.name])
   return { correct, view: await crosswordViewForUser(state, user.name) }
 })

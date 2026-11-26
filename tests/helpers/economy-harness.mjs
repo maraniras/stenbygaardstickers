@@ -22,6 +22,7 @@ export function setup(redisEnabled = false, extra = []) {
     publicSticker: (s) => s,
     ratingsEnabled: false,
     commentStats: async () => ({}),
+    readCrossword: async () => ({ finished: {} }),
     createError: (v) => Object.assign(new Error(v.statusMessage), v),
     nameKey: (n) => n.toLocaleLowerCase('da'),
     useStorage: () => ({

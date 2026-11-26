@@ -5,11 +5,14 @@ export const BADGE_CATEGORIES = [
   { id: 'community', label: 'Fællesskab' },
   { id: 'daily', label: 'Daglige spil' },
   { id: 'casino', label: 'Casino' },
+  { id: 'market', label: 'Aktiemarked' },
   { id: 'crosswords', label: 'På Tværs' },
   { id: 'christmas', label: 'Julespil' },
 ] as const
 export type BadgeCategory = (typeof BADGE_CATEGORIES)[number]['id']
 export function badgeCategory(id: string): BadgeCategory {
+  if (id.startsWith('market-')) return 'market'
+  if (id === 'admin-gift') return 'community'
   if (/^(advent-|parcel-|boxes-)/.test(id)) return 'christmas'
   if (id.startsWith('crossword-')) return 'crosswords'
   if (/^(jack-|slot-|roulette-)/.test(id)) return 'casino'

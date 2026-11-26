@@ -154,6 +154,39 @@ test('real Redis executes account Lua, concurrent credits, deadline guards, jour
     },
   )
   await t.test(
+    'new achievement rewards and confirmed trades survive competing real Redis writers',
+    async () => {
+      const ctx = { stickers: [], ratings: {}, comments: {} }
+      await a.mutateEconomy('New-Badges', (r) => {
+        r.claims.welcome = true
+        r.balance = r.peakBalance = 400
+        r.claims['admin-grant:old'] = true
+        for (let i = 0; i < 3; i++)
+          a.recordCrosswordCompletion(r, String(i), new Date().toISOString())
+      })
+      await Promise.all(
+        Array.from({ length: 8 }, (_, i) =>
+          (i % 2 ? a : b).mutateEconomy('New-Badges', (r) => {
+            a.applyConfirmedMarketTrade(r, {
+              id: 'redis-confirmed-trade',
+              companyId: 'a',
+              side: 'buy',
+              quantity: 1,
+              price: 100,
+            })
+            a.settleEconomy(r, 'New-Badges', ctx)
+          }),
+        ),
+      )
+      const r = await a.readEconomy('New-Badges')
+      assert.equal(r.balance, 450) // 400 - 100 buy + 25 Sugardaddy + 100 completions + 25 first buy.
+      assert.equal(r.marketProgress.stats.buys, 1)
+      assert.equal(r.crosswordCompletions['2'] !== undefined, true)
+      for (const id of ['badge:admin-gift', 'badge:crossword-completions:1', 'badge:market-buy'])
+        assert.equal((await a.economyJournal('New-Badges')).filter((t) => t.id === id).length, 1)
+    },
+  )
+  await t.test(
     'accepted wagers and payouts commit exactly once across concurrent writers',
     async () => {
       const initial = (await a.readEconomy('Test')).balance,

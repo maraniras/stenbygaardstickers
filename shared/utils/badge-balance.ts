@@ -1,4 +1,5 @@
 import type { Badge } from './badges'
+import { NEW_BADGE_DEFINITIONS } from './new-badge-definitions'
 import {
   LEGACY_TIER_POINTS,
   LEGACY_CONTINENT_POINTS,
@@ -9,6 +10,9 @@ const cumulative = (values: number[]) =>
   values.map((_, i) => values.slice(0, i + 1).reduce((a, n) => a + n, 0))
 /** Total points at each level; never sum these again. */
 export const BADGE_TIER_TOTALS: Record<string, number[]> = {
+  ...Object.fromEntries(
+    NEW_BADGE_DEFINITIONS.filter((b) => b.names.length > 1).map((b) => [b.id, [...b.points]]),
+  ),
   ...Object.fromEntries(
     Object.entries(LEGACY_TIER_POINTS).map(([id, pts]) => [id, cumulative(pts)]),
   ),
@@ -45,6 +49,9 @@ export const BADGE_TIER_TOTALS: Record<string, number[]> = {
   },
 }
 export const BADGE_SINGLE_POINTS: Record<string, number> = {
+  ...Object.fromEntries(
+    NEW_BADGE_DEFINITIONS.filter((b) => b.names.length === 1).map((b) => [b.id, b.points[0]]),
+  ),
   ...LEGACY_SINGLE_POINTS,
   ...{
     nordic: 10,
@@ -61,6 +68,7 @@ export const BADGE_SINGLE_POINTS: Record<string, number> = {
   },
 }
 export const BADGE_BANANA_REWARDS: Record<string, number[]> = {
+  ...Object.fromEntries(NEW_BADGE_DEFINITIONS.map((b) => [b.id, [...b.bananas]])),
   stickers: [20, 40, 80, 150, 300],
   cities: [30, 60, 100, 175, 250],
   countries: [50, 100, 175, 300],
