@@ -15,6 +15,7 @@ import {
 } from './storage-layout'
 import { withLocalEconomyLock, waitForLocalEconomy, waitForLocalEconomies } from './local-lock'
 import { hydrateJournal } from './journal'
+import { migrateBadgeBalance } from './badge-balance'
 
 export const ECONOMY_CAS = `if ARGV[4] and ARGV[4] ~= '' then
 local clock = redis.call('TIME')
@@ -42,6 +43,7 @@ return 1`
 export function freshEconomy(): EconomyRecord {
   return {
     version: 1,
+    badgeBalance: { version: 2, bonus: 0 },
     balance: 0,
     peakBalance: 0,
     stats: emptyDailyStats(),
@@ -176,6 +178,7 @@ export async function mutateEconomy<T>(
     return withLocalEconomyLock(key, async () => {
       const { record: before, stored } = await economySnapshot(key)
       const record: EconomyRecord = before ? structuredClone(before) : freshEconomy()
+      if (before) await migrateBadgeBalance(record, name)
       if (record.rouletteGame?.pending) await settleRouletteRecord(record)
       const result = change(record)
       if (options.before !== undefined && Date.now() >= options.before)
@@ -218,6 +221,7 @@ export async function mutateEconomy<T>(
   for (let attempt = 0; attempt < 16; attempt++) {
     const { raw, record: before, stored } = await economySnapshot(key)
     const record: EconomyRecord = before ? structuredClone(before) : freshEconomy()
+    if (before) await migrateBadgeBalance(record, name)
     if (record.rouletteGame?.pending) await settleRouletteRecord(record)
     const result = change(record)
     const next = JSON.stringify(record)
@@ -271,6 +275,7 @@ export function publicEconomy(record: EconomyRecord): EconomyPublic {
   const advent = adventStats(record)
   const boxes = boxesAchievements(record)
   return {
+    ...(record.badgeBalance ? { badgeBalance: record.badgeBalance } : {}),
     crosswordHelpPurchases: crosswordHelpPurchaseCount(record),
     ...(record.crosswordWins ? { crosswordWins: record.crosswordWins } : {}),
     ...(advent ? { adventStats: advent } : {}),
@@ -325,13 +330,13 @@ async function preparePublicEconomies() {
   if (!publicPreparing)
     publicPreparing = (async () => {
       const marker = redisEnabled
-        ? (await redis([['GET', 'economy-public-ready:v1']]))[0]
-        : await useStorage('data').getItem('economy-public-ready:v1')
+        ? (await redis([['GET', 'economy-public-ready:badge-balance-v2']]))[0]
+        : await useStorage('data').getItem('economy-public-ready:badge-balance-v2')
       if (marker !== '1') {
         for (const name of Object.keys(await allEconomyRecords()))
           await mutateEconomy(name, () => {})
-        if (redisEnabled) await redis([['SET', 'economy-public-ready:v1', '1']])
-        else await useStorage('data').setItem('economy-public-ready:v1', '1')
+        if (redisEnabled) await redis([['SET', 'economy-public-ready:badge-balance-v2', '1']])
+        else await useStorage('data').setItem('economy-public-ready:badge-balance-v2', '1')
       }
       publicReady = true
     })().finally(() => {

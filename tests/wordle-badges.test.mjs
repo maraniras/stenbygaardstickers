@@ -102,7 +102,7 @@ test('lifetime tiers survive pruning; private day outcomes and guesses are not p
   for (const id of ['wordle-wins', 'wordle-streak']) {
     const b = badges(a, r).find((b) => b.id === id)
     assert.equal(b.level, 5)
-    assert.equal(b.points, 15)
+    assert.equal(b.points, id === 'wordle-streak' ? 20 : 15)
     for (let level = 1; level <= 5; level++) assert.equal(r.claims[`badge:${id}:${level}`], true)
   }
   const before = JSON.stringify(r.wordleStats)

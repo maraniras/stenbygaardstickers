@@ -1,9 +1,10 @@
-# Forslag til samlet badge-balance (ikke aktiveret)
+# Samlet badge-balance (godkendt og implementeret på 3.0-branchen)
 
-Analysen blev lavet 26. november 2026 på branchen `codex/v3.0-aktiemarked`.
-Ingen runtime-regler, saldi eller udbetalingskvitteringer ændres af dette arbejde.
-Prod-branchen `main` og 3.0-branchen har samme badgepoint- og belønningsregler
-ved analysen (prod-baseline `b7cab32`, release 2.10.1.3).
+Analysen blev lavet og efterfølgende godkendt 26. november 2026 på branchen
+`codex/v3.0-aktiemarked`. De godkendte kurver er nu implementeret i runtime.
+Der er ikke deployet til prod eller ændret saldi i drift.
+Ved den oprindelige analyse havde prod-branchen `main` og 3.0-branchen samme
+badgepoint- og belønningsregler (prod-baseline `b7cab32`, release 2.10.1.3).
 
 ## Grundlag
 
@@ -44,13 +45,46 @@ brugers pointnedgang på allerede opnåede badges ved skiftet, og læg bonussen
 til den nye grundscore. Den er fast, ikke en løbende ny minimumsberegning.
 Dermed bevares gammel optjening, mens fremtidige resultater følger den nye kurve.
 Bonussen skal vises forståeligt og gemmes idempotent ved en eventuel migration.
-Dette er kun simuleret i rapporten; der er ikke migreret data.
+Rapportens scenarie blev først simuleret og er siden implementeret; der er ikke
+migreret konti i drift.
 
 Allerede udbetalte bananer bevares. Ingen automatisk efterbetaling eller
 tilbagebetaling ved ændrede badgepriser. Gamle udbetalingskvitteringer skal
 forblive gyldige; nye badge-id'er vurderes særskilt ved implementering.
 
-## Reproduktion og kontrol
+## Implementering og kontrol
+
+`shared/utils/badge-balance.ts` er de aktive kurver. De tidligere pointregler er
+frosset i `shared/utils/badge-balance-legacy.ts` til migration og reproduktion af
+analysen. Analysescriptet bruger eksplicit de gamle point og bananpriser, så den
+oprindelige sammenligning kan reproduceres efter ændringen.
+
+Økonomikontoens `badgeBalance` gemmer version 2, fast bonus og migrationstid.
+Nye konti får version 2 og bonus 0 fra start. Eksisterende konti migreres inde i
+samme CAS eller lokale kontolås, før en ny handling/afregning behandles. Offentlig
+økonomivisning opdaterer gamle konti ved første hentning efter skiftet. Den
+midlertidige klientprojektion bruger samme beskyttede score, indtil det gemte
+resultat er hentet. Bonus følger kontoen og medtages i alle levelberegninger,
+rangliste og levelbeskeder; den er ikke en ekstra badge og giver ikke bananer.
+
+Allerede opnåede badgeniveauer markeres som håndteret under migrationen, så nye
+priser ikke udløser efterbetaling. Kvitteringer, historik, saldo og peakBalance
+bevares. Fremtidige niveauer afregnes efter de nye priser og samme gamle
+kvitterings-id'er. Migrationstidspunktet er kontoens første behandling under den
+nye version; ved release bør backup og opvarmning af den offentlige økonomi
+gennemføres før normal aktivitet. Samtidige gamle og nye skrivende deployments
+skal undgås som beskrevet i releasevejledningen.
+
+Profilen viser en forklaring på overgangsbonussen. Badgens niveauoversigt viser
+point i alt, mens næste niveau viser pointtilvæksten. De 13 aftalte nye badgeserier
+ligger stadig i planlægningskataloget; denne ændring aktiverer balancen for de
+eksisterende badges og introducerer ikke ufærdige aktiepræstationer.
+
+En lokal migrationsprøve på de 14 hentede offentlige prod-profiler reproducerede
+alle de foreslåede beskyttede scorer og bonusser med 0 bananer i saldoændring.
+Den prøve kørte kun lokalt; ingen prod-konti blev migreret af analysen.
+
+## Reproduktion
 
 Kør fra worktree-roden:
 

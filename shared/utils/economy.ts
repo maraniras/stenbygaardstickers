@@ -4,6 +4,8 @@ import { JACK_BADGE_REWARDS } from './jackBadges'
 import { SLOT_BADGE_REWARDS } from './slotBadges'
 import { ROULETTE_BADGE_REWARDS } from './roulette-badges'
 import { WORDLE_BADGE_REWARDS } from './wordle-badges'
+import { BADGE_BANANA_REWARDS } from './badge-balance'
+import { legacyPointReward } from './badge-balance-legacy'
 
 export const STARTING_BANANAS = 250
 export const CITY_REWARDS = [50, 40, 30, 20, 10]
@@ -108,7 +110,15 @@ export function wheelPrizeFor(ticket: number, jackpot = 500) {
   return 0
 }
 /** Full reward per tier, never a second points-based reward for game badges. */
-export function bananaRewardFor(badge: Badge, level = badge.kind === 'tier' ? badge.level : 1) {
+export function bananaRewardFor(
+  badge: Badge,
+  level = badge.kind === 'tier' ? badge.level : 1,
+  balance: 'current' | 'legacy' = 'current',
+) {
+  const proposed =
+    BADGE_BANANA_REWARDS[badge.id] ??
+    (badge.id.startsWith('continent-') ? BADGE_BANANA_REWARDS['continent-other'] : undefined)
+  if (balance === 'current' && proposed) return proposed[level - 1] ?? 0
   // The crossword winner's prize is settled with the competition receipt.
   if (badge.id === 'crossword-1-winner') return 0
   const roulette = ROULETTE_BADGE_REWARDS[badge.id]
@@ -121,6 +131,5 @@ export function bananaRewardFor(badge: Badge, level = badge.kind === 'tier' ? ba
   if (game) return game[level - 1] ?? 0
   if (badge.kind === 'record') return badge.id.startsWith('year-') && badge.final ? 200 : 0
   if (badge.id === 'pioneer') return 60
-  if (badge.kind === 'tier') return (badge.steps?.[level - 1]?.points ?? 0) * 20
-  return badge.worth * 20
+  return legacyPointReward(badge, level) * 20
 }

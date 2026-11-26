@@ -510,7 +510,10 @@ test('limited-stock bonuses, negative floors and calendar badges settle exactly 
     .filter((b) => b.id.startsWith('advent-'))
   assert.equal(badges.length, 7)
   for (const b of badges)
-    assert.equal(b.kind === 'tier' ? b.steps.every((s) => s.points === 1) : b.worth === 1, true)
+    assert.equal(
+      b.kind === 'tier' ? b.steps.every((s, i) => s.points === i + 1) : b.worth === 1,
+      true,
+    )
   assert.equal(badges.find((b) => b.id === 'advent-doors').points, 5)
   assert.ok(!badges.some((b) => b.name === 'Glædelig jul!'))
   assert.equal(a.publicEconomy(wallet).adventPlans, undefined)

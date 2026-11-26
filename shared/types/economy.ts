@@ -20,6 +20,8 @@ export interface BananaTransaction {
   at: string
 }
 export interface EconomyPublic {
+  /** Fixed once at the balance upgrade. New accounts start with a zero bonus. */
+  badgeBalance?: { version: 2; bonus: number; at?: string }
   /** Aggregate only; purchased coordinates and letters remain private. */
   crosswordHelpPurchases?: number
   wordle?: import('./wordle').WordleStats

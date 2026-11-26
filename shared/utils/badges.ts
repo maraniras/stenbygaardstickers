@@ -10,6 +10,13 @@
 // (og med hvilken sticker) hver badge og hvert trin blev opnået – til badge-modalen.
 
 import type { EconomyPublic } from '../types/economy'
+import {
+  badgePointTotals,
+  BADGE_SINGLE_POINTS,
+  badgeTransitionBonus,
+  legacyTierPointIncrements,
+} from './badge-balance'
+import { LEGACY_SINGLE_POINTS } from './badge-balance-legacy'
 import { economyBadges } from './economy-badges'
 import { jackBadges } from './jackBadges'
 import { slotBadges } from './slotBadges'
@@ -29,7 +36,7 @@ export interface BadgeStep {
   label: string
   /** Dato trinnet blev nået (kun med history) */
   reachedAt?: string
-  /** Point for trinnet */
+  /** Samlet pointværdi på dette niveau */
   points?: number
 }
 
@@ -62,8 +69,10 @@ export interface Badge {
   holders?: string[]
   /** Pioner: antal lande man var først i */
   count?: number
-  /** Point man har fået for badgen (trin: summen af de nåede trin) */
+  /** Samlet pointværdi af det opnåede niveau */
   points: number
+  /** Account-level preserved points, attached only to the first badge; not a badge reward. */
+  transitionBonus?: number
   /** Point badgen giver – trin: næste trin, Pioner: pr. land, rekord: når den er officiel */
   worth: number
   /** Landekode – vises som flag-billede i stedet for emoji (Windows kan ikke vise flag-emojis) */
@@ -775,6 +784,8 @@ export function badgesFor(
     history?: boolean
     comments?: Record<string, CommentStats>
     economy?: Record<string, EconomyPublic>
+    /** Offline comparison of frozen pre-3.0 point rules only. */
+    legacyPoints?: boolean
   } = {},
 ): Badge[] {
   const now = opts.now ?? new Date()
@@ -793,7 +804,7 @@ export function badgesFor(
     ...jackBadges(wallet),
     ...slotBadges(wallet),
   ]
-  if (!opts.history) return score(badges)
+  if (!opts.history) return score(badges, wallet, opts.legacyPoints)
 
   // Afspil stickers i datoorden: første gang en badge (eller et trin) er opnået,
   // er det den sticker, der udløste den.
@@ -828,7 +839,7 @@ export function badgesFor(
       b.earnedWith = undefined
     }
   }
-  return score(badges)
+  return score(badges, wallet, opts.legacyPoints)
 }
 
 /** Nøgler for alt opnået – ét pr. trin ("cities:2"), ellers badge-id'et. Bruges til at
@@ -852,120 +863,6 @@ export function earnedCount(badges: Badge[]) {
 // Rejser giver flest point – de fleste rejser ikke så meget. Rekorder giver først
 // point, når de er officielle (Årets Dengse, når året er slut).
 
-/** Point pr. trin */
-const TIER_POINTS: Record<string, number[]> = {
-  'crossword-help': [1, 2, 3, 4, 5],
-  'wordle-wins': [1, 2, 3, 4, 5],
-  'wordle-streak': [1, 2, 3, 4, 5],
-  'roulette-rounds': [1, 2, 3, 4, 5],
-  'roulette-wins': [1, 2, 3, 4, 5],
-  'advent-doors': [1, 1, 1, 1, 1],
-  'slot-spins': [1, 2, 3, 4, 5],
-  'slot-wins': [1, 2, 3, 4, 5],
-  'slot-big-wins': [1, 2, 3, 4, 5],
-  'jack-rounds': [1, 2, 3, 4, 5],
-  'jack-wins': [1, 2, 3, 4, 5],
-  'jack-naturals': [1, 2, 3, 4, 5],
-  'jack-doubles': [1, 2, 3, 4, 5],
-  'banana-baron': [0, 0, 0, 0, 0],
-  'city-guide': [1, 2, 3, 4, 5],
-  'city-gps': [1, 2, 3, 4, 5],
-  'city-streak': [1, 2, 3, 4, 5],
-  'wheel-spins': [1, 2, 3, 4, 5],
-  'wheel-streak': [1, 2, 3, 4, 5],
-  stickers: [1, 2, 4, 8, 16],
-  cities: [2, 4, 8, 12, 16],
-  countries: [3, 6, 12, 20],
-  partner: [1, 2, 4, 8, 12],
-  network: [1, 2, 4, 8],
-  capitals: [2, 4, 8, 16],
-  continents: [6, 12, 18, 24, 36],
-  'continent-europa': [3, 6, 10, 16, 24],
-  likes: [1, 2, 4, 8, 12],
-}
-const OTHER_CONTINENT_POINTS = [5, 8, 12, 16, 24]
-
-const SINGLE_POINTS: Record<string, number> = {
-  'wordle-first': 4,
-  'wordle-last': 1,
-  'wordle-efficient': 3,
-  'roulette-straight': 1,
-  'roulette-zero': 2,
-  'roulette-big-win': 3,
-  'roulette-colour-five': 2,
-  'roulette-colour-ten': 4,
-  'crossword-1-winner': 1,
-  'crossword-marvel-winner': 1,
-  'parcel-empty': 1,
-  'parcel-sixes': 1,
-  'parcel-three': 1,
-  'parcel-five': 4,
-  'boxes-hattrick': 1,
-  'boxes-elves': 1,
-  'boxes-miv': 1,
-  'boxes-golden': 1,
-  'advent-giver': 1,
-  'advent-receiver': 1,
-  'advent-self': 1,
-  'advent-elf': 1,
-  'advent-santa': 1,
-  'advent-physical': 1,
-  'slot-jackpot': 5,
-  'slot-streak': 2,
-  'jack-split': 2,
-  'jack-back-to-back': 4,
-  'jack-five-card': 3,
-  'jack-dealer-bust': 1,
-  'wheel-jackpot': 2,
-  'city-last': 1,
-  'wheel-nits': 1,
-  commenter: 1,
-  tagged: 1,
-  hit: 2,
-  viral: 4,
-  home: 1,
-  team: 1,
-  regular: 1,
-  turbo: 1,
-  director: 1,
-  spring: 1,
-  summer: 1,
-  autumn: 1,
-  winter: 1,
-  roadtrip: 2,
-  weekend: 2,
-  denmark: 2,
-  paaske: 2,
-  halloween: 2,
-  jul: 2,
-  newyear: 2,
-  birthday: 2,
-  comeback: 2,
-  gang: 2,
-  filmstar: 2,
-  live: 4,
-  photographer: 2,
-  author: 2,
-  magnet: 2,
-  'jubilee-10': 2,
-  far: 4,
-  border: 4,
-  neighbour: 4,
-  streak: 4,
-  stardust: 4,
-  fivestar: 4,
-  peoples: 4,
-  original: 4,
-  'jubilee-25': 4,
-  'jubilee-50': 4,
-  'jubilee-75': 4,
-  world: 8,
-  equator: 8,
-  arctic: 8,
-  longhaul: 8,
-  'jubilee-100': 8,
-  nordic: 16,
-}
 const PIONEER_POINTS = 3
 const YEAR_POINTS = 10
 
@@ -983,15 +880,15 @@ export const LEVELS = [
 ]
 
 /** Sætter points (opnået) og worth (hvad den giver) på alle badges */
-function score(badges: Badge[]) {
+function score(badges: Badge[], wallet?: EconomyPublic, legacy = false) {
   for (const b of badges) {
     if (b.kind === 'tier') {
-      const pts = TIER_POINTS[b.id] ?? (b.id.startsWith('continent-') ? OTHER_CONTINENT_POINTS : [])
+      const pts = legacy ? legacyTierPointIncrements(b.id) : badgePointTotals(b.id)
       b.steps?.forEach((s, i) => {
         s.points = pts[i] ?? 0
       })
-      b.points = pts.slice(0, b.level).reduce((a, p) => a + p, 0)
-      b.worth = pts[b.level] ?? 0
+      b.points = legacy ? pts.slice(0, b.level).reduce((a, p) => a + p, 0) : (pts[b.level - 1] ?? 0)
+      b.worth = legacy ? (pts[b.level] ?? 0) : Math.max(0, (pts[b.level] ?? b.points) - b.points)
     } else if (b.id === 'pioneer') {
       b.worth = PIONEER_POINTS
       b.points = (b.count ?? 0) * PIONEER_POINTS
@@ -999,15 +896,17 @@ function score(badges: Badge[]) {
       b.worth = b.id.startsWith('year-') ? YEAR_POINTS : 0
       b.points = b.earned && b.final ? b.worth : 0
     } else {
-      b.worth = SINGLE_POINTS[b.id] ?? 0
+      b.worth = (legacy ? LEGACY_SINGLE_POINTS : BADGE_SINGLE_POINTS)[b.id] ?? 0
       b.points = b.earned ? b.worth : 0
     }
   }
+  if (!legacy && wallet && badges[0])
+    badges[0].transitionBonus = wallet.badgeBalance?.bonus ?? badgeTransitionBonus(badges)
   return badges
 }
 
 export function totalPoints(badges: Badge[]) {
-  return badges.reduce((sum, b) => sum + b.points, 0)
+  return badges.reduce((sum, b) => sum + b.points + (b.transitionBonus ?? 0), 0)
 }
 
 /** Level 1–10 ud fra point, med titel og hvad der skal til for næste */

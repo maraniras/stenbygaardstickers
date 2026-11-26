@@ -183,7 +183,10 @@ watch(
       aria-labelledby="profile-tab-overview"
       tabindex="0"
     >
-      <LevelCard :points="totalPoints(badges)" />
+      <LevelCard
+        :points="totalPoints(badges)"
+        :bonus="badges[0]?.transitionBonus"
+      />
       <BananaWallet
         :person="displayName"
         :own="isMe(displayName)"

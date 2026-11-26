@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Level 1–10 på profilen: level-badge, titel, point og en bjælke mod næste level.
 // Tryk for at se alle levels med deres badges.
-const props = defineProps<{ points: number }>()
+const props = defineProps<{ points: number; bonus?: number }>()
 const open = ref(false)
 
 const lv = computed(() => levelFor(props.points))
@@ -34,6 +34,11 @@ const pct = computed(() => {
         v-else
         class="to-next"
         >{{ lv.points }} point · højeste level 🎉</span
+      >
+      <span
+        v-if="bonus"
+        class="to-next"
+        >Heraf {{ bonus }} point bevaret fra de tidligere badgeregler</span
       >
     </span>
     <svg

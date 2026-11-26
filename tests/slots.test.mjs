@@ -154,7 +154,7 @@ test('profit streaks exclude refunds; big wins and jackpot count once with exact
     .badgesFor('Test', [], {}, { economy: { test: wallet } })
     .filter((b) => b.id.startsWith('slot-'))
   assert.equal(badges.length, 5)
-  assert.equal(a.totalPoints(badges), 52)
+  assert.equal(a.totalPoints(badges), 47)
   assert.equal(
     badges.reduce(
       (sum, b) =>

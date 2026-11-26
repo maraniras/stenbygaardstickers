@@ -15,22 +15,22 @@ const badge = (a, w) =>
     .badgesFor('Anna', [], {}, { now, economy: { anna: a.publicEconomy(w) } })
     .find((b) => b.id === 'crossword-help')
 
-test('HJÆÆÆÆLP has exactly five tiers and cumulative points for all thresholds', () => {
+test('HJÆÆÆÆLP has exactly five tiers with total points at each threshold', () => {
   const { api: a } = setup(false, ['server/domains/crosswords/crossword.ts'])
   for (const [count, level, points, next] of [
     [0, 0, 0, 1],
     [1, 1, 1, 5],
     [4, 1, 1, 5],
-    [5, 2, 3, 10],
-    [9, 2, 3, 10],
-    [10, 3, 6, 25],
-    [20, 3, 6, 25],
-    [24, 3, 6, 25],
-    [25, 4, 10, 50],
-    [30, 4, 10, 50],
-    [49, 4, 10, 50],
-    [50, 5, 15, undefined],
-    [55, 5, 15, undefined],
+    [5, 2, 2, 10],
+    [9, 2, 2, 10],
+    [10, 3, 3, 25],
+    [20, 3, 3, 25],
+    [24, 3, 3, 25],
+    [25, 4, 4, 50],
+    [30, 4, 4, 50],
+    [49, 4, 4, 50],
+    [50, 5, 5, undefined],
+    [55, 5, 5, undefined],
   ]) {
     const wallet = a.freshEconomy()
     wallet.crosswordLetterPurchases = priorPurchases(count)
@@ -89,7 +89,7 @@ for (const remote of [false, true])
     assert.equal(await a.readEconomy('Someone else'), undefined)
   })
 
-test('existing purchases are counted and normal badge rewards settle only once per tier', () => {
+test('purchases count and persist milestones without refunding bananas for buying help', () => {
   const { api: a } = setup(false, ['server/domains/crosswords/crossword.ts'])
   const wallet = a.freshEconomy()
   wallet.crosswordLetterPurchases = priorPurchases(50)
@@ -98,11 +98,12 @@ test('existing purchases are counted and normal badge rewards settle only once p
   assert.equal(a.publicEconomy(wallet).crosswordHelpPurchases, 50)
   a.settleEconomy(wallet, 'Anna', context, now)
   for (let level = 1; level <= 5; level++) {
-    assert.equal(wallet.claims[`badge:crossword-help:${level}`], true)
     assert.equal(
-      wallet.history.find((t) => t.id === `badge:crossword-help:${level}`).amount,
-      level * 20,
+      wallet.history.some((t) => t.id === `badge:crossword-help:${level}`),
+      false,
     )
+    assert.equal(wallet.milestones[`crossword-help:${level}`], now.toISOString())
+    assert.equal(a.bananaRewardFor(badge(a, wallet), level), 0)
   }
   const before = JSON.stringify(wallet)
   a.settleEconomy(wallet, 'Anna', context, now)

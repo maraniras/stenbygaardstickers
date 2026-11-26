@@ -119,3 +119,11 @@ overgang. Ældre serverversioner kan ikke skrive til det nye lagringsformat.
 En tilbagevenden til gammel serverkode kræver konvertering af en backup til det
 gamle layout; et almindeligt deploy-rollback alene er ikke tilstrækkeligt.
 Arbejdet ligger på 3.0-branchen og er ikke sat i drift af denne ændring.
+
+## Badge-balance fra 3.0
+
+Badgepoint er nu niveauets samlede værdi. Bananpræmier er eksplicitte og gives
+fortsat én gang pr. nyt niveau. Eksisterende konti får en idempotent overgangsbonus
+før næste kontoændring, så optjente point ikke falder ved skiftet. Saldi og gamle
+udbetalinger ændres ikke. Levelgrænserne er uændrede. Se
+[balance og migrationskontrol](badge-balance-proposal.md).

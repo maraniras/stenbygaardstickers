@@ -111,6 +111,49 @@ test('real Redis executes account Lua, concurrent credits, deadline guards, jour
   const otherPrefix = `other:${randomUUID()}:`
   assert.equal(await client.command(['HGET', otherPrefix + 'economy', 'test']), null)
   await t.test(
+    'badge balance migration and the next earned tier are atomic across real Redis writers',
+    async () => {
+      const legacy = a.freshEconomy()
+      delete legacy.badgeBalance
+      legacy.balance = legacy.peakBalance = 500
+      legacy.claims.welcome = true
+      legacy.jackStats = {
+        ...a.emptyJackStats(),
+        rounds: 499,
+        countedSequence: 499,
+        naturalStreak: 0,
+      }
+      await client.command(['HSET', prefix + 'economy', 'legacy-balance', JSON.stringify(legacy)])
+      const context = { stickers: [], ratings: {}, comments: {} }
+      await Promise.all(
+        Array.from({ length: 8 }, (_, i) => {
+          const writer = i % 2 ? a : b
+          return writer.mutateEconomy('Legacy-Balance', (record) => {
+            if (!record.claims['next-round']) {
+              record.jackStats.rounds++
+              record.claims['next-round'] = true
+            }
+            writer.settleEconomy(record, 'Legacy-Balance', context)
+          })
+        }),
+      )
+      const saved = await a.readEconomy('Legacy-Balance')
+      assert.equal(saved.badgeBalance.bonus, 3)
+      assert.equal(saved.balance, 650)
+      assert.equal(saved.jackStats.rounds, 500)
+      assert.equal(saved.history.filter((t) => t.id === 'badge:jack-rounds:5').length, 1)
+      assert.equal(
+        (await a.economyJournal('Legacy-Balance')).filter((t) => t.id === 'badge:jack-rounds:5')
+          .length,
+        1,
+      )
+      const projected = JSON.parse(
+        await client.command(['HGET', prefix + 'economy-public', 'legacy-balance']),
+      )
+      assert.equal(projected.wallet.badgeBalance.bonus, 3)
+    },
+  )
+  await t.test(
     'accepted wagers and payouts commit exactly once across concurrent writers',
     async () => {
       const initial = (await a.readEconomy('Test')).balance,

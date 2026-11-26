@@ -167,7 +167,7 @@ const pointsText = computed(() => {
               <span>{{ s.label }}</span>
             </span>
             <span class="step-date">
-              <b>{{ s.points }} p</b>
+              <b>{{ s.points }} point i alt</b>
               <span>🍌 {{ bananaRewardFor(b, i + 1) }}</span>
               <span v-if="s.reachedAt">{{ formatDate(s.reachedAt) }}</span>
             </span>

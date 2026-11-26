@@ -946,7 +946,7 @@ function colourBadges(a, r) {
     .filter((badge) => badge.id.startsWith('roulette-colour-'))
 }
 
-test('alternating red/black wins unlock colour badges exactly at 5/10 with 2/4 points', async () => {
+test('alternating red/black wins unlock colour badges exactly at 5/10 with 3/6 points', async () => {
   const { api: a } = harness(),
     r = fresh(a),
     rounds = colourRounds(a, r)
@@ -963,8 +963,8 @@ test('alternating red/black wins unlock colour badges exactly at 5/10 with 2/4 p
       'roulette-colour-ten',
     ])
     for (const [index, target, points] of [
-      [0, 5, 2],
-      [1, 10, 4],
+      [0, 5, 3],
+      [1, 10, 6],
     ]) {
       const badge = badges[index]
       assert.equal(badge.earned, count >= target)
@@ -1145,7 +1145,10 @@ test('roulette tiers use exact round/win thresholds and each tier pays once', ()
       assert.equal(get().level, i)
       r.rouletteGame.stats[field]++
       assert.equal(get().level, i + 1)
-      assert.equal(get().points, ((i + 1) * (i + 2)) / 2)
+      assert.equal(
+        get().points,
+        (id === 'roulette-rounds' ? [1, 2, 4, 7, 10] : [1, 3, 6, 10, 15])[i],
+      )
       assert.equal(a.bananaRewardFor(get(), i + 1), rewards[i])
       a.settleEconomy(r, 'Test', context, new Date(BASE))
       assert.equal(r.history.filter((h) => h.id === `badge:${id}:${i + 1}`).length, 1)
@@ -1186,7 +1189,7 @@ test('single roulette badges require an exact-number win, a zero win or 500 net;
   assert.equal(get('roulette-big-win').earned, true)
   a.settleEconomy(r, 'Test', context, new Date(BASE))
   for (const [id, amount, points] of [
-    ['roulette-straight', 25, 1],
+    ['roulette-straight', 25, 2],
     ['roulette-zero', 50, 2],
     ['roulette-big-win', 100, 3],
   ]) {

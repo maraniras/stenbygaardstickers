@@ -15,7 +15,12 @@ export async function audit(snapshot) {
   )
     throw Error('Ugyldigt prod-snapshot')
   const stickers = api.withDistance(snapshot.stickers)
-  const options = { now, comments: snapshot['comment-stats'], economy: snapshot['economy/public'] }
+  const options = {
+    now,
+    comments: snapshot['comment-stats'],
+    economy: snapshot['economy/public'],
+    legacyPoints: true,
+  }
   const people = snapshot.users
     .map((user) => {
       const badges = api.badgesFor(user.name, stickers, snapshot.ratings, options)
@@ -30,8 +35,8 @@ export async function audit(snapshot) {
                 : 0
         const currentBananas =
           b.kind === 'tier'
-            ? b.steps.map((_, i) => api.bananaRewardFor(b, i + 1))
-            : [api.bananaRewardFor(b)]
+            ? b.steps.map((_, i) => api.bananaRewardFor(b, i + 1, 'legacy'))
+            : [api.bananaRewardFor(b, 1, 'legacy')]
         const proposal = proposalFor(b, currentBananas)
         const newPoints = !earned
           ? 0
@@ -86,8 +91,8 @@ export async function audit(snapshot) {
   const catalog = api.badgesFor('', stickers, snapshot.ratings, options).map((b) => {
     const currentBananas =
       b.kind === 'tier'
-        ? b.steps.map((_, i) => api.bananaRewardFor(b, i + 1))
-        : [api.bananaRewardFor({ ...b, final: true })]
+        ? b.steps.map((_, i) => api.bananaRewardFor(b, i + 1, 'legacy'))
+        : [api.bananaRewardFor({ ...b, final: true }, 1, 'legacy')]
     const currentPoints =
       b.kind === 'tier'
         ? b.steps.map((_, i) => b.steps.slice(0, i + 1).reduce((n, s) => n + s.points, 0))

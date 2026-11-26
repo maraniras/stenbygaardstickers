@@ -18,6 +18,10 @@ export function setup(redisEnabled = false, extra = []) {
     Date,
     Intl,
     redisEnabled,
+    listStickers: async () => [],
+    publicSticker: (s) => s,
+    ratingsEnabled: false,
+    commentStats: async () => ({}),
     createError: (v) => Object.assign(new Error(v.statusMessage), v),
     nameKey: (n) => n.toLocaleLowerCase('da'),
     useStorage: () => ({

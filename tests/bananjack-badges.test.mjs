@@ -130,7 +130,7 @@ test('saved finished round migrates once, inferred legacy double is safe, missin
   settle(a, active)
   assert.equal(active.jackStats, undefined)
 })
-test('all milestones pay the exact agreed 1920 bananas and 70 points, incrementally and once', () => {
+test('all milestones pay 1920 bananas and 65 total points, incrementally and once', () => {
   const a = harness(false),
     r = fresh(a)
   r.jackStats = {
@@ -154,7 +154,7 @@ test('all milestones pay the exact agreed 1920 bananas and 70 points, incrementa
     1920,
   )
   const all = badges(a, r)
-  assert.equal(a.totalPoints(all), 70)
+  assert.equal(a.totalPoints(all), 65)
   assert.equal(a.earnedKeys(all).length, 24)
   const balance = r.balance
   settle(a, r)
@@ -175,7 +175,7 @@ test('all milestones pay the exact agreed 1920 bananas and 70 points, incrementa
   incremental.jackStats.rounds = 10
   settle(a, incremental)
   assert.equal(incremental.balance, 280)
-  assert.equal(a.totalPoints(badges(a, incremental)), 3)
+  assert.equal(a.totalPoints(badges(a, incremental)), 2)
 })
 for (const remote of [false, true])
   test(`stats and badge rewards commit once under concurrent settlement (${remote ? 'Redis CAS' : 'local'})`, async () => {

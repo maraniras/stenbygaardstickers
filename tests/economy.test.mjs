@@ -110,7 +110,7 @@ for (const remote of [false, true])
       ),
     )
     let r = await a.readEconomy('test')
-    assert.equal(r.balance, 1050)
+    assert.equal(r.balance, 1025)
     assert.equal(r.stats.wheelSpins, 1)
     assert.equal(r.stats.wheelJackpots, 1)
     assert.equal(r.history.filter((t) => t.id === `wheel:${day}`).length, 1)
@@ -125,7 +125,7 @@ for (const remote of [false, true])
     assert.equal(r.stats.cityWins, 1)
     assert.equal(r.stats.cityFirstWins, 1)
     assert.equal(r.days[day].city.guesses.length, 1)
-    assert.equal(r.balance, 1140) // 50 base + first-win 20 + first-guess 20
+    assert.equal(r.balance, 1110) // 50 base + first-win 15 + first-guess 20
     assert.equal(Object.keys(await a.allEconomyRecords()).length, 1)
     const publicData = a.publicEconomy(r)
     assert.equal(publicData.history, undefined)
@@ -231,7 +231,7 @@ test('new game badges use explicit rewards, wealth gives no XP and higher tiers 
   assert.equal(badges.find((b) => b.id === 'banana-baron').points, 0)
   assert.equal(badges.find((b) => b.id === 'city-guide').points, 15)
   assert.equal(badges.find((b) => b.id === 'city-gps').name, 'Local Legend')
-  assert.equal(r.history.find((t) => t.id === 'badge:city-guide:5').amount, 320)
+  assert.equal(r.history.find((t) => t.id === 'badge:city-guide:5').amount, 200)
 })
 test('Preview EVAL prefixes keys only and preserves Lua/arguments', async () => {
   let sent
@@ -346,7 +346,7 @@ test('variable jackpot credits and badge are atomic; past results never change w
   assert.equal(r.balance, 900)
   assert.equal(r.days[day].wheel.prize, 400)
   a.applyWheelSpin(r, '2026-10-31', 'Test', empty, at('2026-10-31'), () => 9999, 1000)
-  assert.equal(r.balance, 1950)
+  assert.equal(r.balance, 1925)
   assert.equal(r.stats.wheelJackpots, 2)
   assert.equal(r.history.filter((t) => t.id === 'badge:wheel-jackpot').length, 1)
   assert.equal(r.days[day].wheel.prize, 400)
