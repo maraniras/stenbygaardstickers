@@ -41,6 +41,13 @@ function unpack(raw: string, ref: MarketHistoryRef): MarketHistoryBlock {
 function pack(block: MarketHistoryBlock) {
   return gzipSync(JSON.stringify(block)).toString('base64')
 }
+/** Preserve the actual compressed blocks, never the downsampled chart response. */
+export async function marketHistoryBackup(now = Date.now()): Promise<Record<string, string>> {
+  await pruneLocal(now)
+  const refs = marketHistoryRefs(now - 365 * MARKET_DAY, now)
+  const values = await readRaw(refs)
+  return Object.fromEntries(refs.flatMap((ref, i) => (values[i] ? [[ref.key, values[i]!]] : [])))
+}
 async function pruneLocal(now: number) {
   if (redisEnabled || lastPrunedDay === Math.floor(now / MARKET_DAY)) return
   const storage = useStorage('data')

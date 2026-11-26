@@ -104,6 +104,9 @@ const wordleDone = computed(() =>
         <h2>Wordle</h2>
         <GameStatus
           :done="wordleDone"
+          :remaining="
+            name && state ? Math.max(0, 6 - (state.wordle?.guesses.length ?? 0)) : undefined
+          "
           :started="!!state?.wordle?.guesses.length"
           :loading="!ready || (!!name && !state)"
         />
@@ -150,6 +153,7 @@ const wordleDone = computed(() =>
         <h2>Emil er faret vild</h2>
         <GameStatus
           :done="cityDone"
+          :remaining="name && state ? Math.max(0, 5 - state.city.guesses.length) : undefined"
           :started="!!state?.city.guesses.length"
           :loading="!ready || (!!name && !state)"
         />
@@ -184,6 +188,7 @@ const wordleDone = computed(() =>
         <span class="wheel-kicker">Lidt held skal man have</span>
         <GameStatus
           :done="wheelDone"
+          :remaining="name && state ? (wheelDone ? 0 : 1) : undefined"
           :loading="!ready || (!!name && !state)"
         />
         <h2>Dagens<br />lykkehjul</h2>

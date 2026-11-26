@@ -40,3 +40,17 @@ test('unplayed games have no ready label or empty status pill', async () => {
   const html = await renderToString(vue.createSSRApp(exports.default))
   assert.doesNotMatch(html, /Klar|game-status|<span/)
 })
+
+test('remaining attempts are visible and completion still takes priority', async () => {
+  const html = await renderToString(vue.createSSRApp(exports.default, { remaining: 2 }))
+  assert.match(html, /2 forsøg tilbage i dag/)
+  const completed = await renderToString(
+    vue.createSSRApp(exports.default, {
+      remaining: 2,
+      done: true,
+      completionLabel: 'Gennemført ✓',
+    }),
+  )
+  assert.match(completed, /Gennemført ✓/)
+  assert.doesNotMatch(completed, /forsøg tilbage/)
+})

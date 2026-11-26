@@ -5,6 +5,7 @@
 // Redis: "push:vapid" (JSON med nøglerne), hashen "push:subs" (admins) og "push:all"
 // (alle), begge med endpoint → abonnement.
 import webpush, { type PushSubscription } from 'web-push'
+import { recordOperation } from './operations'
 
 export type PushList = 'admin' | 'all'
 const REDIS_KEY: Record<PushList, string> = { admin: 'push:subs', all: 'push:all' }
@@ -130,6 +131,7 @@ export interface PushMessage {
 /** Sender til en række abonnementer. Giver endpoints tilbage, som telefonen har opgivet. */
 export async function sendPush(subs: PushSubscription[], message: PushMessage) {
   const gone: string[] = []
+  let failed = 0
   if (!subs.length) return gone
   const keys = await getVapid()
   const payload = JSON.stringify(message)
@@ -143,10 +145,19 @@ export async function sendPush(subs: PushSubscription[], message: PushMessage) {
         })
         .catch((err: { statusCode?: number }) => {
           if (err.statusCode === 404 || err.statusCode === 410) gone.push(sub.endpoint)
-          else console.error('Notifikation fejlede', err)
+          else {
+            failed++
+            console.error('Notifikation fejlede', err)
+          }
         }),
     ),
   )
+  if (failed)
+    await recordOperation(
+      'Push',
+      'error',
+      `${failed} pushleveringer fejlede; andre enheder blev forsøgt.`,
+    )
   return gone
 }
 

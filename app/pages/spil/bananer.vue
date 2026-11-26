@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { marketNumber } from '../../utils/marketPreview'
+import {
+  TRANSACTION_CATEGORIES,
+  transactionCategory,
+} from '../../../shared/utils/transaction-categories'
 useHead({ title: 'Dit bananlager · Stenbygaard Stickers' })
 const { name, ready } = useUser()
 const { state, error, loading, reload } = useEconomy()
@@ -9,7 +13,15 @@ const marketLink = computed(() => ({
   query: market.demo.value ? { demo: '1' } : {},
 }))
 const visibleCount = ref(20)
-const history = computed(() => state.value?.history.slice(0, 250) ?? [])
+const category = ref('all')
+const history = computed(() =>
+  (state.value?.history.slice(0, 250) ?? []).filter(
+    (entry) => category.value === 'all' || transactionCategory(entry.id) === category.value,
+  ),
+)
+watch(category, () => {
+  visibleCount.value = 20
+})
 const visibleHistory = computed(() => history.value.slice(0, visibleCount.value))
 const hasMore = computed(() => visibleHistory.value.length < history.value.length)
 watch(name, () => {
@@ -107,6 +119,21 @@ const time = (at: string) =>
       </section>
       <section class="history">
         <h2>Seneste bevægelser</h2>
+        <label class="history-filter"
+          >Vis bevægelser
+          <select
+            v-model="category"
+            aria-label="Filtrér bananhistorik"
+          >
+            <option
+              v-for="item in TRANSACTION_CATEGORIES"
+              :key="item.id"
+              :value="item.id"
+            >
+              {{ item.label }}
+            </option>
+          </select></label
+        >
         <p class="hint">
           Viser {{ visibleHistory.length }} af {{ history.length }} bevægelser. De seneste 250
           gemmes på din bruger.
@@ -162,6 +189,24 @@ const time = (at: string) =>
     </p>
   </div>
 </template>
+<style scoped>
+.history-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.history-filter select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
+</style>
 <style scoped>
 .bank-page {
   max-width: 640px;

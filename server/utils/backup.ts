@@ -4,10 +4,15 @@
 // gættes) – eller i .data/ under `npm run dev`. De nyeste 30 beholdes.
 import { del, list, put } from '@vercel/blob'
 import type { H3Event } from 'h3'
+import { marketHistoryBackup } from './market-history'
+import { readMarketConfig } from './market-config'
+import { readJackShuffleMode } from './jack-settings'
+import { recordOperation } from './operations'
 
 const KEEP = 30
 
 export interface Backup {
+  schemaVersion?: 2
   createdAt: string
   stickers: StoredSticker[]
   /** stickerId → deviceId → antal 👍 */
@@ -24,6 +29,8 @@ export interface Backup {
   parcelGames?: Awaited<ReturnType<typeof parcelBackup>>
   crosswords?: Record<string, Awaited<ReturnType<typeof readCrossword>>>
   crossword?: Awaited<ReturnType<typeof readCrossword>>
+  market?: { config: Awaited<ReturnType<typeof readMarketConfig>>; history: Record<string, string> }
+  casino?: { shuffleMode: Awaited<ReturnType<typeof readJackShuffleMode>> }
 }
 
 async function allRatings(): Promise<Backup['ratings']> {
@@ -43,6 +50,7 @@ async function allRatings(): Promise<Backup['ratings']> {
 export async function createBackup(): Promise<Backup> {
   const comments = await allComments()
   return {
+    schemaVersion: 2,
     createdAt: new Date().toISOString(),
     stickers: await listStickers(),
     ratings: await allRatings(),
@@ -55,6 +63,8 @@ export async function createBackup(): Promise<Backup> {
     parcelGames: await parcelBackup(),
     crossword: await readCrossword(),
     crosswords: { marvel: await readCrossword('marvel'), '2': await readCrossword('2') },
+    market: { config: await readMarketConfig(), history: await marketHistoryBackup() },
+    casino: { shuffleMode: await readJackShuffleMode() },
   }
 }
 
@@ -90,6 +100,7 @@ export async function storeBackup(event: H3Event) {
       )
     else for (const f of old) await useStorage('data').removeItem(`backups:${f.name}`)
   }
+  await recordOperation('Backup', 'info', 'Backup gemt')
   return { name, stickers: backup.stickers.length, size: body.length }
 }
 

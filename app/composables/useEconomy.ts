@@ -105,7 +105,11 @@ export function useEconomy() {
       },
       { immediate: true },
     )
-    registerRefresh('economy', () => Promise.all([reload(), reloadPeople()]))
+    registerRefresh('economy', () => {
+      const path = typeof window !== 'undefined' ? (window.location?.pathname ?? '') : ''
+      const publicNeeded = path === '/rangliste' || path === '/liste' || path.startsWith('/person/')
+      return Promise.all([reload(), publicNeeded ? reloadPeople() : Promise.resolve()])
+    })
     reloadPeople()
   }
   return {

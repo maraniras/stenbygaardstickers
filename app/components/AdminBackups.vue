@@ -10,6 +10,23 @@ interface BackupFile {
 const files = ref<BackupFile[]>()
 const working = ref(false)
 const error = ref('')
+const verification = ref('')
+async function verify() {
+  working.value = true
+  error.value = ''
+  verification.value = ''
+  try {
+    const result = await $fetch<{ verified: boolean; accounts: number; stickers: number }>(
+      '/api/admin/backups/verify',
+      { method: 'POST' },
+    )
+    verification.value = `Gendannelse kontrolleret i isoleret lager: ${result.accounts} konti og ${result.stickers} stickers.`
+  } catch {
+    error.value = 'Gendannelsestesten fejlede. Ingen produktionsdata er ændret.'
+  } finally {
+    working.value = false
+  }
+}
 
 async function load() {
   try {
@@ -49,7 +66,20 @@ onMounted(load)
   <section class="backups">
     <h2 class="eyebrow">Backup</h2>
     <p class="hint-text">Der tages automatisk en backup hver nat. De seneste 30 gemmes.</p>
+    <p
+      v-if="verification"
+      role="status"
+    >
+      {{ verification }}
+    </p>
     <div class="buttons">
+      <button
+        class="btn secondary"
+        :disabled="working"
+        @click="verify"
+      >
+        Test gendannelse
+      </button>
       <button
         class="btn secondary"
         :disabled="working"

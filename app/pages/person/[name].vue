@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import {
+  BADGE_CATEGORIES,
+  badgeCategory,
+  badgeProximity,
+  badgeSeasonHint,
+  type BadgeCategory,
+} from '../../../shared/utils/profile-badge-categories'
 // Profil: tal, badges (shared/utils/badges.ts), lande og personens stickers
 const route = useRoute()
 const { stickers, people, stickersBy } = useStickers()
@@ -46,9 +53,19 @@ const openedBadge = computed(() =>
     : undefined,
 )
 const badgeTab = ref<'earned' | 'missing'>('earned')
+const category = ref<BadgeCategory>('all')
+const missingBadges = computed(() => badges.value.filter((b) => !b.earned))
 const shownBadges = computed(() =>
-  badges.value.filter((b) => b.earned === (badgeTab.value === 'earned')),
+  badgeTab.value === 'earned'
+    ? badges.value.filter((b) => b.earned)
+    : missingBadges.value
+        .filter((b) => category.value === 'all' || badgeCategory(b.id) === category.value)
+        .sort(
+          (a, b) => badgeProximity(b) - badgeProximity(a) || a.name.localeCompare(b.name, 'da'),
+        ),
 )
+const categoryCount = (id: BadgeCategory) =>
+  missingBadges.value.filter((b) => id === 'all' || badgeCategory(b.id) === id).length
 
 useHead(() => ({ title: `${displayName.value} · Stenbygaard Stickers` }))
 
@@ -259,6 +276,22 @@ watch(
           </button>
         </div>
         <div
+          v-if="badgeTab === 'missing'"
+          class="badge-categories"
+          role="group"
+          aria-label="Badgekategorier"
+        >
+          <button
+            v-for="item in BADGE_CATEGORIES"
+            :key="item.id"
+            class="chip"
+            :aria-pressed="category === item.id"
+            @click="category = item.id"
+          >
+            {{ item.label }} · {{ categoryCount(item.id) }}
+          </button>
+        </div>
+        <div
           v-if="shownBadges.length"
           class="badges"
         >
@@ -270,6 +303,11 @@ watch(
             @click="openBadge = b.id"
           >
             <BadgeMedal :badge="b" />
+            <small
+              v-if="badgeTab === 'missing' && badgeSeasonHint(b.id)"
+              class="season-hint"
+              >{{ badgeSeasonHint(b.id) }}</small
+            >
           </button>
         </div>
         <p
@@ -279,7 +317,9 @@ watch(
           {{
             badgeTab === 'earned'
               ? 'Ingen badges endnu – sæt en sticker op!'
-              : 'Alle badges er taget 🎉'
+              : category === 'all'
+                ? 'Alle badges er taget 🎉'
+                : 'Ingen manglende badges i denne kategori.'
           }}
         </p>
       </section>
@@ -333,6 +373,25 @@ watch(
     />
   </div>
 </template>
+<style scoped>
+.badge-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.badge-categories [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink, white);
+}
+.season-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+</style>
 
 <style scoped>
 .profile-identity.has-banner {

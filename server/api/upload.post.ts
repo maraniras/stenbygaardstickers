@@ -2,6 +2,7 @@
 // gennem en Vercel-funktion (max 4,5 MB). Nye stores (OIDC) bruger presignede URL'er,
 // ældre stores med BLOB_READ_WRITE_TOKEN bruger klient-tokens.
 import { issueSignedToken } from '@vercel/blob'
+import { authorizeUpload } from '../utils/upload-guard'
 import {
   handleUpload,
   handleUploadPresigned,
@@ -36,9 +37,10 @@ export default defineEventHandler(async (event) => {
     return handleUpload({
       body,
       request: event.node.req,
-      onBeforeGenerateToken: async (pathname) => {
+      onBeforeGenerateToken: async (pathname, clientPayload) => {
         checkPath(pathname)
-        return { ...limits, addRandomSuffix: true }
+        const maximumSizeInBytes = await authorizeUpload(event, pathname, clientPayload)
+        return { ...limits, maximumSizeInBytes, addRandomSuffix: true }
       },
     })
   }
@@ -47,16 +49,18 @@ export default defineEventHandler(async (event) => {
     return handleUploadPresigned({
       body,
       request: event.node.req,
-      getSignedToken: async (pathname) => {
+      getSignedToken: async (pathname, clientPayload) => {
         // Filnavnet er allerede tilfældigt i browseren, og tokenet gælder kun præcis den sti
         checkPath(pathname)
+        const maximumSizeInBytes = await authorizeUpload(event, pathname, clientPayload)
         const token = await issueSignedToken({
           pathname,
           operations: ['put'],
           ...limits,
+          maximumSizeInBytes,
           ...blobAuth(event),
         })
-        return { token, urlOptions: limits }
+        return { token, urlOptions: { ...limits, maximumSizeInBytes } }
       },
     })
   }

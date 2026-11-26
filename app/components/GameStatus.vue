@@ -1,12 +1,30 @@
 <script setup lang="ts">
-defineProps<{ done?: boolean; started?: boolean; locked?: string; loading?: boolean }>()
+import { computed } from 'vue'
+const props = defineProps<{
+  done?: boolean
+  started?: boolean
+  locked?: string
+  loading?: boolean
+  remaining?: number
+  completionLabel?: string
+}>()
+const label = computed(() =>
+  props.done
+    ? props.completionLabel || 'Spillet i dag ✓'
+    : props.loading
+      ? 'Henter…'
+      : props.locked ||
+        (props.remaining !== undefined
+          ? `${Math.max(0, props.remaining)} forsøg tilbage i dag`
+          : 'I gang'),
+)
 </script>
 <template>
   <span
-    v-if="done || started || locked || loading"
+    v-if="done || started || locked || loading || remaining !== undefined"
     class="game-status"
     :class="{ done, started: !done && started, locked }"
-    >{{ done ? 'Spillet i dag ✓' : loading ? 'Henter…' : locked || 'I gang' }}</span
+    >{{ label }}</span
   >
 </template>
 <style scoped>

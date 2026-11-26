@@ -242,7 +242,9 @@ function submitted(s: StoredSticker) {
           ><span>Åbningstid, facit, deltagere og præmier →</span></NuxtLink
         >
       </template>
-      <template v-else-if="section.id === 'system'"><AdminSystem /><AdminBackups /></template>
+      <template v-else-if="section.id === 'system'"
+        ><AdminSystem /><AdminOperations /><AdminUploads /><AdminBackups
+      /></template>
     </template>
 
     <p

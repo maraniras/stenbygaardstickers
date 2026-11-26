@@ -302,7 +302,16 @@ export function useRoulette() {
   onMounted(() => {
     alive = true
     void refresh()
-    poll = setInterval(() => void refresh(), 2000)
+    poll = setInterval(() => {
+      if (
+        !view.value ||
+        phase.value === 'betting' ||
+        phase.value === 'waiting' ||
+        error.value ||
+        uncertain.value
+      )
+        void refresh()
+    }, 2000)
     ticker = setInterval(() => {
       now.value = Date.now() + offset
     }, 200)

@@ -105,8 +105,13 @@ const games = computed(() => sortGameMenu(cards.value, now.value))
             :started="game.state?.open"
             :winner="game.state?.winner"
           />
+          <GameStatus
+            v-if="game.state?.completed"
+            done
+            completion-label="Gennemført ✓"
+          />
           <span
-            v-if="!game.state?.open || game.state?.winner"
+            v-if="!game.state?.completed && (!game.state?.open || game.state?.winner)"
             class="preview"
             >{{
               game.state?.completed ? 'Gennemført' : game.state?.open ? 'Åbent' : 'Kommer snart'

@@ -18,6 +18,9 @@ useHead(() => ({ meta: [{ name: 'theme-color', content: dark.value ? '#141418' :
 const content = ref<HTMLElement>()
 const router = useRouter()
 const mapView = computed(() => router.currentRoute.value.path === '/')
+const requiresStickers = computed(() =>
+  /^(\/$|\/liste$|\/lande$|\/sticker\/|\/person\/)/.test(router.currentRoute.value.path),
+)
 const saved = new Map<string, number>()
 let back = false
 let previousPath = ''
@@ -44,25 +47,6 @@ useNuxtApp().hook('page:finish', () => {
 <template>
   <LockScreen v-if="!unlocked" />
   <div
-    v-else-if="!ready"
-    class="loading"
-  >
-    <img
-      src="/marker.png"
-      alt=""
-      :class="{ pulse: !failed }"
-    />
-    <template v-if="failed">
-      <p>Kunne ikke hente stickers</p>
-      <button
-        class="btn"
-        @click="reload()"
-      >
-        Prøv igen
-      </button>
-    </template>
-  </div>
-  <div
     v-else
     class="shell"
     :class="{ 'map-view': mapView }"
@@ -71,7 +55,32 @@ useNuxtApp().hook('page:finish', () => {
       ref="content"
       class="content"
     >
-      <NuxtPage />
+      <ConnectionStatus />
+      <div
+        v-if="requiresStickers && !ready"
+        class="loading"
+        role="status"
+      >
+        <img
+          src="/marker.png"
+          alt=""
+          :class="{ pulse: !failed }"
+        />
+        <p>{{ failed ? 'Kunne ikke hente stickers' : 'Henter stickers…' }}</p>
+        <button
+          v-if="failed"
+          class="btn"
+          @click="reload()"
+        >
+          Prøv igen
+        </button>
+        <NuxtLink
+          to="/spil"
+          class="chip"
+          >Gå til spil</NuxtLink
+        >
+      </div>
+      <NuxtPage v-else />
     </main>
     <BottomNav />
     <ThemeDecor />
@@ -80,7 +89,7 @@ useNuxtApp().hook('page:finish', () => {
     <NamePrompt />
     <PushPrompt />
     <UpdateToast />
-    <BadgePopup />
+    <BadgePopup v-if="ready" />
     <AdventGiftPopup />
   </div>
 </template>

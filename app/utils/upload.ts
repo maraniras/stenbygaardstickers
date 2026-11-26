@@ -53,6 +53,7 @@ async function send(
     access: 'public' as const,
     handleUploadUrl: '/api/upload',
     multipart: blob.size > 8 * 1024 * 1024,
+    clientPayload: JSON.stringify({ size: blob.size }),
     onUploadProgress: (e: { percentage: number }) => onProgress?.(e.percentage),
   }
   const pathname = `${folder}${dir}/${randomName()}.${ext}`

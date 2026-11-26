@@ -80,6 +80,20 @@ function harness(redisEnabled = false) {
   }
 }
 const tick = (at, a, b) => ({ at, prices: { a, ...(b ? { b } : {}) } })
+test('backup preserves every stored price rather than the sampled chart response', async () => {
+  const h = harness(),
+    start = now - 1000 * MINUTE
+  await h.api.appendMarketPrices(
+    Array.from({ length: 1000 }, (_, i) => tick(start + i * MINUTE, 10 + i)),
+    now,
+  )
+  const backup = await h.api.marketHistoryBackup(now)
+  const destination = harness()
+  for (const [key, value] of Object.entries(backup)) destination.storage.set(key, value)
+  const restored = await destination.api.readMarketPriceHistory(start, now, 2000)
+  assert.equal(restored[0].points.length, 1000)
+  assert.equal(restored[0].points[999].value, 1009)
+})
 for (const redis of [false, true]) {
   test(`history stores compressed daily blocks, retries idempotently, and retains the latest bucket close (${redis ? 'Redis' : 'local'})`, async () => {
     const h = harness(redis)

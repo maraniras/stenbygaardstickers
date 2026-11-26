@@ -41,6 +41,22 @@ const boxesDone = computed(() => Boolean(state.value?.boxes))
         <div>
           <small>TRE SLAG · ÉT FÆLLES BORD</small>
           <h2>Pakkeleg</h2>
+          <GameStatus
+            :done="parcelCampaign?.phase === 'ended'"
+            completion-label="Afsluttet · åbn gaver"
+            :locked="
+              parcelDates.registrationOpen
+                ? 'Tilmelding åben'
+                : calendarNow.getTime() < Date.parse(parcelDates.startsAt)
+                  ? 'Åbner 27. november'
+                  : undefined
+            "
+            :remaining="
+              parcelCampaign?.joined && parcelCampaign.phase === 'playing'
+                ? parcelCampaign.remaining
+                : undefined
+            "
+          />
           <p>
             {{
               calendarNow.getTime() < Date.parse(parcelDates.startsAt)
@@ -69,6 +85,7 @@ const boxesDone = computed(() => Boolean(state.value?.boxes))
         <div>
           <span>ET KIG PÅ DECEMBER</span>
           <h2>Julekalender</h2>
+          <GameStatus :locked="!calendarSeason.open ? 'Åbner 1. december' : undefined" />
           <p>24 låger. Lidt magi hver dag.</p>
         </div>
         <span

@@ -1,6 +1,7 @@
 // Kaldes dagligt af Vercel Cron (se vercel.json). Med CRON_SECRET sat sender Vercel
 // den som Bearer-token; uden den tages højst én backup pr. 20 timer, så et
 // tilfældigt kald ikke kan fylde lageret op.
+import { cleanupUploads } from '../../utils/upload-guard'
 export default defineEventHandler(async (event) => {
   const secret = process.env.CRON_SECRET
   if (secret) {
@@ -14,5 +15,11 @@ export default defineEventHandler(async (event) => {
   }
   // Settle date-dependent awards daily, rather than on every public read.
   await syncBadges()
-  return storeBackup(event)
+  const backup = await storeBackup(event)
+  const cleanup = cleanupUploads(event, false).catch(() =>
+    recordOperation('Upload', 'error', 'Den automatiske uploadoprydning fejlede'),
+  )
+  if (event.waitUntil) event.waitUntil(cleanup)
+  else await cleanup
+  return backup
 })
