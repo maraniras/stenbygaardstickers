@@ -78,8 +78,8 @@ skal undgås som beskrevet i releasevejledningen.
 Profilen viser en forklaring på overgangsbonussen. Badgens niveauoversigt viser
 point i alt, mens næste niveau viser pointtilvæksten. De 13 aftalte nye badgeserier
 er efterfølgende implementeret med egne motiver og engangsbelønninger (x119–x131).
-Aktiepræstationer kræver serverbekræftede handler. Handelsruten er stadig lukket,
-indtil den rigtige kursmotor er tilsluttet; demoen uddeler ingen præmier.
+Aktiepræstationer kræver serverbekræftede handler. Handelsruten er koblet til
+kursmotoren og åbner på det planlagte tidspunkt; demoen uddeler ingen præmier.
 
 En lokal migrationsprøve på de 14 hentede offentlige prod-profiler reproducerede
 alle de foreslåede beskyttede scorer og bonusser med 0 bananer i saldoændring.

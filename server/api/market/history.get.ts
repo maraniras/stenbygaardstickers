@@ -1,5 +1,6 @@
 import { marketRanges } from '../../../shared/utils/market'
 import type { MarketSeries } from '../../../shared/types/market'
+import { ensureMarketEngine, marketIsOpen } from '../../domains/market/market-engine'
 const cache = new Map<string, { until: number; series: MarketSeries[] }>()
 const pending = new Map<string, Promise<MarketSeries[]>>()
 export default defineEventHandler(async (event) => {
@@ -10,7 +11,8 @@ export default defineEventHandler(async (event) => {
   const range = marketRanges(config.opensAt, now).find((r) => r.id === id)
   if (!range)
     throw createError({ statusCode: 400, statusMessage: 'Grafperioden er ikke tilgængelig' })
-  if (!config.opensAt || Date.parse(config.opensAt) >= now) return []
+  if (!marketIsOpen(config, now)) return []
+  await ensureMarketEngine(config, now)
   const key = `${config.revision}:${range.id}`
   const existing = cache.get(key)
   if (existing && existing.until > now) return existing.series

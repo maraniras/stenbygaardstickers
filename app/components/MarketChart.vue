@@ -9,6 +9,7 @@ const props = withDefaults(
     initialMode?: 'percent' | 'indexed' | 'price'
     label: string
     dualScale?: boolean
+    performance?: boolean
   }>(),
   { opensAt: null, initialMode: 'percent', dualScale: false },
 )
@@ -17,6 +18,7 @@ const mode = useViewState(
   () => `${route.path}:chart:${props.label}:mode`,
   () => (props.dualScale ? 'price' : props.initialMode),
 )
+if (props.performance) mode.value = 'percent'
 const box = ref<HTMLElement>(),
   width = ref(360),
   active = ref<number | null>(null)
@@ -138,7 +140,7 @@ function selectRange(id: string) {
     <div class="chart-heading">
       <b>{{ label }}</b
       ><select
-        v-if="!dualScale"
+        v-if="!dualScale && !performance"
         v-model="mode"
         aria-label="Grafens visning"
       >

@@ -26,6 +26,7 @@ test('real Redis executes account Lua, concurrent credits, deadline guards, jour
       'server/utils/users.ts',
       'server/domains/platform/notification-outbox.ts',
       'server/domains/economy/effects.ts',
+      'server/domains/market/market-engine.ts',
     ])
     h.api.redis = async (commands) =>
       Promise.all(
@@ -184,6 +185,34 @@ test('real Redis executes account Lua, concurrent credits, deadline guards, jour
       assert.equal(r.crosswordCompletions['2'] !== undefined, true)
       for (const id of ['badge:admin-gift', 'badge:crossword-completions:1', 'badge:market-buy'])
         assert.equal((await a.economyJournal('New-Badges')).filter((t) => t.id === id).length, 1)
+    },
+  )
+  await t.test(
+    'competing real Redis market workers publish one deterministic price path and compressed history',
+    async () => {
+      const now = Math.floor(Date.now() / 60000) * 60000
+      const config = {
+        revision: 1,
+        opensAt: new Date(now - 8 * 3600000).toISOString(),
+        companies: [
+          { id: 'a', name: 'Firma A', ticker: 'AAA', initialPrice: 10, risk: 'low', logo: null },
+          { id: 'b', name: 'Firma B', ticker: 'BBB', initialPrice: 100, risk: 'high', logo: null },
+        ],
+      }
+      await client.command(['SET', prefix + 'market:config', JSON.stringify(config)])
+      const [one, two] = await Promise.all([
+        a.marketSnapshot(config, now),
+        b.marketSnapshot(config, now),
+      ])
+      assert.equal(JSON.stringify(one.prices), JSON.stringify(two.prices))
+      const engine = await a.readMarketEngine()
+      assert.equal(engine.minute, 480)
+      const history = await a.readMarketPriceHistory(Date.parse(config.opensAt) - 1, now)
+      assert.equal(history[0].points.length, 481)
+      assert.equal(history[0].points.at(-1).value, one.prices[history[0].id])
+      const backup = await a.marketBackupSnapshot()
+      assert.ok(Object.keys(backup.history).length >= 3)
+      assert.equal(backup.engine.minute, 480)
     },
   )
   await t.test(

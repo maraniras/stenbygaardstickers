@@ -43,5 +43,5 @@ De 13 badgeserier er nu koblet til badgekataloget, profilkategorier, point,
 engangsbelønninger og de eksisterende badgevisninger. Numre: x119–x131.
 Admin-gaver og gennemførte krydsord tæller også historisk. Markedsstatistik
 opdateres af den interne funktion til afvikling af serverbekræftede handler.
-Den offentlige handelsrute er fortsat lukket, indtil den rigtige kursmotor er
-koblet på; demo-handler giver ingen badges.
+Den offentlige handelsrute åbner sammen med kursmotoren på det planlagte tidspunkt.
+Demo-handler giver ingen badges.

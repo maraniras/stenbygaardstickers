@@ -276,6 +276,9 @@ export function publicEconomy(record: EconomyRecord): EconomyPublic {
   const advent = adventStats(record)
   const boxes = boxesAchievements(record)
   return {
+    ...(record.market?.holdings.length
+      ? { marketHoldings: record.market.holdings.map((h) => ({ ...h })) }
+      : {}),
     adminGiftReceived:
       !!record.adminGiftReceivedAt ||
       Object.keys(record.claims).some((id) => id.startsWith('admin-grant:')),

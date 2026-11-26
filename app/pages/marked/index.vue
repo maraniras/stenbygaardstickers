@@ -27,7 +27,7 @@ const portfolioSeries = computed(() =>
           })),
         },
       ]
-    : [],
+    : m.performance.value.series,
 )
 const listed = computed(() =>
   m.companies.value
@@ -58,8 +58,14 @@ const movers = computed(() => {
       .reverse(),
   ]
 })
-const gain = computed(() => (m.cost.value > 0 ? (m.value.value / m.cost.value - 1) * 100 : 0))
-const portfolioRange = useViewState('market-portfolio-range', () => '7d')
+const gain = computed(() =>
+  m.demo.value
+    ? m.cost.value > 0
+      ? (m.value.value / m.cost.value - 1) * 100
+      : 0
+    : m.performance.value.totalReturn,
+)
+const portfolioRange = m.range
 const periodLabel = computed(
   () => MARKET_RANGES.find((r) => r.id === portfolioRange.value)?.label ?? '7 dage',
 )
@@ -140,6 +146,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
           :opens-at="m.config.value?.opensAt"
           label="Porteføljens udvikling"
           initial-mode="percent"
+          performance
         />
       </section>
       <section
@@ -169,7 +176,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
         >
       </section>
       <section
-        v-if="m.demo.value"
+        v-if="movers.length"
         class="market-card"
       >
         <h2>Største bevægelser · 24 timer</h2>
@@ -197,6 +204,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
       </section>
       <section class="market-card">
         <MarketChart
+          v-model:range="m.range.value"
           :series="m.series.value"
           :opens-at="m.config.value?.opensAt"
           label="Alle firmaer"

@@ -41,9 +41,11 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
         </div>
         <div class="firm-price">{{ marketNumber(m.price(company.id)) }} 🍌</div>
         <p class="market-subtle">
-          {{ m.demo.value ? 'Eksempelkurs' : 'Startkurs' }} <MarketRiskBadge :risk="company.risk" />
+          {{ m.demo.value ? 'Eksempelkurs' : m.tradingEnabled.value ? 'Aktuel kurs' : 'Startkurs' }}
+          <MarketRiskBadge :risk="company.risk" />
         </p>
         <MarketChart
+          v-model:range="m.range.value"
           :series="chart"
           :opens-at="m.config.value?.opensAt"
           label="Kursudvikling"
@@ -64,7 +66,9 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
             Sælg
           </button>
         </div>
-        <p class="market-subtle">Se handelsbekræftelsen. Handel er ikke åbnet endnu.</p>
+        <p class="market-subtle">
+          Køb er gebyrfri. Ved salg betaler du 5 % af positiv realiseret gevinst.
+        </p>
       </section>
       <section
         v-if="holding"
@@ -120,6 +124,8 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
         :side="side"
         :owned="holding?.quantity ?? 0"
         :cost="holding?.cost ?? 0"
+        :trading-enabled="m.tradingEnabled.value"
+        @completed="m.refresh"
         @close="side = null"
     /></template>
     <section

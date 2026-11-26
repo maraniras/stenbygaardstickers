@@ -1,12 +1,21 @@
 <script setup lang="ts">
-defineProps<{ opensAt?: string | null; demo?: boolean }>()
+const props = defineProps<{ opensAt?: string | null; demo?: boolean }>()
+const clock = ref(Date.now())
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  timer = setInterval(() => (clock.value = Date.now()), 1000)
+})
+onBeforeUnmount(() => clearInterval(timer))
+const open = computed(
+  () => !props.demo && !!props.opensAt && Date.parse(props.opensAt) <= clock.value,
+)
 </script>
 <template>
   <div
     class="market-opening"
     role="status"
   >
-    <b>{{ demo ? 'Lokal demo' : 'Forhåndsvisning' }}</b
+    <b>{{ demo ? 'Lokal demo' : open ? 'Markedet er åbent' : 'Forhåndsvisning' }}</b
     ><span v-if="demo">Eksempelkurser og en demoportefølje. Ingen rigtige handler.</span
     ><span v-else-if="opensAt && Date.parse(opensAt) > Date.now()"
       >Planlagt åbning
@@ -18,7 +27,7 @@ defineProps<{ opensAt?: string | null; demo?: boolean }>()
         })
       }}
       dansk tid.</span
-    ><span v-else-if="opensAt">Markedet klargøres. Handel er endnu ikke åbnet.</span
+    ><span v-else-if="open">Du kan nu købe og sælge aktier.</span
     ><span v-else>Handel er ikke åbnet endnu. Åbningstidspunktet kommer her.</span>
   </div>
 </template>

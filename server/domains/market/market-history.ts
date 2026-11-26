@@ -18,7 +18,8 @@ const CAS = `for i=1,#KEYS do
   if (redis.call('GET', KEYS[i]) or '') ~= ARGV[(i-1)*3+1] then return 0 end
 end
 for i=1,#KEYS do
-  redis.call('SET', KEYS[i], ARGV[(i-1)*3+2], 'EXAT', ARGV[(i-1)*3+3])
+  redis.call('SET', KEYS[i], ARGV[(i-1)*3+2])
+  redis.call('EXPIREAT', KEYS[i], ARGV[(i-1)*3+3])
 end
 return 1`
 let localQueue = Promise.resolve()
@@ -44,7 +45,15 @@ function pack(block: MarketHistoryBlock) {
 /** Preserve the actual compressed blocks, never the downsampled chart response. */
 export async function marketHistoryBackup(now = Date.now()): Promise<Record<string, string>> {
   await pruneLocal(now)
-  const refs = marketHistoryRefs(now - 365 * MARKET_DAY, now)
+  // Preserve overlapping coarse blocks too: they become the source after minute blocks expire.
+  const refs: MarketHistoryRef[] = []
+  for (const level of MARKET_HISTORY_LEVELS)
+    for (
+      let day = Math.floor((now - level.days * MARKET_DAY) / MARKET_DAY);
+      day <= Math.floor(now / MARKET_DAY);
+      day++
+    )
+      refs.push(marketHistoryRef(level, day * MARKET_DAY))
   const values = await readRaw(refs)
   return Object.fromEntries(refs.flatMap((ref, i) => (values[i] ? [[ref.key, values[i]!]] : [])))
 }
@@ -105,22 +114,29 @@ function validate(ticks: MarketPriceTick[], now: number) {
     throw Error('Del kurshistorikken i mindre batches')
 }
 function merge(block: MarketHistoryBlock, ticks: MarketPriceTick[]) {
+  const indexes = new Map(
+    Object.entries(block.companies).map(([id, points]) => [
+      id,
+      new Map(points.map((point) => [Math.floor(point[0] / block.step), point])),
+    ]),
+  )
   for (const tick of ticks) {
     const offset = (tick.at - block.day * MARKET_DAY) / MARKET_MINUTE
     for (const [id, price] of Object.entries(tick.prices)) {
-      const points = Object.hasOwn(block.companies, id)
-        ? block.companies[id]!
-        : (block.companies[id] = [])
+      let points = indexes.get(id)
+      if (!points) {
+        points = new Map()
+        indexes.set(id, points)
+      }
       const bucket = Math.floor(offset / block.step)
-      const index = points.findIndex((p) => Math.floor(p[0] / block.step) === bucket)
-      const previous = points[index]
+      const previous = points.get(bucket)
       if (previous && previous[0] === offset && previous[1] !== price)
         throw Error('Modstridende kurs for samme minut')
-      if (!previous) points.push([offset, price])
-      else if (previous[0] < offset) points[index] = [offset, price]
+      if (!previous || previous[0] < offset) points.set(bucket, [offset, price])
     }
   }
-  for (const points of Object.values(block.companies)) points.sort((a, b) => a[0] - b[0])
+  for (const [id, points] of indexes)
+    block.companies[id] = [...points.values()].sort((a, b) => a[0] - b[0])
   return block
 }
 /** Internal writer for the future market engine; no public mutation endpoint. */

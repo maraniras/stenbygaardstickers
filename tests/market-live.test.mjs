@@ -1,0 +1,311 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { setup } from './helpers/economy-harness.mjs'
+import { createHmac } from 'node:crypto'
+const start = Date.parse('2026-11-26T08:00:00Z')
+const companies = Array.from({ length: 20 }, (_, i) => ({
+  id: `firm-${i}`,
+  name: `Firma ${i}`,
+  ticker: `F${i}`,
+  logo: null,
+  initialPrice: 1 + i * 10,
+  risk: ['low', 'medium', 'high'][i % 3],
+}))
+const config = { revision: 1, opensAt: new Date(start).toISOString(), companies }
+function harness() {
+  const h = setup(false, [
+    'server/domains/market/market-engine.ts',
+    'shared/utils/market-performance.ts',
+  ])
+  h.storage.set('market:config', structuredClone(config))
+  h.api.defineEventHandler = (f) => f
+  h.api.setHeader = () => {}
+  h.api.economyUser = async () => ({ user: { name: 'Anna' } })
+  h.api.syncBadgesLater = async () => {}
+  h.api.readBody = async (e) => e.body
+  h.api.getQuery = (e) => e.query ?? {}
+  return h
+}
+test('model resumes identically across persisted batches, independent of company order and horizon', () => {
+  const { api: a } = harness()
+  const one = a.createMarketEngine(companies, config.opensAt, 'fixed-secret')
+  const split = structuredClone(one)
+  const all = a.advanceMarketEngine(one, 480)
+  const part = [
+    ...a.advanceMarketEngine(split, 15),
+    ...a.advanceMarketEngine(split, 240),
+    ...a.advanceMarketEngine(split, 480),
+  ]
+  assert.equal(JSON.stringify(all), JSON.stringify(part))
+  assert.equal(JSON.stringify(one), JSON.stringify(split))
+  assert.equal(all.length, 480)
+  assert.equal(all.at(-1).at, start + 8 * 3600000)
+  assert.ok(all.every((t) => Object.values(t.prices).every((p) => p > 0 && p <= 2500.00000001)))
+  const reversed = a.createMarketEngine([...companies].reverse(), config.opensAt, 'fixed-secret')
+  assert.equal(JSON.stringify(a.advanceMarketEngine(reversed, 480)), JSON.stringify(all))
+  const sigma = 0.012 / Math.sqrt(1440)
+  assert.ok(Math.abs(a.marketNoiseCorrection(sigma) - (sigma * sigma) / 2) < 1e-14)
+})
+test('market remains closed until the exact opening; public snapshots reveal no RNG or hidden regimes', async () => {
+  const h = harness(),
+    a = h.api
+  const closed = await a.marketSnapshot(config, start - 1)
+  assert.equal(closed.tradingEnabled, false)
+  assert.equal(await a.readMarketEngine(), null)
+  const opened = await a.marketSnapshot(config, start)
+  assert.equal(opened.tradingEnabled, true)
+  assert.equal(Object.keys(opened.prices).length, 20)
+  assert.equal(opened.prices['firm-0'], 1)
+  const later = await a.marketSnapshot(config, start + 8 * 3600000)
+  assert.equal(later.quoteAt, new Date(start + 8 * 3600000).toISOString())
+  assert.equal(Object.keys(later).includes('common'), false)
+  assert.equal(JSON.stringify(later).includes('logPrice'), false)
+  const history = await a.readMarketPriceHistory(start - 1, start + 8 * 3600000)
+  assert.equal(history.length, 20)
+  assert.equal(history[0].points[0].at, start)
+  assert.equal(history[0].points.at(-1).value, later.prices[history[0].id])
+  const saved = JSON.stringify(await a.readMarketEngine())
+  await a.marketSnapshot(config, start + 8 * 3600000 + 10000)
+  assert.equal(JSON.stringify(await a.readMarketEngine()), saved)
+})
+test('background history is durable, backed up with engine state and restart continues the same trajectory', async () => {
+  const h = harness(),
+    a = h.api
+  await a.marketSnapshot(config, start + 3600000)
+  const backup = await a.marketBackupSnapshot()
+  assert.ok(Object.keys(backup.history).length >= 3)
+  const resumed = structuredClone(backup.engine)
+  const expected = a.advanceMarketEngine(resumed, 75).at(-1).prices
+  assert.equal(
+    JSON.stringify((await a.marketSnapshot(config, start + 75 * 60000)).prices),
+    JSON.stringify(expected),
+  )
+})
+test('unitized performance excludes cash flows and includes fees, including selling the entire portfolio', () => {
+  const { api: a } = harness()
+  const r = a.freshEconomy()
+  r.balance = 10000
+  const act = (id, side, q, price, minute) =>
+    a.applyConfirmedMarketTrade(
+      r,
+      { id: id.padEnd(16, '_'), companyId: 'a', side, quantity: q, price },
+      new Date(start + minute * 60000),
+      { a: price },
+    )
+  act('first', 'buy', 1, 100, 0)
+  assert.equal(r.market.performance.nav, 100)
+  act('second', 'buy', 1, 200, 1)
+  assert.equal(r.market.performance.nav, 200) // Deposit at current NAV does not create return.
+  act('sell', 'sell', 2, 200, 2)
+  assert.equal(r.market.performance.units, 0)
+  assert.equal(r.market.performance.nav, 197.5) // Five bananas fee / two units.
+  act('again', 'buy', 1, 100, 3)
+  assert.ok(Math.abs(r.market.performance.nav - 197.5) < 1e-9)
+  const s = a.marketPerformanceSeries(
+    r.market,
+    [
+      {
+        id: 'a',
+        name: 'a',
+        points: [
+          { at: start, value: 100 },
+          { at: start + 60000, value: 200 },
+          { at: start + 120000, value: 200 },
+          { at: start + 180000, value: 100 },
+        ],
+      },
+    ],
+    start,
+    start + 180000,
+  )
+  assert.equal(s.points[0].value, 100)
+  assert.ok(Math.abs(s.points.at(-1).value - 197.5) < 1e-9)
+})
+test('trade route uses server quotes, rejects stale/tampered requests, and retries cannot spend twice', async () => {
+  const h = harness(),
+    a = h.api
+  const at = new Date(Math.floor(Date.now() / 60000) * 60000).toISOString()
+  const snapshot = {
+    ...config,
+    tradingEnabled: true,
+    quoteAt: at,
+    prices: { a: 100 },
+    serverNow: new Date().toISOString(),
+  }
+  h.load('server/domains/market/market-engine.ts').marketSnapshot = async () => snapshot
+  const route = h.load('server/api/market/trade.post.ts').default
+  await a.mutateEconomy('Anna', (r) => {
+    r.balance = 1000
+  })
+  const body = {
+    id: 'route-live-buy-once',
+    companyId: 'a',
+    side: 'buy',
+    quantity: 2,
+    price: 100,
+    quoteAt: at,
+  }
+  await assert.rejects(
+    () => route({ body: { ...body, quantity: 1.5 } }),
+    (e) => e.statusCode === 400,
+  )
+  await assert.rejects(
+    () => route({ body: { ...body, price: 1 } }),
+    (e) => e.statusCode === 409,
+  )
+  await Promise.all(Array.from({ length: 8 }, () => route({ body })))
+  assert.equal((await a.readEconomy('Anna')).balance, 800)
+  assert.equal((await a.readEconomy('Anna')).market.ledger.length, 1)
+  snapshot.prices.a = 150
+  const retried = await route({ body })
+  assert.equal(retried.repeated, true)
+  assert.equal(retried.trade.total, 200)
+  await assert.rejects(
+    () => route({ body: { ...body, quantity: 1 } }),
+    (e) => e.statusCode === 409,
+  )
+  snapshot.tradingEnabled = false
+  await assert.rejects(
+    () => route({ body: { ...body, id: 'different-live-trade' } }),
+    (e) => e.statusCode === 409,
+  )
+})
+test('quote preview neither spends money nor awards badges and shows FIFO fee', async () => {
+  const h = harness(),
+    a = h.api
+  const at = new Date().toISOString()
+  const snapshot = {
+    ...config,
+    tradingEnabled: true,
+    quoteAt: at,
+    prices: { a: 200 },
+    serverNow: at,
+  }
+  h.load('server/domains/market/market-engine.ts').marketSnapshot = async () => snapshot
+  await a.mutateEconomy('Anna', (r) => {
+    r.balance = 1000
+    a.applyConfirmedMarketTrade(r, {
+      id: 'first-cheap-share',
+      companyId: 'a',
+      side: 'buy',
+      quantity: 1,
+      price: 100,
+    })
+    a.applyConfirmedMarketTrade(r, {
+      id: 'second-dear-share',
+      companyId: 'a',
+      side: 'buy',
+      quantity: 1,
+      price: 200,
+    })
+  })
+  const before = JSON.stringify(await a.readEconomy('Anna'))
+  const q = await h
+    .load('server/api/market/quote.post.ts')
+    .default({ body: { companyId: 'a', side: 'sell', quantity: 1 } })
+  assert.equal(q.fee, 5)
+  assert.equal(q.basis, 100)
+  assert.equal(q.total, 195)
+  assert.equal(JSON.stringify(await a.readEconomy('Anna')), before)
+})
+
+test('portfolio reads recognize concentration from current prices without requiring another trade', async () => {
+  const h = harness(),
+    a = h.api
+  const now = new Date().toISOString()
+  h.load('server/domains/market/market-engine.ts').marketSnapshot = async () => ({
+    ...config,
+    tradingEnabled: true,
+    serverNow: now,
+    prices: { a: 900, b: 50, c: 50 },
+  })
+  a.userForToken = async () => ({ user: { name: 'Anna' } })
+  a.readToken = () => ''
+  let syncs = 0
+  a.syncBadgesLater = async () => {
+    syncs++
+  }
+  await a.mutateEconomy('Anna', (r) => {
+    r.balance = 10000
+    for (const [i, companyId, price] of [
+      [1, 'a', 900],
+      [2, 'b', 50],
+      [3, 'c', 50],
+    ])
+      a.applyConfirmedMarketTrade(r, {
+        id: `concentration-${i}`.padEnd(16, '_'),
+        companyId,
+        side: 'buy',
+        quantity: 1,
+        price,
+      })
+  })
+  const route = h.load('server/api/market/account.get.ts').default
+  const balance = (await a.readEconomy('Anna')).balance
+  const result = await route({})
+  assert.equal(result.ledger, undefined)
+  assert.equal((await a.readEconomy('Anna')).marketProgress.stats.concentrated, true)
+  assert.equal((await a.readEconomy('Anna')).balance, balance)
+  assert.equal(syncs, 1)
+  await route({})
+  assert.equal(syncs, 1)
+})
+test('live market prevents changes to risk, start price, membership and opening while allowing renamed firms', async () => {
+  const h = harness(),
+    a = h.api
+  a.isAvatarFile = () => true
+  await assert.rejects(
+    () => a.saveMarketConfig({ ...config, companies: companies.slice(1) }),
+    (e) => e.statusCode === 409,
+  )
+  await assert.rejects(
+    () => a.saveMarketConfig({ ...config, opensAt: null }),
+    (e) => e.statusCode === 409,
+  )
+  await assert.rejects(
+    () =>
+      a.saveMarketConfig({
+        ...config,
+        companies: companies.map((c, i) => (i === 0 ? { ...c, risk: 'high' } : c)),
+      }),
+    (e) => e.statusCode === 409,
+  )
+  const updated = await a.saveMarketConfig({
+    ...config,
+    companies: companies.map((c, i) => (i === 0 ? { ...c, name: 'Nyt navn', ticker: 'NEW' } : c)),
+  })
+  assert.equal(updated.companies[0].name, 'Nyt navn')
+})
+
+test('QStash schedules one 15-minute job, authenticates callbacks and never schedules from local/preview', async () => {
+  const h = setup(true),
+    a = h.api
+  let calls = 0,
+    request
+  a.process = { env: { VERCEL_ENV: 'preview', QSTASH_TOKEN: 'test-only-token' } }
+  a.$fetch = async (url, options) => {
+    calls++
+    request = { url, ...options }
+    return { scheduleId: 'test' }
+  }
+  const job = h.load('server/domains/market/market-schedule.ts')
+  assert.equal(await job.scheduleMarketEngine(), 'development')
+  assert.equal(calls, 0)
+  a.process.env.VERCEL_ENV = 'production'
+  delete a.process.env.QSTASH_TOKEN
+  assert.equal(await job.scheduleMarketEngine(), 'not-configured')
+  a.process.env.QSTASH_TOKEN = 'test-only-token'
+  assert.equal(await job.scheduleMarketEngine(), 'scheduled')
+  assert.equal(request.headers['Upstash-Cron'], '*/15 * * * *')
+  assert.equal(await job.scheduleMarketEngine(), 'scheduled')
+  assert.equal(calls, 1)
+  assert.equal(job.marketJobAuthorized('Bearer test-only-token'), false)
+  const valid =
+    'Bearer ' +
+    createHmac('sha256', 'test-only-token').update('market-engine-schedule-v1').digest('hex')
+  assert.equal(job.marketJobAuthorized(valid), true)
+  a.process.env.QSTASH_TOKEN = 'rotated-test-token'
+  assert.equal(job.marketJobAuthorized(valid), false)
+  assert.equal(await job.scheduleMarketEngine(), 'scheduled')
+  assert.equal(calls, 2)
+})

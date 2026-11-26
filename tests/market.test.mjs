@@ -111,16 +111,22 @@ test('market configuration persists, preserves stable identities and rejects sta
   )
   assert.equal((await h.api.readMarketConfig()).revision, 2)
 })
-test('trade endpoint never opens from a date alone and rejects fractional shares before any wallet mutation', async () => {
+test('trade endpoint requires an opened engine and rejects fractional shares before any wallet mutation', async () => {
   const code = ts.transpileModule(readFileSync('server/api/market/trade.post.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText
-  let body = { quantity: 1 },
+  let body = { id: 'trade-guard-request', companyId: 'first', side: 'buy', quantity: 1 },
     loggedIn = true
   const exports = {}
   vm.runInNewContext(code, {
     exports,
-    require: () => rules(),
+    require: () => ({ ...rules(), marketSnapshot: async () => ({ tradingEnabled: false }) }),
+    setHeader: () => {},
+    readEconomySlice: async () => null,
+    economyUser: async () => {
+      if (!loggedIn) throw Object.assign(new Error('Log ind'), { statusCode: 401 })
+      return { user: { name: 'Test' } }
+    },
     defineEventHandler: (f) => f,
     userForToken: async () => (loggedIn ? { user: { name: 'Test' } } : undefined),
     readToken: () => '',
@@ -131,7 +137,7 @@ test('trade endpoint never opens from a date alone and rejects fractional shares
     () => exports.default({}),
     (e) => e.statusCode === 409,
   )
-  body = { quantity: 1.5 }
+  body = { ...body, quantity: 1.5 }
   await assert.rejects(
     () => exports.default({}),
     (e) => e.statusCode === 400,

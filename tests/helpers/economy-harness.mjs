@@ -33,6 +33,7 @@ export function setup(redisEnabled = false, extra = []) {
       },
       setItem: async (k, v) => storage.set(k, v),
       getKeys: async (p) => [...storage.keys()].filter((k) => k.startsWith(p)),
+      removeItem: async (k) => storage.delete(k),
     }),
     redis: async (commands) =>
       commands.map(([cmd, key, ...args]) => {
@@ -118,5 +119,5 @@ export function setup(redisEnabled = false, extra = []) {
     ...extra,
   ])
     load(f)
-  return { api: context, storage, hashes }
+  return { api: context, storage, hashes, load }
 }

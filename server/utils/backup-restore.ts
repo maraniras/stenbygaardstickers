@@ -73,6 +73,7 @@ export function backupRestoreEntries(
   }
   if (backup.market) {
     entries['market:config'] = backup.market.config
+    if (backup.market.engine) entries['market:engine:v1'] = backup.market.engine
     for (const [key, packed] of Object.entries(backup.market.history)) {
       if (!/^market:history:(minute|quarter|hour):\d+$/.test(key) || typeof packed !== 'string')
         throw Error('Ugyldigt kursarkiv')

@@ -8,6 +8,6 @@ export const TRANSACTION_CATEGORIES = [
 export function transactionCategory(id: string) {
   if (/^(sticker:|sticker-country:|pioneer:)/.test(id)) return 'stickers'
   if (/^(bananjack:|jack:|slots?:|roulette:)/.test(id)) return 'casino'
-  if (/^(market:|stock:)/.test(id)) return 'stocks'
+  if (/^(market:|market-trade:|stock:)/.test(id)) return 'stocks'
   return 'rewards'
 }

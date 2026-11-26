@@ -1,10 +1,23 @@
-import type { MarketAccount, MarketConfig, MarketHolding } from '../../shared/types/market'
+import type {
+  MarketAccount,
+  MarketSnapshot,
+  MarketHolding,
+  MarketSeries,
+} from '../../shared/types/market'
 import { marketPreviewSeries, previewCompanies } from '../utils/marketPreview'
+import { marketRanges } from '../../shared/utils/market'
 export function useMarket(options: { includePortfolios?: boolean } = {}) {
   const route = useRoute(),
     { name } = useUser()
   const demo = computed(() => import.meta.dev && route.query.demo === '1')
-  const config = useState<MarketConfig | null>('market-config', () => null)
+  const config = useState<MarketSnapshot | null>('market-config', () => null)
+  const range = useViewState('market-range', () => '7d')
+  const savedSeries = useState<MarketSeries[]>('market-series', () => [])
+  const daySeries = useState<MarketSeries[]>('market-day-series', () => [])
+  const performance = useState<{ series: MarketSeries[]; totalReturn: number }>(
+    'market-performance',
+    () => ({ series: [], totalReturn: 0 }),
+  )
   const account = useState<MarketAccount | null>('market-account', () => null)
   const portfolios = useState<{ name: string; holdings: MarketHolding[] }[]>(
     'market-portfolios',
@@ -17,7 +30,10 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
   const companies = computed(() =>
     config.value?.companies.length ? config.value.companies : previewCompanies,
   )
-  const series = computed(() => (demo.value ? marketPreviewSeries(companies.value, now.value) : []))
+  const series = computed(() =>
+    demo.value ? marketPreviewSeries(companies.value, now.value) : savedSeries.value,
+  )
+  const tradingEnabled = computed(() => !demo.value && !!config.value?.tradingEnabled)
   const holdings = computed(() =>
     demo.value
       ? companies.value.slice(0, 3).map((c, i) => ({
@@ -31,15 +47,17 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     demo.value ? demoFavorites.value : (account.value?.favorites ?? []),
   )
   const price = (id: string) =>
-    Math.round(
-      (series.value.find((s) => s.id === id)?.points.at(-1)?.value ??
-        companies.value.find((c) => c.id === id)?.initialPrice ??
-        0) * 100,
-    ) / 100
+    !demo.value && config.value?.prices?.[id] !== undefined
+      ? config.value.prices[id]!
+      : Math.round(
+          (series.value.find((s) => s.id === id)?.points.at(-1)?.value ??
+            companies.value.find((c) => c.id === id)?.initialPrice ??
+            0) * 100,
+        ) / 100
   const canFavorite = (id: string) =>
     demo.value || !!config.value?.companies.some((c) => c.id === id)
   const movement = (id: string) => {
-    const points = series.value.find((s) => s.id === id)?.points
+    const points = (demo.value ? series.value : daySeries.value).find((s) => s.id === id)?.points
     if (!points?.length) return null
     const last = points.at(-1)!,
       first = points.find((p) => p.at >= last.at - 86400000)!
@@ -49,13 +67,40 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     holdings.value.reduce((sum, h) => sum + h.quantity * price(h.companyId), 0),
   )
   const cost = computed(() => holdings.value.reduce((sum, h) => sum + h.cost, 0))
+  async function loadHistory() {
+    if (options.includePortfolios === false) return
+    if (demo.value || !config.value?.tradingEnabled) {
+      savedSeries.value = []
+      return
+    }
+    const owner = name.value,
+      requested = range.value,
+      token = userToken()
+    const [history, daily, p] = await Promise.all([
+      $fetch<MarketSeries[]>('/api/market/history', { query: { range: requested } }),
+      requested === '24h'
+        ? Promise.resolve(null)
+        : $fetch<MarketSeries[]>('/api/market/history', { query: { range: '24h' } }),
+      owner
+        ? $fetch<typeof performance.value>('/api/market/performance', {
+            query: { range: requested },
+            headers: { 'x-user-token': token },
+          })
+        : Promise.resolve(null),
+    ])
+    if (range.value !== requested || owner !== name.value || token !== userToken()) return
+    savedSeries.value = history
+    daySeries.value = daily ?? history
+    if (p) performance.value = p
+  }
   async function refresh() {
     if (busy.value) return
     busy.value = true
     error.value = ''
     const owner = name.value
     try {
-      config.value = await $fetch<MarketConfig>('/api/market')
+      config.value = await $fetch<MarketSnapshot>('/api/market')
+      if (!marketRanges(config.value.opensAt).some((r) => r.id === range.value)) range.value = '7d'
       now.value = Date.now()
       const [a, p] = await Promise.all([
         owner
@@ -69,10 +114,12 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
       ])
       if (owner === name.value) account.value = a
       if (p) portfolios.value = p
+      await loadHistory()
     } catch (err: any) {
       error.value = err?.data?.statusMessage || 'Kunne ikke hente aktiemarkedet. Prøv igen.'
     } finally {
       busy.value = false
+      if (owner !== name.value) queueMicrotask(refresh)
     }
   }
   async function favorite(id: string) {
@@ -102,9 +149,27 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
   }
   watch(name, () => {
     account.value = null
+    performance.value = { series: [], totalReturn: 0 }
     void refresh()
   })
   onMounted(refresh)
+  watch(range, () => {
+    void loadHistory().catch(() => {
+      error.value = 'Grafen kunne ikke hentes. Prøv igen.'
+    })
+  })
+  let poll: ReturnType<typeof setInterval> | undefined
+  const visibleRefresh = () => {
+    if (document.visibilityState === 'visible') void refresh()
+  }
+  onMounted(() => {
+    poll = setInterval(visibleRefresh, 60000)
+    document.addEventListener('visibilitychange', visibleRefresh)
+  })
+  onBeforeUnmount(() => {
+    clearInterval(poll)
+    document.removeEventListener('visibilitychange', visibleRefresh)
+  })
   return {
     demo,
     config,
@@ -124,5 +189,8 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     refresh,
     favorite,
     canFavorite,
+    range,
+    performance,
+    tradingEnabled,
   }
 }

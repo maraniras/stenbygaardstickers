@@ -235,5 +235,5 @@ test('new tiers pay every reached reward once, total points do not sum tier tota
   assert.equal(r.balance, balance)
   const route = readFileSync('server/api/market/trade.post.ts', 'utf8')
   assert.ok(route.includes('409'))
-  assert.ok(!route.includes('applyConfirmedMarketTrade'))
+  assert.ok(route.includes('applyConfirmedMarketTrade'))
 })

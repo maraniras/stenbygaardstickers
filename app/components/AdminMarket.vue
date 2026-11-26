@@ -17,6 +17,7 @@ const blank = (): MarketCompany => ({
   risk: 'medium',
 })
 const form = ref(blank())
+const backgroundStatus = ref('')
 function localDate(value: string | null) {
   if (!value) return ''
   const parts = new Intl.DateTimeFormat('sv-SE', {
@@ -46,7 +47,8 @@ function danishDate(value: string) {
 }
 onMounted(async () => {
   try {
-    const loaded = await $fetch<MarketConfig>('/api/admin/market')
+    const loaded = await $fetch<MarketConfig & { backgroundStatus: string }>('/api/admin/market')
+    backgroundStatus.value = loaded.backgroundStatus
     config.value = loaded
     opening.value = localDate(loaded.opensAt)
   } catch {
@@ -59,7 +61,7 @@ async function persist(companies: MarketCompany[]) {
   error.value = ''
   saved.value = false
   try {
-    config.value = await $fetch<MarketConfig>('/api/admin/market', {
+    const result = await $fetch<MarketConfig & { backgroundStatus: string }>('/api/admin/market', {
       method: 'PUT',
       body: {
         ...config.value,
@@ -67,6 +69,8 @@ async function persist(companies: MarketCompany[]) {
         opensAt: opening.value ? danishDate(opening.value) : null,
       },
     })
+    config.value = result
+    backgroundStatus.value = result.backgroundStatus
     saved.value = true
     return true
   } catch (err: any) {
@@ -132,8 +136,14 @@ async function logo(event: Event) {
       ><section class="market-card">
         <h2>Åbning af aktiemarkedet</h2>
         <p class="market-subtle">
-          Markedet vises som forhåndsvisning indtil åbningen. Handel er fortsat låst, mens
-          handelsmotoren er under udvikling.
+          Markedet vises som forhåndsvisning indtil åbningen. På det valgte tidspunkt starter kurser
+          og handel automatisk. Startkurs og risiko låses ved åbningen.
+        </p>
+        <p
+          v-if="['not-configured', 'failed', 'pending'].includes(backgroundStatus)"
+          class="err"
+        >
+          Baggrundsberegningen er ikke klar. Kontrollér QSTASH_TOKEN i Production og gem igen.
         </p>
         <label
           >Dato og tidspunkt · dansk tid<input

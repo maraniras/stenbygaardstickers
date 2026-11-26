@@ -28,6 +28,17 @@ Grundvækst før fradraget: `0,9 × quietCorrection + 0,1 × wildCorrection + lo
 
 ## Reproduktion og filer
 
+### Serverport til 3.0
+
+`server/domains/market/market-model.ts` anvender de samme parametre og minutformler.
+Driftsmotoren gemmer sin RNG-tilstand (xoshiro128** og Box–Muller) i databasen med
+en separat strøm per firma og én fælles markedsstrøm. Den bruger ikke NumPys RNG,
+så historiske Python-seeds giver ikke bit-identiske kurver. Batchstørrelse,
+genstart og rækkefølgen af firmaer ændrer derimod ikke serverens kursforløb.
+Støjkorrektionen beregnes numerisk fra den samme forventningsværdi og caches.
+Kryptografisk tilfældig starttilstand og skjulte regimer sendes aldrig til klienten.
+Det frosne tag og simulationsarkivet er uændrede.
+
 - Parametre: `docs/experiments/market-company-trends/candidate-settings.json`.
 - Minute-motor: `docs/experiments/market-tempo/compare.py` (`simulate`).
 - Støjkorrektion/reference: `docs/experiments/market-improvements/compare.py`.

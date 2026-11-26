@@ -41,6 +41,34 @@ export async function saveMarketConfig(input: unknown) {
         statusCode: 400,
         statusMessage: 'Logoet skal være uploadet gennem appen',
       })
+    // Financial parameters are immutable after opening; names/tickers/logos remain editable.
+    if (current.opensAt && Date.parse(current.opensAt) <= Date.now()) {
+      if (
+        next.opensAt !== current.opensAt ||
+        next.companies.length !== current.companies.length ||
+        current.companies.some(
+          (c) =>
+            !next.companies.some(
+              (n) => n.id === c.id && n.initialPrice === c.initialPrice && n.risk === c.risk,
+            ),
+        )
+      )
+        throw createError({
+          statusCode: 409,
+          statusMessage: 'Efter åbningen kan kun navn, ticker og logo ændres.',
+        })
+    } else if (
+      next.opensAt &&
+      (Date.parse(next.opensAt) <= Date.now() ||
+        Date.parse(next.opensAt) % 60000 !== 0 ||
+        !next.companies.length)
+    ) {
+      throw createError({
+        statusCode: 400,
+        statusMessage:
+          'Opret mindst ét firma og vælg et fremtidigt åbningstidspunkt med hele minutter.',
+      })
+    }
     if (redisEnabled) {
       if ((await redisEval(CAS, [KEY], [raw, JSON.stringify(next)])) !== 1)
         throw createError({

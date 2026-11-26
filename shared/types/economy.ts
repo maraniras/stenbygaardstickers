@@ -20,6 +20,7 @@ export interface BananaTransaction {
   at: string
 }
 export interface EconomyPublic {
+  marketHoldings?: import('./market').MarketHolding[]
   adminGiftReceived?: boolean
   crosswordCompletedCount?: number
   marketAchievements?: import('./market-achievements').MarketAchievements

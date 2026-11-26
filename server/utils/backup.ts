@@ -4,12 +4,12 @@
 // gættes) – eller i .data/ under `npm run dev`. De nyeste 30 beholdes.
 import { del, list, put } from '@vercel/blob'
 import type { H3Event } from 'h3'
-import { marketHistoryBackup } from './market-history'
 import { readMarketConfig } from './market-config'
 import { readJackShuffleMode } from './jack-settings'
 import { recordOperation } from './operations'
 import { readFeatureConfig } from '../domains/platform/features'
 import { pendingEconomyEffects } from '../domains/economy/effects'
+import { marketEngineBackup, marketBackupSnapshot } from '../domains/market/market-engine'
 
 const KEEP = 30
 
@@ -34,7 +34,11 @@ export interface Backup {
   parcelGames?: Awaited<ReturnType<typeof parcelBackup>>
   crosswords?: Record<string, Awaited<ReturnType<typeof readCrossword>>>
   crossword?: Awaited<ReturnType<typeof readCrossword>>
-  market?: { config: Awaited<ReturnType<typeof readMarketConfig>>; history: Record<string, string> }
+  market?: {
+    config: Awaited<ReturnType<typeof readMarketConfig>>
+    history: Record<string, string>
+    engine?: Awaited<ReturnType<typeof marketEngineBackup>>
+  }
   casino?: { shuffleMode: Awaited<ReturnType<typeof readJackShuffleMode>> }
 }
 
@@ -68,7 +72,7 @@ export async function createBackup(): Promise<Backup> {
     parcelGames: await parcelBackup(),
     crossword: await readCrossword(),
     crosswords: { marvel: await readCrossword('marvel'), '2': await readCrossword('2') },
-    market: { config: await readMarketConfig(), history: await marketHistoryBackup() },
+    market: await marketBackupSnapshot(),
     casino: { shuffleMode: await readJackShuffleMode() },
     features: await readFeatureConfig(),
     journal: await allEconomyJournals(),

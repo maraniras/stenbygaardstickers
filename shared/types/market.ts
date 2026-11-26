@@ -11,6 +11,17 @@ export interface MarketConfig {
   opensAt: string | null
   companies: MarketCompany[]
 }
+export interface MarketSnapshot extends MarketConfig {
+  tradingEnabled: boolean
+  serverNow: string
+  quoteAt: string | null
+  prices: Record<string, number>
+}
+export interface MarketTradeReceipt extends MarketTrade {
+  basis: number
+  units?: number
+  nav?: number
+}
 export interface MarketHolding {
   companyId: string
   quantity: number
@@ -30,6 +41,9 @@ export interface MarketAccount {
   favorites: string[]
   holdings: MarketHolding[]
   history: MarketTrade[]
+  /** Durable complete trade receipts for cash-flow-corrected performance. */
+  ledger?: MarketTradeReceipt[]
+  performance?: { units: number; nav: number }
 }
 export interface MarketPoint {
   at: number

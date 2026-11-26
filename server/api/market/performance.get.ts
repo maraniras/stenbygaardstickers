@@ -1,0 +1,34 @@
+import { marketSnapshot } from '../../domains/market/market-engine'
+import { marketRanges } from '../../../shared/utils/market'
+import { marketPerformanceSeries, marketEquity } from '../../../shared/utils/market-performance'
+export default defineEventHandler(async (event) => {
+  setHeader(event, 'Cache-Control', 'no-store')
+  const { user } = await economyUser(event)
+  const snapshot = await marketSnapshot(),
+    now = Date.parse(snapshot.serverNow)
+  if (!snapshot.tradingEnabled) return { series: [], totalReturn: 0 }
+  const range = marketRanges(snapshot.opensAt, now).find(
+    (r) => r.id === (getQuery(event).range ?? '7d'),
+  )
+  if (!range)
+    throw createError({ statusCode: 400, statusMessage: 'Grafperioden er ikke tilgængelig' })
+  const account = (await readEconomySlice(user.name, ['market']))?.market
+  if (!account?.ledger?.length) return { series: [], totalReturn: 0 }
+  const from = Math.max(Date.parse(snapshot.opensAt!), now - range.days * 86400000)
+  const history = await readMarketPriceHistory(from - 60000, now)
+  for (const [id, value] of Object.entries(snapshot.prices)) {
+    let series = history.find((s) => s.id === id)
+    if (!series) {
+      series = { id, name: id, points: [] }
+      history.push(series)
+    }
+    series.points.push({ at: now, value })
+  }
+  const nav = account.performance?.units
+    ? marketEquity(account, snapshot.prices) / account.performance.units
+    : (account.performance?.nav ?? 100)
+  const series = marketPerformanceSeries(account, history, from, now)
+  const first = series.points[0]
+  if (first && first.at > from) series.points.unshift({ at: from, value: first.value })
+  return { series: [series], totalReturn: nav - 100 }
+})

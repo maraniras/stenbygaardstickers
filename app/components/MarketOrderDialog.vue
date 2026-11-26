@@ -8,8 +8,25 @@ const props = defineProps<{
   side: 'buy' | 'sell'
   owned: number
   cost: number
+  tradingEnabled?: boolean
 }>()
-defineEmits<{ close: [] }>()
+const emit = defineEmits<{ close: []; completed: [] }>()
+const { reload } = useEconomy()
+const quote = ref<{
+  quoteAt: string
+  price: number
+  total: number
+  fee: number
+  basis: number
+  canAfford: boolean
+}>()
+const error = ref(''),
+  pending = ref(false),
+  quoting = ref(false),
+  confirmed = ref(false)
+let requestId = crypto.randomUUID(),
+  generation = 0
+let debounce: ReturnType<typeof setTimeout> | undefined
 const quantity = ref<number | string>(1)
 const valid = computed(
   () =>
@@ -29,6 +46,79 @@ const fee = computed(() =>
       ) / 100
     : 0,
 )
+const shownPrice = computed(() => quote.value?.price ?? props.price)
+const shownFee = computed(() => quote.value?.fee ?? fee.value)
+const shownTotal = computed(
+  () =>
+    quote.value?.total ??
+    (props.side === 'sell' ? Math.floor(gross.value - fee.value) : gross.value),
+)
+async function getQuote() {
+  const gen = ++generation
+  quote.value = undefined
+  if (!props.tradingEnabled || !valid.value || confirmed.value) return
+  quoting.value = true
+  error.value = ''
+  try {
+    const value = await $fetch<NonNullable<typeof quote.value>>('/api/market/quote', {
+      method: 'POST',
+      headers: { 'x-user-token': userToken() },
+      body: { companyId: props.company.id, side: props.side, quantity: Number(quantity.value) },
+      retry: 0,
+    })
+    if (gen === generation) quote.value = value
+  } catch (err: any) {
+    if (gen === generation)
+      error.value = err?.data?.statusMessage ?? 'Handelsbekræftelsen kunne ikke hentes.'
+  } finally {
+    if (gen === generation) quoting.value = false
+  }
+}
+watch(quantity, () => {
+  generation++
+  quote.value = undefined
+  clearTimeout(debounce)
+  requestId = crypto.randomUUID()
+  debounce = setTimeout(getQuote, 300)
+})
+onMounted(getQuote)
+onBeforeUnmount(() => {
+  generation++
+  clearTimeout(debounce)
+})
+async function submit() {
+  if (!quote.value || pending.value || !valid.value) return
+  pending.value = true
+  error.value = ''
+  try {
+    await $fetch('/api/market/trade', {
+      method: 'POST',
+      headers: { 'x-user-token': userToken() },
+      retry: 0,
+      body: {
+        id: requestId,
+        companyId: props.company.id,
+        side: props.side,
+        quantity: Number(quantity.value),
+        price: quote.value.price,
+        quoteAt: quote.value.quoteAt,
+      },
+    })
+    confirmed.value = true
+    await nextTick()
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    )
+    await reload()
+    emit('completed')
+  } catch (err: any) {
+    const message = err?.data?.statusMessage ?? 'Kunne ikke bekræfte handlen. Prøv igen.'
+    if (err?.statusCode === 409) await getQuote()
+    error.value = message
+  } finally {
+    pending.value = false
+  }
+}
 </script>
 <template>
   <AppDialog
@@ -42,62 +132,108 @@ const fee = computed(() =>
         @click="$emit('close')"
       /><MarketLogo :company="company" />
       <h2>{{ side === 'buy' ? 'Køb' : 'Sælg' }} {{ company.ticker }}</h2>
-      <p>{{ company.name }} · {{ marketNumber(price) }} 🍌 pr. aktie</p>
-      <label for="market-quantity">Antal aktier</label>
-      <div class="quantity">
-        <button
-          aria-label="Én aktie mindre"
-          :disabled="Number(quantity) <= 1"
-          @click="quantity = Math.max(1, Math.floor(Number(quantity) || 1) - 1)"
-        >
-          −</button
-        ><input
-          id="market-quantity"
-          v-model.number="quantity"
-          type="number"
-          min="1"
-          step="1"
-          inputmode="numeric"
-        /><button
-          aria-label="Én aktie mere"
-          @click="quantity = Math.min(1000000, Math.floor(Number(quantity) || 0) + 1)"
-        >
-          +
-        </button>
-      </div>
+      <p>{{ company.name }} · {{ marketNumber(shownPrice) }} 🍌 pr. aktie</p>
       <p
-        v-if="!valid"
-        class="err"
+        v-if="confirmed"
+        role="status"
+        class="notice"
       >
-        {{
-          side === 'sell' && Number(quantity) > owned
-            ? 'Du ejer ikke så mange aktier.'
-            : 'Vælg et helt antal aktier.'
-        }}
+        Handlen er gennemført. Du har {{ side === 'buy' ? 'købt' : 'solgt' }} {{ quantity }} aktier.
       </p>
-      <dl>
-        <div>
-          <dt>{{ side === 'buy' ? 'Samlet pris' : 'Salgsværdi' }}</dt>
-          <dd>{{ marketNumber(gross) }} 🍌</dd>
+      <template v-if="!confirmed">
+        <label for="market-quantity">Antal aktier</label>
+        <div class="quantity">
+          <button
+            aria-label="Én aktie mindre"
+            :disabled="pending || Number(quantity) <= 1"
+            @click="quantity = Math.max(1, Math.floor(Number(quantity) || 1) - 1)"
+          >
+            −</button
+          ><input
+            id="market-quantity"
+            v-model.number="quantity"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            :disabled="pending"
+          /><button
+            aria-label="Én aktie mere"
+            :disabled="pending"
+            @click="quantity = Math.min(1000000, Math.floor(Number(quantity) || 0) + 1)"
+          >
+            +
+          </button>
         </div>
-        <div v-if="side === 'sell'">
-          <dt>Gebyr af positiv gevinst</dt>
-          <dd>{{ marketNumber(fee) }} 🍌</dd>
-        </div>
-        <div v-if="side === 'sell'">
-          <dt>Til udbetaling</dt>
-          <dd>{{ marketNumber(gross - fee) }} 🍌</dd>
-        </div>
-      </dl>
-      <p v-if="side === 'buy'">Den samlede købspris rundes op til hele bananer.</p>
-      <p class="notice">
-        Forhåndsvisning af handel. Markedet er ikke åbent, og der trækkes ingen bananer.
-      </p>
-      <button
-        class="btn"
-        disabled
-      >
-        Handel åbner senere</button
+        <p
+          v-if="!valid"
+          class="err"
+        >
+          {{
+            side === 'sell' && Number(quantity) > owned
+              ? 'Du ejer ikke så mange aktier.'
+              : 'Vælg et helt antal aktier.'
+          }}
+        </p>
+        <dl>
+          <div>
+            <dt>{{ side === 'buy' ? 'Samlet pris' : 'Salgsværdi' }}</dt>
+            <dd>
+              {{
+                marketNumber(
+                  side === 'buy'
+                    ? shownTotal
+                    : Math.round(Number(quantity) * shownPrice * 100) / 100,
+                )
+              }}
+              🍌
+            </dd>
+          </div>
+          <div v-if="side === 'sell'">
+            <dt>Gebyr af positiv gevinst</dt>
+            <dd>{{ marketNumber(shownFee) }} 🍌</dd>
+          </div>
+          <div v-if="side === 'sell'">
+            <dt>Til udbetaling</dt>
+            <dd>{{ marketNumber(shownTotal) }} 🍌</dd>
+          </div>
+        </dl>
+        <p v-if="side === 'buy'">Den samlede købspris rundes op til hele bananer.</p>
+        <p v-else>Udbetalingen rundes ned til hele bananer.</p>
+        <p
+          v-if="!tradingEnabled"
+          class="notice"
+        >
+          Forhåndsvisning af handel. Markedet er ikke åbent, og der trækkes ingen bananer.
+        </p>
+        <p
+          v-if="error"
+          class="err"
+          role="alert"
+        >
+          {{ error }}
+        </p>
+        <p
+          v-if="quote && !quote.canAfford"
+          class="err"
+        >
+          Du har ikke nok bananer til købet.
+        </p>
+        <button
+          class="btn"
+          :disabled="!tradingEnabled || !quote || !quote.canAfford || pending || quoting || !valid"
+          @click="submit"
+        >
+          {{
+            pending
+              ? 'Gennemfører…'
+              : quoting
+                ? 'Henter kurs…'
+                : tradingEnabled
+                  ? `Bekræft ${side === 'buy' ? 'køb' : 'salg'}`
+                  : 'Handel åbner senere'
+          }}
+        </button> </template
       ><button
         class="cancel"
         @click="$emit('close')"

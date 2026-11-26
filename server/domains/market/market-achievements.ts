@@ -1,6 +1,7 @@
 import type { EconomyRecord } from '../../../shared/types/economy'
 import type { MarketProgress } from '../../../shared/types/market-achievements'
 import { marketBuyTotal, wholeShares } from '../../../shared/utils/market'
+import { settleMarketPerformance } from '../../../shared/utils/market-performance'
 
 function progress(record: EconomyRecord): MarketProgress {
   return (record.marketProgress ??= {
@@ -74,7 +75,7 @@ export interface ConfirmedMarketTrade {
 }
 
 /** Internal settlement hook, called inside mutateEconomy only after the price engine verifies a quote.
- * The public trading route remains closed until that engine is connected.
+ * The public route verifies opening, current quote and expiry before invoking this hook.
  */
 export function applyConfirmedMarketTrade(
   record: EconomyRecord,
@@ -101,6 +102,7 @@ export function applyConfirmedMarketTrade(
   syncMarketAchievements(next, now, prices)
   let holding = account.holdings.find((h) => h.companyId === trade.companyId)
   let fee = 0
+  let basis = 0
   let total: number
   if (trade.side === 'buy') {
     total = marketBuyTotal(trade.quantity, trade.price)
@@ -131,7 +133,6 @@ export function applyConfirmedMarketTrade(
   } else {
     if (!holding || holding.quantity < trade.quantity) throw new Error('Ikke nok aktier')
     let remaining = trade.quantity
-    let basis = 0
     for (const lot of p.lots.filter((l) => l.companyId === trade.companyId)) {
       const sold = Math.min(remaining, lot.quantity)
       if (!sold) continue
@@ -173,6 +174,15 @@ export function applyConfirmedMarketTrade(
   next.history = next.history.slice(0, 250)
   account.history.unshift({ ...trade, fee, total, at: now.toISOString() })
   account.history = account.history.slice(0, 250)
+  const receiptDetails = { ...trade, fee, total, basis, at: now.toISOString() }
+  if (prices)
+    settleMarketPerformance(
+      record.market ?? { favorites: [], holdings: [], history: [] },
+      account,
+      receiptDetails,
+      prices,
+    )
+  ;(account.ledger ??= []).push(receiptDetails)
   syncMarketAchievements(next, now, prices)
   Object.assign(record, next)
   return true
