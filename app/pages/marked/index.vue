@@ -3,7 +3,7 @@ import { marketNumber, marketPercent } from '../../utils/marketPreview'
 import { MARKET_RANGES, marketPeriodChange } from '../../../shared/utils/market'
 useHead({ title: 'Aktiemarked · Stenbygaard Stickers' })
 const m = useMarket(),
-  { state } = useEconomy(),
+  { walletState: state } = useEconomy(),
   route = useRoute()
 const filter = ref('all'),
   search = ref(''),

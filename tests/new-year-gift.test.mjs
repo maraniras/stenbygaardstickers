@@ -94,7 +94,10 @@ test('app-open endpoint authenticates before claiming and only uses server time 
 })
 
 test('Christmas theme and calendar stop at Danish midnight while old parcel gifts remain collectable', () => {
-  const { api: a } = setup(false, ['server/utils/advent.ts', 'shared/utils/christmas-games.ts'])
+  const { api: a } = setup(false, [
+    'server/domains/christmas/advent.ts',
+    'shared/utils/christmas-games.ts',
+  ])
   assert.equal(a.themeForDate(new Date('2026-12-31T22:59:59Z')), 'jul')
   assert.equal(a.themeForDate(new Date('2026-12-31T23:00:00Z')), 'normal')
   assert.equal(a.christmasGames(new Date('2026-12-31T23:00:00Z')).boxesOpen, false)

@@ -2,9 +2,9 @@
 import { crosswordCountdown } from '../../utils/crosswordCountdown'
 import { sortGameMenu } from '../../utils/gameMenuOrder'
 import { CROSSWORDS } from '../../../shared/utils/crosswords'
-useHead({ title: 'Øvrige spil · Stenbygaard Stickers' })
+useHead({ title: 'På Tværs · Stenbygaard Stickers' })
 const { season } = useChristmasGames()
-const { state } = useEconomy()
+const { walletState: state } = useEconomy()
 const livePreview = import.meta.dev && useRoute().query.livePreview === '1'
 const { view: firstState, now } = useCrossword()
 // Local display only; the server's opening time, winner and rewards stay untouched.

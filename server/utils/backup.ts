@@ -8,10 +8,13 @@ import { marketHistoryBackup } from './market-history'
 import { readMarketConfig } from './market-config'
 import { readJackShuffleMode } from './jack-settings'
 import { recordOperation } from './operations'
+import { readFeatureConfig } from '../domains/platform/features'
 
 const KEEP = 30
 
 export interface Backup {
+  features?: Awaited<ReturnType<typeof readFeatureConfig>>
+  journal?: Record<string, import('../../shared/types/economy').BananaTransaction[]>
   schemaVersion?: 2
   createdAt: string
   stickers: StoredSticker[]
@@ -65,6 +68,8 @@ export async function createBackup(): Promise<Backup> {
     crosswords: { marvel: await readCrossword('marvel'), '2': await readCrossword('2') },
     market: { config: await readMarketConfig(), history: await marketHistoryBackup() },
     casino: { shuffleMode: await readJackShuffleMode() },
+    features: await readFeatureConfig(),
+    journal: await allEconomyJournals(),
   }
 }
 

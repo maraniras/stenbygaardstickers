@@ -40,7 +40,11 @@ function setup({ env = 'production', token = 'fixture-token' } = {}) {
     console: { error() {} },
     redisEnabled: true,
     require: (id) =>
-      id === '../data/seasonal-push' ? load('server/data/seasonal-push.ts') : nativeRequire(id),
+      id.includes('platform/jobs')
+        ? { expectJob: async () => {}, trackJob: async (_id, _label, run) => run() }
+        : id.includes('data/seasonal-push')
+          ? load('server/data/seasonal-push.ts')
+          : nativeRequire(id),
     createError: (value) => Object.assign(Error(value.statusMessage), value),
     nameKey: (name) => name.toLocaleLowerCase('da'),
     wants: (prefs, type) => prefs?.[type] !== false,
@@ -71,7 +75,7 @@ function setup({ env = 'production', token = 'fixture-token' } = {}) {
     updateUser: async (key, fn) =>
       fn(users.find((user) => user.name.toLocaleLowerCase('da') === key)),
   }
-  const api = load('server/utils/seasonal-push.ts')
+  const api = load('server/domains/christmas/seasonal-push.ts')
   const config = load('server/data/seasonal-push.ts').SEASONAL_PUSH_JOBS
   return {
     api,

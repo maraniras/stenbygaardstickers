@@ -5,8 +5,11 @@ import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { setup } from './helpers/economy-harness.mjs'
 const harness = (remote = false) =>
-  setup(remote, ['shared/utils/slots.ts', 'shared/utils/slotBadges.ts', 'server/utils/slots.ts'])
-    .api
+  setup(remote, [
+    'shared/utils/slots.ts',
+    'shared/utils/slotBadges.ts',
+    'server/domains/casino/slots.ts',
+  ]).api
 const now = new Date('2026-11-02T12:00:00Z')
 const empty = { stickers: [], ratings: {}, comments: {} }
 const fresh = (a) => ({ ...a.freshEconomy(), balance: 5000, peakBalance: 5000 })

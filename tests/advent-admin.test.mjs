@@ -6,7 +6,10 @@ import { readFileSync } from 'node:fs'
 import { setup } from './helpers/economy-harness.mjs'
 
 function fixture(redis = false) {
-  const { api } = setup(redis, ['server/utils/advent-draw.ts', 'server/utils/advent-admin.ts'])
+  const { api } = setup(redis, [
+    'server/domains/christmas/advent-draw.ts',
+    'server/domains/christmas/advent-admin.ts',
+  ])
   api.structuredClone = structuredClone
   const draw = api.createAdventDraw(
     [{ name: 'Norsk', createdAt: '2026-11-01T00:00:00Z' }],

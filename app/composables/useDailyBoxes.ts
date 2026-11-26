@@ -1,7 +1,7 @@
 import type { BoxesRun } from '../../shared/types/boxes'
 
 export function useDailyBoxes() {
-  const { state, reload, openBoxes, error: walletError } = useEconomy()
+  const { state, reload, openBoxes, error: walletError } = useEconomy({ daily: true })
   const { name, ready } = useUser()
   const active = computed(() => state.value?.boxesActive ?? false)
   const selected = ref<number[]>([]),

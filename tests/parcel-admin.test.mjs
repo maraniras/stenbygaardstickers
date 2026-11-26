@@ -7,7 +7,10 @@ import { setup } from './helpers/economy-harness.mjs'
 
 const openedAt = '2026-12-28T12:00:00.000Z'
 function fixture(redis = false) {
-  const h = setup(redis, ['server/utils/parcel-game.ts', 'server/utils/parcel-admin.ts'])
+  const h = setup(redis, [
+    'server/domains/christmas/parcel-game.ts',
+    'server/domains/christmas/parcel-admin.ts',
+  ])
   const game = {
     year: 2026,
     startsAt: '2026-11-27T03:00:00Z',

@@ -3,7 +3,7 @@ import { SHOP_PROFILE_FRAMES, type ProfileFrame } from '../../shared/utils/profi
 import { SHOP_PROFILE_BANNERS, type ProfileBanner } from '../../shared/utils/profile-banners'
 useHead({ title: 'Shop · Stenbygaard Stickers' })
 const { name } = useUser()
-const { state } = useEconomy()
+const { walletState: state } = useEconomy()
 const { inventory } = useProfileFrames()
 const { inventory: bannerInventory } = useProfileBanners()
 const section = ref('frames')

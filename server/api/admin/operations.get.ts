@@ -1,9 +1,10 @@
 import { operationEvents } from '../../utils/operations'
 import { CROSSWORDS, CROSSWORD_IDS } from '../../../shared/utils/crosswords'
+import { jobHealth, evaluateJob } from '../../domains/platform/jobs'
 export default defineEventHandler(async (event) => {
   requireAdmin(event)
   setHeader(event, 'Cache-Control', 'no-store')
-  const [events, backups, push, puzzles] = await Promise.allSettled([
+  const [events, backups, push, puzzles, jobs] = await Promise.allSettled([
     operationEvents(),
     listBackups(event),
     seasonalPushStatus(),
@@ -11,26 +12,48 @@ export default defineEventHandler(async (event) => {
       CROSSWORD_IDS.map(async (id) => {
         const state = await readCrossword(id)
         return {
+          id,
           title: CROSSWORDS[id].title,
           opensAt: state.opensAt,
           status: crosswordPushStatus(state),
         }
       }),
     ),
+    jobHealth(),
   ])
   return {
     at: new Date().toISOString(),
     events: events.status === 'fulfilled' ? events.value : [],
-    errors: [events, backups, push, puzzles]
+    errors: [events, backups, push, puzzles, jobs]
       .map((v, i) =>
         v.status === 'rejected'
-          ? ['Driftslog', 'Backups', 'Julebeskeder', 'Krydsordsbeskeder'][i]
+          ? ['Driftslog', 'Backups', 'Julebeskeder', 'Krydsordsbeskeder', 'Opgavekontrol'][i]
           : null,
       )
       .filter(Boolean),
     lastBackup: backups.status === 'fulfilled' ? (backups.value[0] ?? null) : null,
     seasonal: push.status === 'fulfilled' ? push.value : null,
     puzzles: puzzles.status === 'fulfilled' ? puzzles.value : [],
+    jobs:
+      jobs.status === 'fulfilled'
+        ? jobs.value
+            .filter((job) => {
+              const match = /^crossword-(1|2|marvel)-(day-before|reminder|opened)$/.exec(job.id)
+              if (!match || !job.expectedAt || puzzles.status !== 'fulfilled') return true
+              const puzzle = puzzles.value.find((p) => p.id === match[1])
+              const offset =
+                match[2] === 'day-before' ? 24 * 3600000 : match[2] === 'reminder' ? 3600000 : 0
+              return (
+                !!puzzle?.opensAt &&
+                Date.parse(puzzle.opensAt) - offset === Date.parse(job.expectedAt)
+              )
+            })
+            .map((job) => ({ ...job, status: evaluateJob(job) }))
+        : [],
+    backupOverdue:
+      process.env.VERCEL_ENV === 'production' &&
+      backups.status === 'fulfilled' &&
+      (!backups.value[0] || Date.now() - Date.parse(backups.value[0].createdAt) > 36 * 3600000),
     services: { redis: redisEnabled, blob: blobEnabled, qstash: !!process.env.QSTASH_TOKEN },
   }
 })

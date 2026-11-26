@@ -83,7 +83,7 @@ test('inactive sticker names cannot reappear on any metric or registered-only le
 })
 
 test('crossword rankings hide inactive registered users without deleting their saved progress', () => {
-  const { api: a } = setup(false, ['server/utils/crossword.ts'])
+  const { api: a } = setup(false, ['server/domains/crosswords/crossword.ts'])
   const now = new Date('2027-01-04T12:00:00Z')
   const state = { ...a.freshCrossword('2'), opensAt: '2027-01-04T11:00:00Z' }
   const [cell, value] = Object.entries(a.crosswordSolution('2'))[0]
@@ -114,7 +114,10 @@ test('all wallet-backed games reject an inactive account even with a valid devic
 })
 
 test('calendar draw excludes inactive users from every personal plan and physical prize', () => {
-  const { api: a } = setup(false, ['server/utils/advent.ts', 'server/utils/advent-draw.ts'])
+  const { api: a } = setup(false, [
+    'server/domains/christmas/advent.ts',
+    'server/domains/christmas/advent-draw.ts',
+  ])
   const users = ['Anna', 'Emil', 'Nicole', 'Norsk', 'Ida', 'Marc', 'Morten'].map((name) => ({
     name,
     createdAt: '2026-11-01T12:00:00Z',
@@ -127,7 +130,10 @@ test('calendar draw excludes inactive users from every personal plan and physica
 })
 
 test('inactive parcel entrants are removed before start and their unused gifts do not inflate the pool', async () => {
-  const { api: a } = setup(false, ['shared/utils/parcel-game.ts', 'server/utils/parcel-game.ts'])
+  const { api: a } = setup(false, [
+    'shared/utils/parcel-game.ts',
+    'server/domains/christmas/parcel-game.ts',
+  ])
   const { game } = await a.mutateParcels(
     2026,
     ['Anna', 'Emil', 'Norsk', 'Nicole', 'Ida', 'Marc', 'Morten'],
@@ -142,7 +148,10 @@ test('inactive parcel entrants are removed before start and their unused gifts d
 })
 
 test('deactivation during parcel play returns unopened gifts without rerolling contents or erasing old prizes', () => {
-  const { api: a } = setup(false, ['shared/utils/parcel-game.ts', 'server/utils/parcel-game.ts'])
+  const { api: a } = setup(false, [
+    'shared/utils/parcel-game.ts',
+    'server/domains/christmas/parcel-game.ts',
+  ])
   const board = {
     players: ['Anna', 'Emil'],
     startsAt: '2026-11-27T03:00:00Z',

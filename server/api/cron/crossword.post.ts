@@ -1,6 +1,14 @@
+import { trackJob } from '../../domains/platform/jobs'
 export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'no-store')
   if (!crosswordPushAuthorized(getHeader(event, 'authorization')))
     throw createError({ statusCode: 401 })
-  return deliverCrosswordPush(await readBody(event))
+  const body = await readBody(event)
+  const key =
+    body &&
+    ['1', 'marvel', '2'].includes(body.id ?? '1') &&
+    ['day-before', 'reminder', 'opened'].includes(body.kind)
+      ? `crossword-${body.id ?? '1'}-${body.kind}`
+      : 'crossword-callback'
+  return trackJob(key, 'Krydsordsbesked', () => deliverCrosswordPush(body))
 })

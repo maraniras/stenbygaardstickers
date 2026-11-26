@@ -25,6 +25,7 @@ function route({ wallet, exists = true } = {}) {
         calls.push(['wallet', name])
         return wallet
       },
+      economyJournal: async () => wallet?.history ?? [],
       createError: (error) => Object.assign(new Error(error.statusMessage), error),
     }
   vm.runInNewContext(

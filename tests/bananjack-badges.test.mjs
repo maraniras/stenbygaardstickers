@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { setup } from './helpers/economy-harness.mjs'
-const harness = (remote) => setup(remote, ['server/utils/bananjack.ts']).api
+const harness = (remote) => setup(remote, ['server/domains/casino/bananjack.ts']).api
 const context = { stickers: [], ratings: {}, comments: {} }
 const now = new Date('2026-10-30T18:00:00Z')
 const deck = (...cards) => [...cards, ...Array(100).fill(9)]

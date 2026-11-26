@@ -1,9 +1,11 @@
 <script setup lang="ts">
 defineProps<{ balance: number }>()
+const features = useFeatures()
 </script>
 <template>
   <div class="balance-actions">
     <NuxtLink
+      v-if="features.state('market').visible"
       class="market-link"
       to="/marked"
       aria-label="Åbn aktiemarkedet"

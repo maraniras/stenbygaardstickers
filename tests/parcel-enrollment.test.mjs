@@ -4,7 +4,7 @@ import { setup } from './helpers/economy-harness.mjs'
 
 const context = { stickers: [], ratings: {}, comments: {} }
 const harness = (redis = false) =>
-  setup(redis, ['shared/utils/parcel-game.ts', 'server/utils/parcel-game.ts'])
+  setup(redis, ['shared/utils/parcel-game.ts', 'server/domains/christmas/parcel-game.ts'])
 
 test('gift pool contains exactly three gifts per participant including the mug', () => {
   const { api: a } = harness()

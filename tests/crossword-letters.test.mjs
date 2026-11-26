@@ -7,7 +7,7 @@ import { setup } from './helpers/economy-harness.mjs'
 
 const now = new Date('2027-01-04T12:00:00Z')
 function game(remote = false) {
-  const h = setup(remote, ['server/utils/crossword.ts'])
+  const h = setup(remote, ['server/domains/crosswords/crossword.ts'])
   h.state = { ...h.api.freshCrossword('marvel'), opensAt: '2027-01-04T11:00:00Z' }
   h.cells = Object.keys(h.api.crosswordSolution('marvel'))
   return h

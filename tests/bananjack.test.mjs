@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { setup } from './helpers/economy-harness.mjs'
 const harness = (remote) =>
-  setup(remote, ['shared/utils/bananjack.ts', 'server/utils/bananjack.ts']).api
+  setup(remote, ['shared/utils/bananjack.ts', 'server/domains/casino/bananjack.ts']).api
 const deck = (...cards) => [...cards, ...Array(100).fill(9)]
 const fresh = (a) => ({ ...a.freshEconomy(), balance: 250, peakBalance: 250 })
 
@@ -65,7 +65,7 @@ test('cut card boundary is 78 remaining cards, never 79', () => {
 
 for (const remote of [false, true]) {
   test(`admin shuffle setting persists and validates input (${remote ? 'Redis' : 'local'})`, async () => {
-    const a = setup(remote, ['server/utils/jack-settings.ts']).api
+    const a = setup(remote, ['server/domains/casino/jack-settings.ts']).api
     assert.equal(await a.readJackShuffleMode(), 'continuous')
     await a.saveJackShuffleMode('per-round')
     assert.equal(await a.readJackShuffleMode(), 'per-round')

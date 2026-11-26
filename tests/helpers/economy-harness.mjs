@@ -42,6 +42,11 @@ export function setup(redisEnabled = false, extra = []) {
         throw Error(cmd)
       }),
     redisEval: async (_script, keys, args) => {
+      if (_script.includes('-- economy-snapshot'))
+        return [
+          hashes.get(keys[0])?.get(args[0]) ?? null,
+          hashes.get(keys[1])?.get(args[0]) ?? null,
+        ]
       // Atomic Redis server-side compare-and-set, with competing readers before it.
       let hash = hashes.get(keys[0])
       if (!hash) hashes.set(keys[0], (hash = new Map()))
@@ -50,6 +55,13 @@ export function setup(redisEnabled = false, extra = []) {
       if (keys[0] === 'economy' && keys[1] === 'economy-public') {
         if (!hashes.has(keys[1])) hashes.set(keys[1], new Map())
         hashes.get(keys[1]).set(args[0], args[4])
+        if (keys[2]) {
+          if (!hashes.has(keys[2])) hashes.set(keys[2], new Map())
+          hashes.get(keys[2]).set(args[0], args[5])
+          if (!hashes.has(keys[3])) hashes.set(keys[3], new Map())
+          for (const [id, value] of JSON.parse(args[6]))
+            if (!hashes.get(keys[3]).has(id)) hashes.get(keys[3]).set(id, JSON.stringify(value))
+        }
       }
       return 1
     },

@@ -2,6 +2,7 @@
 // den som Bearer-token; uden den tages højst én backup pr. 20 timer, så et
 // tilfældigt kald ikke kan fylde lageret op.
 import { cleanupUploads } from '../../utils/upload-guard'
+import { trackJob } from '../../domains/platform/jobs'
 export default defineEventHandler(async (event) => {
   const secret = process.env.CRON_SECRET
   if (secret) {
@@ -14,8 +15,10 @@ export default defineEventHandler(async (event) => {
     }
   }
   // Settle date-dependent awards daily, rather than on every public read.
-  await syncBadges()
-  const backup = await storeBackup(event)
+  const backup = await trackJob('backup', 'Daglig backup', async () => {
+    await syncBadges()
+    return storeBackup(event)
+  })
   const cleanup = cleanupUploads(event, false).catch(() =>
     recordOperation('Upload', 'error', 'Den automatiske uploadoprydning fejlede'),
   )

@@ -56,31 +56,33 @@ useNuxtApp().hook('page:finish', () => {
       class="content"
     >
       <ConnectionStatus />
-      <div
-        v-if="requiresStickers && !ready"
-        class="loading"
-        role="status"
-      >
-        <img
-          src="/marker.png"
-          alt=""
-          :class="{ pulse: !failed }"
-        />
-        <p>{{ failed ? 'Kunne ikke hente stickers' : 'Henter stickers…' }}</p>
-        <button
-          v-if="failed"
-          class="btn"
-          @click="reload()"
+      <FeatureGate>
+        <div
+          v-if="requiresStickers && !ready"
+          class="loading"
+          role="status"
         >
-          Prøv igen
-        </button>
-        <NuxtLink
-          to="/spil"
-          class="chip"
-          >Gå til spil</NuxtLink
-        >
-      </div>
-      <NuxtPage v-else />
+          <img
+            src="/marker.png"
+            alt=""
+            :class="{ pulse: !failed }"
+          />
+          <p>{{ failed ? 'Kunne ikke hente stickers' : 'Henter stickers…' }}</p>
+          <button
+            v-if="failed"
+            class="btn"
+            @click="reload()"
+          >
+            Prøv igen
+          </button>
+          <NuxtLink
+            to="/spil"
+            class="chip"
+            >Gå til spil</NuxtLink
+          >
+        </div>
+        <NuxtPage v-else />
+      </FeatureGate>
     </main>
     <BottomNav />
     <ThemeDecor />

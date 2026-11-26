@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({ title: 'Emil er faret vild · Stenbygaard Stickers' })
 const { name, ready } = useUser()
-const { state, error: walletError, reload, guess } = useEconomy()
+const { state, error: walletError, reload, guess } = useEconomy({ daily: true })
 const busy = ref(false)
 const error = ref('')
 const rulesDialog = ref<HTMLDialogElement>()

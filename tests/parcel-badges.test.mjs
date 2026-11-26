@@ -23,7 +23,7 @@ function board(count = 0) {
   }
 }
 const harness = (redis = false) =>
-  setup(redis, ['shared/utils/parcel-badges.ts', 'server/utils/parcel-game.ts'])
+  setup(redis, ['shared/utils/parcel-badges.ts', 'server/domains/christmas/parcel-game.ts'])
 
 test('final badges use frozen ownership, not gifts during play or opened gifts', () => {
   const { api: a } = harness()

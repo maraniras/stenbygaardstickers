@@ -97,9 +97,9 @@ test('the connection monitor retains successful timestamps, ignores auth errors 
 test('a full backup restores actual economy, crossword, market and archive readers in an isolated local store', async () => {
   const h = setup(false, [
     'server/utils/backup-restore.ts',
-    'server/utils/crossword.ts',
-    'server/utils/market-config.ts',
-    'server/utils/market-history.ts',
+    'server/domains/crosswords/crossword.ts',
+    'server/domains/market/market-config.ts',
+    'server/domains/market/market-history.ts',
   ])
   const at = Date.parse('2026-11-26T12:00:00Z'),
     day = Math.floor(at / 86400000)

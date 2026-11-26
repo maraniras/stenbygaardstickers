@@ -7,6 +7,67 @@ const data = ref<AdminTransactions>()
 const pending = ref(true)
 const error = ref('')
 const search = ref('')
+const amount = ref<number | null>(null),
+  reason = ref(''),
+  granting = ref(false),
+  grantError = ref(''),
+  grantMessage = ref(''),
+  grantUncertain = ref(false)
+let grantId = ''
+async function giveBananas() {
+  if (
+    granting.value ||
+    !amount.value ||
+    !Number.isSafeInteger(Number(amount.value)) ||
+    Number(amount.value) <= 0 ||
+    !reason.value.trim()
+  )
+    return
+  const owner = props.name
+  grantId ||= crypto.randomUUID()
+  granting.value = true
+  grantError.value = ''
+  grantMessage.value = ''
+  try {
+    const result = await $fetch<{ balance: number; applied: boolean }>(
+      `/api/admin/users/${encodeURIComponent(owner)}/bananas`,
+      {
+        method: 'POST',
+        body: { id: grantId, amount: Number(amount.value), reason: reason.value },
+        retry: 0,
+      },
+    )
+    if (props.name !== owner) return
+    grantId = ''
+    grantUncertain.value = false
+    grantMessage.value = result.applied
+      ? 'Bananerne er tilføjet og gemt i historikken.'
+      : 'Denne tildeling er allerede gennemført.'
+    amount.value = null
+    reason.value = ''
+    await load()
+  } catch (err: any) {
+    grantUncertain.value = ![400, 404].includes(err?.statusCode ?? err?.response?.status)
+    if (!grantUncertain.value) grantId = ''
+    if (props.name === owner)
+      grantError.value =
+        err?.data?.statusMessage ||
+        'Kunne ikke bekræfte tildelingen. Prøv igen med samme beløb og begrundelse.'
+  } finally {
+    granting.value = false
+  }
+}
+watch(
+  () => props.name,
+  () => {
+    amount.value = null
+    reason.value = ''
+    grantId = ''
+    grantError.value = ''
+    grantUncertain.value = false
+    grantMessage.value = ''
+  },
+)
 let revision = 0
 const transactions = computed(() => {
   const query = search.value.trim().toLocaleLowerCase('da')
@@ -89,9 +150,50 @@ onBeforeUnmount(() => {
           Nuværende saldo <strong>{{ number(data.balance) }} 🍌</strong>
         </p>
         <p class="hint">
-          Alle {{ data.history.length }} gemte transaktioner · nyeste først. Historikken gemmer
-          højst 250 poster pr. bruger. Tidspunkter er dansk tid.
+          Alle {{ data.history.length }} gemte transaktioner · nyeste først. Journalen bevarer nye
+          transaktioner fremover samt den tidligere gemte historik. Tidspunkter er dansk tid.
         </p>
+        <form
+          class="grant-form"
+          @submit.prevent="giveBananas"
+        >
+          <h3>Giv bananer</h3>
+          <label
+            >Antal bananer<input
+              v-model="amount"
+              type="number"
+              min="1"
+              step="1"
+              required
+              :disabled="granting || grantUncertain"
+          /></label>
+          <label
+            >Begrundelse<input
+              v-model="reason"
+              maxlength="160"
+              required
+              :disabled="granting || grantUncertain"
+          /></label>
+          <button
+            class="btn"
+            type="submit"
+            :disabled="granting || !amount || !reason.trim()"
+          >
+            {{ granting ? 'Tilføjer…' : 'Giv bananer' }}
+          </button>
+          <p
+            v-if="grantMessage"
+            role="status"
+          >
+            {{ grantMessage }}
+          </p>
+          <p
+            v-if="grantError"
+            role="alert"
+          >
+            {{ grantError }}
+          </p>
+        </form>
         <input
           v-model="search"
           type="search"
@@ -131,6 +233,17 @@ onBeforeUnmount(() => {
 .transactions {
   padding: 22px 18px max(24px, env(safe-area-inset-bottom));
 }
+.grant-form {
+  padding: 16px;
+  margin: 16px 0;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.grant-form label {
+  display: block;
+  font-size: 13px;
+}
 header {
   display: flex;
   align-items: center;
@@ -165,6 +278,13 @@ time {
 input {
   width: 100%;
   margin: 8px 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
 }
 ul {
   list-style: none;

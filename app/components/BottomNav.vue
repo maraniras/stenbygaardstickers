@@ -3,6 +3,7 @@ const route = useRoute()
 const { name } = useUser()
 const { readyCount } = useDailyAvailability()
 const { entry } = useExplore()
+const features = useFeatures()
 const tab = computed(() => {
   if (
     route.path === '/' ||
@@ -34,6 +35,7 @@ const tab = computed(() => {
     aria-label="Hovedmenu"
   >
     <NuxtLink
+      v-if="features.state('stickers').visible"
       :to="entry"
       :class="{ on: tab === 'explore' }"
       :aria-current="tab === 'explore' ? 'page' : undefined"
@@ -78,6 +80,7 @@ const tab = computed(() => {
       <span class="nav-label">Spil</span>
     </NuxtLink>
     <NuxtLink
+      v-if="features.state('shop').visible"
       to="/shop"
       :class="{ on: tab === 'shop' }"
       :aria-current="tab === 'shop' ? 'page' : undefined"
@@ -95,7 +98,7 @@ const tab = computed(() => {
       to="/rangliste"
       :class="{ on: tab === 'users' }"
       :aria-current="tab === 'users' ? 'page' : undefined"
-      aria-label="Brugere & rangliste"
+      aria-label="Fællesskab – brugere og rangliste"
     >
       <svg
         viewBox="0 0 24 24"
@@ -108,7 +111,7 @@ const tab = computed(() => {
         />
         <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2" />
       </svg>
-      <span class="nav-label">Brugere</span>
+      <span class="nav-label">Fællesskab</span>
     </NuxtLink>
     <NuxtLink
       :to="name ? personUrl(name) : '/mig'"

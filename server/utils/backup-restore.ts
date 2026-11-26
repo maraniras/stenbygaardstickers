@@ -1,4 +1,5 @@
 import type { Backup } from './backup'
+import { splitEconomy, transactionKey } from '../domains/economy/storage-layout'
 /** Local unstorage layout; the supplied destination must be empty. No production restore route. */
 export function backupRestoreEntries(backup: Backup): Record<string, unknown> {
   if (
@@ -39,7 +40,14 @@ export function backupRestoreEntries(backup: Backup): Record<string, unknown> {
   for (const [name, record] of Object.entries(backup.economy)) {
     if (!Number.isSafeInteger(record.balance) || record.balance < 0 || !record.claims)
       throw Error('Ugyldig saldo i backup')
-    entries[`economy:${encodeURIComponent(name)}`] = record
+    const split = splitEconomy(record)
+    entries[`economy:${encodeURIComponent(name)}`] = {
+      ...split.wallet,
+      localGames: split.games,
+      localJournal: Object.fromEntries(
+        (backup.journal?.[name] ?? record.history).map((t) => [transactionKey(t), t]),
+      ),
+    }
   }
   if (backup.games) {
     entries['games:secret'] = backup.games.secret
@@ -61,6 +69,7 @@ export function backupRestoreEntries(backup: Backup): Record<string, unknown> {
     }
   }
   if (backup.casino) entries['bananjack:shuffle-mode'] = backup.casino.shuffleMode
+  if (backup.features) entries['features:v1'] = backup.features
   return entries
 }
 export async function restoreBackupToEmptyStore(

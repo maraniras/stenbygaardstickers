@@ -4,7 +4,7 @@ import { WORDLE_REWARDS, wordleRows } from '../../../shared/utils/wordle'
 
 useHead({ title: 'Wordle · Stenbygaard Stickers' })
 const { name, ready } = useUser()
-const { state, reload, guessWordle, error: loadError } = useEconomy()
+const { state, reload, guessWordle, error: loadError } = useEconomy({ daily: true })
 const serverRun = computed(() => state.value?.wordle)
 const identity = computed(() => `${name.value ?? ''}:${state.value?.day ?? ''}`)
 const {

@@ -19,9 +19,9 @@ const status = (statusCode) => (error) => error.statusCode === statusCode
 function harness(remote = false) {
   const h = setup(remote, [
     'shared/utils/roulette.ts',
-    'server/utils/roulette.ts',
-    'server/utils/slots.ts',
-    'server/utils/bananjack.ts',
+    'server/domains/casino/roulette.ts',
+    'server/domains/casino/slots.ts',
+    'server/domains/casino/bananjack.ts',
   ])
   let clock = BASE
   h.api.Date = class extends Date {
@@ -316,7 +316,7 @@ test('HMAC result agrees with independent protocol vectors for all users and use
   // An artificial digest exercises the rare rejection path without statistical/flaky assertions.
   const exports = {},
     messages = []
-  const code = ts.transpileModule(readFileSync('server/utils/roulette.ts', 'utf8'), {
+  const code = ts.transpileModule(readFileSync('server/domains/casino/roulette.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
   }).outputText
   vm.runInNewContext(code, {
@@ -692,11 +692,16 @@ test('local commit checks the deadline after mutation and leaves persisted walle
 
 test('Redis deadline protocol passes fourth ARGV, handles -1 and guards with server TIME before HSET', async () => {
   const { api: a } = harness(true)
+  const originalEval = a.redisEval
   let calls = 0
   a.redisEval = async (script, keys, args) => {
+    if (script !== a.ECONOMY_CAS) return originalEval(script, keys, args)
     calls++
     assert.equal(script, a.ECONOMY_CAS)
-    assert.deepEqual([...keys], ['economy', 'economy-public'])
+    assert.deepEqual(
+      [...keys],
+      ['economy', 'economy-public', 'economy-games', 'economy-journal:test'],
+    )
     assert.equal(args[3], String(BASE + 20_000))
     assert.equal(JSON.parse(args[2]).balance, 123)
     return -1

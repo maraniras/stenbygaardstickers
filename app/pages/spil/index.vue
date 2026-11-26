@@ -2,7 +2,8 @@
 useHead({ title: 'Daglige spil · Stenbygaard Stickers' })
 const { season: christmasSeason } = useChristmasGames()
 const { name, ready } = useUser()
-const { state, error, loading, reload } = useEconomy()
+const features = useFeatures()
+const { state, error, loading, reload } = useEconomy({ daily: true })
 const cityDone = computed(() =>
   Boolean(
     state.value?.city.finished ||
@@ -84,6 +85,7 @@ const wordleDone = computed(() =>
       Henter dine bananer og dagens spil…
     </p>
     <NuxtLink
+      v-if="features.state('daily').visible"
       class="wordle-card game-card"
       :class="{ 'is-complete': wordleDone }"
       to="/spil/wordle"
@@ -139,6 +141,7 @@ const wordleDone = computed(() =>
       </div>
     </NuxtLink>
     <NuxtLink
+      v-if="features.state('daily').visible"
       class="game-card city-card"
       :class="{ 'is-complete': cityDone }"
       to="/spil/byen"
@@ -180,6 +183,7 @@ const wordleDone = computed(() =>
       </div></NuxtLink
     >
     <NuxtLink
+      v-if="features.state('daily').visible"
       class="wheel-card game-card"
       :class="{ 'is-complete': wheelDone }"
       to="/spil/hjulet"

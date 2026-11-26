@@ -40,7 +40,10 @@ function setup({ env = 'production', token = 'fixture-token', id = '1' } = {}) {
   }
   const context = {
     process: { env: { VERCEL_ENV: env, QSTASH_TOKEN: token } },
-    require: createRequire(import.meta.url),
+    require: (id) =>
+      id.includes('platform/jobs')
+        ? { expectJob: async () => {}, trackJob: async (_id, _label, run) => run() }
+        : createRequire(import.meta.url)(id),
     Buffer,
     Date,
     Map,
@@ -79,7 +82,7 @@ function setup({ env = 'production', token = 'fixture-token', id = '1' } = {}) {
     updateUser: async (key, change) => change(users.find((u) => u.name.toLowerCase() === key)),
   }
   Object.assign(context, load('server/utils/badge-push.ts', context))
-  const api = load('server/utils/crossword-push.ts', context)
+  const api = load('server/domains/crosswords/crossword-push.ts', context)
   return {
     api,
     readIds,
@@ -326,6 +329,7 @@ test('callback route requires authorization before reading or delivering the job
   let reads = 0,
     delivered = 0
   const context = {
+    require: () => ({ trackJob: async (_id, _label, run) => run() }),
     exports: {},
     defineEventHandler: (fn) => fn,
     setHeader() {},

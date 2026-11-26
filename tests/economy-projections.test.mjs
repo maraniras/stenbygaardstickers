@@ -88,7 +88,7 @@ test('public Wordle streak expires at the Danish game-day boundary without loadi
 })
 
 test('reward context shares builds, reuses a persisted revision across workers and isolates returned values', async () => {
-  const h = setup(true, ['server/utils/reward-context-cache.ts']),
+  const h = setup(true, ['server/domains/economy/reward-context-cache.ts']),
     a = h.api
   const read = a.createRewardContextRead()
   let builds = 0,
@@ -126,7 +126,7 @@ test('reward context shares builds, reuses a persisted revision across workers a
 })
 
 test('an edit during a build cannot publish the old reward context under the new revision', async () => {
-  const h = setup(true, ['server/utils/reward-context-cache.ts']),
+  const h = setup(true, ['server/domains/economy/reward-context-cache.ts']),
     a = h.api
   const read = a.createRewardContextRead()
   let calls = 0
@@ -142,7 +142,7 @@ test('an edit during a build cannot publish the old reward context under the new
 })
 
 test('failed context builds retry; a cache-write failure does not block reading a balance', async () => {
-  const h = setup(true, ['server/utils/reward-context-cache.ts']),
+  const h = setup(true, ['server/domains/economy/reward-context-cache.ts']),
     a = h.api,
     read = a.createRewardContextRead()
   await assert.rejects(() =>

@@ -7,7 +7,7 @@ import { ref } from 'vue'
 import { setup } from './helpers/economy-harness.mjs'
 
 test('daily feedback locks correct letters, snapshots only entered mistakes and clears red after editing', () => {
-  const { api: a } = setup(false, ['server/utils/crossword.ts'])
+  const { api: a } = setup(false, ['server/domains/crosswords/crossword.ts'])
   const state = { ...a.freshCrossword(), opensAt: '2026-11-16T12:00:00Z' }
   const solution = a.crosswordSolution(),
     [green, red, blank] = Object.keys(solution)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({ title: 'Julespil · Stenbygaard Stickers' })
-const { state } = useEconomy()
+const { state } = useEconomy({ daily: true })
 const { name, ready } = useUser()
 const { now: calendarNow, season, parcelDates, parcelCampaign } = useChristmasGames()
 const calendarLink = resolveComponent('NuxtLink')

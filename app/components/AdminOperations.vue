@@ -43,6 +43,8 @@ const pushLabel = (value: string) =>
       queued: 'Planlagt',
       sent: 'Sendt',
       expired: 'Tidspunkt passeret',
+      overdue: 'Forsinket – kontrollér opgaven',
+      ok: 'Seneste kørsel lykkedes',
     }) as Record<string, string>
   )[value] ?? value
 const seasonalCounts = computed(() => {
@@ -104,6 +106,29 @@ onMounted(load)
         {{ puzzle.title }} · {{ pushLabel(puzzle.status) }}
         <span v-if="puzzle.opensAt"> · {{ when(puzzle.opensAt) }}</span>
       </p>
+      <p
+        v-if="status.backupOverdue"
+        role="alert"
+      >
+        Den daglige backup mangler eller er over 36 timer gammel.
+      </p>
+      <h3>Planlagte opgaver</h3>
+      <p v-if="!status.jobs?.length">
+        Ingen kørsler registreret endnu. Kontrollen begynder med denne version.
+      </p>
+      <ol>
+        <li
+          v-for="job in status.jobs"
+          :key="job.id"
+          :class="{ failure: ['failed', 'overdue'].includes(job.status) }"
+        >
+          <b>{{ job.label }} · {{ pushLabel(job.status) }}</b>
+          <span v-if="job.expectedAt">Forventet: {{ when(job.expectedAt) }}</span>
+          <span v-if="job.succeededAt">Senest kørt: {{ when(job.succeededAt) }}</span>
+          <span v-if="job.failedAt">Seneste fejl: {{ when(job.failedAt) }}</span>
+        </li>
+      </ol>
+      <p>En vellykket kørsel bekræfter serveropgaven; den garanterer ikke levering til en enhed.</p>
       <h3>Seneste hændelser</h3>
       <label
         >Område

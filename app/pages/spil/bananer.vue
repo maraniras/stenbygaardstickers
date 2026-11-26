@@ -6,7 +6,7 @@ import {
 } from '../../../shared/utils/transaction-categories'
 useHead({ title: 'Dit bananlager · Stenbygaard Stickers' })
 const { name, ready } = useUser()
-const { state, error, loading, reload } = useEconomy()
+const { walletState: state, error, loading, reload } = useEconomy()
 const market = useMarket({ includePortfolios: false })
 const marketLink = computed(() => ({
   path: '/marked',

@@ -8,7 +8,10 @@ import { setup } from './helpers/economy-harness.mjs'
 const context = { stickers: [], ratings: {}, comments: {} }
 const now = new Date('2026-12-10T12:00:00Z')
 function harness(redis = false) {
-  const h = setup(redis, ['server/utils/advent.ts', 'server/utils/advent-gifts.ts'])
+  const h = setup(redis, [
+    'server/domains/christmas/advent.ts',
+    'server/domains/christmas/advent-gifts.ts',
+  ])
   h.api.process = { env: {} }
   h.api.structuredClone = structuredClone
   h.pushes = []

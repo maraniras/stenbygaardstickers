@@ -83,7 +83,7 @@ test('market rejects duplicate identities/tickers, fractional price precision an
   assert.throws(() => a.cleanMarketConfig({ ...base, opensAt: 'not a date' }, 1))
 })
 test('market configuration persists, preserves stable identities and rejects stale admin writes', async () => {
-  const h = setup(false, ['server/utils/market-config.ts'])
+  const h = setup(false, ['server/domains/market/market-config.ts'])
   Object.assign(h.api, rules(), { isAvatarFile: () => false })
   const first = await h.api.saveMarketConfig({
     revision: 0,

@@ -16,7 +16,7 @@ const badge = (a, w) =>
     .find((b) => b.id === 'crossword-help')
 
 test('HJÆÆÆÆLP has exactly five tiers and cumulative points for all thresholds', () => {
-  const { api: a } = setup(false, ['server/utils/crossword.ts'])
+  const { api: a } = setup(false, ['server/domains/crosswords/crossword.ts'])
   for (const [count, level, points, next] of [
     [0, 0, 0, 1],
     [1, 1, 1, 5],
@@ -50,7 +50,7 @@ test('HJÆÆÆÆLP has exactly five tiers and cumulative points for all threshol
 
 for (const remote of [false, true])
   test(`only successful unique purchases count, persist milestone dates and notify the right owner (${remote})`, async () => {
-    const { api: a } = setup(remote, ['server/utils/crossword.ts'])
+    const { api: a } = setup(remote, ['server/domains/crosswords/crossword.ts'])
     const state = { ...a.freshCrossword('marvel'), opensAt: '2026-11-24T00:00:00Z' }
     const cells = Object.keys(a.crosswordSolution('marvel'))
     for (const threshold of [1, 5, 10, 25, 50]) {
@@ -90,7 +90,7 @@ for (const remote of [false, true])
   })
 
 test('existing purchases are counted and normal badge rewards settle only once per tier', () => {
-  const { api: a } = setup(false, ['server/utils/crossword.ts'])
+  const { api: a } = setup(false, ['server/domains/crosswords/crossword.ts'])
   const wallet = a.freshEconomy()
   wallet.crosswordLetterPurchases = priorPurchases(50)
   // Duplicate coordinates in one legacy receipt never inflate the count.

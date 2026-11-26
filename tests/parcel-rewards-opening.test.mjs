@@ -6,7 +6,7 @@ const harness = (redis = false) =>
   setup(redis, [
     'shared/utils/parcel-game.ts',
     'shared/utils/parcel-rewards.ts',
-    'server/utils/parcel-game.ts',
+    'server/domains/christmas/parcel-game.ts',
   ])
 const end = '2026-12-28T12:00:00Z'
 function board() {

@@ -7,7 +7,7 @@ import { setup } from './helpers/economy-harness.mjs'
 const game = (remote = false) => {
   const h = setup(remote, [
     'server/data/crossword-marvel.ts',
-    'server/utils/crossword.ts',
+    'server/domains/crosswords/crossword.ts',
     'shared/utils/admin-navigation.ts',
     'shared/utils/profile-frames.ts',
     'server/utils/profile-frames.ts',

@@ -1,32 +1,43 @@
 import { singleFlight } from '../utils/requests'
 import { registerRefresh } from '../utils/refresh'
+import type { WalletResponse } from '../../shared/types/wallet'
 let started = false
+let dailyReaders = 0
 let privateRequest: Promise<void> | undefined
 let resetTimer: ReturnType<typeof setTimeout> | undefined
 
-export function useEconomy() {
+export function useEconomy(options: { daily?: boolean } = {}) {
   const { name, ready } = useUser()
   const state = useState<DailyResponse | null>('economy-me', () => null)
+  const walletState = useState<WalletResponse | null>('economy-wallet', () => null)
   const people = useState<Record<string, EconomyPublic>>('economy-public', () => ({}))
   const error = useState('economy-error', () => '')
   const loading = useState('economy-loading', () => false)
   const { availability } = useDailyAvailability()
 
-  function apply(response: DailyResponse) {
-    state.value = response
+  function apply(response: DailyResponse | WalletResponse) {
+    if ('city' in response) state.value = response
+    walletState.value = {
+      ...response,
+      availability:
+        'availability' in response
+          ? response.availability
+          : {
+              city: !response.city.finished,
+              wheel: !response.wheel,
+              boxes: response.boxesActive && !response.boxes,
+              wordle: response.wordle ? !response.wordle.finished : false,
+            },
+    }
     if (name.value)
       people.value = { ...people.value, [name.value.toLocaleLowerCase('da')]: response.wallet }
-    availability.value = {
-      city: !response.city.finished,
-      wheel: !response.wheel,
-      boxes: response.boxesActive && !response.boxes,
-      wordle: response.wordle ? !response.wordle.finished : false,
-    }
+    availability.value = walletState.value.availability
     clearTimeout(resetTimer)
     const delay = Math.max(500, Date.parse(response.nextResetAt) - Date.now() + 250)
     resetTimer = setTimeout(
       () => {
         state.value = null
+        walletState.value = null
         availability.value = null
         reload()
       },
@@ -41,11 +52,14 @@ export function useEconomy() {
     loading.value = true
     privateRequest = (async () => {
       try {
-        const r = await $fetch<DailyResponse>('/api/economy/me', {
-          headers: { 'x-user-token': token },
-          timeout: 20_000,
-          retry: 0,
-        })
+        const r = await $fetch<DailyResponse | WalletResponse>(
+          dailyReaders > 0 ? '/api/economy/me' : '/api/economy/wallet',
+          {
+            headers: { 'x-user-token': token },
+            timeout: 20_000,
+            retry: 0,
+          },
+        )
         if (name.value === owner && userToken() === token) {
           apply(r)
           error.value = ''
@@ -92,12 +106,23 @@ export function useEconomy() {
     }
     return response
   }
+  if (import.meta.client && options.daily) {
+    dailyReaders++
+    onScopeDispose(() => {
+      dailyReaders--
+    })
+    onMounted(async () => {
+      if (privateRequest) await privateRequest
+      await reload()
+    })
+  }
   if (import.meta.client && !started) {
     started = true
     watch(
       [name, ready],
       () => {
         state.value = null
+        walletState.value = null
         error.value = ''
         availability.value = null
         clearTimeout(resetTimer)
@@ -114,6 +139,7 @@ export function useEconomy() {
   }
   return {
     state,
+    walletState,
     people,
     error,
     loading,

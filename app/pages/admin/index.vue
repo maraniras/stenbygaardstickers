@@ -243,7 +243,7 @@ function submitted(s: StoredSticker) {
         >
       </template>
       <template v-else-if="section.id === 'system'"
-        ><AdminSystem /><AdminOperations /><AdminUploads /><AdminBackups
+        ><AdminSystem /><AdminFeatures /><AdminOperations /><AdminUploads /><AdminBackups
       /></template>
     </template>
 

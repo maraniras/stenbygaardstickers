@@ -5,6 +5,7 @@ defineProps<{
 }>()
 const { dailyReadyCount, christmasReadyCount } = useDailyAvailability()
 const { hasNew: christmasNew } = useChristmasDiscovery()
+const features = useFeatures()
 </script>
 
 <template>
@@ -14,6 +15,7 @@ const { hasNew: christmasNew } = useChristmasDiscovery()
     aria-label="Spilområder"
   >
     <NuxtLink
+      v-if="features.state('daily').visible"
       to="/spil"
       :class="{ active: section === 'daily' }"
       :aria-current="section === 'daily' ? 'page' : undefined"
@@ -27,13 +29,14 @@ const { hasNew: christmasNew } = useChristmasDiscovery()
       >
     </NuxtLink>
     <NuxtLink
+      v-if="features.state('casino').visible"
       to="/spil/casino"
       :class="{ active: section === 'casino' }"
       :aria-current="section === 'casino' ? 'page' : undefined"
       >Casino</NuxtLink
     >
     <NuxtLink
-      v-if="christmasVisible"
+      v-if="christmasVisible && features.state('christmas').visible"
       to="/spil/jul"
       class="christmas-tab"
       :class="{
@@ -108,10 +111,11 @@ const { hasNew: christmasNew } = useChristmasDiscovery()
       ></NuxtLink
     >
     <NuxtLink
+      v-if="features.state('crosswords').visible"
       to="/spil/oevrige"
       :class="{ active: section === 'other' }"
       :aria-current="section === 'other' ? 'page' : undefined"
-      >Øvrige</NuxtLink
+      >På Tværs</NuxtLink
     >
   </nav>
 </template>

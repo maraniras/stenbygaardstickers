@@ -16,7 +16,10 @@ const names = [
 ]
 const users = names.map((name) => ({ name, createdAt: '2026-11-07T12:00:00Z' }))
 function harness(redis = false) {
-  const h = setup(redis, ['server/utils/advent.ts', 'server/utils/advent-draw.ts'])
+  const h = setup(redis, [
+    'server/domains/christmas/advent.ts',
+    'server/domains/christmas/advent-draw.ts',
+  ])
   h.api.structuredClone = structuredClone
   h.api.listUsers = async () => users
   h.api.process = { env: {} }

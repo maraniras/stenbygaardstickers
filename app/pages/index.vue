@@ -10,7 +10,7 @@ const selected = ref<Sticker>()
 const toolsOpen = ref(false)
 const { stickers, stickersBy, getSticker } = useStickers()
 const { basemap, toggle: toggleBasemap } = useBasemap()
-const { state: economy } = useEconomy()
+const { walletState: economy } = useEconomy()
 
 const person = computed(() => (typeof route.query.by === 'string' ? route.query.by : ''))
 const country = computed(() => (typeof route.query.country === 'string' ? route.query.country : ''))

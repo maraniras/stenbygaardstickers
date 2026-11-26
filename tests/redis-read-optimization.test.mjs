@@ -98,7 +98,7 @@ test('unchanged economy sync avoids writes while real credits still commit once'
   let commits = 0
   const commit = a.redisEval
   a.redisEval = async (...args) => {
-    commits++
+    if (args[0] === a.ECONOMY_CAS) commits++
     return commit(...args)
   }
   const context = { stickers: [], ratings: {}, comments: {} }
@@ -106,7 +106,7 @@ test('unchanged economy sync avoids writes while real credits still commit once'
   assert.ok(commits > 0)
   commits = 0
   const same = await a.syncEconomy('Test', context)
-  assert.equal(JSON.stringify(same), JSON.stringify(first))
+  assert.deepEqual(JSON.parse(JSON.stringify(same)), JSON.parse(JSON.stringify(first)))
   assert.equal(commits, 0)
   await Promise.all(
     Array.from({ length: 8 }, () =>
@@ -175,7 +175,10 @@ test('daily values use no Redis commands after resolution but read the new day',
 })
 
 test('unchanged crossword and parcel polling avoid writes; changes still commit', async () => {
-  const h = setup(true, ['server/utils/crossword.ts', 'server/utils/parcel-game.ts'])
+  const h = setup(true, [
+    'server/domains/crosswords/crossword.ts',
+    'server/domains/christmas/parcel-game.ts',
+  ])
   const a = h.api
   let commits = 0
   const original = a.redisEval

@@ -2,7 +2,7 @@
 import { WHEEL_PRIZES, DAILY_JACKPOTS } from '../../../shared/utils/economy'
 useHead({ title: 'Dagens lykkehjul · Stenbygaard Stickers' })
 const { name, ready } = useUser()
-const { state, error: walletError, reload, spin } = useEconomy()
+const { state, error: walletError, reload, spin } = useEconomy({ daily: true })
 const spinning = ref(false)
 const shownBalance = usePresentedBalance(
   computed(() => state.value?.wallet.balance),

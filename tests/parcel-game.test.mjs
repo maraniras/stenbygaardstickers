@@ -3,7 +3,7 @@ import test from 'node:test'
 import { setup } from './helpers/economy-harness.mjs'
 
 function harness(redis = false) {
-  return setup(redis, ['shared/utils/parcel-game.ts', 'server/utils/parcel-game.ts'])
+  return setup(redis, ['shared/utils/parcel-game.ts', 'server/domains/christmas/parcel-game.ts'])
 }
 function board() {
   return {

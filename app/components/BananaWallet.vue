@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{ person: string; own?: boolean }>()
-const { people, state, error, reload, reloadPeople } = useEconomy()
+const { people, walletState: state, error, reload, reloadPeople } = useEconomy()
 const { isTaken } = useUsers()
 const wallet = computed(() =>
   props.own && state.value

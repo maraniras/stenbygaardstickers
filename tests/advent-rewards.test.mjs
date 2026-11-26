@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 
 function harness(redis = false) {
-  const result = setup(redis, ['server/utils/advent.ts'])
+  const result = setup(redis, ['server/domains/christmas/advent.ts'])
   result.api.structuredClone = structuredClone
   result.api.process = { env: { NODE_ENV: 'production', VERCEL_ENV: 'production' } }
   return result

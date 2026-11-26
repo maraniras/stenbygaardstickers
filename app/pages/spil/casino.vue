@@ -2,7 +2,7 @@
 import { NuxtLink } from '#components'
 import { SLOT_RTP, slotSymbolImage } from '../../../shared/utils/slots'
 useHead({ title: 'Casino · Stenbygaard Stickers' })
-const { state } = useEconomy()
+const { walletState: state } = useEconomy()
 const { season: christmasSeason } = useChristmasGames()
 const { bananjackEnabled, banandittenEnabled } = useRuntimeConfig().public
 </script>

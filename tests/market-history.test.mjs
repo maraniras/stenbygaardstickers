@@ -69,7 +69,7 @@ function harness(redisEnabled = false) {
   const rules = compile('shared/utils/market-history.ts', context)
   context.rules = rules
   return {
-    api: compile('server/utils/market-history.ts', context),
+    api: compile('server/domains/market/market-history.ts', context),
     rules,
     storage,
     expires,
