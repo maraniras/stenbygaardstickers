@@ -1,5 +1,6 @@
 import type { MarketConfig } from '../../../shared/types/market'
 import { cleanMarketConfig } from '../../../shared/utils/market'
+import { initialMarketConfig } from '../../data/market-companies'
 const KEY = 'market:config'
 const CAS =
   "if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return 0 end redis.call('SET', KEYS[1], ARGV[2]); return 1"
@@ -11,7 +12,7 @@ async function marketRaw() {
 }
 export async function readMarketConfig(): Promise<MarketConfig> {
   const raw = await marketRaw()
-  return raw ? JSON.parse(raw) : { revision: 0, opensAt: null, companies: [] }
+  return raw ? JSON.parse(raw) : initialMarketConfig()
 }
 export async function saveMarketConfig(input: unknown) {
   const previous = queue
@@ -22,9 +23,7 @@ export async function saveMarketConfig(input: unknown) {
   await previous
   try {
     const raw = await marketRaw()
-    const current: MarketConfig = raw
-      ? JSON.parse(raw)
-      : { revision: 0, opensAt: null, companies: [] }
+    const current: MarketConfig = raw ? JSON.parse(raw) : initialMarketConfig()
     if ((input as MarketConfig)?.revision !== current.revision)
       throw createError({
         statusCode: 409,

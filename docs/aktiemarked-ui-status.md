@@ -26,7 +26,10 @@ Porteføljeafkast beregnes med andelsregnskab: ind- og udbetalinger ændrer ikke
 
 ## Mangler fra brugeren før lancering
 
-- Brugerens endelige 20 firmaer, tickers og logoer.
+- Logoer til firmaerne. De 20 endelige navne, tickers, startkurser og risikoniveauer
+  er indsat i `server/data/market-companies.ts`: 6 lave, 8 mellem og 6 høje.
+  Kataloget er standarden, indtil admin gemmer egne indstillinger; eksisterende
+  gemte indstillinger overskrives ikke.
 - Det ønskede åbningstidspunkt. Udgivelse til prod er endnu ikke bestilt.
 
 ## Drift

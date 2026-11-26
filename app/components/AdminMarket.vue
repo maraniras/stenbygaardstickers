@@ -293,10 +293,14 @@ async function logo(event: Event) {
   max-width: 100%;
   font-size: 12px;
 }
-.company-row > span {
+.company-row > span:not(.market-logo) {
   min-width: 0;
   flex: 1;
   overflow-wrap: anywhere;
+}
+.company-row > span:not(.market-logo) > b,
+.company-row > span:not(.market-logo) > small {
+  display: block;
 }
 .admin-market .btn {
   margin-right: 8px;
