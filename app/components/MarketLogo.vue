@@ -10,13 +10,16 @@ defineProps<{ company: MarketCompany }>()
       :alt="`${company.name} logo`"
     /><span
       v-else
+      class="market-logo-ticker"
+      :style="{ '--ticker-length': Math.max(1, company.ticker.length) }"
       aria-hidden="true"
-      >{{ company.ticker.slice(0, 2) }}</span
+      >{{ company.ticker }}</span
     ></span
   >
 </template>
 <style scoped>
 .market-logo {
+  container-type: inline-size;
   display: grid;
   place-items: center;
   width: 44px;
@@ -28,6 +31,11 @@ defineProps<{ company: MarketCompany }>()
   font-weight: 800;
   font-size: 13px;
   overflow: hidden;
+}
+.market-logo-ticker {
+  font-size: min(13px, calc(90cqw / var(--ticker-length)));
+  line-height: 1;
+  white-space: nowrap;
 }
 .market-logo img {
   width: 100%;
