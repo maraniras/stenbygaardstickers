@@ -98,7 +98,10 @@ const sub = computed(() => {
 .medal {
   position: relative;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  flex: none;
+  aspect-ratio: 1;
   width: 64px;
   height: 64px;
   margin-bottom: 6px;
@@ -108,9 +111,13 @@ const sub = computed(() => {
 }
 .face {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--surface);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
@@ -118,6 +125,8 @@ const sub = computed(() => {
   line-height: 1;
 }
 .icon {
+  min-width: 0;
+  min-height: 0;
   width: 62%;
   height: 62%;
   object-fit: contain;
