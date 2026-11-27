@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-27",
+  "edits": [
+    {
+      "id": "idas-samtalecenter",
+      "tool": "Built-in image_gen",
+      "basedOnCommit": "ccd97ab",
+      "prompt": "Edit image 1, a polished 3D cartoon company icon. Preserve the friendly talkative female psychologist, clipboard, colorful speech bubbles, quality, centered compact silhouette, and transparent background. Make her visibly younger: a young ADULT woman around 25, with longer loose blonde hair past the shoulders rather than a short bob. Replace the business blazer and blouse with the finisher athletic shirt shown in image 2 (GARMENT REFERENCE ONLY, do not use any person's face from that collage). Shirt: white upper chest, navy IRONMAN wordmark and M-dot, gold COPENHAGEN under it, blue gradient lower torso and sleeve ends, white long sleeves, as in the attached reference. Ensure the chest logo and blue/white shirt are visible, clipboard held off to one side. Retain speaking gesture and three speech bubbles, cheerful natural youthful face. Square icon with clean margin, genuinely transparent background. No medal, no race bib or medal, no square background. Cohesive same original 3D cartoon app style.",
+      "references": [
+        "originals/idas-samtalecenter.png",
+        "references/ironman-copenhagen-shirt.png"
+      ]
+    },
+    {
+      "id": "annakrids",
+      "tool": "Built-in image_gen",
+      "basedOnCommit": "ccd97ab",
+      "prompt": "Edit this polished 3D cartoon company icon for a licorice and candy company. Main requested changes: the woman has SHORTER, freely hanging shoulder-length darker blonde / light brown hair, no ponytail, no bow. Give her an ordinary understated everyday outfit, plain muted sage cotton T-shirt, no costume, apron, frills or shiny accessories. Natural fresh face with minimal/no visible makeup: no heavy eyeliner, exaggerated eyelashes or glossy lipstick, no bright manicure. Warm friendly smile, not seductive. MOST IMPORTANT COMPOSITION: make the licorice and candies considerably more prominent than the woman. Huge glossy black licorice spiral and abundant colorful wrapped candies / candy jar dominate foreground occupying about two thirds of the visual mass; the smaller woman's head and shoulders sit behind them, clearly secondary but recognizable as cheerful adult candy enthusiast. Preserve rich candy textures and the original polished friendly 3D cartoon app aesthetic, compact readable silhouette, centered square icon. Genuinely transparent background, clean margin, no label or lettering, no extra frame.",
+      "references": [
+        "originals/annakrids.png"
+      ]
+    }
+  ]
+}
