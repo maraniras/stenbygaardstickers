@@ -59,6 +59,8 @@ export interface ParcelPending {
   ticket: number
 }
 export interface ParcelGame {
+  /** Bounded badge counters, independent of the last 100 public events. */
+  badgeTracking?: import('../utils/parcel-progress').ParcelBadgeTracking
   year: number
   startsAt: string
   endsAt: string
@@ -89,6 +91,8 @@ export interface ParcelView {
   day: string
   remaining: number
   players: string[]
+  playerRolls: Record<string, { used: number; total: number }>
+  myStats?: { sixes: number; stolen: number; lost: number }
   parcels: {
     id: string
     style: number

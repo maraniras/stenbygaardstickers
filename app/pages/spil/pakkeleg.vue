@@ -29,6 +29,11 @@ watch(
 const middle = computed(() => state.value?.parcels.filter((p) => !p.owner) ?? [])
 const mine = computed(() => state.value?.parcels.filter((p) => p.owner === name.value) ?? [])
 const unopened = computed(() => mine.value.filter((p) => !p.openedAt))
+const seatedPlayers = computed(() =>
+  [...(state.value?.players ?? [])].sort(
+    (a, b) => Number(b === name.value) - Number(a === name.value),
+  ),
+)
 const openingId = ref<string | null>(null)
 const opening = computed(() => state.value?.parcels.find((p) => p.id === openingId.value))
 function canOpen(p: ParcelView['parcels'][number]) {
@@ -248,12 +253,6 @@ watch(
         class="table-scene"
         aria-label="Det fælles julebord"
       >
-        <div
-          class="table-lights"
-          aria-hidden="true"
-        >
-          ✦ · ✦ · ✦ · ✦ · ✦ · ✦
-        </div>
         <div class="parcel-table">
           <span class="table-title">{{
             middle.length ? `${middle.length} gaver på bordet` : 'Bordet er tomt'
@@ -286,17 +285,24 @@ watch(
         </div>
         <div class="players">
           <article
-            v-for="player in state.players"
+            v-for="player in seatedPlayers"
             :key="player"
             class="player-seat"
             :class="{ me: player === name }"
           >
-            <NuxtLink
-              :to="`/person/${encodeURIComponent(player)}`"
-              class="player-name"
-              ><UserAvatar :name="player" /><b>{{ player === name ? 'Dig' : player }}</b
-              ><span>{{ state.parcels.filter((p) => p.owner === player).length }}</span></NuxtLink
-            >
+            <div class="player-header">
+              <NuxtLink
+                :to="`/person/${encodeURIComponent(player)}`"
+                class="player-name"
+                ><UserAvatar :name="player" /><b>{{ player === name ? 'Dig' : player }}</b
+                ><span>{{ state.parcels.filter((p) => p.owner === player).length }}</span></NuxtLink
+              >
+              <ParcelPlayerRolls
+                v-if="state.phase === 'playing'"
+                :used="state.playerRolls?.[player]?.used"
+                :total="state.playerRolls?.[player]?.total ?? PARCEL_DAILY_ROLLS"
+              />
+            </div>
             <div class="player-gifts">
               <template
                 v-for="p in state.parcels.filter((p) => p.owner === player)"
@@ -340,6 +346,21 @@ watch(
                 >Fysiske præmier ({{ summary(player).physical.length }}):
                 {{ summary(player).physical.join(', ') }}</span
               ><span v-if="summary(player).frame">Eksklusiv profilramme</span>
+            </div>
+            <div
+              v-if="player === name && state.myStats"
+              class="personal-stats"
+              aria-label="Din statistik i denne pakkeleg"
+            >
+              <span
+                >🎲 Seksere: <b>{{ state.myStats.sixes }}</b></span
+              >
+              <span
+                >🎁 Stjålet: <b>{{ state.myStats.stolen }}</b></span
+              >
+              <span
+                >😿 Mistet: <b>{{ state.myStats.lost }}</b></span
+              >
             </div>
           </article>
         </div>
@@ -638,13 +659,6 @@ watch(
   position: relative;
   padding-top: 10px;
 }
-.table-lights {
-  text-align: center;
-  color: #daa85d;
-  letter-spacing: 10px;
-  font-size: 17px;
-  margin-bottom: 5px;
-}
 .parcel-table {
   min-height: 240px;
   border-radius: 40% / 18%;
@@ -705,6 +719,24 @@ watch(
   gap: 12px;
   margin: 22px 0;
 }
+.personal-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.personal-stats span {
+  white-space: nowrap;
+}
+.personal-stats b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
 .player-seat {
   background: var(--surface);
   border: 1px solid var(--hairline);
@@ -716,12 +748,18 @@ watch(
   border-color: #b8934b;
 }
 .player-name {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 7px;
   text-decoration: none;
   color: inherit;
   min-width: 0;
+}
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .player-name :deep(.user-avatar) {
   width: 29px;

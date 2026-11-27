@@ -87,6 +87,12 @@ Den prøve kørte kun lokalt; ingen prod-konti blev migreret af analysen.
 
 ## Reproduktion
 
+Hotfix 2.10.1.4 er efterfølgende merget ind. Pakkelegsbadges x132–x140 bruger de
+samme godkendte præmier (24 point og 850 bananer samlet), nu via 3.0's centrale
+balancekonfiguration. Legacy-tabellen indeholder deres allerede udgivne point,
+så optjening på prod bevares korrekt ved overgangen. De er eksisterende badges
+under migrationen, ikke nye 3.0-badges, der skal genudbetales.
+
 Kør fra worktree-roden:
 
 ```powershell

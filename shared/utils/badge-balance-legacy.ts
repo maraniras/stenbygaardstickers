@@ -1,4 +1,4 @@
-// Frozen scoring from 2.10.1.3. Only for migration and offline comparison.
+// Frozen scoring through 2.10.1.4. Only for migration and offline comparison.
 import type { Badge } from './badges'
 export const LEGACY_TIER_POINTS: Record<string, number[]> = {
   'crossword-help': [1, 2, 3, 4, 5],
@@ -31,6 +31,15 @@ export const LEGACY_TIER_POINTS: Record<string, number[]> = {
   likes: [1, 2, 4, 8, 12],
 }
 export const LEGACY_SINGLE_POINTS: Record<string, number> = {
+  'parcel-twenty-sixes': 4,
+  'parcel-steal-ten': 3,
+  'parcel-stolen-ten': 3,
+  'parcel-return-to-sender': 1,
+  'parcel-everyone-against-me': 2,
+  'parcel-grinch': 2,
+  'parcel-zero-to-christmas': 4,
+  'parcel-mine-again': 2,
+  'parcel-christmas-miracle': 3,
   'wordle-first': 4,
   'wordle-last': 1,
   'wordle-efficient': 3,

@@ -1,5 +1,6 @@
 import type { ParcelGame, ParcelView } from '../types/parcel-game'
 import { gameDay } from './game-day'
+import { recordParcelTransfer, ensureParcelProgress } from './parcel-progress'
 
 const playerKey = (name: string) => `u:${name}`
 export const PARCEL_DAILY_ROLLS = 3
@@ -51,6 +52,7 @@ export function takeParcel(game: ParcelGame, name: string, id: string, now: Date
   const parcel = parcelTargets(game, name).find((p) => p.id === id)
   if (!pending || !parcel) fail('Vælg en af de fremhævede pakker.')
   const event = { id: pending.id, from: parcel.owner, to: name, parcel: id, at: now.toISOString() }
+  recordParcelTransfer(game, event)
   parcel.owner = name
   const order = (game.collectionSequence ?? 0) + 1
   game.collectionSequence = order
@@ -125,13 +127,26 @@ export function parcelView(game: ParcelGame, name: string | null, now: Date): Pa
   const day = gameDay(now)
   const turns = name ? (game.turns[playerKey(name)]?.[day] ?? []) : []
   const pending = name ? game.pending[playerKey(name)] : undefined
+  const joined = !!name && game.players.includes(name)
+  const progress = joined ? ensureParcelProgress(game).players[playerKey(name!)] : undefined
   return {
     year: game.year,
     serverNow: now.toISOString(),
     ...schedule,
     // Demo boards can start before the real calendar dates.
     startsAt: game.startsAt,
-    joined: !!name && game.players.includes(name),
+    joined,
+    ...(joined
+      ? {
+          myStats: {
+            sixes: Object.values(game.turns[playerKey(name!)] ?? {})
+              .flat()
+              .filter((turn) => turn.die === 6).length,
+            stolen: progress?.stolen ?? 0,
+            lost: progress?.lost ?? 0,
+          },
+        }
+      : {}),
     entryFee: PARCEL_ENTRY_FEE,
     ...(game.ended
       ? { collectionUntil: parcelCollectionUntil(game), cancelled: game.cancelled ?? false }
@@ -148,6 +163,15 @@ export function parcelView(game: ParcelGame, name: string | null, now: Date): Pa
     day,
     remaining: Math.max(0, PARCEL_DAILY_ROLLS - turns.length),
     players: game.players,
+    playerRolls: Object.fromEntries(
+      game.players.map((player) => [
+        player,
+        {
+          used: Math.min(PARCEL_DAILY_ROLLS, game.turns[playerKey(player)]?.[day]?.length ?? 0),
+          total: PARCEL_DAILY_ROLLS,
+        },
+      ]),
+    ),
     parcels: game.parcels.map((p, index) => ({
       id: p.id,
       style: parcelWrappingStyle(index),

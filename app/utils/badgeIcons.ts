@@ -3,6 +3,15 @@
 // ikon hver. Alle nuværende badges har eget motiv; indlæsningsfejl falder tilbage til flag/emoji.
 const SHARED: Record<string, string> = { jubilee: 'jubilee', year: 'year' }
 const NEW_DESIGN_ART = new Set([
+  'parcel-twenty-sixes',
+  'parcel-steal-ten',
+  'parcel-stolen-ten',
+  'parcel-return-to-sender',
+  'parcel-everyone-against-me',
+  'parcel-grinch',
+  'parcel-zero-to-christmas',
+  'parcel-mine-again',
+  'parcel-christmas-miracle',
   'admin-gift',
   'crossword-completions',
   'market-buy',

@@ -1,5 +1,6 @@
 import type { Badge } from './badges'
 import { NEW_BADGE_DEFINITIONS } from './new-badge-definitions'
+import { NEW_PARCEL_BADGES } from './parcel-badge-rules'
 import {
   LEGACY_TIER_POINTS,
   LEGACY_CONTINENT_POINTS,
@@ -49,6 +50,7 @@ export const BADGE_TIER_TOTALS: Record<string, number[]> = {
   },
 }
 export const BADGE_SINGLE_POINTS: Record<string, number> = {
+  ...Object.fromEntries(NEW_PARCEL_BADGES.map((badge) => [badge.id, badge.points])),
   ...Object.fromEntries(
     NEW_BADGE_DEFINITIONS.filter((b) => b.names.length === 1).map((b) => [b.id, b.points[0]]),
   ),
@@ -68,6 +70,7 @@ export const BADGE_SINGLE_POINTS: Record<string, number> = {
   },
 }
 export const BADGE_BANANA_REWARDS: Record<string, number[]> = {
+  ...Object.fromEntries(NEW_PARCEL_BADGES.map((badge) => [badge.id, [badge.bananas]])),
   ...Object.fromEntries(NEW_BADGE_DEFINITIONS.map((b) => [b.id, [...b.bananas]])),
   stickers: [20, 40, 80, 150, 300],
   cities: [30, 60, 100, 175, 250],
