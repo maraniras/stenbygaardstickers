@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import type { MarketCompany } from '../../shared/types/market'
 import { defaultMarketLogo } from '../utils/marketLogos'
-const props = defineProps<{ company: MarketCompany }>()
+const props = defineProps<{ company: MarketCompany; zoomable?: boolean }>()
+const zoom = ref(false)
 const logo = computed(() => props.company.logo || defaultMarketLogo(props.company.id))
 </script>
 <template>
-  <span class="market-logo"
+  <component
+    :is="zoomable && logo ? 'button' : 'span'"
+    class="market-logo"
+    :class="{ 'can-zoom': zoomable && logo }"
+    :type="zoomable && logo ? 'button' : undefined"
+    :aria-label="zoomable && logo ? `Vis logoet for ${company.name} i stor størrelse` : undefined"
+    @click="zoomable && logo && (zoom = true)"
     ><img
       v-if="logo"
       :src="logo"
@@ -16,12 +23,20 @@ const logo = computed(() => props.company.logo || defaultMarketLogo(props.compan
       :style="{ '--ticker-length': Math.max(1, company.ticker.length) }"
       aria-hidden="true"
       >{{ company.ticker }}</span
-    ></span
+    ></component
   >
+  <MarketLogoZoom
+    v-if="zoom && logo"
+    :src="logo"
+    :name="company.name"
+    @close="zoom = false"
+  />
 </template>
 <style scoped>
 .market-logo {
   container-type: inline-size;
+  padding: 0;
+  border: 0;
   display: grid;
   place-items: center;
   width: 44px;
@@ -33,6 +48,13 @@ const logo = computed(() => props.company.logo || defaultMarketLogo(props.compan
   font-weight: 800;
   font-size: 13px;
   overflow: hidden;
+}
+.can-zoom {
+  cursor: zoom-in;
+}
+.can-zoom:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .market-logo-ticker {
   font-size: min(13px, calc(90cqw / var(--ticker-length)));

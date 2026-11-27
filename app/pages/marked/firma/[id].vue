@@ -24,7 +24,10 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
     /><template v-if="company"
       ><section class="market-card">
         <div class="firm-heading">
-          <MarketLogo :company="company" />
+          <MarketLogo
+            :company="company"
+            zoomable
+          />
           <div>
             <span class="eyebrow">{{ company.ticker }}</span>
             <h1>{{ company.name }}</h1>
