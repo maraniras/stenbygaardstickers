@@ -1,0 +1,160 @@
+{
+  "tool": "Built-in image_gen",
+  "created": "2026-11-27",
+  "referenceSources": {
+    "hancock-official.png": "https://www.hancock.dk/Files/Images/Logos/logo-hancock_u_po.png"
+  },
+  "assets": [
+    {
+      "id": "faxe-kondi",
+      "ticker": "FAXE",
+      "name": "Faxe Kondi",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Recognizable green Faxe Kondi soda bottle, fizzy lime bubbles and refreshing droplets. Follow reference bottle, its green/yellow label and brand faithfully. Compact energetic company emblem.",
+      "references": [
+        "public/games/bananditten/faxe-kondi-bottle.webp"
+      ]
+    },
+    {
+      "id": "hancock",
+      "ticker": "COCK",
+      "name": "Hancock",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. A red rooster with golden highlights in a handsome brewery seal inspired closely by official Hancock rooster logo reference. Retain recognizable rooster and Hancock wordmark, crafted dimensional cartoon enamel brewery emblem.",
+      "references": [
+        "docs/designs/market-companies/references/hancock-official.png"
+      ]
+    },
+    {
+      "id": "bananationalbanken",
+      "ticker": "BNB",
+      "name": "Bananationalbanken",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. A dignified little deep-green classical bank facade, three columns, a golden banana crest on its pediment and two chunky banana coins at its base. Funny prestigious banana central bank. No lettering.",
+      "references": []
+    },
+    {
+      "id": "heineken",
+      "ticker": "HEI",
+      "name": "Heineken",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Recognizable green Heineken 0.0 can, red star, blue and white Heineken label, condensation. Follow provided reference branding and proportions, with small sparkling splash. Compact company emblem.",
+      "references": [
+        "public/games/bananditten/heineken-00-v2.webp"
+      ]
+    },
+    {
+      "id": "balconi",
+      "ticker": "MXMX",
+      "name": "Balconi",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Balconi Mix Max snack: recognizable red white wrapper and chocolate-coated layered cream cake. Follow provided reference label and product. Single compact company emblem.",
+      "references": [
+        "public/games/bananditten/mix-max.webp"
+      ]
+    },
+    {
+      "id": "mortens-carb-import",
+      "ticker": "CARB",
+      "name": "Mortens Carb Import",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Open small shipping crate overflowing with spaghetti bundle, baguette, pasta spirals and an energy gel sachet. Carbohydrate import business, appetizing humorous polished mascot still-life. No text.",
+      "references": []
+    },
+    {
+      "id": "klistermaersk",
+      "ticker": "KLM",
+      "name": "Klistermærsk",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. A sky-blue container cargo ship carrying yellow banana cargo and rolled stickers. Inspired by Maersk shipping brand: clean light blue and white maritime star motif on funnel, but star is a white sticker-shaped peeled star. Small cheeky face sticker references the app mascot provided. Compact shipping company emblem, no typography.",
+      "references": [
+        "branding/logo.png"
+      ]
+    },
+    {
+      "id": "propaganda-media-group",
+      "ticker": "FAKE",
+      "name": "Propaganda Media Group",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Satirical fictional news network emblem: deep purple retro broadcast microphone, turquoise globe, red breaking-news light, a curled paper newspaper with a very exaggerated banana headline illustration. Bombastic cartoon fake-news empire. No actual lettering.",
+      "references": []
+    },
+    {
+      "id": "emils-pensionfond",
+      "ticker": "EMIL",
+      "name": "Emils Pensionfond",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Use provided man's recognizable face as identity inspiration. Humorous cartoon pension fund emblem: older brown-haired man with subtle grey temples and spectacles, shouting expression inspired by reference, embracing golden banana piggybank and wearing green cardigan. Head and shoulders composition, no text.",
+      "references": [
+        "branding/logo.png"
+      ]
+    },
+    {
+      "id": "minimal-indsats-vaekst",
+      "ticker": "MIV",
+      "name": "Minimal Indsats & Vækst A/S",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Use exactly ONE lavender-grey MIV kitten from reference as recognizable mascot: huge amber eyes, pink nose, plush fur, slightly miserable/droll expression. Lazy investment company: cat lounging with one paw on a tiny green growing plant in a golden coin pot. No Christmas decorations, no scarf, no lettering.",
+      "references": [
+        "docs/designs/boxes-badges/boxes-miv-v1.png"
+      ]
+    },
+    {
+      "id": "idas-samtalecenter",
+      "ticker": "YAP",
+      "name": "Idas Samtalecenter",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Petite ADULT blonde female psychologist, cheerful confident talking expression, short blonde bob, teal blazer, holding clipboard, three overlapping speech bubbles filling the upper silhouette to show incessant talking. Friendly cartoon company mascot, waist-up, no text.",
+      "references": []
+    },
+    {
+      "id": "svoemmetransport",
+      "ticker": "TAXA",
+      "name": "Svømmetransport",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Tiny glossy black compact car comically packed with five cheerful adult people shoulder to shoulder, faces visible through windscreen and side windows, swim goggles on one passenger and colorful towels poking out. Three-quarter front view, compact company emblem, no lettering.",
+      "references": []
+    },
+    {
+      "id": "annakrids",
+      "ticker": "BSS",
+      "name": "Annakrids",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Cheerful ADULT blonde candy-shop woman with long ponytail, pink top, hugging an enormous black licorice spiral and a jar of colorful wrapped sweets. Mischievous delighted expression, waist-up compact silhouette. Warm confectionery company mascot, no text.",
+      "references": []
+    },
+    {
+      "id": "mathias-biogas",
+      "ticker": "GAS",
+      "name": "Mathias Biogas",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Cute glossy white porcelain toilet with raised lid, surrounded by a comically curling green fart/stink cloud with two little cartoon squiggles. Humorous biogas company emblem, clean toy-like illustration, no feces, no text.",
+      "references": []
+    },
+    {
+      "id": "knae",
+      "ticker": "KNAE",
+      "name": "Knæ A/S",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Athletic human leg bent at knee, cropped mid-thigh to upper shin as compact company emblem, wearing a narrow black liiteguard style patellar tendon strap DIRECTLY BELOW kneecap, white subtle brand lettering on strap. Natural anatomically plausible knee, sporty polished cartoon 3D, no full knee brace.",
+      "references": []
+    },
+    {
+      "id": "nicole-sound-systems",
+      "ticker": "LOUD",
+      "name": "Nicøle Sound Systems",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Powerful black and purple loudspeaker with large pink cone, flanked by bright yellow industrial hearing protection earmuffs resting over its top, bold curved sound waves. Loud audio company emblem, playful polished cartoon, no text.",
+      "references": []
+    },
+    {
+      "id": "norsk-offshore",
+      "ticker": "NO",
+      "name": "Norsk Offshore",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Compact offshore oil platform with red derrick and navy steel legs, tiny Norwegian flag, stylized blue ocean waves at base and a single golden oil droplet. Humorous premium North Sea offshore company emblem, bold uncluttered silhouette, no text.",
+      "references": []
+    },
+    {
+      "id": "stenbygaard-casino",
+      "ticker": "BET",
+      "name": "Stenbygaard Casino",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Premium playful casino company emblem: purple and dark green poker chip with golden banana symbol, two playing cards ace of spades and hearts behind it, small red die. Polished 3D cartoon gold accents matching a banana-currency casino app. No lettering except card A.",
+      "references": []
+    },
+    {
+      "id": "firmaet",
+      "ticker": "FIRM",
+      "name": "Firmaet",
+      "prompt": "Use case: stylized-concept. Create ONE square company icon for a Danish playful stock-market mobile game. Cohesive high-end 3D cartoon game asset, softly rounded forms, tactile detailed materials, warm studio highlights, saturated controlled colors, crisp strong silhouette readable at 44px. Subject fills roughly 85% canvas with generous clean margin, centered isolated cutout on truly transparent background. No badge wreath, no medal border, no square tile background, no Christmas theme, no captions or ticker text unless specifically requested. Incompetent DIY company emblem: hilariously crooked tiny wooden shelf, bent nail sticking up, lopsided hammer with tape on its handle and wonky spirit level showing off-center bubble. Clearly amateur disastrous DIY but cute charming craftsmanship, compact still life, no typography.",
+      "references": []
+    }
+  ],
+  "reused": {
+    "id": "stenbygaard-stickers",
+    "source": "branding/logo.png"
+  }
+}

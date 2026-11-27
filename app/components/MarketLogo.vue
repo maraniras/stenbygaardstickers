@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { MarketCompany } from '../../shared/types/market'
-defineProps<{ company: MarketCompany }>()
+import { defaultMarketLogo } from '../utils/marketLogos'
+const props = defineProps<{ company: MarketCompany }>()
+const logo = computed(() => props.company.logo || defaultMarketLogo(props.company.id))
 </script>
 <template>
   <span class="market-logo"
     ><img
-      v-if="company.logo"
-      :src="company.logo"
+      v-if="logo"
+      :src="logo"
       :alt="`${company.name} logo`"
     /><span
       v-else

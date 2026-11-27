@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { MarketCompany, MarketConfig } from '../../shared/types/market'
 import { uploadAvatar } from '../utils/upload'
+import { defaultMarketLogo } from '../utils/marketLogos'
 const config = ref<MarketConfig>(),
   error = ref(''),
   saved = ref(false),
@@ -204,7 +205,7 @@ async function logo(event: Event) {
             class="chip"
             @click="form.logo = null"
           >
-            Fjern logo
+            {{ defaultMarketLogo(form.id) ? 'Brug standardlogo' : 'Fjern logo' }}
           </button>
         </div>
         <label
