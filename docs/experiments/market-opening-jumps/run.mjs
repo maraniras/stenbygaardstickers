@@ -5,9 +5,8 @@ import { createHash } from 'node:crypto'
 import ts from 'typescript'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const root = path.resolve(here, '../../..')
-const source = await fs.readFile(path.join(root, 'server/domains/market/market-model.ts'), 'utf8')
-const hoursSource = await fs.readFile(path.join(root, 'shared/utils/market-hours.ts'), 'utf8')
+const source = await fs.readFile(path.join(here, 'reference-market-model.ts.txt'), 'utf8')
+const hoursSource = await fs.readFile(path.join(here, 'reference-market-hours.ts.txt'), 'utf8')
 const dataModule = (code) =>
   'data:text/javascript;base64,' +
   Buffer.from(
@@ -22,7 +21,7 @@ const baselineCode = source.replace(
 )
 const baseline = await import(dataModule(baselineCode))
 const catalogue = await import(
-  dataModule(await fs.readFile(path.join(root, 'server/data/market-companies.ts'), 'utf8'))
+  dataModule(await fs.readFile(path.join(here, 'reference-market-companies.ts.txt'), 'utf8'))
 )
 const companies = catalogue.INITIAL_MARKET_COMPANIES
 const rules = {

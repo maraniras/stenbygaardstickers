@@ -74,8 +74,8 @@ test('Danish trading hours include 08:00, exclude 20:00, apply daily and respect
   }
 })
 
-test('overnight recovery neither consumes random draws nor moves prices; reopening carries the closing price', () => {
-  const { api: a, config } = harness()
+test('overnight recovery holds prices and ordinary RNG until the next opening draw', () => {
+  const { api: a, config, load } = harness()
   const state = a.createMarketEngine([company], config.opensAt, 'fixed')
   a.advanceMarketEngine(state, 1) // 20:00 Danish time
   const closing = JSON.stringify(state.companies),
@@ -85,7 +85,14 @@ test('overnight recovery neither consumes random draws nor moves prices; reopeni
   const reopening = a.advanceMarketEngine(state, 721)
   assert.equal(reopening.length, 1)
   assert.equal(reopening[0].at, Date.parse('2026-12-01T07:00:00Z'))
-  assert.equal(JSON.stringify(state.companies), closing)
+  const delta = load('server/domains/market/market-opening-jumps.ts').marketOpeningChange(
+    'fixed',
+    company,
+    reopening[0].at,
+  )
+  const expected = Math.min(2500, Math.exp(JSON.parse(closing)[0].logPrice) * (1 + delta))
+  assert.ok(Math.abs(reopening[0].prices.a - expected) < 1e-9)
+  assert.equal(JSON.stringify(state.companies[0].rng), JSON.stringify(JSON.parse(closing)[0].rng))
   assert.equal(state.virtualMinute, virtual)
   assert.equal(state.activeMinute, 1)
   a.advanceMarketEngine(state, 722)
@@ -159,5 +166,14 @@ test('night snapshots preserve quotes and history while both buy and sell endpoi
   const open = await a.marketSnapshot(h.config)
   assert.equal(open.tradingEnabled, true)
   assert.equal(open.quoteAt, '2026-12-01T07:00:00.000Z')
-  assert.equal(JSON.stringify(open.prices), JSON.stringify(close.prices))
+  const seed = (await a.readMarketEngine()).openingSeed
+  const delta = h
+    .load('server/domains/market/market-opening-jumps.ts')
+    .marketOpeningChange(seed, company, Date.parse(open.quoteAt))
+  assert.ok(Math.abs(open.prices.a - Math.min(2500, close.prices.a * (1 + delta))) < 1e-9)
+  assert.equal(JSON.stringify(open).includes(seed), false)
+  const openingHistory = await h
+    .load('server/api/market/history.get.ts')
+    .default({ query: { range: '1h' } })
+  assert.equal(openingHistory[0].points.at(-1).value, open.prices.a)
 })

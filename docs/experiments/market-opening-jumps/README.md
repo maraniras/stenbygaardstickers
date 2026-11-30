@@ -43,3 +43,5 @@ node docs/experiments/market-opening-jumps/build-visual.mjs
 ```
 
 Numeriske kontroller er bestået for fem parvise forløb og alle 21 grafvalg. Den separate grafvalidator kunne ikke starte sin `python3`-underproces i dette Windows-miljø; dens validering er derfor ikke rapporteret som bestået.
+
+Implementeret i 3.0: Den godkendte variant bruger 4–8 % for høj risiko. Referencekilderne `reference-market-*.ts.txt` er frosset fra før implementeringen, så forsøget kan reproduceres uændret. `verify-production.mjs` kontrollerer, at den nu implementerede motor matcher alle 7.300 daglige observationer og alle 20 eksakte slutkurser fra den mildere hovedsimulering.

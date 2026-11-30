@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { marketOpeningChange } from './market-opening-jumps'
 import { marketHours } from '../../../shared/utils/market-hours'
 import type { MarketCompany } from '../../../shared/types/market'
 import type { MarketPriceTick } from '../../../shared/utils/market-history'
@@ -20,6 +21,8 @@ export interface MarketEngine {
   opensAt: string
   minute: number
   activeMinute?: number
+  openingSeed?: string
+  lastOpeningAt?: number
   virtualMinute: number
   common: RandomState
   companies: CompanyState[]
@@ -76,6 +79,7 @@ export function createMarketEngine(
     opensAt,
     minute: 0,
     activeMinute: 0,
+    openingSeed: seed,
     virtualMinute: 0,
     common: seedState(`${seed}:common`),
     companies: [...companies]
@@ -100,6 +104,17 @@ export function marketEnginePrices(state: MarketEngine) {
       Math.min(2500, Math.max(Number.MIN_VALUE, Math.exp(c.logPrice))),
     ]),
   )
+}
+/** Apply once before publishing the first quote of each Danish trading session. */
+function applyOpening(state: MarketEngine, at: number) {
+  if (at !== marketHours(at).opensAt || (state.lastOpeningAt ?? 0) >= at) return
+  state.lastOpeningAt = at
+  // The initial launch/first actual session keeps the configured start prices.
+  if (at <= Date.parse(state.opensAt) || !state.activeMinute) return
+  for (const company of state.companies) {
+    const change = marketOpeningChange(state.openingSeed!, company.company, at)
+    if (change) company.logPrice = Math.min(Math.log(2500), company.logPrice + Math.log1p(change))
+  }
 }
 /** Same minute formula as aktiealgoritme-v1; persistent independent RNG streams, no browser seed. */
 export function advanceMarketEngine(state: MarketEngine, toMinute: number): MarketPriceTick[] {
@@ -126,14 +141,30 @@ export function advanceMarketEngine(state: MarketEngine, toMinute: number): Mark
   const ticks: MarketPriceTick[] = []
   const base = Math.floor(Date.parse(state.opensAt) / 60000) * 60000
   state.activeMinute ??= Math.ceil((state.virtualMinute * 30) / 365)
+  if (!state.openingSeed) {
+    state.openingSeed = createHash('sha256')
+      .update(
+        JSON.stringify({
+          common: state.common,
+          companies: state.companies.map((c) => [c.company.id, c.rng]),
+        }),
+      )
+      .digest('hex')
+    // Old engines may already have published today's opening quote. Never change it retroactively.
+    const hours = marketHours(base + state.minute * 60000)
+    state.lastOpeningAt ??= hours.open ? hours.opensAt : hours.lastQuoteAt - 12 * 3600000
+  }
   while (state.minute < toMinute) {
     const hours = marketHours(base + state.minute * 60000)
     if (!hours.open) {
       state.minute = Math.min(toMinute, Math.ceil((hours.nextOpensAt - base) / 60000))
-      if (marketHours(base + state.minute * 60000).open)
+      if (marketHours(base + state.minute * 60000).open) {
+        applyOpening(state, base + state.minute * 60000)
         ticks.push({ at: base + state.minute * 60000, prices: marketEnginePrices(state) })
+      }
       continue
     }
+    applyOpening(state, base + state.minute * 60000)
     const end = Math.floor(((state.activeMinute + 1) * 365) / 30)
     while (state.virtualMinute < end) {
       const day = Math.floor(state.virtualMinute / 17520)

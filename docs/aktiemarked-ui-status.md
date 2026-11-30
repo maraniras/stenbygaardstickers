@@ -70,8 +70,16 @@ genberegningsbatches ikke laver en lineær søgning for hvert kursminut.
 
 Efter den planlagte lancering er handel åben hver dag kl. 08.00–20.00 i Europe/Copenhagen. Serveren afviser nye køb og salg uden for åbningstiden; klienten skifter status ved grænsen uden at ændre sin netværkspolling.
 
-Kursmotoren og dens RNG-/algoritmeur står stille om natten. Ved næste åbning registreres gårsdagens lukkekurs som startpunkt, hvorefter almindelige kursminutter fortsætter. Der efterberegnes ingen skjult natlig kursudvikling. Allerede gemt historik og beholdninger bevares.
+Kursmotoren og dens RNG-/algoritmeur står stille om natten. Ved næste åbning beregnes først et eventuelt åbningshop fra gårsdagens lukkekurs, hvorefter almindelige kursminutter fortsætter. Der efterberegnes ingen skjult natlig kursudvikling. Allerede gemt historik og beholdninger bevares.
 
 Grafernes tidsakse komprimerer kl. 20–08, inklusive de 11/13 timer omkring sommertidsskift. Virkelige tidsstempler bevares i historik, akseetiketter og markøren. Kalenderperioderne ændres ikke til handelsdage; om natten slutter grafperioden ved seneste lukkekurs, så selv timegrafen stadig kan vises. Porteføljeafkast og firmagrafer er tilgængelige under nattelukning.
 
 Testet: danske åbnings-/lukkegrænser, både sommertidsskift, deterministisk genoptagelse over natten, uændrede kurser/RNG under lukning, bevaret historik/portefølje samt afviste køb/salg uden saldopåvirkning.
+
+## Åbningshop (implementeret 30. november 2026)
+
+Ved hver daglig genåbning kl. 08 får hvert firma én lodtrækning: lav risiko 5 % chance for 1–3 %, mellem 10 % chance for 3–7 % og høj 15 % chance for 4–8 %. Retningen er 50/50. Første lancering beholder startkurserne, også hvis den planlægges uden for handelstiden. Loftet på 2.500 gælder fortsat.
+
+Hoppet beregnes før den første åbningskurs publiceres eller kan bruges til handel. Separat privat seed og en deterministisk udtrækning pr. firma/åbning bevarer det normale RNG-forløb. En gemt markør for seneste åbning forhindrer gentagelse ved nye kald, batchgrænser, CAS-genforsøg og servergenstart. Ældre motorposter opgraderes uden at ændre en allerede offentliggjort åbningskurs. Seed og markør indgår kun i den private motor/backup og eksponeres ikke i markedssvaret.
+
+Den mildere variant er valgt på baggrund af `docs/experiments/market-opening-jumps`. Eksperimentets referencekilder er nu frosset sammen med resultatet, så sammenligningen fortsat kan reproduceres efter implementeringen.
