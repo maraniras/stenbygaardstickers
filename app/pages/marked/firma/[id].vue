@@ -18,7 +18,8 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
       title="Firma"
       :back-to="m.demo.value ? '/marked?demo=1' : '/marked'"
       back-label="Tilbage til Aktiemarked"
-    /><MarketOpening
+      ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
+    ><MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
     /><template v-if="company"

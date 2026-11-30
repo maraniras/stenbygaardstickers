@@ -4,7 +4,6 @@ import { MARKET_RANGES, marketPeriodChange } from '../../../shared/utils/market'
 import { marketHours } from '../../../shared/utils/market-hours'
 useHead({ title: 'Aktiemarked · Stenbygaard Stickers' })
 const m = useMarket(),
-  { walletState: state } = useEconomy(),
   route = useRoute()
 const filter = useViewState('market-filter', () => 'all'),
   riskFilter = useViewState('market-risk-filter', () => 'all'),
@@ -87,10 +86,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
     <PageHeader
       title="Aktiemarked"
       back-to="/"
-      ><template #actions
-        ><BananaBalance
-          v-if="state"
-          :balance="state.wallet.balance" /></template></PageHeader
+      ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
     ><MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"

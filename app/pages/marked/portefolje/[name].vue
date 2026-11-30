@@ -17,7 +17,8 @@ useHead({ title: computed(() => `${route.params.name} · Portefølje`) })
       :title="`${genitive(String(route.params.name))} portefølje`"
       :back-to="m.demo.value ? '/marked?demo=1' : '/marked'"
       back-label="Tilbage til Aktiemarked"
-    />
+      ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template
+    ></PageHeader>
     <MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"

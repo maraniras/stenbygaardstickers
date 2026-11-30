@@ -12,7 +12,8 @@ const history = computed(() =>
       title="Handelshistorik"
       :back-to="m.demo.value ? '/marked?demo=1' : '/marked'"
       back-label="Tilbage til Aktiemarked"
-    /><MarketOpening
+      ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
+    ><MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
     />

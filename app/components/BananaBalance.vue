@@ -1,11 +1,17 @@
 <script setup lang="ts">
-defineProps<{ balance: number }>()
+const props = defineProps<{ balance: number; portfolioValue?: number }>()
 const features = useFeatures()
+const route = useRoute()
+const onMarket = computed(() => route.path === '/marked' || route.path.startsWith('/marked/'))
+const showPortfolio = computed(() => onMarket.value && props.portfolioValue !== undefined)
+const portfolioLabel = computed(
+  () => props.portfolioValue?.toLocaleString('da-DK', { maximumFractionDigits: 2 }) ?? '0',
+)
 </script>
 <template>
   <div class="balance-actions">
     <NuxtLink
-      v-if="features.state('market').visible"
+      v-if="features.state('market').visible && !onMarket"
       class="market-link"
       to="/marked"
       aria-label="Åbn aktiemarkedet"
@@ -21,14 +27,23 @@ const features = useFeatures()
     </NuxtLink>
     <NuxtLink
       class="banana-balance"
+      :class="{ 'with-portfolio': showPortfolio }"
       to="/spil/bananer"
-      :aria-label="`Åbn dit bananlager, ${balance.toLocaleString('da-DK')} bananer`"
+      :aria-label="`Åbn dit bananlager, ${balance.toLocaleString('da-DK')} bananer${showPortfolio ? `, portefølje ${portfolioLabel} bananer` : ''}`"
       title="Dit bananlager"
     >
-      <img
-        src="/badges/banana-baron.webp"
-        alt=""
-      /><span>{{ balance.toLocaleString('da-DK') }}</span
+      <span class="balance-values"
+        ><span class="cash-row"
+          ><img
+            src="/badges/banana-baron.webp"
+            alt=""
+          /><span>{{ balance.toLocaleString('da-DK') }}</span></span
+        >
+        <small
+          v-if="showPortfolio"
+          class="portfolio-value"
+          >Portefølje {{ portfolioLabel }} 🍌</small
+        ></span
       ><svg
         class="arrow"
         viewBox="0 0 16 16"
@@ -103,6 +118,28 @@ img {
   flex-shrink: 0;
   margin-left: 2px;
   color: var(--muted);
+}
+.balance-values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.cash-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.portfolio-value {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.with-portfolio {
+  border-radius: 20px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 a:focus-visible {
   outline: 2px solid var(--text);
