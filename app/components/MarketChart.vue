@@ -35,16 +35,29 @@ watch(range, (value) => {
 const rightPadding = computed(() => (props.dualScale ? 64 : 14))
 const plotWidth = computed(() => width.value - 54 - rightPadding.value)
 const selectedPoints = computed(() =>
-  marketPeriodPoints(props.series[0]?.points ?? [], range.value),
+  marketPeriodPoints(
+    props.series.find((s) => !hidden.value.includes(s.id))?.points ?? [],
+    range.value,
+  ),
 )
 const baseline = computed(() => selectedPoints.value[0]?.value ?? 0)
-const periodChange = computed(() => marketPeriodChange(props.series[0]?.points ?? [], range.value))
+const periodChange = computed(() =>
+  marketPeriodChange(
+    props.series.find((s) => !hidden.value.includes(s.id))?.points ?? [],
+    range.value,
+  ),
+)
 const toPercent = (value: number) => (baseline.value > 0 ? (value / baseline.value - 1) * 100 : 0)
 const hidden = useViewState<string[]>(
   () => `${route.path}:chart:${props.label}:hidden`,
   () => [],
 )
 const colors = ['#3b9f72', '#d7a641', '#698add', '#bc78b7', '#d16e65', '#579fa8']
+const gradientId = `market-fill-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`
+const seriesColor = (id: string) => {
+  const i = props.series.findIndex((s) => s.id === id)
+  return i < colors.length ? colors[Math.max(0, i)]! : `hsl(${(i * 137.508) % 360} 58% 61%)`
+}
 let observer: ResizeObserver | undefined
 onMounted(() => {
   observer = new ResizeObserver((entries) => {
@@ -108,6 +121,31 @@ const x = (at: number) => {
 const y = (v: number) =>
   14 + ((bounds.value.max - v) / (bounds.value.max - bounds.value.min || 1)) * 154
 const path = (s: MarketSeries) => s.points.map((p) => `${x(p.at)},${y(p.value)}`).join(' ')
+const single = computed(() => (visible.value.length === 1 ? visible.value[0] : undefined))
+const trendColor = computed(() => ((periodChange.value?.percent ?? 0) < 0 ? '#e98289' : '#50bb91'))
+const lineColor = (id: string) => (single.value ? trendColor.value : seriesColor(id))
+const area = computed(() => {
+  const s = single.value
+  const first = s?.points[0],
+    last = s?.points.at(-1)
+  return first && last ? `${x(first.at)},168 ${path(s!)} ${x(last.at)},168` : ''
+})
+const referenceValue = computed(() => single.value?.points[0]?.value ?? 0)
+const latest = computed(() => single.value?.points.at(-1))
+const displayPoint = computed(() => (active.value !== null ? sample.value : latest.value))
+const summaryChange = computed(() =>
+  mode.value === 'price' && displayPoint.value
+    ? toPercent(displayPoint.value.value)
+    : (periodChange.value?.percent ?? 0),
+)
+const extremes = computed(() => {
+  const values = single.value?.points.map((p) => p.value) ?? []
+  return values.length ? { low: Math.min(...values), high: Math.max(...values) } : null
+})
+const axisValue = (value: number) =>
+  mode.value === 'percent'
+    ? marketPercent(value)
+    : `${marketNumber(value)}${mode.value === 'price' ? ' 🍌' : ''}`
 const valueLabel = (v: number) =>
   props.dualScale
     ? `${marketNumber(v)} 🍌 · ${marketPercent(toPercent(v))}`
@@ -140,6 +178,11 @@ function hover(event: PointerEvent) {
     if (Math.abs(x(points[i]!.at) - target) < Math.abs(x(points[nearest]!.at) - target)) nearest = i
   active.value = points.length ? nearest : null
 }
+function moveActive(direction: number) {
+  const count = visible.value[0]?.points.length ?? 0
+  if (count)
+    active.value = Math.max(0, Math.min(count - 1, (active.value ?? count - 1) + direction))
+}
 function toggle(id: string) {
   hidden.value = hidden.value.includes(id)
     ? hidden.value.filter((x) => x !== id)
@@ -156,10 +199,13 @@ function selectRange(id: string) {
 }
 </script>
 <template>
-  <div class="market-chart">
+  <div
+    class="market-chart"
+    :style="{ '--chart-trend': trendColor }"
+  >
     <div class="chart-heading">
-      <b>{{ label }}</b
-      ><select
+      <h2>{{ label }}</h2>
+      <select
         v-if="!dualScale && !performance"
         v-model="mode"
         aria-label="Grafens visning"
@@ -169,13 +215,33 @@ function selectRange(id: string) {
         <option value="price">Bananer</option>
       </select>
     </div>
-    <p
-      v-if="dualScale && periodChange"
-      class="chart-readout"
+    <div
+      v-if="single && displayPoint"
+      class="chart-summary"
     >
-      <b>{{ marketPercent(periodChange.percent) }}</b> · {{ marketNumber(periodChange.amount) }} 🍌
-      i perioden
-    </p>
+      <div>
+        <span class="summary-caption">{{
+          active !== null ? dateLabel(displayPoint.at) : 'Seneste i perioden'
+        }}</span>
+        <strong>{{
+          dualScale ? `${marketNumber(displayPoint.value)} 🍌` : valueLabel(displayPoint.value)
+        }}</strong>
+      </div>
+      <span
+        v-if="periodChange && mode !== 'percent'"
+        class="trend-pill"
+      >
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+        >
+          <path
+            :d="summaryChange < 0 ? 'm3 4 4 4 3-3 3 7M9 12h4V8' : 'm3 12 4-4 3 3 3-7M9 4h4v4'"
+          />
+        </svg>
+        {{ marketPercent(summaryChange) }}
+      </span>
+    </div>
     <div
       ref="box"
       class="chart-plot"
@@ -185,9 +251,41 @@ function selectRange(id: string) {
         :viewBox="`0 0 ${width} 200`"
         role="img"
         :aria-label="`${label}, ${dualScale ? 'bananer og procentafkast' : mode === 'price' ? 'bananer' : mode === 'percent' ? 'procentafkast' : 'indeks 100'}`"
+        tabindex="0"
+        class="plot-svg"
+        @pointerdown="hover"
         @pointermove="hover"
-        @pointerleave="active = null"
+        @pointerleave="$event.pointerType !== 'touch' && (active = null)"
+        @pointercancel="active = null"
+        @keydown.left.prevent="moveActive(-1)"
+        @keydown.right.prevent="moveActive(1)"
+        @keydown.esc="active = null"
       >
+        <defs>
+          <linearGradient
+            :id="gradientId"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="1"
+          >
+            <stop
+              offset="0%"
+              :stop-color="trendColor"
+              stop-opacity="0.26"
+            />
+            <stop
+              offset="100%"
+              :stop-color="trendColor"
+              stop-opacity="0.015"
+            />
+          </linearGradient>
+        </defs>
+        <polygon
+          v-if="single"
+          :points="area"
+          :fill="`url(#${gradientId})`"
+        />
         <g
           v-for="n in [0, 1, 2, 3]"
           :key="n"
@@ -215,15 +313,44 @@ function selectRange(id: string) {
             {{ marketNumber(toPercent(bounds.max - (n * (bounds.max - bounds.min)) / 3), 1) }}%
           </text>
         </g>
+        <line
+          v-if="single"
+          x1="54"
+          :x2="width - rightPadding"
+          :y1="y(referenceValue)"
+          :y2="y(referenceValue)"
+          class="reference-line"
+        />
         <polyline
           v-for="s in visible"
           :key="s.id"
           :points="path(s)"
           fill="none"
-          :stroke="colors[series.findIndex((item) => item.id === s.id) % colors.length]"
-          stroke-width="2"
+          :stroke="lineColor(s.id)"
+          :stroke-width="single ? 2.6 : 1.8"
+          class="chart-line"
+          :class="{ 'single-line': single }"
           vector-effect="non-scaling-stroke"
         />
+        <g
+          v-if="latest && active === null"
+          :style="{ color: trendColor }"
+          class="latest-point"
+        >
+          <circle
+            :cx="x(latest.at)"
+            :cy="y(latest.value)"
+            r="6.5"
+            fill="currentColor"
+            opacity="0.16"
+          />
+          <circle
+            :cx="x(latest.at)"
+            :cy="y(latest.value)"
+            r="3"
+            fill="currentColor"
+          />
+        </g>
         <text
           x="54"
           y="192"
@@ -245,6 +372,21 @@ function selectRange(id: string) {
           y2="168"
           class="cursor"
         />
+        <g v-if="active !== null && sample">
+          <template
+            v-for="s in visible"
+            :key="s.id"
+          >
+            <circle
+              v-if="s.points.some((p) => p.at === sample!.at)"
+              :cx="x(sample.at)"
+              :cy="y(s.points.find((p) => p.at === sample!.at)!.value)"
+              r="4"
+              :fill="lineColor(s.id)"
+              class="selected-point"
+            />
+          </template>
+        </g>
       </svg>
       <p
         v-else
@@ -256,6 +398,17 @@ function selectRange(id: string) {
             : 'Kursgrafen begynder, når markedet åbner.'
         }}
       </p>
+    </div>
+    <div
+      v-if="extremes"
+      class="chart-extremes"
+    >
+      <span
+        >Lav <b>{{ axisValue(extremes.low) }}</b></span
+      >
+      <span
+        >Høj <b>{{ axisValue(extremes.high) }}</b></span
+      >
     </div>
     <p
       v-if="active !== null && sample"
@@ -299,12 +452,12 @@ function selectRange(id: string) {
       </div>
       <div>
         <button
-          v-for="(s, i) in series"
+          v-for="s in series"
           :key="s.id"
           :aria-pressed="!hidden.includes(s.id)"
           @click="toggle(s.id)"
         >
-          <i :style="{ background: colors[i % colors.length] }" />{{ s.name }}
+          <i :style="{ background: seriesColor(s.id) }" />{{ s.name }}
         </button>
       </div>
     </details>
@@ -317,6 +470,64 @@ function selectRange(id: string) {
   justify-content: space-between;
   gap: 8px;
   font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.market-chart {
+  --chart-trend: #50bb91;
+}
+.chart-heading h2 {
+  margin: 0;
+  font: inherit;
+  font-weight: 650;
+}
+.chart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  min-height: 54px;
+}
+.chart-summary > div {
+  min-width: 0;
+}
+.summary-caption {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 5px;
+  letter-spacing: 0.035em;
+}
+.chart-summary strong {
+  display: block;
+  font-size: clamp(18px, 5vw, 26px);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.trend-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border-radius: 999px;
+  color: var(--chart-trend);
+  background: color-mix(in srgb, var(--chart-trend) 12%, transparent);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.trend-pill svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
 .chart-heading select {
   max-width: 145px;
@@ -331,6 +542,12 @@ function selectRange(id: string) {
   width: 100%;
   min-height: 200px;
   margin-top: 12px;
+  border-radius: 12px;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, var(--chart-trend) 5%, transparent),
+    transparent 75%
+  );
 }
 svg {
   display: block;
@@ -339,17 +556,56 @@ svg {
   touch-action: pan-y;
 }
 text {
-  font-size: 11px;
+  font-size: 9px;
   fill: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .grid {
   stroke: var(--hairline);
   stroke-width: 1;
+  stroke-dasharray: 2 5;
+  opacity: 0.65;
+}
+.reference-line {
+  stroke: var(--muted);
+  stroke-dasharray: 4 5;
+  opacity: 0.3;
+}
+.chart-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: chart-appear 350ms ease-out both;
+}
+.single-line {
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--chart-trend) 25%, transparent));
+}
+.selected-point {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.plot-svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.chart-extremes {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 14px;
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.chart-extremes b {
+  color: var(--text);
+  font-weight: 600;
+  margin-left: 4px;
 }
 .cursor {
-  stroke: var(--text);
-  stroke-dasharray: 3 3;
-  opacity: 0.5;
+  stroke: var(--chart-trend);
+  stroke-dasharray: 3 4;
+  opacity: 0.65;
 }
 .empty-chart {
   min-height: 200px;
@@ -361,8 +617,14 @@ text {
 }
 .range-buttons {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 13px;
+  background: var(--surface-2);
+  scrollbar-width: thin;
 }
 .range-buttons button,
 .chart-legend button {
@@ -377,8 +639,28 @@ text {
   cursor: pointer;
 }
 .range-buttons button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--on-ink, white);
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--hairline);
+  box-shadow: 0 2px 7px #00000012;
+}
+.range-buttons button {
+  flex: 1 0 auto;
+  border-color: transparent;
+  background: transparent;
+  white-space: nowrap;
+  padding: 6px 9px;
+  transition:
+    background 150ms,
+    color 150ms;
+}
+.range-buttons button:hover {
+  color: var(--text);
+}
+.range-buttons button:focus-visible,
+.chart-legend button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 .chart-readout {
   font-size: 11px;
@@ -386,7 +668,9 @@ text {
 }
 .chart-legend {
   font-size: 12px;
-  margin-top: 12px;
+  margin-top: 16px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
 }
 .chart-legend summary {
   min-height: 40px;
@@ -417,5 +701,21 @@ text {
 .chart-legend button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+@keyframes chart-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-line {
+    animation: none;
+  }
+  .range-buttons button {
+    transition: none;
+  }
 }
 </style>

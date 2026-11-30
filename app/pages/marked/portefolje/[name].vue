@@ -1,11 +1,6 @@
 <script setup lang="ts">
-import {
-  marketNumber,
-  marketPercent,
-  marketPreviewPortfolioPerformance,
-} from '../../../utils/marketPreview'
+import { marketNumber, marketPreviewPortfolioPerformance } from '../../../utils/marketPreview'
 import { genitive } from '../../../utils/stickers'
-import { marketPeriodChange } from '../../../../shared/utils/market'
 const route = useRoute(),
   m = useMarket({ performanceOwner: () => String(route.params.name) })
 const investor = computed(() => m.portfolios.value.find((p) => p.name === route.params.name))
@@ -13,9 +8,6 @@ const performanceSeries = computed(() =>
   m.demo.value
     ? marketPreviewPortfolioPerformance(investor.value?.holdings ?? [], m.series.value)
     : m.performance.value.series,
-)
-const periodChange = computed(() =>
-  marketPeriodChange(performanceSeries.value[0]?.points ?? [], m.range.value),
 )
 useHead({ title: computed(() => `${route.params.name} · Portefølje`) })
 </script>
@@ -44,13 +36,6 @@ useHead({ title: computed(() => `${route.params.name} · Portefølje`) })
       </button>
     </p>
     <section class="market-card">
-      <h2>Porteføljens afkast</h2>
-      <p
-        v-if="periodChange"
-        :class="{ positive: periodChange.percent >= 0, negative: periodChange.percent < 0 }"
-      >
-        {{ marketPercent(periodChange.percent) }} i den valgte periode
-      </p>
       <MarketChart
         v-model:range="m.range.value"
         :series="performanceSeries"
