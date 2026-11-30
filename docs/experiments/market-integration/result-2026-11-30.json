@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-30",
+  "mode": "Real API handlers and algorithm; isolated simulated Redis/QStash/Web Push",
+  "steps": [
+    {
+      "name": "Admin schedules 24 firms at 08:00 Copenhagen; announcement and three delayed jobs respect push preferences",
+      "status": "passed"
+    },
+    {
+      "name": "24-hour and one-hour reminders; new trading blocked before the exact opening",
+      "status": "passed"
+    },
+    {
+      "name": "08:00 opening publishes all 24 start prices; opening push is once-only; RNG state stays private",
+      "status": "passed"
+    },
+    {
+      "name": "Quote preview is read-only; first buy costs 200; Aktionær pays 25 once; five retries cannot spend twice",
+      "status": "passed"
+    },
+    {
+      "name": "A further 3000-banana investment does not move the return graph",
+      "status": "passed",
+      "returnPercent": -1.4210854715202004e-14,
+      "displayedReturn": "0 %"
+    },
+    {
+      "name": "Partial sale preserves 150 shares; FIFO and zero-profit fee are correct; Solgt!/Papirhænder pay once",
+      "status": "passed"
+    },
+    {
+      "name": "Insufficient funds and overselling are rejected atomically without wallet or badge changes",
+      "status": "passed"
+    },
+    {
+      "name": "Public portfolio and cash-flow-neutral graph work for another user without changing their wallet or exposing the ledger",
+      "status": "passed"
+    },
+    {
+      "name": "15-minute cron advances real prices/history; stale confirmation is rejected; graph matches current unit-accounted holdings",
+      "status": "passed",
+      "middayPrice": 19.772969935918844,
+      "returnPercent": -0.6489420287062444
+    },
+    {
+      "name": "A profitable sale charges exactly 5 percent of FIFO profit and rounds the net payout down",
+      "status": "passed",
+      "ticker": "COCK",
+      "purchase": 450,
+      "salePrice": 46.166600962180794,
+      "fee": 0.5833004810903958,
+      "payout": 461
+    },
+    {
+      "name": "Full liquidation uses correct fee/rounding, removes holdings, retains return history, and cannot duplicate badge payouts",
+      "status": "passed",
+      "salePrice": 19.772969935918844,
+      "fee": 0,
+      "payout": 2965,
+      "wallet": 10226
+    },
+    {
+      "name": "Above/below alerts are driven by the real intraday prices, notify only the owner, and are deleted after successful send",
+      "status": "passed",
+      "alarms": [
+        {
+          "ticker": "FAXE",
+          "direction": "above",
+          "target": 20.14
+        },
+        {
+          "ticker": "FAXE",
+          "direction": "below",
+          "target": 19.76
+        }
+      ]
+    },
+    {
+      "name": "Night closure freezes prices/RNG and rejects both buys and sells without changing the wallet",
+      "status": "passed"
+    },
+    {
+      "name": "Next 08:00 reopening applies the real opening algorithm once; no repeat of launch pushes",
+      "status": "passed"
+    },
+    {
+      "name": "Fresh server instance resumes from real backup blocks with identical courses, wallet and notification receipts",
+      "status": "passed"
+    }
+  ],
+  "badges": [
+    {
+      "id": "market-buy",
+      "name": "Aktionær",
+      "points": 1
+    },
+    {
+      "id": "market-sell",
+      "name": "Solgt!",
+      "points": 1
+    },
+    {
+      "id": "market-paper-hands",
+      "name": "Papirhænder",
+      "points": 1
+    }
+  ],
+  "finalWallet": 10226,
+  "pushCount": 6
+}
