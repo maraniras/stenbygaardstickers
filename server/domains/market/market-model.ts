@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { marketHours } from '../../../shared/utils/market-hours'
 import type { MarketCompany } from '../../../shared/types/market'
 import type { MarketPriceTick } from '../../../shared/utils/market-history'
 
@@ -18,6 +19,7 @@ export interface MarketEngine {
   version: 1
   opensAt: string
   minute: number
+  activeMinute?: number
   virtualMinute: number
   common: RandomState
   companies: CompanyState[]
@@ -73,6 +75,7 @@ export function createMarketEngine(
     version: 1,
     opensAt,
     minute: 0,
+    activeMinute: 0,
     virtualMinute: 0,
     common: seedState(`${seed}:common`),
     companies: [...companies]
@@ -121,8 +124,17 @@ export function advanceMarketEngine(state: MarketEngine, toMinute: number): Mark
     }
   })
   const ticks: MarketPriceTick[] = []
+  const base = Math.floor(Date.parse(state.opensAt) / 60000) * 60000
+  state.activeMinute ??= Math.ceil((state.virtualMinute * 30) / 365)
   while (state.minute < toMinute) {
-    const end = Math.floor(((state.minute + 1) * 365) / 30)
+    const hours = marketHours(base + state.minute * 60000)
+    if (!hours.open) {
+      state.minute = Math.min(toMinute, Math.ceil((hours.nextOpensAt - base) / 60000))
+      if (marketHours(base + state.minute * 60000).open)
+        ticks.push({ at: base + state.minute * 60000, prices: marketEnginePrices(state) })
+      continue
+    }
+    const end = Math.floor(((state.activeMinute + 1) * 365) / 30)
     while (state.virtualMinute < end) {
       const day = Math.floor(state.virtualMinute / 17520)
       const common = normal(state.common)
@@ -158,6 +170,7 @@ export function advanceMarketEngine(state: MarketEngine, toMinute: number): Mark
       })
       state.virtualMinute++
     }
+    state.activeMinute++
     state.minute++
     ticks.push({
       at: Math.floor(Date.parse(state.opensAt) / 60000) * 60000 + state.minute * 60000,

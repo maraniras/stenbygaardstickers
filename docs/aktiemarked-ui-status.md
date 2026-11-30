@@ -65,3 +65,13 @@ blokke giver cirka 6–7 MiB for de valgte opbevaringsperioder. Det er en
 stikprøvebaseret størrelse, ikke en garanti; wallet, handelsbilag og nøgleoverhead
 kommer oveni. Historikindfletningen bruger bucket-indeks, så store
 genberegningsbatches ikke laver en lineær søgning for hvert kursminut.
+
+## Daglig åbningstid (30. november 2026)
+
+Efter den planlagte lancering er handel åben hver dag kl. 08.00–20.00 i Europe/Copenhagen. Serveren afviser nye køb og salg uden for åbningstiden; klienten skifter status ved grænsen uden at ændre sin netværkspolling.
+
+Kursmotoren og dens RNG-/algoritmeur står stille om natten. Ved næste åbning registreres gårsdagens lukkekurs som startpunkt, hvorefter almindelige kursminutter fortsætter. Der efterberegnes ingen skjult natlig kursudvikling. Allerede gemt historik og beholdninger bevares.
+
+Grafernes tidsakse komprimerer kl. 20–08, inklusive de 11/13 timer omkring sommertidsskift. Virkelige tidsstempler bevares i historik, akseetiketter og markøren. Kalenderperioderne ændres ikke til handelsdage; om natten slutter grafperioden ved seneste lukkekurs, så selv timegrafen stadig kan vises. Porteføljeafkast og firmagrafer er tilgængelige under nattelukning.
+
+Testet: danske åbnings-/lukkegrænser, både sommertidsskift, deterministisk genoptagelse over natten, uændrede kurser/RNG under lukning, bevaret historik/portefølje samt afviste køb/salg uden saldopåvirkning.

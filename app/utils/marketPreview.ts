@@ -1,3 +1,4 @@
+import { marketHours } from '../../shared/utils/market-hours'
 import type { MarketCompany, MarketSeries } from '../../shared/types/market'
 export const previewCompanies: MarketCompany[] = Array.from({ length: 20 }, (_, i) => ({
   id: `preview-${i + 1}`,
@@ -10,17 +11,28 @@ export const previewCompanies: MarketCompany[] = Array.from({ length: 20 }, (_, 
 /** Presentation fixtures only. Never used by the server or the selected algorithm. */
 export function marketPreviewSeries(companies: MarketCompany[], now: number): MarketSeries[] {
   const end = Math.floor(now / 600000) * 600000
+  const start = marketHours(end - 1008 * 600000).chartTime
+  const span = marketHours(end).chartTime - start || 1
+  const samples = Array.from({ length: 1009 }, (_, n) => {
+    const at = end - (1008 - n) * 600000
+    const hours = marketHours(at)
+    return {
+      at,
+      phase: ((hours.chartTime - start) / span) * 1008,
+      visible: hours.open || at === hours.closesAt,
+    }
+  }).filter((p) => p.visible)
   return companies.map((c, i) => ({
     id: c.id,
     name: c.ticker,
-    points: Array.from({ length: 1009 }, (_, n) => ({
-      at: end - (1008 - n) * 600000,
+    points: samples.map(({ at, phase }) => ({
+      at,
       value:
         c.initialPrice *
         Math.exp(
-          ((i % 2 ? -0.09 : 0.14) * n) / 1008 +
-            0.06 * Math.sin(n / 65 + i) +
-            0.025 * Math.cos(n / 17 + i * 2),
+          ((i % 2 ? -0.09 : 0.14) * phase) / 1008 +
+            0.06 * Math.sin(phase / 65 + i) +
+            0.025 * Math.cos(phase / 17 + i * 2),
         ),
     })),
   }))

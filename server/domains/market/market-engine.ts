@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import { marketHours } from '../../../shared/utils/market-hours'
 import {
   createMarketEngine,
   advanceMarketEngine,
@@ -55,14 +56,17 @@ async function save(before: MarketEngine | null, next: MarketEngine, config: Mar
   await useStorage('data').setItem(KEY, next)
   return true
 }
-export function marketIsOpen(config: MarketConfig, now = Date.now()) {
+export function marketHasOpened(config: MarketConfig, now = Date.now()) {
   return !!config.opensAt && Date.parse(config.opensAt) <= now && config.companies.length > 0
+}
+export function marketIsOpen(config: MarketConfig, now = Date.now()) {
+  return marketHasOpened(config, now) && marketHours(now).open
 }
 export async function ensureMarketEngine(
   config: MarketConfig,
   now = Date.now(),
 ): Promise<MarketEngine | null> {
-  if (!marketIsOpen(config, now)) return null
+  if (!marketHasOpened(config, now)) return null
   const key = JSON.stringify(config)
   if (cached && cached.config === key && cached.until > now) return structuredClone(cached.state)
   const previous = tail
@@ -86,7 +90,10 @@ export async function ensureMarketEngine(
       }
       if (before.opensAt !== config.opensAt)
         throw Error('Markedets åbning matcher ikke kursmotoren')
-      const target = Math.floor((now - Date.parse(config.opensAt!)) / 60000)
+      const target = Math.max(
+        0,
+        Math.floor((marketHours(now).lastQuoteAt - Date.parse(config.opensAt!)) / 60000),
+      )
       if (target - before.minute > 1440) {
         // Bounded recovery: commit one day and continue through subsequent scheduled requests.
         const next = structuredClone(before)
@@ -109,7 +116,13 @@ export async function ensureMarketEngine(
       for (let i = 0; i < ticks.length; i += 1440)
         await appendMarketPrices(ticks.slice(i, i + 1440), now)
       if (next.minute !== before.minute && !(await save(before, next, config))) continue
-      cached = { config: key, until: Math.floor(now / 60000) * 60000 + 60000, state: next }
+      cached = {
+        config: key,
+        until: marketHours(now).open
+          ? Math.floor(now / 60000) * 60000 + 60000
+          : marketHours(now).nextOpensAt,
+        state: next,
+      }
       return structuredClone(next)
     }
     throw createError({
@@ -128,7 +141,7 @@ export async function marketSnapshot(
   const state = await ensureMarketEngine(current, now)
   return {
     ...current,
-    tradingEnabled: !!state,
+    tradingEnabled: !!state && marketIsOpen(current, now),
     serverNow: new Date(now).toISOString(),
     quoteAt: state
       ? new Date(Date.parse(state.opensAt) + state.minute * 60000).toISOString()

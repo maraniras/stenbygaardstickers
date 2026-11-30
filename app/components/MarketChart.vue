@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { marketChartTime } from '../../shared/utils/market-hours'
 import type { MarketSeries } from '../../shared/types/market'
 import { marketRanges, marketPeriodPoints, marketPeriodChange } from '../../shared/utils/market'
 import { marketNumber, marketPercent } from '../utils/marketPreview'
@@ -75,6 +76,15 @@ const visible = computed(() => {
       }
     })
 })
+const coordinates = computed(
+  () =>
+    new Map(
+      [...new Set(visible.value.flatMap((s) => s.points.map((p) => p.at)))].map((at) => [
+        at,
+        marketChartTime(at),
+      ]),
+    ),
+)
 const bounds = computed(() => {
   const points = visible.value.flatMap((s) => s.points),
     values = points.map((p) => p.value)
@@ -88,8 +98,13 @@ const bounds = computed(() => {
     end: Math.max(...points.map((p) => p.at)),
   }
 })
-const x = (at: number) =>
-  54 + ((at - bounds.value.start) / (bounds.value.end - bounds.value.start || 1)) * plotWidth.value
+const x = (at: number) => {
+  const start = coordinates.value.get(bounds.value.start) ?? 0
+  const end = coordinates.value.get(bounds.value.end) ?? start
+  return (
+    54 + (((coordinates.value.get(at) ?? start) - start) / (end - start || 1)) * plotWidth.value
+  )
+}
 const y = (v: number) =>
   14 + ((bounds.value.max - v) / (bounds.value.max - bounds.value.min || 1)) * 154
 const path = (s: MarketSeries) => s.points.map((p) => `${x(p.at)},${y(p.value)}`).join(' ')
@@ -109,8 +124,8 @@ const dateLabel = (at: number) =>
   new Date(at).toLocaleString(
     'da-DK',
     range.value.endsWith('h')
-      ? { hour: '2-digit', minute: '2-digit' }
-      : { day: 'numeric', month: 'short' },
+      ? { timeZone: 'Europe/Copenhagen', hour: '2-digit', minute: '2-digit' }
+      : { timeZone: 'Europe/Copenhagen', day: 'numeric', month: 'short' },
   )
 function hover(event: PointerEvent) {
   if (!box.value) return
@@ -118,7 +133,12 @@ function hover(event: PointerEvent) {
     0,
     Math.min(1, (event.clientX - box.value.getBoundingClientRect().left - 54) / plotWidth.value),
   )
-  active.value = Math.round(fraction * ((visible.value[0]?.points.length ?? 1) - 1))
+  const points = visible.value[0]?.points ?? []
+  const target = 54 + fraction * plotWidth.value
+  let nearest = 0
+  for (let i = 1; i < points.length; i++)
+    if (Math.abs(x(points[i]!.at) - target) < Math.abs(x(points[nearest]!.at) - target)) nearest = i
+  active.value = points.length ? nearest : null
 }
 function toggle(id: string) {
   hidden.value = hidden.value.includes(id)
@@ -242,7 +262,7 @@ function selectRange(id: string) {
       class="chart-readout"
       aria-live="polite"
     >
-      {{ new Date(sample.at).toLocaleString('da-DK')
+      {{ new Date(sample.at).toLocaleString('da-DK', { timeZone: 'Europe/Copenhagen' })
       }}<template v-if="visible.length === 1"> · {{ valueLabel(sample.value) }}</template>
     </p>
     <div

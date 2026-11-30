@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
   }
   if (!me.user.deactivatedAt && account.holdings.length) {
     const snapshot = await marketSnapshot()
-    if (snapshot.tradingEnabled) {
+    if (snapshot.tradingEnabled || snapshot.quoteAt) {
       const next = structuredClone(slice) as EconomyRecord
       syncMarketAchievements(next, new Date(snapshot.serverNow), snapshot.prices)
       if (JSON.stringify(next.marketProgress) !== JSON.stringify(slice?.marketProgress)) {

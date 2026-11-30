@@ -5,9 +5,9 @@ export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'no-store')
   const { user } = await economyUser(event)
   const snapshot = await marketSnapshot(),
-    now = Date.parse(snapshot.serverNow)
-  if (!snapshot.tradingEnabled) return { series: [], totalReturn: 0 }
-  const range = marketRanges(snapshot.opensAt, now).find(
+    now = Date.parse(snapshot.quoteAt ?? snapshot.serverNow)
+  if (!snapshot.quoteAt) return { series: [], totalReturn: 0 }
+  const range = marketRanges(snapshot.opensAt, Date.parse(snapshot.serverNow)).find(
     (r) => r.id === (getQuery(event).range ?? '7d'),
   )
   if (!range)

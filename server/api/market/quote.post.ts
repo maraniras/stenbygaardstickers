@@ -12,7 +12,12 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Vælg et helt antal aktier' })
   const snapshot = await marketSnapshot()
   if (!snapshot.tradingEnabled)
-    throw createError({ statusCode: 409, statusMessage: 'Handel er ikke åbnet endnu' })
+    throw createError({
+      statusCode: 409,
+      statusMessage: snapshot.quoteAt
+        ? 'Markedet er lukket. Du kan handle kl. 08–20 dansk tid.'
+        : 'Handel er ikke åbnet endnu',
+    })
   const price = snapshot.prices[body.companyId]
   if (!price) throw createError({ statusCode: 400, statusMessage: 'Firmaet findes ikke' })
   const original = (await readEconomy(user.name)) ?? freshEconomy()

@@ -16,15 +16,17 @@ function compile(path, context) {
   vm.runInNewContext(`(function(exports,require){${code}\n})`, context)(exports, (id) =>
     id.includes('shared/utils/market-history')
       ? context.rules
-      : id.includes('market-engine')
-        ? {
-            ensureMarketEngine: async () => {},
-            marketIsOpen: (c, n) =>
-              !!c.opensAt && Date.parse(c.opensAt) <= n && c.companies.length > 0,
-          }
-        : id.includes('shared/utils/market')
-          ? context.marketRules
-          : require(id),
+      : id.includes('market-hours')
+        ? compile('shared/utils/market-hours.ts', context)
+        : id.includes('market-engine')
+          ? {
+              ensureMarketEngine: async () => {},
+              marketHasOpened: (c, n) =>
+                !!c.opensAt && Date.parse(c.opensAt) <= n && c.companies.length > 0,
+            }
+          : id.includes('shared/utils/market')
+            ? context.marketRules
+            : require(id),
   )
   return exports
 }

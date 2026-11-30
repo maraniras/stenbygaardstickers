@@ -56,7 +56,10 @@ const shownTotal = computed(
 async function getQuote() {
   const gen = ++generation
   quote.value = undefined
-  if (!props.tradingEnabled || !valid.value || confirmed.value) return
+  if (!props.tradingEnabled || !valid.value || confirmed.value) {
+    quoting.value = false
+    return
+  }
   quoting.value = true
   error.value = ''
   try {
@@ -81,6 +84,7 @@ watch(quantity, () => {
   requestId = crypto.randomUUID()
   debounce = setTimeout(getQuote, 300)
 })
+watch(() => props.tradingEnabled, getQuote)
 onMounted(getQuote)
 onBeforeUnmount(() => {
   generation++
@@ -204,7 +208,7 @@ async function submit() {
           v-if="!tradingEnabled"
           class="notice"
         >
-          Forhåndsvisning af handel. Markedet er ikke åbent, og der trækkes ingen bananer.
+          Markedet er lukket. Du kan handle kl. 08–20 dansk tid, når markedet er lanceret.
         </p>
         <p
           v-if="error"
@@ -231,7 +235,7 @@ async function submit() {
                 ? 'Henter kurs…'
                 : tradingEnabled
                   ? `Bekræft ${side === 'buy' ? 'køb' : 'salg'}`
-                  : 'Handel åbner senere'
+                  : 'Markedet er lukket'
           }}
         </button> </template
       ><button

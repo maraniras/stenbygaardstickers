@@ -31,7 +31,12 @@ export default defineEventHandler(async (event) => {
   }
   const quote = await marketSnapshot()
   if (!quote.tradingEnabled)
-    throw createError({ statusCode: 409, statusMessage: 'Handel er ikke åbnet endnu' })
+    throw createError({
+      statusCode: 409,
+      statusMessage: quote.quoteAt
+        ? 'Markedet er lukket. Du kan handle kl. 08–20 dansk tid.'
+        : 'Handel er ikke åbnet endnu',
+    })
   const price = quote.prices[body.companyId]
   if (!price) throw createError({ statusCode: 400, statusMessage: 'Firmaet findes ikke' })
   if (body.quoteAt !== quote.quoteAt || body.price !== price)

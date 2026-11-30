@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { marketHours } from '../../shared/utils/market-hours'
 const props = defineProps<{ opensAt?: string | null; demo?: boolean }>()
 const clock = ref(Date.now())
 let timer: ReturnType<typeof setInterval> | undefined
@@ -6,18 +7,28 @@ onMounted(() => {
   timer = setInterval(() => (clock.value = Date.now()), 1000)
 })
 onBeforeUnmount(() => clearInterval(timer))
-const open = computed(
+const launched = computed(
   () => !props.demo && !!props.opensAt && Date.parse(props.opensAt) <= clock.value,
 )
+const hours = computed(() => marketHours(clock.value))
+const open = computed(() => launched.value && hours.value.open)
 </script>
 <template>
   <div
     class="market-opening"
     role="status"
   >
-    <b>{{ demo ? 'Lokal demo' : open ? 'Markedet er åbent' : 'Forhåndsvisning' }}</b
+    <b>{{
+      demo
+        ? 'Lokal demo'
+        : open
+          ? 'Markedet er åbent'
+          : launched
+            ? 'Markedet er lukket'
+            : 'Forhåndsvisning'
+    }}</b
     ><span v-if="demo">Eksempelkurser og en demoportefølje. Ingen rigtige handler.</span
-    ><span v-else-if="opensAt && Date.parse(opensAt) > Date.now()"
+    ><span v-else-if="opensAt && Date.parse(opensAt) > clock"
       >Planlagt åbning
       {{
         new Date(opensAt).toLocaleString('da-DK', {
@@ -27,7 +38,9 @@ const open = computed(
         })
       }}
       dansk tid.</span
-    ><span v-else-if="open">Du kan nu købe og sælge aktier.</span
+    ><span v-else-if="open">Du kan købe og sælge aktier hver dag kl. 08–20 dansk tid.</span
+    ><span v-else-if="launched"
+      >Åbner igen kl. 08.00 dansk tid. Kurserne står stille om natten.</span
     ><span v-else>Handel er ikke åbnet endnu. Åbningstidspunktet kommer her.</span>
   </div>
 </template>

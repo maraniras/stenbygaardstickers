@@ -6,6 +6,7 @@ import type {
 } from '../../shared/types/market'
 import { marketPreviewSeries, previewCompanies } from '../utils/marketPreview'
 import { marketRanges } from '../../shared/utils/market'
+import { marketHours } from '../../shared/utils/market-hours'
 export function useMarket(options: { includePortfolios?: boolean } = {}) {
   const route = useRoute(),
     { name } = useUser()
@@ -26,6 +27,7 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
   const busy = useState('market-loading', () => false),
     error = useState('market-error', () => '')
   const now = useState('market-now', () => Date.now())
+  const tradingClock = ref(Date.now())
   const demoFavorites = useState<string[]>('market-demo-favorites', () => [])
   const companies = computed(() =>
     config.value?.companies.length ? config.value.companies : previewCompanies,
@@ -33,7 +35,10 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
   const series = computed(() =>
     demo.value ? marketPreviewSeries(companies.value, now.value) : savedSeries.value,
   )
-  const tradingEnabled = computed(() => !demo.value && !!config.value?.tradingEnabled)
+  const tradingEnabled = computed(
+    () => !demo.value && !!config.value?.tradingEnabled && marketHours(tradingClock.value).open,
+  )
+  const hasOpened = computed(() => !!config.value?.quoteAt)
   const holdings = computed(() =>
     demo.value
       ? companies.value.slice(0, 3).map((c, i) => ({
@@ -69,7 +74,7 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
   const cost = computed(() => holdings.value.reduce((sum, h) => sum + h.cost, 0))
   async function loadHistory() {
     if (options.includePortfolios === false) return
-    if (demo.value || !config.value?.tradingEnabled) {
+    if (demo.value || !hasOpened.value) {
       savedSeries.value = []
       return
     }
@@ -159,15 +164,27 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     })
   })
   let poll: ReturnType<typeof setInterval> | undefined
+  let clockTimer: ReturnType<typeof setInterval> | undefined
+  watch(
+    () => marketHours(tradingClock.value).open,
+    () => {
+      void refresh()
+    },
+  )
   const visibleRefresh = () => {
+    now.value = Date.now()
     if (document.visibilityState === 'visible') void refresh()
   }
   onMounted(() => {
     poll = setInterval(visibleRefresh, 60000)
+    clockTimer = setInterval(() => {
+      tradingClock.value = Math.floor(Date.now() / 60000) * 60000
+    }, 1000)
     document.addEventListener('visibilitychange', visibleRefresh)
   })
   onBeforeUnmount(() => {
     clearInterval(poll)
+    clearInterval(clockTimer)
     document.removeEventListener('visibilitychange', visibleRefresh)
   })
   return {
@@ -192,5 +209,6 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     range,
     performance,
     tradingEnabled,
+    hasOpened,
   }
 }
