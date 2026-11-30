@@ -29,6 +29,7 @@ const portfolioSeries = computed(() =>
       ]
     : m.performance.value.series,
 )
+const riskOrder = { low: 0, medium: 1, high: 2 } as const
 const listed = computed(() =>
   m.companies.value
     .filter(
@@ -38,13 +39,14 @@ const listed = computed(() =>
           .toLocaleLowerCase('da')
           .includes(search.value.toLocaleLowerCase('da')),
     )
-    .sort((a, b) =>
-      sort.value === 'up'
-        ? (m.movement(b.id) ?? 0) - (m.movement(a.id) ?? 0)
-        : sort.value === 'down'
-          ? (m.movement(a.id) ?? 0) - (m.movement(b.id) ?? 0)
-          : a.name.localeCompare(b.name, 'da'),
-    ),
+    .sort((a, b) => {
+      const byName = a.name.localeCompare(b.name, 'da')
+      if (sort.value === 'risk-low') return riskOrder[a.risk] - riskOrder[b.risk] || byName
+      if (sort.value === 'risk-high') return riskOrder[b.risk] - riskOrder[a.risk] || byName
+      if (sort.value === 'up') return (m.movement(b.id) ?? 0) - (m.movement(a.id) ?? 0)
+      if (sort.value === 'down') return (m.movement(a.id) ?? 0) - (m.movement(b.id) ?? 0)
+      return byName
+    }),
 )
 const movers = computed(() => {
   const sorted = [...m.companies.value].sort(
@@ -261,6 +263,8 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
           <option value="name">Navn</option>
           <option value="up">Største stigninger · 24 t.</option>
           <option value="down">Største fald · 24 t.</option>
+          <option value="risk-low">Laveste risiko først</option>
+          <option value="risk-high">Højeste risiko først</option>
         </select>
       </div>
       <div
