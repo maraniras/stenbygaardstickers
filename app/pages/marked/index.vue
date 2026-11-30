@@ -6,6 +6,7 @@ const m = useMarket(),
   { walletState: state } = useEconomy(),
   route = useRoute()
 const filter = useViewState('market-filter', () => 'all'),
+  riskFilter = useViewState('market-risk-filter', () => 'all'),
   search = useViewState('market-search', () => ''),
   sort = useViewState('market-sort', () => 'name')
 const query = computed(() => (m.demo.value ? { demo: '1' } : {}))
@@ -35,6 +36,7 @@ const listed = computed(() =>
     .filter(
       (c) =>
         (filter.value !== 'favorites' || m.favorites.value.includes(c.id)) &&
+        (riskFilter.value === 'all' || c.risk === riskFilter.value) &&
         `${c.name} ${c.ticker}`
           .toLocaleLowerCase('da')
           .includes(search.value.toLocaleLowerCase('da')),
@@ -234,7 +236,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
     <section class="market-card">
       <div class="company-list-heading">
         <h2>{{ page === 'companies' ? 'Alle firmaer' : 'Udforsk firmaerne' }}</h2>
-        <span>{{ m.companies.value.length }} firmaer</span>
+        <span>{{ listed.length }} / {{ m.companies.value.length }} firmaer</span>
       </div>
       <input
         v-model="search"
@@ -257,6 +259,15 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
         >
           ★ Favoritter</button
         ><select
+          v-model="riskFilter"
+          aria-label="Filtrér firmaer efter risiko"
+        >
+          <option value="all">Alle risici</option>
+          <option value="high">Høj risiko</option>
+          <option value="medium">Mellem risiko</option>
+          <option value="low">Lav risiko</option>
+        </select>
+        <select
           v-model="sort"
           aria-label="Sortér firmaer"
         >
