@@ -9,7 +9,7 @@ useHead({ title: computed(() => `${route.params.name} · Portefølje`) })
   <div class="market-page">
     <PageHeader
       :title="`${route.params.name}s portefølje`"
-      back-to="/marked"
+      :back-to="m.demo.value ? '/marked?demo=1' : '/marked'"
       back-label="Tilbage til Aktiemarked"
     />
     <section class="market-card">
@@ -18,7 +18,7 @@ useHead({ title: computed(() => `${route.params.name} · Portefølje`) })
         v-for="h in investor?.holdings ?? []"
         :key="h.companyId"
         class="holding-row"
-        :to="`/marked/firma/${h.companyId}`"
+        :to="{ path: `/marked/firma/${h.companyId}`, query: m.demo.value ? { demo: '1' } : {} }"
         ><span
           >{{ m.companies.value.find((c) => c.id === h.companyId)?.name ?? 'Firma'
           }}<small>{{ h.quantity }} aktier</small></span

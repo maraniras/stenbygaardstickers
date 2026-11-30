@@ -4,7 +4,11 @@ import type {
   MarketHolding,
   MarketSeries,
 } from '../../shared/types/market'
-import { marketPreviewSeries, previewCompanies } from '../utils/marketPreview'
+import {
+  marketPreviewPortfolios,
+  marketPreviewSeries,
+  previewCompanies,
+} from '../utils/marketPreview'
 import { marketRanges } from '../../shared/utils/market'
 import { marketHours } from '../../shared/utils/market-hours'
 export function useMarket(options: { includePortfolios?: boolean } = {}) {
@@ -191,7 +195,9 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     demo,
     config,
     account,
-    portfolios,
+    portfolios: computed(() =>
+      demo.value ? marketPreviewPortfolios(companies.value) : portfolios.value,
+    ),
     busy,
     error,
     now,

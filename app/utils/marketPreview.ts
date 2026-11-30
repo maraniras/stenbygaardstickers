@@ -1,6 +1,25 @@
 import { MARKET_MAX_COMPANIES } from '../../shared/utils/market'
 import { marketHours } from '../../shared/utils/market-hours'
-import type { MarketCompany, MarketSeries } from '../../shared/types/market'
+import type { MarketCompany, MarketHolding, MarketSeries } from '../../shared/types/market'
+
+/** Local demo investors; never stored in accounts or returned by the server. */
+export function marketPreviewPortfolios(companies: MarketCompany[]) {
+  return [
+    { name: 'Mathias', count: 5, offset: 0 },
+    { name: 'Anna', count: 3, offset: 5 },
+    { name: 'Norsk', count: 7, offset: 8 },
+    { name: 'Emil', count: 2, offset: 15 },
+  ].map((investor) => ({
+    name: investor.name,
+    holdings: companies
+      .slice(investor.offset, investor.offset + investor.count)
+      .map((company, i): MarketHolding => ({
+        companyId: company.id,
+        quantity: (i + 1) * 5,
+        cost: company.initialPrice * (i + 1) * 5,
+      })),
+  }))
+}
 export const previewCompanies: MarketCompany[] = Array.from(
   { length: MARKET_MAX_COMPANIES },
   (_, i) => ({
