@@ -22,6 +22,78 @@ function rules() {
   )
   return exports
 }
+
+test('the 24-company catalogue validates and includes the four requested firms', () => {
+  const exports = {}
+  vm.runInNewContext(
+    ts.transpileModule(readFileSync('server/data/market-companies.ts', 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText,
+    { exports, structuredClone },
+  )
+  const config = exports.initialMarketConfig()
+  assert.equal(config.companies.length, 24)
+  assert.equal(rules().cleanMarketConfig(config, 1).companies.length, 24)
+  assert.deepEqual(
+    Array.from(config.companies.slice(-4), (c) => [c.ticker, c.risk, c.initialPrice]),
+    [
+      ['BILD', 'medium', 18],
+      ['TOUR', 'high', 40],
+      ['DK', 'medium', 65],
+      ['RTA', 'low', 75],
+    ],
+  )
+  for (const [risk, count] of [
+    ['low', 7],
+    ['medium', 10],
+    ['high', 7],
+  ])
+    assert.equal(config.companies.filter((c) => c.risk === risk).length, count)
+  assert.throws(() =>
+    rules().cleanMarketConfig(
+      {
+        ...config,
+        companies: [...config.companies, { ...company, id: 'extra' }],
+      },
+      1,
+    ),
+  )
+})
+
+test('favorites accepts all 24 companies and rejects over-limit or unknown entries', async () => {
+  const exports = {}
+  const ids = Array.from({ length: 24 }, (_, i) => 'firm-' + i)
+  let body = { ids },
+    stored
+  vm.runInNewContext(
+    ts.transpileModule(readFileSync('server/api/market/favorites.put.ts', 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText,
+    {
+      exports,
+      require: () => rules(),
+      defineEventHandler: (f) => f,
+      userForToken: async () => ({ user: { name: 'Test' } }),
+      readToken: () => '',
+      readBody: async () => body,
+      readMarketConfig: async () => ({ companies: ids.map((id) => ({ id })) }),
+      mutateEconomy: async (_name, update) => {
+        stored = {}
+        update(stored)
+      },
+      createError: (v) => Object.assign(new Error(v.statusMessage), v),
+    },
+  )
+  await exports.default({})
+  assert.equal(stored.market.favorites.length, 24)
+  for (const invalid of [[...ids, ids[0]], ['missing']]) {
+    body = { ids: invalid }
+    await assert.rejects(
+      () => exports.default({}),
+      (e) => e.statusCode === 400,
+    )
+  }
+})
 test('buy orders round the complete cost up to whole bananas, including very cheap shares', () => {
   const a = rules()
   assert.equal(a.marketBuyTotal(3, 1.14), 4)
@@ -76,7 +148,7 @@ test('market rejects duplicate identities/tickers, fractional price precision an
     [{ ...company, initialPrice: 2.555 }],
     [{ ...company, risk: 'unknown' }],
     [{ ...company, ticker: 'bad ticker' }],
-    Array.from({ length: 21 }, (_, i) => ({ ...company, id: `id-${i}`, ticker: `C${i}` })),
+    Array.from({ length: 25 }, (_, i) => ({ ...company, id: `id-${i}`, ticker: `C${i}` })),
   ]) {
     assert.throws(() => a.cleanMarketConfig({ ...base, companies }, 1))
   }

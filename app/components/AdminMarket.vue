@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MarketCompany, MarketConfig } from '../../shared/types/market'
+import { MARKET_MAX_COMPANIES } from '../../shared/utils/market'
 import { uploadAvatar } from '../utils/upload'
 import { defaultMarketLogo } from '../utils/marketLogos'
 const config = ref<MarketConfig>(),
@@ -161,7 +162,7 @@ async function logo(event: Event) {
       <section class="market-card">
         <div class="company-list-heading">
           <h2>Firmaer</h2>
-          <span>{{ config.companies.length }} / 20</span>
+          <span>{{ config.companies.length }} / {{ MARKET_MAX_COMPANIES }}</span>
         </div>
         <p
           v-if="!config.companies.length"
@@ -240,7 +241,9 @@ async function logo(event: Event) {
         <p class="market-subtle">Firmaets id bevares, når navn, ticker eller logo ændres.</p>
         <button
           class="btn"
-          :disabled="busy || uploading || (!editing && config.companies.length >= 20)"
+          :disabled="
+            busy || uploading || (!editing && config.companies.length >= MARKET_MAX_COMPANIES)
+          "
         >
           {{ busy ? 'Gemmer…' : editing ? 'Gem firma' : 'Opret firma' }}</button
         ><button

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ src: string; name: string }>()
+defineProps<{ src: string; name: string; darkBackground?: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 </script>
 
@@ -26,7 +26,10 @@ const emit = defineEmits<{ close: [] }>()
           </svg>
         </button>
       </header>
-      <div class="artwork">
+      <div
+        class="artwork"
+        :class="{ 'dark-background': darkBackground }"
+      >
         <img
           :src="src"
           :alt="`${name} logo`"
@@ -89,6 +92,13 @@ button:focus-visible {
   margin: 18px auto;
   width: 100%;
   max-width: 900px;
+}
+.dark-background {
+  background: #173323;
+  border-radius: 24px;
+}
+.dark-background img {
+  padding: 24px;
 }
 .artwork img {
   position: absolute;

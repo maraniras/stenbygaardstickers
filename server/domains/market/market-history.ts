@@ -1,4 +1,5 @@
 import { gzipSync, gunzipSync } from 'node:zlib'
+import { MARKET_MAX_COMPANIES } from '../../../shared/utils/market'
 import type { MarketSeries } from '../../../shared/types/market'
 import {
   MARKET_DAY,
@@ -110,7 +111,7 @@ function validate(ticks: MarketPriceTick[], now: number) {
     first = Math.min(first, tick.at)
     last = Math.max(last, tick.at)
   }
-  if (last - first > MARKET_DAY || ids.size > 20)
+  if (last - first > MARKET_DAY || ids.size > MARKET_MAX_COMPANIES)
     throw Error('Del kurshistorikken i mindre batches')
 }
 function merge(block: MarketHistoryBlock, ticks: MarketPriceTick[]) {

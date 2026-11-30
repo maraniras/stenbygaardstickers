@@ -1,5 +1,5 @@
 import type { MarketCompany, MarketConfig, MarketPoint } from '../types/market'
-export const MARKET_MAX_COMPANIES = 20
+export const MARKET_MAX_COMPANIES = 24
 export const MARKET_RANGES = [
   { id: '1h', label: '1 time', days: 1 / 24 },
   { id: '6h', label: '6 timer', days: 1 / 4 },
@@ -43,7 +43,7 @@ export function marketPeriodChange(points: MarketPoint[], range: string) {
 export function cleanMarketConfig(input: unknown, revision: number): MarketConfig {
   const body = input as Partial<MarketConfig> | null
   if (!body || !Array.isArray(body.companies) || body.companies.length > MARKET_MAX_COMPANIES)
-    throw Error('Der kan højst være 20 firmaer')
+    throw Error(`Der kan højst være ${MARKET_MAX_COMPANIES} firmaer`)
   if (
     body.opensAt !== null &&
     (typeof body.opensAt !== 'string' || !Number.isFinite(Date.parse(body.opensAt)))

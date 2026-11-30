@@ -9,7 +9,7 @@ Bygget på `codex/v3.0-aktiemarked`. Ikke frigivet på main eller produktion.
 - `/marked/firma/[id]`: firmaets egen graf, beholdning, investorer og handelsdialog med hele aktier, indtastning, plus/minus og samlet beløb. Salgsgebyret vises som 5 % af positiv realiseret gevinst.
 - `/marked/historik`: visning af brugerens registrerede handler.
 - `/marked/portefolje/[name]`: offentlig beholdning for aktive brugere, som ejer aktier.
-- `/admin?section=marked`: opret/redigér op til 20 firmaer med navn, ticker, logo, startkurs og risiko. Separat åbningstid i dansk tid. Versionskontrol forhindrer, at samtidige admins overskriver hinanden.
+- `/admin?section=marked`: opret/redigér op til 24 firmaer med navn, ticker, logo, startkurs og risiko. Separat åbningstid i dansk tid. Versionskontrol forhindrer, at samtidige admins overskriver hinanden.
 - Favoritter gemmes på brugerens økonomipost. Deaktiverede brugere udelades af investorlisten.
 - Køb afrundes op til hele bananer for hele ordren samlet. Salgsudbetalingen rundes ned til hele bananer. Gebyr: 5 % af positiv FIFO-gevinst. Hele aktier er påkrævet.
 - Firmagrafen viser bananer og procentafkast samtidig med to skalaer, uden visningsvælger. Porteføljen viser både samlet afkast og et særskilt afkast for den valgte grafperiode.
@@ -44,7 +44,7 @@ Algoritmens reference og regler er bevaret i `docs/aktiemarked-algoritme-v1.md`.
 
 De tidligere produktnoter nævnte 72 timers minutpunkter. Det er afløst af brugerens senere ønske om grafer op til et år. Demoen genererer syv dages eksempeldata med ti minutters mellemrum, men gemmer ingen rigtig kurshistorik.
 
-Lager og læse-API er koblet til motoren. `appendMarketPrices` modtager højst 1.440 minutpunkter per batch, højst ét døgn og 20 firmaer. API'et er internt; der er ingen offentlig skriveadgang. Historik begynder først ved markedets åbning.
+Lager og læse-API er koblet til motoren. `appendMarketPrices` modtager højst 1.440 minutpunkter per batch, højst ét døgn og 24 firmaer. API'et er internt; der er ingen offentlig skriveadgang. Historik begynder først ved markedets åbning.
 
 - Alle firmaer samles i gzip-komprimerede UTC-dagsblokke. Minutoffset og pris lagres som kompakte talpar uden gentaget timestamp og feltnavne.
 - Tre opløsninger opdateres ved skrivning: ét punkt per minut i 7 dage, sidste kendte minut i hvert kvarter i 30 dage og sidste kendte minut per time i 365 dage.

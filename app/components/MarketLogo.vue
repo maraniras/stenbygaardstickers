@@ -3,13 +3,16 @@ import type { MarketCompany } from '../../shared/types/market'
 import { defaultMarketLogo } from '../utils/marketLogos'
 const props = defineProps<{ company: MarketCompany; zoomable?: boolean }>()
 const zoom = ref(false)
+const darkBackground = computed(
+  () => props.company.id === 'run-together-aalborg' && !props.company.logo,
+)
 const logo = computed(() => props.company.logo || defaultMarketLogo(props.company.id))
 </script>
 <template>
   <component
     :is="zoomable && logo ? 'button' : 'span'"
     class="market-logo"
-    :class="{ 'can-zoom': zoomable && logo }"
+    :class="{ 'can-zoom': zoomable && logo, 'rta-logo': darkBackground }"
     :type="zoomable && logo ? 'button' : undefined"
     :aria-label="zoomable && logo ? `Vis logoet for ${company.name} i stor størrelse` : undefined"
     @click="zoomable && logo && (zoom = true)"
@@ -29,6 +32,7 @@ const logo = computed(() => props.company.logo || defaultMarketLogo(props.compan
     v-if="zoom && logo"
     :src="logo"
     :name="company.name"
+    :dark-background="darkBackground"
     @close="zoom = false"
   />
 </template>
@@ -48,6 +52,10 @@ const logo = computed(() => props.company.logo || defaultMarketLogo(props.compan
   font-weight: 800;
   font-size: 13px;
   overflow: hidden;
+}
+.rta-logo {
+  background: #173323;
+  padding: 6px;
 }
 .can-zoom {
   cursor: zoom-in;

@@ -75,6 +75,7 @@ function harness(redisEnabled = false) {
     },
   }
   const rules = compile('shared/utils/market-history.ts', context)
+  context.marketRules = compile('shared/utils/market.ts', context)
   context.rules = rules
   return {
     api: compile('server/domains/market/market-history.ts', context),
@@ -88,6 +89,15 @@ function harness(redisEnabled = false) {
   }
 }
 const tick = (at, a, b) => ({ at, prices: { a, ...(b ? { b } : {}) } })
+
+test('price history retains all 24 companies in a market tick', async () => {
+  const h = harness()
+  const prices = Object.fromEntries(Array.from({ length: 24 }, (_, i) => ['firm-' + i, i + 1]))
+  await h.api.appendMarketPrices([{ at: now - MINUTE, prices }], now)
+  const result = await h.api.readMarketPriceHistory(now - 2 * MINUTE, now)
+  assert.equal(result.length, 24)
+  for (const company of result) assert.equal(company.points[0].value, prices[company.id])
+})
 test('backup preserves every stored price rather than the sampled chart response', async () => {
   const h = harness(),
     start = now - 1000 * MINUTE

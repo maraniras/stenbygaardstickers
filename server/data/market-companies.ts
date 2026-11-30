@@ -127,6 +127,38 @@ export const INITIAL_MARKET_COMPANIES: MarketCompany[] = [
     logo: null,
   },
   { id: 'firmaet', name: 'Firmaet', ticker: 'FIRM', initialPrice: 2, risk: 'high', logo: null },
+  {
+    id: 'bilde-bear',
+    name: 'Bilde Bear',
+    ticker: 'BILD',
+    initialPrice: 18,
+    risk: 'medium',
+    logo: null,
+  },
+  {
+    id: 'mikkel-tours',
+    name: 'Mikkel Tours',
+    ticker: 'TOUR',
+    initialPrice: 40,
+    risk: 'high',
+    logo: null,
+  },
+  {
+    id: 'dinas-klagecenter',
+    name: 'Dinas Klagecenter',
+    ticker: 'DK',
+    initialPrice: 65,
+    risk: 'medium',
+    logo: null,
+  },
+  {
+    id: 'run-together-aalborg',
+    name: 'Run Together Aalborg',
+    ticker: 'RTA',
+    initialPrice: 75,
+    risk: 'low',
+    logo: null,
+  },
 ]
 export function initialMarketConfig(): MarketConfig {
   return { revision: 0, opensAt: null, companies: structuredClone(INITIAL_MARKET_COMPANIES) }

@@ -1,9 +1,10 @@
 # Firmaikoner til aktiemarkedet
 
-20 ikoner til 3.0, designet 27. november 2026. 19 er genereret enkeltvis med det indbyggede image_gen-værktøj. Stenbygaard Stickers genbruger app-logoet fra `branding/logo.png`.
+24 ikoner til 3.0, designet 27.–30. november 2026. 22 er genereret enkeltvis med det indbyggede image_gen-værktøj. Stenbygaard Stickers genbruger app-logoet fra `branding/logo.png`. Run Together Aalborg genbruger det vedhæftede hvide mærke uændret fra `references/rta-mark-white.png`; appen viser en mørkegrøn baggrund under det.
 
 - `oversigt.png`: samlet forhåndsvisning med firmanavn og ticker.
-- `originals/`: de 19 genererede PNG-originaler med transparens.
+- `originals/`: de 22 genererede PNG-originaler med transparens.
+- `nye-firmaer.png`: Bilde Bear, Mikkel Tours, Dinas Klagecenter og Run Together Aalborg.
 - `prompts.json`: alle prompts og referencer. Hancocks officielle reference er gemt i `references/` med kilde i manifestet.
 - `public/market/companies/`: optimerede 512 × 512 WebP-filer til appen.
 

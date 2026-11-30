@@ -19,6 +19,10 @@ const COMPANY_LOGOS: Readonly<Record<string, string>> = {
   'norsk-offshore': '/market/companies/norsk-offshore.webp',
   'stenbygaard-casino': '/market/companies/stenbygaard-casino.webp',
   firmaet: '/market/companies/firmaet.webp',
+  'bilde-bear': '/market/companies/bilde-bear.webp',
+  'mikkel-tours': '/market/companies/mikkel-tours.webp',
+  'dinas-klagecenter': '/market/companies/dinas-klagecenter.webp',
+  'run-together-aalborg': '/market/companies/run-together-aalborg.webp',
   'stenbygaard-stickers': '/market/companies/stenbygaard-stickers.webp',
 }
 

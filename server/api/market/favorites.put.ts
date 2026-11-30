@@ -1,3 +1,4 @@
+import { MARKET_MAX_COMPANIES } from '../../../shared/utils/market'
 export default defineEventHandler(async (event) => {
   const me = await userForToken(readToken(event))
   if (!me) throw createError({ statusCode: 401, statusMessage: 'Log ind for at gemme favoritter' })
@@ -5,7 +6,7 @@ export default defineEventHandler(async (event) => {
     config = await readMarketConfig()
   if (
     !Array.isArray(body?.ids) ||
-    body.ids.length > 20 ||
+    body.ids.length > MARKET_MAX_COMPANIES ||
     body.ids.some(
       (id: unknown) => typeof id !== 'string' || !config.companies.some((c) => c.id === id),
     )
