@@ -5,6 +5,7 @@
 - `oversigt.png`: samlet forhåndsvisning med firmanavn og ticker.
 - `originals/`: de 22 genererede PNG-originaler med transparens.
 - `nye-firmaer.png`: Bilde Bear, Mikkel Tours, Dinas Klagecenter og Run Together Aalborg.
+- `edits-new-firms-v2.json`: rettelser med drillenissens ansigt til Mikkel Tours og brugerens tatoveringsreference til Bilde Bear. De aktive filer har suffikset `-v2`, og de første versioner er bevaret.
 - `prompts.json`: alle prompts og referencer. Hancocks officielle reference er gemt i `references/` med kilde i manifestet.
 - `public/market/companies/`: optimerede 512 × 512 WebP-filer til appen.
 

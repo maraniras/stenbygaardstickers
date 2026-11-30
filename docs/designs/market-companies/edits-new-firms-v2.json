@@ -1,0 +1,24 @@
+{
+  "created": "2026-11-30",
+  "tool": "image_gen",
+  "assets": [
+    {
+      "id": "mikkel-tours",
+      "references": [
+        "docs/designs/market-companies/originals/mikkel-tours.png",
+        "docs/designs/advent-rewards/source-bad-elf.png"
+      ],
+      "prompt": "Edit the first image, the Mikkel Tours travel company icon. The second image is the FACE IDENTITY reference: use the face of the adult man shown in the Christmas elf portrait, preserving his recognizable face shape, eyes, nose, lips, short straight light brown/blond hair and clean-shaven appearance, translated into the same polished 3D cartoon rendering as the travel icon. Replace the current generic young brown-haired tourist with this specific man, an adult with a slightly older face. Make him look comically confused and hopeless at travel planning. Keep the orange Hawaiian shirt, straw holiday hat with sunglasses on the hat, upside-down map, overloaded blue suitcase, passport, plane ticket and departing plane. Preserve the compact square composition, saturated premium 3D cartoon materials and transparent background. Remove any Christmas hat, pointed elf ears, elf clothing and decorative gold frame from the reference: ONLY the man’s facial likeness is used. No captions or ticker text. Keep silhouette clean at small icon size.",
+      "output": "originals/mikkel-tours-v2.png"
+    },
+    {
+      "id": "bilde-bear",
+      "references": [
+        "docs/designs/market-companies/originals/bilde-bear.png",
+        "User supplied tattoo photograph (2026-11-30)"
+      ],
+      "prompt": "Edit the first image: the Bilde Bear plush teddy icon. The second photograph is reference ONLY for the tattoos of the shirtless adult man in the FOREGROUND. Replace the bear’s invented anchor, heart, lightning and flower tattoos with black/grey ink tattoos inspired closely by this man’s actual tattoos: a large detailed Roman numeral clock face over the upper chest on the viewer’s right, an architectural building/colosseum motif over the chest on the viewer’s left, the fine-lined black and grey shading across the chest, and matching dense ornamental black/grey motifs across his upper arms and forearms as visible in the reference. Apply these to the teddy’s fluffy fabric, not human skin. Open/lower the crossed paws just enough to make the large chest tattoo composition clear, keeping the cute seated teddy, friendly cheeky expression, honey-brown plush, sewn seams, blue and yellow workshop overalls and scissors/thread in its pocket. Keep chest uncovered for the tattoos. Do not copy either person’s face, body, room or photographic background. No tattoos from the woman in the background. Preserve the premium polished 3D cartoon style and genuine transparent background. No captions or text.",
+      "output": "originals/bilde-bear-v2.png"
+    }
+  ]
+}

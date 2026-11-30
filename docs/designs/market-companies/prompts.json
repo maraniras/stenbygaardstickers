@@ -161,7 +161,10 @@
       "prompt": "Create ONE square company icon for a playful Danish mobile game's stock market. Match reference image ONLY for its premium polished 3D cartoon rendering style, softly rounded forms and rich tactile materials; do not reuse the reference woman or candy. Compact centered silhouette, subject fills about 85% with a clean margin, readable at 44px, genuinely transparent background. No captions, no ticker text, no medal/wreath/border, no Christmas decorations. A funny parody teddy-bear workshop brand mascot: a friendly honey-brown stuffed teddy bear in the recognizable customizable plush toy tradition. Cute round ears, stitched nose, plush paws and sewn seams. The bear has boldly visible black ink tattoo designs ON ITS PLUSH ARMS AND CHEST: an anchor, a heart, a lightning bolt, small traditional flowers. The chest and arms are uncovered fluffy fabric (not human skin), tattoos visible and legible. Soft toy body, charming cheeky expression, blue/yellow workshop accents kept minimal. Strong single-mascot logo composition.",
       "references": [
         "originals/annakrids.png"
-      ]
+      ],
+      "source": "originals/bilde-bear-v2.png",
+      "fileName": "bilde-bear-v2",
+      "latestEdit": "edits-new-firms-v2.json"
     },
     {
       "id": "mikkel-tours",
@@ -172,7 +175,10 @@
       "prompt": "Create ONE square company icon for a playful Danish mobile game's stock market. Match reference image ONLY for its premium polished 3D cartoon rendering style, softly rounded forms and rich tactile materials; do not reuse the reference woman or candy. Compact centered silhouette, subject fills about 85% with a clean margin, readable at 44px, genuinely transparent background. No captions, no ticker text, no medal/wreath/border, no Christmas decorations. A comically incompetent travel agency mascot: flustered young ADULT male travel agent with short brown hair and a crooked casual holiday hat, orange Hawaiian shirt. He is holding an upside-down unfolded road map, beside an overpacked blue travel suitcase spilling a passport and plane ticket. A small departing airplane points away above him, suggesting a missed flight and hopeless planning. Clear expressive confused face, funny approachable tone, three-quarter waist-up composition with suitcase foreground, very compact icon. No written words or captions.",
       "references": [
         "originals/annakrids.png"
-      ]
+      ],
+      "source": "originals/mikkel-tours-v2.png",
+      "fileName": "mikkel-tours-v2",
+      "latestEdit": "edits-new-firms-v2.json"
     },
     {
       "id": "dinas-klagecenter",
