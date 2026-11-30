@@ -10,17 +10,22 @@ import {
   previewCompanies,
 } from '../utils/marketPreview'
 import { marketRanges } from '../../shared/utils/market'
-import { marketHours } from '../../shared/utils/market-hours'
-export function useMarket(options: { includePortfolios?: boolean } = {}) {
+import { marketHours, marketSessionMovement } from '../../shared/utils/market-hours'
+export function useMarket(
+  options: { includePortfolios?: boolean; performanceOwner?: () => string } = {},
+) {
   const route = useRoute(),
     { name } = useUser()
   const demo = computed(() => import.meta.dev && route.query.demo === '1')
   const config = useState<MarketSnapshot | null>('market-config', () => null)
   const range = useViewState('market-range', () => '7d')
+  const performanceOwner = computed(() => options.performanceOwner?.() ?? name.value)
   const savedSeries = useState<MarketSeries[]>('market-series', () => [])
   const daySeries = useState<MarketSeries[]>('market-day-series', () => [])
   const performance = useState<{ series: MarketSeries[]; totalReturn: number }>(
-    'market-performance',
+    options.performanceOwner
+      ? `market-investor-performance:${performanceOwner.value}`
+      : 'market-performance',
     () => ({ series: [], totalReturn: 0 }),
   )
   const account = useState<MarketAccount | null>('market-account', () => null)
@@ -72,6 +77,11 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
       first = points.find((p) => p.at >= last.at - 86400000)!
     return (last.value / first.value - 1) * 100
   }
+  const sessionMovement = (id: string) =>
+    marketSessionMovement(
+      (demo.value ? series.value : daySeries.value).find((s) => s.id === id)?.points ?? [],
+      tradingClock.value,
+    )
   const value = computed(() =>
     holdings.value.reduce((sum, h) => sum + h.quantity * price(h.companyId), 0),
   )
@@ -83,6 +93,7 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
       return
     }
     const owner = name.value,
+      target = performanceOwner.value,
       requested = range.value,
       token = userToken()
     const [history, daily, p] = await Promise.all([
@@ -90,14 +101,20 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
       requested === '24h'
         ? Promise.resolve(null)
         : $fetch<MarketSeries[]>('/api/market/history', { query: { range: '24h' } }),
-      owner
+      target
         ? $fetch<typeof performance.value>('/api/market/performance', {
-            query: { range: requested },
+            query: { range: requested, ...(options.performanceOwner ? { name: target } : {}) },
             headers: { 'x-user-token': token },
           })
         : Promise.resolve(null),
     ])
-    if (range.value !== requested || owner !== name.value || token !== userToken()) return
+    if (
+      range.value !== requested ||
+      owner !== name.value ||
+      target !== performanceOwner.value ||
+      token !== userToken()
+    )
+      return
     savedSeries.value = history
     daySeries.value = daily ?? history
     if (p) performance.value = p
@@ -161,6 +178,13 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     performance.value = { series: [], totalReturn: 0 }
     void refresh()
   })
+  if (options.performanceOwner)
+    watch(performanceOwner, () => {
+      performance.value = { series: [], totalReturn: 0 }
+      void loadHistory().catch(() => {
+        error.value = 'Grafen kunne ikke hentes. Prøv igen.'
+      })
+    })
   onMounted(refresh)
   watch(range, () => {
     void loadHistory().catch(() => {
@@ -207,6 +231,7 @@ export function useMarket(options: { includePortfolios?: boolean } = {}) {
     favorites,
     price,
     movement,
+    sessionMovement,
     value,
     cost,
     refresh,

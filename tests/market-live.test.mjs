@@ -121,6 +121,63 @@ test('unitized performance excludes cash flows and includes fees, including sell
   assert.equal(s.points[0].value, 100)
   assert.ok(Math.abs(s.points.at(-1).value - 197.5) < 1e-9)
 })
+test('public investor performance excludes a 3000-banana purchase and hides private account details', async () => {
+  const h = harness(),
+    a = h.api
+  const record = a.freshEconomy()
+  record.balance = 10000
+  for (const [i, quantity] of [10, 30].entries()) {
+    a.applyConfirmedMarketTrade(
+      record,
+      {
+        id: ('public-performance-' + i).padEnd(24, '_'),
+        companyId: 'a',
+        side: 'buy',
+        quantity,
+        price: 100,
+      },
+      new Date(start + i * 60000),
+      { a: 100 },
+    )
+  }
+  h.load('server/domains/market/market-engine.ts').marketSnapshot = async () => ({
+    ...config,
+    prices: { a: 100 },
+    quoteAt: new Date(start + 120000).toISOString(),
+    serverNow: new Date(start + 120000).toISOString(),
+  })
+  a.listUsers = async () => [{ name: 'Mathias' }, { name: 'Inaktiv', deactivatedAt: '2026-01-01' }]
+  a.economyUser = async () => {
+    throw Error('Public performance must not require authentication')
+  }
+  a.readEconomySlice = async (name) => {
+    assert.equal(name, 'Mathias')
+    return { market: record.market }
+  }
+  a.readMarketPriceHistory = async () => [
+    {
+      id: 'a',
+      name: 'a',
+      points: [0, 1, 2].map((minute) => ({ at: start + minute * 60000, value: 100 })),
+    },
+  ]
+  const handler = h.load('server/api/market/performance.get.ts').default
+  const result = await handler({ query: { name: 'mathias', range: '1h' } })
+  assert.equal(result.totalReturn, 0)
+  assert.ok(result.series[0].points.length >= 3)
+  assert.ok(result.series[0].points.every((p) => p.value === 100))
+  assert.deepEqual(Object.keys(result).sort(), ['series', 'totalReturn'])
+  for (const name of ['Inaktiv', 'Ukendt'])
+    await assert.rejects(
+      () => handler({ query: { name } }),
+      (e) => e.statusCode === 404,
+    )
+  await assert.rejects(
+    () => handler({ query: { name: ['Mathias'] } }),
+    (e) => e.statusCode === 400,
+  )
+})
+
 test('trade route uses server quotes, rejects stale/tampered requests, and retries cannot spend twice', async () => {
   const h = harness(),
     a = h.api

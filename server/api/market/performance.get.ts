@@ -3,16 +3,28 @@ import { marketRanges } from '../../../shared/utils/market'
 import { marketPerformanceSeries, marketEquity } from '../../../shared/utils/market-performance'
 export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'no-store')
-  const { user } = await economyUser(event)
+  const query = getQuery(event)
+  let owner: string
+  if (query.name !== undefined) {
+    if (typeof query.name !== 'string' || !query.name.trim() || query.name.length > 100)
+      throw createError({ statusCode: 400, statusMessage: 'Ugyldigt navn' })
+    const target = (await listUsers()).find(
+      (u) => !u.deactivatedAt && nameKey(u.name) === nameKey(query.name as string),
+    )
+    if (!target) throw createError({ statusCode: 404, statusMessage: 'Brugeren findes ikke' })
+    owner = target.name
+  } else {
+    owner = (await economyUser(event)).user.name
+  }
   const snapshot = await marketSnapshot(),
     now = Date.parse(snapshot.quoteAt ?? snapshot.serverNow)
   if (!snapshot.quoteAt) return { series: [], totalReturn: 0 }
   const range = marketRanges(snapshot.opensAt, Date.parse(snapshot.serverNow)).find(
-    (r) => r.id === (getQuery(event).range ?? '7d'),
+    (r) => r.id === (query.range ?? '7d'),
   )
   if (!range)
     throw createError({ statusCode: 400, statusMessage: 'Grafperioden er ikke tilgængelig' })
-  const account = (await readEconomySlice(user.name, ['market']))?.market
+  const account = (await readEconomySlice(owner, ['market']))?.market
   if (!account?.ledger?.length) return { series: [], totalReturn: 0 }
   const from = Math.max(Date.parse(snapshot.opensAt!), now - range.days * 86400000)
   const history = await readMarketPriceHistory(from - 60000, now)

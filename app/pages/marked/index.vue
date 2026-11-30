@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { marketNumber, marketPercent } from '../../utils/marketPreview'
 import { MARKET_RANGES, marketPeriodChange } from '../../../shared/utils/market'
+import { marketHours } from '../../../shared/utils/market-hours'
 useHead({ title: 'Aktiemarked · Stenbygaard Stickers' })
 const m = useMarket(),
   { walletState: state } = useEconomy(),
@@ -10,6 +11,9 @@ const filter = useViewState('market-filter', () => 'all'),
   search = useViewState('market-search', () => ''),
   sort = useViewState('market-sort', () => 'name')
 const query = computed(() => (m.demo.value ? { demo: '1' } : {}))
+const sessionLabel = computed(() =>
+  marketHours(m.now.value).open ? 'i dag' : 'seneste handelsdag',
+)
 const portfolioSeries = computed(() =>
   m.demo.value
     ? [
@@ -52,12 +56,12 @@ const listed = computed(() =>
 )
 const movers = computed(() => {
   const sorted = [...m.companies.value].sort(
-    (a, b) => (m.movement(b.id) ?? 0) - (m.movement(a.id) ?? 0),
+    (a, b) => (m.sessionMovement(b.id) ?? 0) - (m.sessionMovement(a.id) ?? 0),
   )
   return [
-    ...sorted.filter((c) => (m.movement(c.id) ?? 0) > 0).slice(0, 2),
+    ...sorted.filter((c) => (m.sessionMovement(c.id) ?? 0) > 0).slice(0, 2),
     ...sorted
-      .filter((c) => (m.movement(c.id) ?? 0) < 0)
+      .filter((c) => (m.sessionMovement(c.id) ?? 0) < 0)
       .slice(-2)
       .reverse(),
   ]
@@ -183,7 +187,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
         v-if="movers.length"
         class="market-card"
       >
-        <h2>Største bevægelser · 24 timer</h2>
+        <h2>Største bevægelser · {{ sessionLabel }}</h2>
         <div class="mover-grid">
           <NuxtLink
             v-for="c in movers"
@@ -198,10 +202,10 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             ><span
               class="mover-change"
               :class="{
-                positive: (m.movement(c.id) ?? 0) >= 0,
-                negative: (m.movement(c.id) ?? 0) < 0,
+                positive: (m.sessionMovement(c.id) ?? 0) >= 0,
+                negative: (m.sessionMovement(c.id) ?? 0) < 0,
               }"
-              >{{ marketPercent(m.movement(c.id) ?? 0) }}</span
+              >{{ marketPercent(m.sessionMovement(c.id) ?? 0) }}</span
             ></NuxtLink
           >
         </div>

@@ -1,3 +1,4 @@
+import type { MarketPoint } from '../types/market'
 const HOUR = 3600000
 const DAY = 24 * HOUR
 const localDate = new Intl.DateTimeFormat('en-CA', {
@@ -38,3 +39,18 @@ export function marketHours(at = Date.now()) {
 }
 /** Collapse 20:00–08:00 on charts while retaining real timestamps for labels and receipts. */
 export const marketChartTime = (at: number) => marketHours(at).chartTime
+
+/** Latest trading session, including yesterday until today's 08:00 opening. */
+export function marketMovementSession(at = Date.now()) {
+  const end = marketHours(at).lastQuoteAt
+  return { from: marketHours(end).opensAt, to: end }
+}
+
+/** Opening gaps count towards the day: use the previous close when available. */
+export function marketSessionMovement(points: MarketPoint[], at = Date.now()) {
+  const { from, to } = marketMovementSession(at)
+  const current = points.filter((p) => p.at >= from && p.at <= to)
+  const first = points.findLast((p) => p.at < from) ?? current[0]
+  const last = current.at(-1)
+  return first && last && first.value > 0 ? (last.value / first.value - 1) * 100 : null
+}

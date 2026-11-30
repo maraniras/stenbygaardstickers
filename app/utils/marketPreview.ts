@@ -2,6 +2,32 @@ import { MARKET_MAX_COMPANIES } from '../../shared/utils/market'
 import { marketHours } from '../../shared/utils/market-hours'
 import type { MarketCompany, MarketHolding, MarketSeries } from '../../shared/types/market'
 
+/** Fixed demo holdings, normalized to an index so the chart represents returns. */
+export function marketPreviewPortfolioPerformance(
+  holdings: MarketHolding[],
+  series: MarketSeries[],
+): MarketSeries[] {
+  if (!holdings.length || !series[0]?.points.length) return []
+  const values = series[0].points.map((p, i) => ({
+    at: p.at,
+    value: holdings.reduce(
+      (sum, h) =>
+        sum + h.quantity * (series.find((s) => s.id === h.companyId)?.points[i]?.value ?? 0),
+      0,
+    ),
+  }))
+  const base = values[0]?.value ?? 0
+  return base > 0
+    ? [
+        {
+          id: 'portfolio',
+          name: 'Afkast',
+          points: values.map((p) => ({ ...p, value: (p.value / base) * 100 })),
+        },
+      ]
+    : []
+}
+
 /** Local demo investors; never stored in accounts or returned by the server. */
 export function marketPreviewPortfolios(companies: MarketCompany[]) {
   return [

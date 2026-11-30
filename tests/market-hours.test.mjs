@@ -41,6 +41,37 @@ function harness(start = '2026-11-30T18:59:00Z') {
   }
 }
 
+test('daily movers include opening jumps and retain the completed session overnight', () => {
+  const {
+    hours: { marketSessionMovement, marketMovementSession },
+  } = harness()
+  const at = (s) => Date.parse(s)
+  const points = [
+    ['2026-11-28T19:00:00Z', 90],
+    ['2026-11-29T07:00:00Z', 95],
+    ['2026-11-29T19:00:00Z', 100],
+    ['2026-11-30T07:00:00Z', 110],
+    ['2026-11-30T11:00:00Z', 115],
+    ['2026-11-30T19:00:00Z', 120],
+  ].map(([time, value]) => ({ at: at(time), value }))
+  assert.ok(Math.abs(marketSessionMovement(points, at('2026-11-30T11:00:00Z')) - 15) < 1e-9)
+  assert.ok(Math.abs(marketSessionMovement(points, at('2026-11-30T07:00:00Z')) - 10) < 1e-9)
+  for (const time of ['2026-11-30T19:00:00Z', '2026-12-01T01:00:00Z', '2026-12-01T06:59:59Z']) {
+    assert.ok(Math.abs(marketSessionMovement(points, at(time)) - 20) < 1e-9)
+    assert.equal(marketMovementSession(at(time)).from, at('2026-11-30T07:00:00Z'))
+  }
+  assert.equal(marketSessionMovement(points, at('2026-12-01T07:00:00Z')), null)
+  assert.equal(marketSessionMovement([], at('2026-11-30T11:00:00Z')), null)
+  assert.equal(marketSessionMovement(points.slice(3), at('2026-11-30T07:00:00Z')), 0)
+  for (const [time, opening] of [
+    ['2026-03-29T05:59:00Z', '2026-03-28T07:00:00Z'],
+    ['2026-03-29T06:00:00Z', '2026-03-29T06:00:00Z'],
+    ['2026-10-25T06:59:00Z', '2026-10-24T06:00:00Z'],
+    ['2026-10-25T07:00:00Z', '2026-10-25T07:00:00Z'],
+  ])
+    assert.equal(marketMovementSession(at(time)).from, at(opening))
+})
+
 test('Danish trading hours include 08:00, exclude 20:00, apply daily and respect both DST changes', () => {
   const {
     hours: { marketHours, marketChartTime },
