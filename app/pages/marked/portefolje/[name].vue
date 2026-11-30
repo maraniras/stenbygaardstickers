@@ -22,6 +22,7 @@ useHead({ title: computed(() => `${route.params.name} · Portefølje`) })
     <MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
+      :quote-at="m.config.value?.quoteAt"
     />
     <p
       v-if="m.error.value"

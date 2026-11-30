@@ -6,6 +6,18 @@ export interface MarketCompany {
   initialPrice: number
   risk: 'low' | 'medium' | 'high'
 }
+export interface MarketPriceAlert {
+  id: string
+  name: string
+  companyId: string
+  target: number
+  direction: 'above' | 'below'
+  createdAt: string
+  checkedAt: number
+  triggeredAt?: string
+  triggeredPrice?: number
+  lease?: { token: string; until: number }
+}
 export interface MarketConfig {
   revision: number
   opensAt: string | null

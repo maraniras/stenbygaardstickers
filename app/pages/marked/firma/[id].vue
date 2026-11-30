@@ -22,6 +22,7 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
     ><MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
+      :quote-at="m.config.value?.quoteAt"
     /><template v-if="company"
       ><section class="market-card">
         <div class="firm-heading">
@@ -121,6 +122,12 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
           Ingen investorer endnu.
         </p>
       </section>
+      <MarketPriceAlerts
+        :company="company"
+        :price="m.price(company.id)"
+        :quote-at="m.config.value?.quoteAt"
+        :refresh-at="m.config.value?.serverNow"
+        :demo="m.demo.value" />
       <MarketOrderDialog
         v-if="side"
         :company="company"

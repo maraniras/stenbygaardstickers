@@ -90,6 +90,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
     ><MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
+      :quote-at="m.config.value?.quoteAt"
     />
     <p
       v-if="m.error.value"
@@ -117,6 +118,7 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
         :class="{ active: page === 'companies' }"
         >Firmaer</NuxtLink
       ><NuxtLink :to="{ path: '/marked/historik', query }">Historik</NuxtLink>
+      <MarketInfo />
     </nav>
     <template v-if="page === 'portfolio'"
       ><section class="market-card portfolio">

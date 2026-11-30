@@ -1,6 +1,7 @@
 import type { MarketConfig } from '../../../shared/types/market'
 import { cleanMarketConfig } from '../../../shared/utils/market'
 import { initialMarketConfig } from '../../data/market-companies'
+import { marketHours } from '../../../shared/utils/market-hours'
 const KEY = 'market:config'
 const CAS =
   "if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return 0 end redis.call('SET', KEYS[1], ARGV[2]); return 1"
@@ -59,13 +60,12 @@ export async function saveMarketConfig(input: unknown) {
     } else if (
       next.opensAt &&
       (Date.parse(next.opensAt) <= Date.now() ||
-        Date.parse(next.opensAt) % 60000 !== 0 ||
+        Date.parse(next.opensAt) !== marketHours(Date.parse(next.opensAt)).opensAt ||
         !next.companies.length)
     ) {
       throw createError({
         statusCode: 400,
-        statusMessage:
-          'Opret mindst ét firma og vælg et fremtidigt åbningstidspunkt med hele minutter.',
+        statusMessage: 'Opret mindst ét firma og vælg en fremtidig startdato kl. 08.00 dansk tid.',
       })
     }
     if (redisEnabled) {

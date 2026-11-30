@@ -40,6 +40,18 @@ export function marketHours(at = Date.now()) {
 /** Collapse 20:00–08:00 on charts while retaining real timestamps for labels and receipts. */
 export const marketChartTime = (at: number) => marketHours(at).chartTime
 
+/** A launch date always means 08:00 in Denmark, independent of device timezone and DST. */
+export function marketStartAt(date: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw Error('Vælg en gyldig startdato')
+  const day = Date.parse(date + 'T00:00:00Z')
+  if (!Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== date)
+    throw Error('Vælg en gyldig startdato')
+  return new Date(session(day).opensAt).toISOString()
+}
+export function marketStartDate(opensAt: string | null) {
+  return opensAt ? localDate.format(Date.parse(opensAt)) : ''
+}
+
 /** Latest trading session, including yesterday until today's 08:00 opening. */
 export function marketMovementSession(at = Date.now()) {
   const end = marketHours(at).lastQuoteAt

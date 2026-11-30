@@ -1,6 +1,8 @@
 // Typer af notifikationer man kan slå til og fra (gemt på brugeren, standard: til).
-// "stickers", "updates" og "crossword" virker også uden login – de andre kræver et navn.
+// "stickers", "updates", "crossword" og "market" virker også uden login.
 export type NotifyType =
+  | 'market'
+  | 'market-alerts'
   | 'stickers'
   | 'updates'
   | 'badges'
@@ -16,6 +18,18 @@ export type NotifyType =
   | 'christmas'
 
 export const NOTIFY_TYPES: { type: NotifyType; emoji: string; label: string; desc: string }[] = [
+  {
+    type: 'market',
+    emoji: '📈',
+    label: 'Aktiemarked',
+    desc: 'Startdato, én dag og én time før første åbning samt ved åbningen',
+  },
+  {
+    type: 'market-alerts',
+    emoji: '🔔',
+    label: 'Kursalarmer',
+    desc: 'Når en aktie når en kursgrænse, du selv har valgt',
+  },
   {
     type: 'christmas',
     emoji: '🎄',

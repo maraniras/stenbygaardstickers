@@ -4,7 +4,7 @@ Bygget på `codex/v3.0-aktiemarked`. Ikke frigivet på main eller produktion.
 
 ## Klar til at prøve
 
-- `/marked`: procentafkast og værdi for egen portefølje, beholdninger med gennemsnitskurs og afkast, største stigninger/fald over 24 timer, samlet firmagraf, søgning, sortering og favoritter.
+- `/marked`: procentafkast og værdi for egen portefølje, beholdninger med gennemsnitskurs og afkast, største stigninger/fald i seneste handelssession, samlet firmagraf, søgning, sortering og favoritter.
 - Grafvisninger: procent, indeks 100 og bananer. Perioder: time, 6 timer, døgn, 3 og 7 dage. 30, 90, 180 og 365 dage tilføjes efter tilsvarende markedsalder.
 - `/marked/firma/[id]`: firmaets egen graf, beholdning, investorer og handelsdialog med hele aktier, indtastning, plus/minus og samlet beløb. Salgsgebyret vises som 5 % af positiv realiseret gevinst.
 - `/marked/historik`: visning af brugerens registrerede handler.
@@ -18,19 +18,15 @@ Bygget på `codex/v3.0-aktiemarked`. Ikke frigivet på main eller produktion.
 
 ## Demo og afgrænsning
 
-Start v3-worktreet på port 3323. `/marked?demo=1` viser 20 pladsholdere og en demoportefølje med eksempelkurser. Demoen findes kun i udviklingsmiljøet. Kurverne er præsentationsdata og kommer **ikke** fra den gemte algoritme.
+Start v3-worktreet på port 3323. `/marked?demo=1` viser de 24 konfigurerede firmaer (eller pladsholdere før indlæsning) og en demoportefølje med eksempelkurser. Demoen findes kun i udviklingsmiljøet. Kurverne er præsentationsdata og kommer **ikke** fra den gemte algoritme.
 
 Uden demo åbner den rigtige motor automatisk ved den valgte dato, når mindst ét firma er oprettet. Indtil da er handel låst. Bekræftelsen henter pris, FIFO-gebyr og total fra serveren. Ændrede/udløbne kurser kræver en ny bekræftelse. Saldoen opdateres visuelt efter succesbeskeden. Gentagne forespørgsler bruger samme varige handelsbilag og kan ikke handle igen.
 
 Porteføljeafkast beregnes med andelsregnskab: ind- og udbetalinger ændrer ikke afkastet; gebyrer og afrunding tæller som omkostninger. De komplette handelsbilag gemmes privat, mens investorlisten bruger walletens atomiske offentlige beholdningsoversigt. Startkurs, risiko og firmalisten låses ved åbning; navn, ticker og logo kan fortsat redigeres.
 
-## Mangler fra brugeren før lancering
+## Før lancering
 
-- Logoer til firmaerne. De 20 endelige navne, tickers, startkurser og risikoniveauer
-  er indsat i `server/data/market-companies.ts`: 6 lave, 8 mellem og 6 høje.
-  Kataloget er standarden, indtil admin gemmer egne indstillinger; eksisterende
-  gemte indstillinger overskrives ikke.
-- Det ønskede åbningstidspunkt. Udgivelse til prod er endnu ikke bestilt.
+Alle 24 firmaer og logoer er klar. Åbningsdatoen mangler; den vælges i admin og betyder altid kl. 08.00 Europe/Copenhagen. Lokal udvikling og Preview sender ingen markedspush eller QStash-job.
 
 ## Drift
 
@@ -83,3 +79,13 @@ Ved hver daglig genåbning kl. 08 får hvert firma én lodtrækning: lav risiko 
 Hoppet beregnes før den første åbningskurs publiceres eller kan bruges til handel. Separat privat seed og en deterministisk udtrækning pr. firma/åbning bevarer det normale RNG-forløb. En gemt markør for seneste åbning forhindrer gentagelse ved nye kald, batchgrænser, CAS-genforsøg og servergenstart. Ældre motorposter opgraderes uden at ændre en allerede offentliggjort åbningskurs. Seed og markør indgår kun i den private motor/backup og eksponeres ikke i markedssvaret.
 
 Den mildere variant er valgt på baggrund af `docs/experiments/market-opening-jumps`. Eksperimentets referencekilder er nu frosset sammen med resultatet, så sammenligningen fortsat kan reproduceres efter implementeringen.
+
+## Info, startpåmindelser og kursalarmer (30. november 2026)
+
+Infoknappen ved Overblik/Firmaer/Historik forklarer åbningstider, risiko, handelsomkostninger og afkast. De rigtige markedssider viser seneste kurstidspunkt fra serverens quoteAt. Demoen mærkes som eksempelkurser.
+
+Startdato annonceres én gang pr. dato, med planlagte beskeder 24 timer før, én time før og ved første åbning. QStash bruger eksisterende token, autentificerede callbacks og relæer ved lange ventetider. Ændrede/slettede datoer gør gamle callbacks virkningsløse. Pushindstillinger respekteres, og status vises i admin.
+
+På firmasiden kan brugere oprette op til 20 personlige kursalarmer. Serveren vælger over/under ud fra den aktuelle kurs. Gemte minutkurser genafspilles i afgrænsede døgnbatches, så en kortvarig passage mellem kontroller også udløser alarmen. Uden besøgende kontrollerer det eksisterende 15-minuttersjob; ved aktivitet køres kontrollen efter kursopdateringen uden at blokere svaret.
+
+Udløste alarmer gemmes, mens levering afventer eller fejler. Parallelle arbejdere tager en tidsbegrænset lease. Efter vellykket levering slettes alarmen. Ved delvise pushfejl genforsøges med samme notifikationstag. Alarmer uden aktive abonnementer eller med fravalgt alarmtype afventer brugerens indstillinger. Deaktiverede brugere modtager intet. Alarm- og påmindelsesstatus indgår i backup/gendannelse.

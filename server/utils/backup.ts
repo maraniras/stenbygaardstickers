@@ -10,6 +10,7 @@ import { recordOperation } from './operations'
 import { readFeatureConfig } from '../domains/platform/features'
 import { pendingEconomyEffects } from '../domains/economy/effects'
 import { marketEngineBackup, marketBackupSnapshot } from '../domains/market/market-engine'
+import { readMarketNotifications } from '../domains/market/market-notification-state'
 
 const KEEP = 30
 
@@ -35,6 +36,7 @@ export interface Backup {
   crosswords?: Record<string, Awaited<ReturnType<typeof readCrossword>>>
   crossword?: Awaited<ReturnType<typeof readCrossword>>
   market?: {
+    notifications?: Awaited<ReturnType<typeof readMarketNotifications>>
     config: Awaited<ReturnType<typeof readMarketConfig>>
     history: Record<string, string>
     engine?: Awaited<ReturnType<typeof marketEngineBackup>>
@@ -72,7 +74,7 @@ export async function createBackup(): Promise<Backup> {
     parcelGames: await parcelBackup(),
     crossword: await readCrossword(),
     crosswords: { marvel: await readCrossword('marvel'), '2': await readCrossword('2') },
-    market: await marketBackupSnapshot(),
+    market: { ...(await marketBackupSnapshot()), notifications: await readMarketNotifications() },
     casino: { shuffleMode: await readJackShuffleMode() },
     features: await readFeatureConfig(),
     journal: await allEconomyJournals(),

@@ -42,7 +42,10 @@ const portfolioLabel = computed(
         <small
           v-if="showPortfolio"
           class="portfolio-value"
-          >Portefølje {{ portfolioLabel }} 🍌</small
+          ><img
+            src="/badges/banana-baron.webp"
+            alt=""
+          />{{ portfolioLabel }}</small
         ></span
       ><svg
         class="arrow"
@@ -131,10 +134,17 @@ img {
   gap: 5px;
 }
 .portfolio-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   color: var(--muted);
   font-size: 10px;
   font-weight: 600;
   line-height: 1.3;
+}
+.portfolio-value img {
+  width: 14px;
+  height: 14px;
 }
 .with-portfolio {
   border-radius: 20px;

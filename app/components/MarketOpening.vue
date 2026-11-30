@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { marketHours } from '../../shared/utils/market-hours'
-const props = defineProps<{ opensAt?: string | null; demo?: boolean }>()
+const props = defineProps<{ opensAt?: string | null; demo?: boolean; quoteAt?: string | null }>()
 const clock = ref(Date.now())
 let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
@@ -42,6 +42,26 @@ const open = computed(() => launched.value && hours.value.open)
     ><span v-else-if="launched"
       >Åbner igen kl. 08.00 dansk tid. Kurserne står stille om natten.</span
     ><span v-else>Handel er ikke åbnet endnu. Åbningstidspunktet kommer her.</span>
+    <small
+      v-if="quoteAt && !demo"
+      class="quote-updated"
+      >Kurser opdateret kl.
+      {{
+        new Date(quoteAt).toLocaleTimeString('da-DK', {
+          timeZone: 'Europe/Copenhagen',
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+      }}
+      ·
+      {{
+        new Date(quoteAt).toLocaleDateString('da-DK', {
+          timeZone: 'Europe/Copenhagen',
+          day: 'numeric',
+          month: 'short',
+        })
+      }}</small
+    >
   </div>
 </template>
 <style scoped>
@@ -59,5 +79,10 @@ const open = computed(() => launched.value && hours.value.open)
 }
 .market-opening b {
   color: var(--text);
+}
+.quote-updated {
+  flex-basis: 100%;
+  font-size: 10px;
+  opacity: 0.85;
 }
 </style>

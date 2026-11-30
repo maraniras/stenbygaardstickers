@@ -72,6 +72,8 @@ export function backupRestoreEntries(
     entries[`crossword-games:${id}`] = state
   }
   if (backup.market) {
+    if (backup.market.notifications)
+      entries['market:notifications:v1'] = backup.market.notifications
     entries['market:config'] = backup.market.config
     if (backup.market.engine) entries['market:engine:v1'] = backup.market.engine
     for (const [key, packed] of Object.entries(backup.market.history)) {

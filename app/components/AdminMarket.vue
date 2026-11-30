@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MarketCompany, MarketConfig } from '../../shared/types/market'
+import { marketStartAt, marketStartDate } from '../../shared/utils/market-hours'
 import { MARKET_MAX_COMPANIES } from '../../shared/utils/market'
 import { uploadAvatar } from '../utils/upload'
 import { defaultMarketLogo } from '../utils/marketLogos'
@@ -20,39 +21,16 @@ const blank = (): MarketCompany => ({
 })
 const form = ref(blank())
 const backgroundStatus = ref('')
-function localDate(value: string | null) {
-  if (!value) return ''
-  const parts = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Copenhagen',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(new Date(value))
-  return parts.replace(' ', 'T')
-}
-function danishDate(value: string) {
-  // Resolve the Danish wall clock independently of the admin device's timezone.
-  const [date, time] = value.split('T'),
-    [y, m, d] = date!.split('-').map(Number),
-    [h, min] = time!.split(':').map(Number)
-  const wall = Date.UTC(y!, m! - 1, d!, h!, min!),
-    probe = new Date(wall)
-  const inCph = localDate(probe.toISOString())
-  const delta = Date.parse(inCph + 'Z') - wall
-  const result = new Date(wall - delta).toISOString()
-  if (localDate(result) !== value)
-    throw Error('Tidspunktet findes ikke i dansk tid. Vælg et andet tidspunkt.')
-  return result
-}
+const pushStatus = ref('')
 onMounted(async () => {
   try {
-    const loaded = await $fetch<MarketConfig & { backgroundStatus: string }>('/api/admin/market')
+    const loaded = await $fetch<MarketConfig & { backgroundStatus: string; pushStatus: string }>(
+      '/api/admin/market',
+    )
     backgroundStatus.value = loaded.backgroundStatus
+    pushStatus.value = loaded.pushStatus
     config.value = loaded
-    opening.value = localDate(loaded.opensAt)
+    opening.value = marketStartDate(loaded.opensAt)
   } catch {
     error.value = 'Kunne ikke hente markedsindstillinger'
   }
@@ -63,16 +41,25 @@ async function persist(companies: MarketCompany[]) {
   error.value = ''
   saved.value = false
   try {
-    const result = await $fetch<MarketConfig & { backgroundStatus: string }>('/api/admin/market', {
-      method: 'PUT',
-      body: {
-        ...config.value,
-        companies,
-        opensAt: opening.value ? danishDate(opening.value) : null,
+    const result = await $fetch<MarketConfig & { backgroundStatus: string; pushStatus: string }>(
+      '/api/admin/market',
+      {
+        method: 'PUT',
+        body: {
+          ...config.value,
+          companies,
+          opensAt:
+            config.value.opensAt && Date.parse(config.value.opensAt) <= Date.now()
+              ? config.value.opensAt
+              : opening.value
+                ? marketStartAt(opening.value)
+                : null,
+        },
       },
-    })
+    )
     config.value = result
     backgroundStatus.value = result.backgroundStatus
+    pushStatus.value = result.pushStatus
     saved.value = true
     return true
   } catch (err: any) {
@@ -138,8 +125,8 @@ async function logo(event: Event) {
       ><section class="market-card">
         <h2>Åbning af aktiemarkedet</h2>
         <p class="market-subtle">
-          Markedet vises som forhåndsvisning indtil åbningen. På det valgte tidspunkt starter kurser
-          og handel automatisk. Startkurs og risiko låses ved åbningen.
+          Markedet vises som forhåndsvisning indtil åbningen. På den valgte dato kl. 08.00 dansk tid
+          starter kurser og handel automatisk. Startkurs og risiko låses ved åbningen.
         </p>
         <p
           v-if="['not-configured', 'failed', 'pending'].includes(backgroundStatus)"
@@ -148,17 +135,25 @@ async function logo(event: Event) {
           Baggrundsberegningen er ikke klar. Kontrollér QSTASH_TOKEN i Production og gem igen.
         </p>
         <label
-          >Dato og tidspunkt · dansk tid<input
+          >Startdato · åbner kl. 08.00 dansk tid<input
             v-model="opening"
-            type="datetime-local" /></label
+            type="date"
+            :disabled="!!config.opensAt && Date.parse(config.opensAt) <= Date.now()" /></label
         ><button
           class="btn"
           :disabled="busy"
           @click="persist(config.companies)"
         >
-          {{ busy ? 'Gemmer…' : 'Gem åbningstidspunkt' }}
+          {{ busy ? 'Gemmer…' : 'Gem startdato' }}
         </button>
       </section>
+      <p
+        v-if="config.opensAt && ['not-configured', 'failed', 'pending'].includes(pushStatus)"
+        class="err"
+      >
+        Åbningspåmindelser mangler opsætning eller planlægning. Kontrollér QSTASH_TOKEN i Production
+        og gem startdatoen igen.
+      </p>
       <section class="market-card">
         <div class="company-list-heading">
           <h2>Firmaer</h2>

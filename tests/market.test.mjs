@@ -159,11 +159,11 @@ test('market configuration persists, preserves stable identities and rejects sta
   Object.assign(h.api, rules(), { isAvatarFile: () => false })
   const first = await h.api.saveMarketConfig({
     revision: 0,
-    opensAt: '2027-01-01T11:00:00Z',
+    opensAt: '2027-01-01T07:00:00Z',
     companies: [company],
   })
   assert.equal(first.revision, 1)
-  assert.equal((await h.api.readMarketConfig()).opensAt, '2027-01-01T11:00:00.000Z')
+  assert.equal((await h.api.readMarketConfig()).opensAt, '2027-01-01T07:00:00.000Z')
   await assert.rejects(
     () => h.api.saveMarketConfig({ revision: 0, opensAt: null, companies: [] }),
     (e) => e.statusCode === 409,

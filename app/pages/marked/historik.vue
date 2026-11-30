@@ -16,6 +16,7 @@ const history = computed(() =>
     ><MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
+      :quote-at="m.config.value?.quoteAt"
     />
     <section class="market-card">
       <h2>Dine køb og salg</h2>
