@@ -79,7 +79,7 @@ export const INITIAL_MARKET_COMPANIES: MarketCompany[] = [
   },
   {
     id: 'svoemmetransport',
-    name: 'Svømmetransport',
+    name: 'Svømmetransport A/S',
     ticker: 'TAXA',
     initialPrice: 25,
     risk: 'medium',
