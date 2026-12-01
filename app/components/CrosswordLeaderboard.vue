@@ -22,6 +22,8 @@ const data = computed<CrosswordLeaderboard | null>(() => {
       label: sample.name || 'Anonym 1',
       words: Math.round(live.totalWords * sample.words),
       letters: Math.round(live.totalLetters * sample.letters),
+      filledWords: Math.round(live.totalWords * Math.min(1, sample.words + 0.15)),
+      filledLetters: Math.round(live.totalLetters * Math.min(1, sample.letters + 0.12)),
       completed: false,
       winner: false,
     })),
@@ -130,7 +132,9 @@ onBeforeUnmount(() => {
         <table v-else>
           <caption>
             {{
-              data.mode === 'correct' ? 'Rigtige ord og bogstaver' : 'Udfyldte ord og bogstaver'
+              data.mode === 'correct'
+                ? 'Rigtige svar · udfyldte svar vises nedenunder'
+                : 'Udfyldte ord og bogstaver'
             }}
           </caption>
           <thead>
@@ -174,10 +178,16 @@ onBeforeUnmount(() => {
               <td class="number">
                 <b>{{ player.words }}</b
                 ><span>/{{ data.totalWords }}</span>
+                <small v-if="data.mode === 'correct'"
+                  >{{ player.filledWords }}/{{ data.totalWords }} udfyldt</small
+                >
               </td>
               <td class="number">
                 <b>{{ player.letters }}</b
                 ><span>/{{ data.totalLetters }}</span>
+                <small v-if="data.mode === 'correct'"
+                  >{{ player.filledLetters }}/{{ data.totalLetters }} udfyldt</small
+                >
               </td>
             </tr>
           </tbody>
@@ -345,6 +355,13 @@ td {
 .number span {
   font-size: 10px;
   color: var(--muted);
+}
+.number small {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  color: var(--muted);
+  white-space: normal;
 }
 .mine {
   background: var(--accent-soft);

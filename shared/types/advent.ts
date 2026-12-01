@@ -81,3 +81,19 @@ export interface AdventPhysicalWinner {
   openedAt: string | null
   deliveredAt: string | null
 }
+
+export interface AdventAdminUser {
+  name: string
+  deactivated: boolean
+  opened: number
+}
+export interface AdventAdminCalendar {
+  name: string
+  year: number
+  days: {
+    day: number
+    prize: AdventPrize | null
+    extras: AdventPrize[]
+    opening: AdventOpening | null
+  }[]
+}

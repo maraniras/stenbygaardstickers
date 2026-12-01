@@ -520,6 +520,8 @@ test('leaderboard switches to daily correct counts with no live correctness feed
   assert.equal(result.mode, 'correct')
   assert.equal(result.players[0].letters, 6)
   assert.equal(result.players[0].words, 0)
+  assert.equal(result.players[0].filledLetters, 7)
+  assert.equal(result.players[0].filledWords, 1)
   a.crosswordHelp(state, 'u:mathias', Object.fromEntries(cells), new Date('2026-11-18T12:00:00Z'))
   assert.equal(
     a.crosswordLeaderboard(state, [{ name: 'Mathias' }], new Date('2026-11-18T12:00:00Z'))

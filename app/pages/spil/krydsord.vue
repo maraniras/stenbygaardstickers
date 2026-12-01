@@ -6,7 +6,7 @@ const route = useRoute()
 const puzzleId = isCrosswordId(route.query.id) ? route.query.id : '1'
 const preview = route.query.preview === '1'
 const marvel = puzzleId === 'marvel'
-const { view, pending, error, reload, submit, checkHelp, buyLetter } = useCrossword(
+const { view, pending, error, reload, submit, checkHelp, buyLetter, stealLetter } = useCrossword(
   preview,
   puzzleId,
 )
@@ -79,6 +79,8 @@ const opening = computed(() =>
       :check-help="checkHelp"
       :letter-shop="view.letterShop"
       :buy-letter="buyLetter"
+      :steal-help="view.stealHelp"
+      :steal-letter="stealLetter"
     >
       <template #actions>
         <button

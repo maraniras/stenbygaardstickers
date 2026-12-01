@@ -1,8 +1,13 @@
 <script setup lang="ts">
-import type { AdventOpening, AdventPhysicalWinner } from '../../../shared/types/advent'
+import type {
+  AdventOpening,
+  AdventPhysicalWinner,
+  AdventAdminUser,
+} from '../../../shared/types/advent'
 useHead({ title: 'Julekalender · Admin' })
 const { data, error, refresh, status } = await useFetch<{
   year: number
+  users: AdventAdminUser[]
   physicalWinners: AdventPhysicalWinner[]
   drafts: { day: number; published: boolean }[]
   claims: (AdventOpening & { name: string })[]
@@ -13,6 +18,7 @@ const { data, error, refresh, status } = await useFetch<{
     awards: { reward: string; winner: string; day: number }[]
   }
 }>('/api/admin/advent')
+const selectedUser = ref<string | null>(null)
 const openedPrizes = computed(
   () => data.value?.physicalWinners.filter((entry) => entry.openedAt).length ?? 0,
 )
@@ -107,6 +113,28 @@ async function setDelivered(entry: AdventPhysicalWinner) {
           @toggle="setDelivered"
         />
       </template>
+      <h2>Brugernes kalendere</h2>
+      <p class="hint">Vælg en bruger for at se alle 24 gaver og hvilke låger, der er åbnet.</p>
+      <div class="calendar-users">
+        <button
+          v-for="person in data.users"
+          :key="person.name"
+          type="button"
+          :class="{ inactive: person.deactivated }"
+          @click="selectedUser = person.name"
+        >
+          <UserAvatar
+            :name="person.name"
+            class="user-avatar"
+          />
+          <span
+            ><b>{{ person.name }}</b
+            ><small
+              >{{ person.opened }}/24 åbnet{{ person.deactivated ? ' · Deaktiveret' : '' }}</small
+            ></span
+          ><span aria-hidden="true">›</span>
+        </button>
+      </div>
       <h2>Kalenderens låger</h2>
       <div class="drafts">
         <span
@@ -140,6 +168,12 @@ async function setDelivered(entry: AdventPhysicalWinner) {
         >
       </article>
     </template>
+    <AdminAdventUserCalendar
+      v-if="selectedUser"
+      :key="selectedUser"
+      :name="selectedUser"
+      @close="selectedUser = null"
+    />
   </div>
 </template>
 <style scoped>
@@ -151,6 +185,41 @@ async function setDelivered(entry: AdventPhysicalWinner) {
   color: var(--text);
   background: var(--surface);
   font-size: 12px;
+}
+.calendar-users {
+  display: grid;
+  gap: 8px;
+}
+.calendar-users button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+.calendar-users button > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.calendar-users small {
+  display: block;
+  margin-top: 4px;
+}
+.calendar-users .inactive {
+  opacity: 0.6;
+}
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 .page {
   max-width: 640px;

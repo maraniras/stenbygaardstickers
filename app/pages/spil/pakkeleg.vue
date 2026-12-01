@@ -425,7 +425,13 @@ watch(
               event.from
                 ? `stjal pakke #${event.parcel.slice(1)} fra ${event.from}`
                 : `tog pakke #${event.parcel.slice(1)} fra bordet`
-            }}</span
+            }}<time :datetime="event.at">{{
+              new Date(event.at).toLocaleDateString('da-DK', {
+                timeZone: 'Europe/Copenhagen',
+                day: 'numeric',
+                month: 'short',
+              })
+            }}</time></span
           >
         </p>
       </section>
@@ -847,6 +853,12 @@ watch(
 }
 .parcel-history h3 {
   font-size: 15px;
+}
+.parcel-history time {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
 }
 .parcel-history p {
   display: flex;

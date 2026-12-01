@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CrosswordHelp, CrosswordView } from '../../shared/types/crossword'
 import { DANISH_KEY_ROWS } from '../../shared/utils/danish-keyboard'
+import type { CrosswordStealHelp, CrosswordStealResult } from '../../shared/utils/crossword-steals'
 import {
   CROSSWORD_LETTER_PRICES,
   type CrosswordLetterShop,
@@ -10,6 +11,8 @@ const props = defineProps<{
   puzzleId: string
   owner: string
   preview: boolean
+  localDemo?: boolean
+  stealFriends?: string[]
   checkAnswers?: (answers: Record<string, string>) => Promise<{ correct: boolean }>
   readOnly?: boolean
   solution?: Record<string, string>
@@ -23,6 +26,8 @@ const props = defineProps<{
   checkHelp?: (answers: Record<string, string>) => Promise<CrosswordHelp>
   letterShop?: CrosswordLetterShop
   buyLetter?: (cell: string, price: number) => Promise<CrosswordLetterShop>
+  stealHelp?: CrosswordStealHelp
+  stealLetter?: (cell: string, from: string, request: string) => Promise<CrosswordStealResult>
 }>()
 const entries = props.puzzle.entries
 const columns = props.puzzle.columns
@@ -101,9 +106,34 @@ const cells = Array.from({ length: columns * rows }, (_, index) => {
 const letters = ref<Record<string, string>>({})
 const selected = ref(0)
 const cursor = ref(wordCells[0]![0]!.key)
+const lifelinePreview = computed(() => {
+  const [row = 0, col = 0] = cursor.value.split(':').map(Number)
+  const top = Math.max(0, Math.min(row - 2, rows - 5))
+  const left = Math.max(0, Math.min(col - 2, columns - 5))
+  return {
+    top,
+    left,
+    cells: cells.filter(
+      (cell) =>
+        (cell.clue !== undefined || cell.key in answerCells) &&
+        cell.row >= top &&
+        cell.row < top + 5 &&
+        cell.col >= left &&
+        cell.col < left + 5,
+    ),
+    images: [...imageEntries, ...decorations].filter(
+      (image) =>
+        image.row < top + 5 &&
+        image.row + image.height > top &&
+        image.col < left + 5 &&
+        image.col + image.width > left,
+    ),
+  }
+})
 const board = ref<HTMLElement>()
 const boardViewport = ref<HTMLElement>()
 const zoom = ref(1)
+const MAX_ZOOM = 5
 const zoomed = computed(() => zoom.value > 1)
 const zoomLabel = computed(() => `${Number(zoom.value.toFixed(1))}×`)
 const showInfo = ref(false)
@@ -184,7 +214,7 @@ async function movePinch(event: TouchEvent) {
   if (event.cancelable) event.preventDefault()
   suppressClick = true
   const revision = ++zoomRevision
-  zoom.value = Math.max(1, Math.min(3, (gesture.zoom * pair.distance) / gesture.distance))
+  zoom.value = Math.max(1, Math.min(MAX_ZOOM, (gesture.zoom * pair.distance) / gesture.distance))
   await nextTick()
   const viewport = boardViewport.value
   const rect = board.value?.getBoundingClientRect()
@@ -200,7 +230,7 @@ function endPinch(event: TouchEvent) {
 async function setZoom(value: number) {
   pinch = undefined
   zoomRevision++
-  zoom.value = Math.max(1, Math.min(3, Math.round(value)))
+  zoom.value = Math.max(1, Math.min(MAX_ZOOM, Math.round(value)))
   await nextTick()
   const viewport = boardViewport.value
   const active = board.value?.querySelector<HTMLElement>('.letter-cell[aria-pressed="true"]')
@@ -217,6 +247,34 @@ async function setZoom(value: number) {
   })
 }
 const loaded = ref(false)
+const lifelinesOpen = ref(false)
+const demoMode = computed(() => import.meta.dev && props.localDemo)
+const stealCell = ref<string | null>(null)
+const stealMessage = ref('')
+const canSteal = computed(
+  () =>
+    !!props.stealHelp &&
+    !!props.stealLetter &&
+    (!props.preview || (import.meta.dev && props.localDemo)) &&
+    !props.readOnly &&
+    !props.completed,
+)
+function offerSteal() {
+  lifelinesOpen.value = false
+  stealMessage.value = ''
+  stealCell.value = cursor.value
+}
+function receiveStolenLetter(value: string) {
+  const cell = stealCell.value
+  if (!cell || lockedCell(cell)) {
+    stealCell.value = null
+    return
+  }
+  letters.value[cell] = value
+  clearIncorrect(cell)
+  stealCell.value = null
+  stealMessage.value = 'Bogstavet er stjålet. Du ved ikke, om det er rigtigt.'
+}
 const purchase = ref<{ cell: string; price: number } | null>(null)
 const buying = ref(false)
 const purchaseError = ref('')
@@ -224,13 +282,14 @@ const canBuy = computed(
   () =>
     !!props.letterShop &&
     !!props.buyLetter &&
-    !props.preview &&
+    (!props.preview || (import.meta.dev && props.localDemo)) &&
     !props.readOnly &&
     !props.completed,
 )
 const { reload: reloadBalance } = useEconomy()
 function offerLetter() {
   if (!canBuy.value || props.letterShop?.nextPrice == null || correctCell(cursor.value)) return
+  lifelinesOpen.value = false
   purchaseError.value = ''
   purchase.value = { cell: cursor.value, price: props.letterShop.nextPrice }
 }
@@ -246,7 +305,7 @@ async function confirmLetter() {
     purchase.value = null
     // Refresh the visual balance after the revealed letter is on screen.
     await nextTick()
-    void reloadBalance()
+    if (!(import.meta.dev && props.localDemo)) void reloadBalance()
   } catch (err: any) {
     if (!stopped)
       purchaseError.value =
@@ -609,7 +668,7 @@ function onKey(event: KeyboardEvent) {
         <button
           type="button"
           aria-label="Zoom ind"
-          :disabled="zoom === 3"
+          :disabled="zoom >= MAX_ZOOM"
           @click="setZoom(Math.ceil(zoom + 0.001))"
         >
           +
@@ -826,21 +885,20 @@ function onKey(event: KeyboardEvent) {
       </button>
     </div>
     <button
-      v-if="canBuy"
+      v-if="canBuy || canSteal"
       class="buy-letter"
       type="button"
-      :disabled="buying || letterShop?.nextPrice == null || correctCell(cursor)"
-      @click="offerLetter"
+      @click="lifelinesOpen = true"
     >
-      {{
-        letterShop?.nextPrice == null
-          ? `Alle ${letterShop?.limit} bogstaver er købt`
-          : correctCell(cursor)
-            ? 'Feltet er bekræftet korrekt'
-            : `Køb valgt bogstav · ${letterShop.nextPrice} 🍌`
-      }}
-      <small>{{ letterShop?.bought }}/{{ letterShop?.limit }} købt</small>
+      Livlinier <span aria-hidden="true">›</span>
     </button>
+    <p
+      v-if="stealMessage"
+      class="result"
+      role="status"
+    >
+      {{ stealMessage }}
+    </p>
     <p
       v-if="result || checking"
       class="result"
@@ -890,6 +948,115 @@ function onKey(event: KeyboardEvent) {
         Prøv igen
       </button>
     </p>
+    <AppDialog
+      v-if="lifelinesOpen"
+      label="Livlinier"
+      centered
+      @close="lifelinesOpen = false"
+    >
+      <section class="lifelines-dialog">
+        <header>
+          <h2>Livlinier</h2>
+          <AppCloseButton
+            label="Luk livlinier"
+            @click="lifelinesOpen = false"
+          />
+        </header>
+        <p>
+          Hjælp til række {{ Number(cursor.split(':')[0]) + 1 }}, kolonne
+          {{ Number(cursor.split(':')[1]) + 1 }}.
+        </p>
+        <div
+          class="lifeline-preview"
+          role="img"
+          aria-label="Udsnit af krydsordet med det valgte felt markeret"
+        >
+          <div class="lifeline-preview-grid">
+            <img
+              v-for="(image, index) in lifelinePreview.images"
+              :key="'image-' + index"
+              :src="image.src"
+              alt=""
+              :style="{
+                gridRow: `${image.row - lifelinePreview.top + 6} / span ${image.height}`,
+                gridColumn: `${image.col - lifelinePreview.left + 6} / span ${image.width}`,
+              }"
+            />
+            <div
+              v-for="cell in lifelinePreview.cells"
+              :key="cell.key"
+              class="lifeline-preview-cell"
+              :class="{
+                'preview-clue': cell.clue !== undefined,
+                'preview-letter': cell.key in answerCells,
+                'in-word': activeCells.some((item) => item.key === cell.key),
+                'correct-letter': correctCell(cell.key),
+                'incorrect-letter': incorrectCell(cell.key),
+                current: cursor === cell.key,
+              }"
+              :style="{
+                gridRow: cell.row - lifelinePreview.top + 6,
+                gridColumn: cell.col - lifelinePreview.left + 6,
+              }"
+            >
+              <template v-if="cell.clue !== undefined">
+                <span
+                  v-for="index in cell.clues"
+                  :key="index"
+                  >{{ entries[index]!.icon || entries[index]!.clue }}
+                  {{ entries[index]!.down ? '↓' : '→' }}</span
+                >
+              </template>
+              <template v-else>{{ letters[cell.key] }}</template>
+            </div>
+          </div>
+        </div>
+        <p v-if="lockedCell(cursor)">Feltet er allerede bekræftet korrekt og låst.</p>
+        <div class="lifeline-choices">
+          <button
+            v-if="canBuy"
+            class="buy-letter"
+            type="button"
+            :disabled="buying || letterShop?.nextPrice == null || lockedCell(cursor)"
+            @click="offerLetter"
+          >
+            <b>Køb valgt bogstav</b>
+            <span>{{
+              letterShop?.nextPrice == null
+                ? 'Alle bogstaver er købt'
+                : `${letterShop.nextPrice} 🍌 · Giver det rigtige bogstav`
+            }}</span>
+            <small>{{ letterShop?.bought }}/{{ letterShop?.limit }} købt</small>
+          </button>
+          <button
+            v-if="canSteal"
+            class="buy-letter"
+            type="button"
+            :disabled="
+              stealHelp!.used >= stealHelp!.limit ||
+              lockedCell(cursor) ||
+              stealHelp!.cells.includes(cursor)
+            "
+            @click="offerSteal"
+          >
+            <b>Stjæl fra en ven</b>
+            <span>Gratis · Vennens bogstav kan være forkert</span>
+            <small>{{ stealHelp?.used }}/{{ stealHelp?.limit }} felter brugt</small>
+            <small v-if="stealHelp?.cells.includes(cursor)"
+              >Du har allerede stjålet til dette felt</small
+            >
+          </button>
+        </div>
+      </section>
+    </AppDialog>
+    <CrosswordStealDialog
+      v-if="stealCell && stealLetter"
+      :cell="stealCell"
+      :steal="stealLetter"
+      :demo-friends="demoMode ? stealFriends : undefined"
+      @close="stealCell = null"
+      @stolen="receiveStolenLetter"
+    />
     <AppDialog
       v-if="purchase"
       label="Køb bogstav"
@@ -969,6 +1136,11 @@ function onKey(event: KeyboardEvent) {
         <p>
           Derefter tjekkes dine gemte bogstaver igen hver dag kl. 04.00 dansk tid, indtil du har
           løst krydsordet.
+        </p>
+        <p v-if="stealHelp">
+          Stjæl fra en ven kan bruges på tre forskellige felter pr. krydsord. Du får vennens gemte
+          bogstav uden at vide, om det er rigtigt. Tomme felter bruger ingen mulighed. Vennen får
+          besked og beholder sit bogstav.
         </p>
         <p>
           Zoom med to fingre inde i krydsordet, og træk for at flytte rundt. Zoomknapperne vælger
@@ -1112,6 +1284,88 @@ function onKey(event: KeyboardEvent) {
 .purchase-cancel:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+.lifelines-dialog {
+  padding: 24px;
+}
+.lifelines-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lifelines-dialog h2 {
+  margin: 0;
+  font-size: 23px;
+}
+.lifelines-dialog p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.lifeline-preview {
+  position: relative;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  margin: 14px auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.lifeline-preview-grid {
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  left: -100%;
+  top: -100%;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  grid-template-rows: repeat(15, minmax(0, 1fr));
+}
+.lifeline-preview-grid > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lifeline-preview-cell {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1;
+}
+.lifeline-preview-cell.preview-clue {
+  font-size: 7px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  padding: 2px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+.lifeline-preview-cell.current {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  z-index: 1;
+}
+.lifeline-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.lifeline-choices > button {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 14px;
+}
+.lifeline-choices > button > span {
+  font-size: 11px;
+  color: var(--muted);
 }
 .buy-letter {
   display: flex;
@@ -1503,7 +1757,8 @@ function onKey(event: KeyboardEvent) {
 .selected-clue {
   border-color: var(--accent);
 }
-.letter-cell.correct-letter {
+.letter-cell.correct-letter,
+.preview-letter.correct-letter {
   background: light-dark(#d7efdf, #244e38);
   border-color: light-dark(#529b69, #609c75);
   color: light-dark(#1d5934, #b8f0ca);
@@ -1511,7 +1766,8 @@ function onKey(event: KeyboardEvent) {
 .letter-cell.correct-letter.current {
   box-shadow: inset 0 0 0 2px light-dark(#287343, #95d7ac);
 }
-.letter-cell.incorrect-letter {
+.letter-cell.incorrect-letter,
+.preview-letter.incorrect-letter {
   background: light-dark(#fbe0df, #672e35);
   border-color: light-dark(#ca7774, #d7868b);
   color: light-dark(#872e2b, #ffe0e1);

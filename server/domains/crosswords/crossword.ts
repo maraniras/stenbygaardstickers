@@ -1,3 +1,4 @@
+import { CROSSWORD_STEAL_LIMIT } from '../../../shared/utils/crossword-steals'
 import { crosswordDefinition, type CrosswordId } from '../../../shared/utils/crosswords'
 import {
   CROSSWORD_HELP_THRESHOLDS,
@@ -169,6 +170,14 @@ export function crosswordLetterShop(
 /** Only the authenticated owner sees their purchased cells, and only after opening. */
 export async function crosswordViewForUser(state: CrosswordState, name?: string, preview = false) {
   const view = crosswordView(state, name, preview)
+  if (view.open && name && !preview) {
+    const steals = state.steals?.[`u:${nameKey(name)}`] ?? []
+    view.stealHelp = {
+      used: steals.length,
+      limit: CROSSWORD_STEAL_LIMIT,
+      cells: steals.map((s) => s.cell),
+    }
+  }
   if (view.id !== '1' && view.open && name && !preview)
     view.letterShop = crosswordLetterShop(await readEconomy(name), view.id)
   return view
@@ -469,6 +478,10 @@ export function crosswordLeaderboard(
           ? wordCells.length
           : wordCells.filter((cells) => cells.every((cell) => counted.has(cell))).length,
         letters: finished ? allCells.size : counted.size,
+        filledWords: finished
+          ? wordCells.length
+          : wordCells.filter((cells) => cells.every((cell) => filled.has(cell))).length,
+        filledLetters: finished ? allCells.size : filled.size,
         completed: !!finished,
         winner: !!name && !!state.winner && nameKey(name) === nameKey(state.winner.name),
         startedAt: progress?.startedAt || finished?.at || '',

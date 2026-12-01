@@ -18,6 +18,12 @@ const revision = ref(0)
 const selected = computed(() =>
   progress.value?.players.find((player) => player.id === route.query.player),
 )
+const selectedCounts = computed(() => {
+  if (!selected.value || !progress.value) return null
+  const filled = Object.keys(selected.value.letters).length
+  const correct = Object.keys(selected.value.correctLetters).length
+  return { filled, correct, wrong: filled - correct, empty: progress.value.totalLetters - filled }
+})
 async function load() {
   if (pending.value) return
   pending.value = true
@@ -70,8 +76,11 @@ onMounted(load)
       </template>
     </CrosswordBoard>
     <p class="legend">
-      Grønne felter er rigtige. Viser senest gemte bogstaver ·
-      {{ Object.keys(selected.correctLetters).length }} / {{ progress.totalLetters }} rigtige.
+      Grønne felter er rigtige. Viser senest gemte bogstaver.
+      <template v-if="selectedCounts">
+        {{ selectedCounts.correct }}/{{ progress.totalLetters }} rigtige ·
+        {{ selectedCounts.wrong }} forkerte · {{ selectedCounts.empty }} tomme.
+      </template>
     </p>
   </div>
   <div
@@ -121,6 +130,13 @@ onMounted(load)
               >
               <span class="correct"
                 >{{ Object.keys(player.correctLetters).length }} rigtige · Se løsning →</span
+              >
+              <small
+                >{{
+                  Object.keys(player.letters).length - Object.keys(player.correctLetters).length
+                }}
+                forkerte ·
+                {{ progress.totalLetters - Object.keys(player.letters).length }} tomme</small
               >
             </NuxtLink>
           </li>
