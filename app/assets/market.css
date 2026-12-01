@@ -55,7 +55,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  align-items: baseline;
+  align-items: center;
   padding: 12px 0;
   margin: 12px 0;
   border-block: 1px solid var(--hairline);
@@ -66,6 +66,37 @@
 }
 .portfolio-period > b {
   font-size: 20px;
+  text-align: right;
+}
+.return-bananas {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.portfolio-comparison {
+  display: grid;
+  gap: 7px;
+  margin: 18px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.portfolio-comparison select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+.market-page .period-bananas {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .market-page small {
   display: block;

@@ -39,7 +39,8 @@ const open = ref(false)
         </dd>
         <dt>Køb med bananer</dt>
         <dd>
-          Du køber hele aktier. Købets samlede pris rundes op til hele bananer. Køb er gebyrfri.
+          Du køber hele aktier til kursen med decimaler. Efter købet rundes din resterende
+          banansaldo ned til hele bananer. Køb er gebyrfri.
         </dd>
         <dt>Når du sælger</dt>
         <dd>

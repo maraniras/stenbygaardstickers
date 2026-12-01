@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { marketNumber, marketPreviewPortfolioPerformance } from '../../../utils/marketPreview'
+import { marketNumber } from '../../../utils/marketFormat'
+import { marketPreviewPortfolioPerformance } from '../../../utils/marketPreview'
 import { genitive } from '../../../utils/stickers'
 const route = useRoute(),
   m = useMarket({ performanceOwner: () => String(route.params.name) })

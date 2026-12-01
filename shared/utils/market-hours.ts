@@ -40,6 +40,12 @@ export function marketHours(at = Date.now()) {
 /** Collapse 20:00–08:00 on charts while retaining real timestamps for labels and receipts. */
 export const marketChartTime = (at: number) => marketHours(at).chartTime
 
+export function marketReopeningLabel(at = Date.now()) {
+  const next = marketHours(at).nextOpensAt
+  const day = localDate.format(at) === localDate.format(next) ? 'i dag' : 'i morgen'
+  return `Åbner igen ${day} kl. 08.00 dansk tid.`
+}
+
 /** A launch date always means 08:00 in Denmark, independent of device timezone and DST. */
 export function marketStartAt(date: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw Error('Vælg en gyldig startdato')

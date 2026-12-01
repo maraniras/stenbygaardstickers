@@ -94,13 +94,18 @@ test('favorites accepts all 24 companies and rejects over-limit or unknown entri
     )
   }
 })
-test('buy orders round the complete cost up to whole bananas, including very cheap shares', () => {
+test('buy orders retain fractional prices and only the remaining wallet is rounded down', () => {
   const a = rules()
-  assert.equal(a.marketBuyTotal(3, 1.14), 4)
-  assert.equal(a.marketBuyTotal(4, 1.14), 5)
-  assert.equal(a.marketBuyTotal(100, 0.28), 28)
-  assert.equal(a.marketBuyTotal(1, 0.001), 1)
+  assert.ok(Math.abs(a.marketBuyTotal(3, 1.14) - 3.42) < 1e-12)
+  assert.equal(a.marketBuyTotal(4, 1.14), 4.56)
+  assert.ok(Math.abs(a.marketBuyTotal(100, 0.28) - 28) < 1e-12)
+  assert.equal(a.marketBuyTotal(1, 0.001), 0.001)
   assert.equal(a.marketBuyTotal(5, 2), 10)
+  assert.equal(a.marketBalanceAfterBuy(1500, 265.5), 1234)
+  assert.equal(a.marketBalanceAfterBuy(100, a.marketBuyTotal(100, 0.28)), 72)
+  assert.equal(a.marketBalanceAfterBuy(1, 0.001), 0)
+  assert.equal(a.marketBalanceAfterBuy(10, 10), 0)
+  assert.throws(() => a.marketBalanceAfterBuy(10, 10.01))
   for (const [quantity, price] of [
     [0, 2],
     [1.5, 2],

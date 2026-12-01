@@ -58,14 +58,7 @@ function allUpdates() {
       <span class="eyebrow">Ny opdatering · Version {{ release.version }}</span>
       <h2>Hvad er nyt?</h2>
       <p>Her er det nye i denne opdatering.</p>
-      <ul>
-        <li
-          v-for="note in release.notes"
-          :key="note"
-        >
-          {{ note }}
-        </li>
-      </ul>
+      <ReleaseNotes :release="release" />
       <button
         class="btn"
         @click="dismiss"
@@ -100,16 +93,6 @@ h2 {
 p {
   font-size: 13px;
   color: var(--muted);
-}
-ul {
-  margin: 22px 0;
-  padding-left: 20px;
-  display: grid;
-  gap: 12px;
-  font-size: 14px;
-}
-li::marker {
-  color: var(--accent);
 }
 .close {
   position: absolute;

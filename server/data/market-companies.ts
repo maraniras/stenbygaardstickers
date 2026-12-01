@@ -95,7 +95,7 @@ export const INITIAL_MARKET_COMPANIES: MarketCompany[] = [
   },
   {
     id: 'mathias-biogas',
-    name: 'Mathias Biogas',
+    name: 'Mathias Naturgas',
     ticker: 'GAS',
     initialPrice: 16,
     risk: 'high',

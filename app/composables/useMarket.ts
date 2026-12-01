@@ -17,12 +17,31 @@ export function useMarket(
   const route = useRoute(),
     { name } = useUser()
   const demo = computed(() => import.meta.dev && route.query.demo === '1')
-  const config = useState<MarketSnapshot | null>('market-config', () => null)
+  const storedConfig = useState<MarketSnapshot | null>('market-config', () => null)
+  const demoOpening = new Date(Date.now() - 7 * 86400000).toISOString()
+  const config = computed<MarketSnapshot | null>(() =>
+    demo.value
+      ? {
+          revision: 0,
+          opensAt: demoOpening,
+          companies: previewCompanies,
+          tradingEnabled: false,
+          serverNow: new Date(now.value).toISOString(),
+          quoteAt: new Date(now.value).toISOString(),
+          prices: {},
+        }
+      : storedConfig.value,
+  )
   const range = useViewState('market-range', () => '7d')
   const performanceOwner = computed(() => options.performanceOwner?.() ?? name.value)
   const savedSeries = useState<MarketSeries[]>('market-series', () => [])
   const daySeries = useState<MarketSeries[]>('market-day-series', () => [])
-  const performance = useState<{ series: MarketSeries[]; totalReturn: number }>(
+  const performance = useState<{
+    series: MarketSeries[]
+    totalReturn: number
+    totalAmount?: number
+    periodAmount?: number
+  }>(
     options.performanceOwner
       ? `market-investor-performance:${performanceOwner.value}`
       : 'market-performance',
@@ -38,9 +57,7 @@ export function useMarket(
   const now = useState('market-now', () => Date.now())
   const tradingClock = ref(Date.now())
   const demoFavorites = useState<string[]>('market-demo-favorites', () => [])
-  const companies = computed(() =>
-    config.value?.companies.length ? config.value.companies : previewCompanies,
-  )
+  const companies = computed(() => config.value?.companies ?? [])
   const series = computed(() =>
     demo.value ? marketPreviewSeries(companies.value, now.value) : savedSeries.value,
   )
@@ -87,8 +104,9 @@ export function useMarket(
   )
   const cost = computed(() => holdings.value.reduce((sum, h) => sum + h.cost, 0))
   async function loadHistory() {
+    if (demo.value) return
     if (options.includePortfolios === false) return
-    if (demo.value || !hasOpened.value) {
+    if (!hasOpened.value) {
       savedSeries.value = []
       return
     }
@@ -109,6 +127,7 @@ export function useMarket(
         : Promise.resolve(null),
     ])
     if (
+      demo.value ||
       range.value !== requested ||
       owner !== name.value ||
       target !== performanceOwner.value ||
@@ -120,13 +139,16 @@ export function useMarket(
     if (p) performance.value = p
   }
   async function refresh() {
+    if (demo.value) return
     if (busy.value) return
     busy.value = true
     error.value = ''
     const owner = name.value
     try {
-      config.value = await $fetch<MarketSnapshot>('/api/market')
-      if (!marketRanges(config.value.opensAt).some((r) => r.id === range.value)) range.value = '7d'
+      const snapshot = await $fetch<MarketSnapshot>('/api/market')
+      if (demo.value) return
+      storedConfig.value = snapshot
+      if (!marketRanges(snapshot.opensAt).some((r) => r.id === range.value)) range.value = '7d'
       now.value = Date.now()
       const [a, p] = await Promise.all([
         owner
@@ -138,6 +160,7 @@ export function useMarket(
           ? Promise.resolve(null)
           : $fetch<typeof portfolios.value>('/api/market/portfolios'),
       ])
+      if (demo.value) return
       if (owner === name.value) account.value = a
       if (p) portfolios.value = p
       await loadHistory()
@@ -174,12 +197,14 @@ export function useMarket(
     }
   }
   watch(name, () => {
+    if (demo.value) return
     account.value = null
     performance.value = { series: [], totalReturn: 0 }
     void refresh()
   })
   if (options.performanceOwner)
     watch(performanceOwner, () => {
+      if (demo.value) return
       performance.value = { series: [], totalReturn: 0 }
       void loadHistory().catch(() => {
         error.value = 'Grafen kunne ikke hentes. Prøv igen.'
@@ -218,7 +243,7 @@ export function useMarket(
   return {
     demo,
     config,
-    account,
+    account: computed(() => (demo.value ? null : account.value)),
     portfolios: computed(() =>
       demo.value ? marketPreviewPortfolios(companies.value) : portfolios.value,
     ),
@@ -238,7 +263,11 @@ export function useMarket(
     favorite,
     canFavorite,
     range,
-    performance,
+    performance: computed(() =>
+      demo.value
+        ? { series: [], totalReturn: 0, totalAmount: 0, periodAmount: 0 }
+        : performance.value,
+    ),
     tradingEnabled,
     hasOpened,
   }

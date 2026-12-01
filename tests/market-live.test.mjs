@@ -81,6 +81,73 @@ test('background history is durable, backed up with engine state and restart con
     JSON.stringify(expected),
   )
 })
+test('fractional buy price is the FIFO cost while wallet rounding is separately recorded and idempotent', () => {
+  const { api: a } = harness()
+  const r = a.freshEconomy()
+  r.balance = 1500
+  const trade = { id: 'fractional-buy-test', companyId: 'a', side: 'buy', quantity: 3, price: 88.5 }
+  assert.equal(a.applyConfirmedMarketTrade(r, trade, new Date(start), { a: 88.5 }), true)
+  assert.equal(r.balance, 1234)
+  assert.equal(r.market.holdings[0].cost, 265.5)
+  const receipt = r.market.ledger[0]
+  assert.equal(receipt.total, 265.5)
+  assert.equal(receipt.rounding, 0.5)
+  assert.equal(
+    r.history.find((entry) => entry.id === 'market-trade:fractional-buy-test').amount,
+    -266,
+  )
+  assert.ok(Math.abs(r.market.performance.nav - (265.5 / 266) * 100) < 1e-10)
+  assert.equal(a.applyConfirmedMarketTrade(r, trade), false)
+  assert.equal(r.balance, 1234)
+  a.applyConfirmedMarketTrade(
+    r,
+    { ...trade, id: 'fractional-sell-test', side: 'sell', quantity: 1, price: 100 },
+    new Date(start + 60000),
+    { a: 100 },
+  )
+  assert.equal(r.market.ledger[1].basis, 88.5)
+  assert.ok(Math.abs(r.market.ledger[1].fee - 0.575) < 1e-10)
+})
+
+test('absolute returns exclude purchases and sales and count fees and wallet rounding', () => {
+  const { api: a } = harness()
+  const at = (minute) => start + minute * 60000
+  const account = {
+    holdings: [{ companyId: 'a', quantity: 2, cost: 220 }],
+    ledger: [
+      {
+        companyId: 'a',
+        side: 'buy',
+        quantity: 2,
+        price: 100,
+        total: 200,
+        at: new Date(at(0)).toISOString(),
+      },
+      {
+        companyId: 'a',
+        side: 'buy',
+        quantity: 1,
+        price: 120.5,
+        total: 120.5,
+        rounding: 0.5,
+        at: new Date(at(2)).toISOString(),
+      },
+      {
+        companyId: 'a',
+        side: 'sell',
+        quantity: 1,
+        price: 130,
+        total: 128,
+        at: new Date(at(3)).toISOString(),
+      },
+    ],
+  }
+  const history = [{ id: 'a', points: [{ at: at(1), value: 110 }] }]
+  const result = a.marketReturnAmounts(account, history, { a: 140 }, at(1), at(4))
+  assert.equal(result.totalAmount, 87)
+  assert.equal(result.periodAmount, 67)
+})
+
 test('unitized performance excludes cash flows and includes fees, including selling the entire portfolio', () => {
   const { api: a } = harness()
   const r = a.freshEconomy()
@@ -166,7 +233,14 @@ test('public investor performance excludes a 3000-banana purchase and hides priv
   assert.equal(result.totalReturn, 0)
   assert.ok(result.series[0].points.length >= 3)
   assert.ok(result.series[0].points.every((p) => p.value === 100))
-  assert.deepEqual(Object.keys(result).sort(), ['series', 'totalReturn'])
+  assert.deepEqual(Object.keys(result).sort(), [
+    'periodAmount',
+    'series',
+    'totalAmount',
+    'totalReturn',
+  ])
+  assert.equal(result.totalAmount, 0)
+  assert.equal(result.periodAmount, 0)
   for (const name of ['Inaktiv', 'Ukendt'])
     await assert.rejects(
       () => handler({ query: { name } }),
@@ -227,6 +301,61 @@ test('trade route uses server quotes, rejects stale/tampered requests, and retri
     (e) => e.statusCode === 409,
   )
 })
+test('both buy and sell reject a changed price or expired quote without changing the wallet', async () => {
+  const h = harness(),
+    a = h.api
+  const at = new Date(Math.floor(Date.now() / 60000) * 60000).toISOString()
+  const snapshot = {
+    ...config,
+    tradingEnabled: true,
+    quoteAt: at,
+    prices: { a: 101 },
+    serverNow: at,
+  }
+  h.load('server/domains/market/market-engine.ts').marketSnapshot = async () => snapshot
+  await a.mutateEconomy('Anna', (r) => {
+    r.balance = 1000
+    a.applyConfirmedMarketTrade(r, {
+      id: 'initial-price-buy',
+      companyId: 'a',
+      side: 'buy',
+      quantity: 2,
+      price: 100,
+    })
+  })
+  const route = h.load('server/api/market/trade.post.ts').default
+  const before = JSON.stringify(await a.readEconomy('Anna'))
+  for (const side of ['buy', 'sell']) {
+    for (const body of [
+      { price: 100, quoteAt: at },
+      { price: 102, quoteAt: at },
+      { price: 101, quoteAt: new Date(Date.parse(at) - 60000).toISOString() },
+    ]) {
+      await assert.rejects(
+        () =>
+          route({
+            body: { id: `changed-price-${side}`, companyId: 'a', side, quantity: 1, ...body },
+          }),
+        (e) => e.statusCode === 409,
+      )
+      assert.equal(JSON.stringify(await a.readEconomy('Anna')), before)
+    }
+  }
+  const result = await route({
+    body: {
+      id: 'confirmed-new-price',
+      companyId: 'a',
+      side: 'buy',
+      quantity: 1,
+      price: 101,
+      quoteAt: at,
+    },
+  })
+  assert.equal(result.trade.price, 101)
+  assert.equal(result.trade.total, 101)
+  assert.equal((await a.readEconomy('Anna')).balance, 699)
+})
+
 test('quote preview neither spends money nor awards badges and shows FIFO fee', async () => {
   const h = harness(),
     a = h.api

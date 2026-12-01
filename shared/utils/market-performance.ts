@@ -6,6 +6,40 @@ export function marketEquity(account: MarketAccount, prices: Record<string, numb
     return sum + h.quantity * price!
   }, 0)
 }
+/** Absolute profit excludes deposits/withdrawals, but includes fees and wallet rounding. */
+export function marketReturnAmounts(
+  account: MarketAccount,
+  history: MarketSeries[],
+  prices: Record<string, number>,
+  from: number,
+  to: number,
+) {
+  const trades = (account.ledger ?? []).filter((t) => Date.parse(t.at) <= to)
+  const flow = (t: MarketTradeReceipt) =>
+    t.side === 'buy' ? t.total + (t.rounding ?? 0) : -t.total
+  const totalAmount = marketEquity(account, prices) - trades.reduce((sum, t) => sum + flow(t), 0)
+  const quantities: Record<string, number> = {}
+  const startingPrices: Record<string, { at: number; value: number }> = {}
+  for (const t of trades.filter((t) => Date.parse(t.at) <= from)) {
+    quantities[t.companyId] =
+      (quantities[t.companyId] ?? 0) + (t.side === 'buy' ? t.quantity : -t.quantity)
+    const at = Date.parse(t.at)
+    if (!startingPrices[t.companyId] || at >= startingPrices[t.companyId]!.at)
+      startingPrices[t.companyId] = { at, value: t.price }
+  }
+  for (const s of history)
+    for (const p of s.points)
+      if (p.at <= from && (!startingPrices[s.id] || p.at >= startingPrices[s.id]!.at))
+        startingPrices[s.id] = p
+  const startingEquity = Object.entries(quantities).reduce(
+    (sum, [id, quantity]) => sum + quantity * (startingPrices[id]?.value ?? 0),
+    0,
+  )
+  const periodFlow = trades
+    .filter((t) => Date.parse(t.at) > from)
+    .reduce((sum, t) => sum + flow(t), 0)
+  return { totalAmount, periodAmount: marketEquity(account, prices) - startingEquity - periodFlow }
+}
 /** Unit accounting: deposits/withdrawals do not count as investment returns. Fees/rounding do. */
 export function settleMarketPerformance(
   before: MarketAccount,
@@ -19,7 +53,7 @@ export function settleMarketPerformance(
     nav = units > 0 ? equity / units : previous.nav
   const nextEquity = marketEquity(after, prices)
   if (trade.side === 'buy') {
-    units += trade.total / nav
+    units += (trade.total + (trade.rounding ?? 0)) / nav
     nav = nextEquity / units
   } else {
     const loss = trade.quantity * trade.price - trade.total

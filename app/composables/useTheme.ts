@@ -6,14 +6,12 @@ export function useTheme() {
     try {
       localStorage.removeItem('stenbygaard-theme')
     } catch {}
-    // Midlertidig lokal julevisning under arbejdet med kalenderen.
-    // Produktions- og Preview-builds følger fortsat de normale sæsondatoer.
-    return import.meta.dev ? 'jul' : themeForDate()
+    return themeForDate()
   })
   if (import.meta.client) {
     let timer: ReturnType<typeof setInterval> | undefined
     const refresh = () => {
-      theme.value = import.meta.dev ? 'jul' : themeForDate()
+      theme.value = themeForDate()
     }
     onMounted(() => {
       timer = setInterval(refresh, 30_000)

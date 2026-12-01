@@ -1,4 +1,4 @@
-import { wholeShares } from '../../../shared/utils/market'
+import { marketBalanceAfterBuy, wholeShares } from '../../../shared/utils/market'
 import { marketSnapshot } from '../../domains/market/market-engine'
 import { applyConfirmedMarketTrade } from '../../domains/market/market-achievements'
 export default defineEventHandler(async (event) => {
@@ -40,12 +40,17 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: (error as Error).message })
   }
   const receipt = copy.market!.ledger!.at(-1)!
+  const canAfford = body.side === 'sell' || original.balance >= receipt.total
   return {
     quoteAt: snapshot.quoteAt,
     price,
     total: receipt.total,
     fee: receipt.fee,
     basis: receipt.basis,
-    canAfford: body.side === 'sell' || original.balance >= receipt.total,
+    canAfford,
+    balanceAfter:
+      body.side === 'buy' && canAfford
+        ? marketBalanceAfterBuy(original.balance, receipt.total)
+        : null,
   }
 })

@@ -327,7 +327,7 @@ test('complete 24-company launch, trading, portfolio, badge, alert, overnight an
   const afterFlow = await call('performance', { query: { range: '1h' } })
   assert.ok(Math.abs(afterFlow.totalReturn - beforeFlow.totalReturn) < 1e-9)
   assert.ok(afterFlow.series[0].points.every((point) => Math.abs(point.value - 100) < 1e-9))
-  const { marketPercent } = h.load('app/utils/marketPreview.ts')
+  const { marketPercent } = h.load('app/utils/marketFormat.ts')
   assert.equal(marketPercent(afterFlow.totalReturn), '0 %')
   assert.equal(marketPercent(1e-12), '0 %')
   assert.equal(marketPercent(-1e-12), '0 %')
@@ -384,7 +384,11 @@ test('complete 24-company launch, trading, portfolio, badge, alert, overnight an
   assert.ok(gainCompany, 'The deterministic test trajectory must contain a profitable firm')
   before = structuredClone(await a.readEconomy('Anna'))
   const gainBuy = await trade('integration-gain-buy', 'buy', 10, gainCompany.id)
-  moneyDelta(before, await a.readEconomy('Anna'), -gainBuy.quote.total)
+  moneyDelta(
+    before,
+    await a.readEconomy('Anna'),
+    -(gainBuy.result.trade.total + gainBuy.result.trade.rounding),
+  )
 
   const firstCross = (direction) => {
     for (const company of h.catalogue) {

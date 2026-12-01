@@ -1,6 +1,10 @@
 import { marketSnapshot } from '../../domains/market/market-engine'
 import { marketRanges } from '../../../shared/utils/market'
-import { marketPerformanceSeries, marketEquity } from '../../../shared/utils/market-performance'
+import {
+  marketPerformanceSeries,
+  marketEquity,
+  marketReturnAmounts,
+} from '../../../shared/utils/market-performance'
 export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'no-store')
   const query = getQuery(event)
@@ -18,14 +22,15 @@ export default defineEventHandler(async (event) => {
   }
   const snapshot = await marketSnapshot(),
     now = Date.parse(snapshot.quoteAt ?? snapshot.serverNow)
-  if (!snapshot.quoteAt) return { series: [], totalReturn: 0 }
+  if (!snapshot.quoteAt) return { series: [], totalReturn: 0, totalAmount: 0, periodAmount: 0 }
   const range = marketRanges(snapshot.opensAt, Date.parse(snapshot.serverNow)).find(
     (r) => r.id === (query.range ?? '7d'),
   )
   if (!range)
     throw createError({ statusCode: 400, statusMessage: 'Grafperioden er ikke tilgængelig' })
   const account = (await readEconomySlice(owner, ['market']))?.market
-  if (!account?.ledger?.length) return { series: [], totalReturn: 0 }
+  if (!account?.ledger?.length)
+    return { series: [], totalReturn: 0, totalAmount: 0, periodAmount: 0 }
   const from = Math.max(Date.parse(snapshot.opensAt!), now - range.days * 86400000)
   const history = await readMarketPriceHistory(from - 60000, now)
   for (const [id, value] of Object.entries(snapshot.prices)) {
@@ -42,5 +47,9 @@ export default defineEventHandler(async (event) => {
   const series = marketPerformanceSeries(account, history, from, now)
   const first = series.points[0]
   if (first && first.at > from) series.points.unshift({ at: from, value: first.value })
-  return { series: [series], totalReturn: nav - 100 }
+  return {
+    series: [series],
+    totalReturn: nav - 100,
+    ...marketReturnAmounts(account, history, snapshot.prices, from, now),
+  }
 })

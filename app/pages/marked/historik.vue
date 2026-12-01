@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { marketNumber } from '../../utils/marketPreview'
+import { marketNumber } from '../../utils/marketFormat'
 useHead({ title: 'Handelshistorik · Aktiemarked' })
 const m = useMarket()
 const history = computed(() =>
@@ -18,6 +18,7 @@ const history = computed(() =>
       :demo="m.demo.value"
       :quote-at="m.config.value?.quoteAt"
     />
+    <MarketTabs v-if="m.demo.value || m.hasOpened.value" />
     <section class="market-card">
       <h2>Dine køb og salg</h2>
       <div

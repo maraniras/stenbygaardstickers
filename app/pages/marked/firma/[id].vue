@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { marketNumber, marketPercent } from '../../../utils/marketPreview'
+import { marketNumber, marketPercent } from '../../../utils/marketFormat'
 const m = useMarket(),
   route = useRoute()
 const company = computed(() => m.companies.value.find((c) => c.id === route.params.id))
 useHead({ title: computed(() => `${company.value?.name ?? 'Firma'} · Aktiemarked`) })
 const holding = computed(() => m.holdings.value.find((h) => h.companyId === company.value?.id))
 const side = ref<'buy' | 'sell' | null>(null)
+watch(m.tradingEnabled, (enabled) => {
+  if (!enabled) side.value = null
+})
 const chart = computed(() => m.series.value.filter((s) => s.id === company.value?.id))
 const owners = computed(() =>
   m.portfolios.value.filter((p) => p.holdings.some((h) => h.companyId === company.value?.id)),
@@ -20,6 +23,7 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
       back-label="Tilbage til Aktiemarked"
       ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
     ><MarketOpening
+      hide-open-status
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
       :quote-at="m.config.value?.quoteAt"
@@ -55,9 +59,12 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
           :opens-at="m.config.value?.opensAt"
           label="Kursudvikling"
           initial-mode="price"
-          dual-scale
+          price-toggle
         />
-        <div class="trade-buttons">
+        <div
+          v-if="m.tradingEnabled.value"
+          class="trade-buttons"
+        >
           <button
             class="btn"
             @click="side = 'buy'"
@@ -71,7 +78,10 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
             Sælg
           </button>
         </div>
-        <p class="market-subtle">
+        <p
+          v-if="m.tradingEnabled.value"
+          class="market-subtle"
+        >
           Køb er gebyrfri. Ved salg betaler du 5 % af positiv realiseret gevinst.
         </p>
       </section>
@@ -129,7 +139,7 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
         :refresh-at="m.config.value?.serverNow"
         :demo="m.demo.value" />
       <MarketOrderDialog
-        v-if="side"
+        v-if="side && m.tradingEnabled.value"
         :company="company"
         :price="m.price(company.id)"
         :side="side"

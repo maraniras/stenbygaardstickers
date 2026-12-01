@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { MarketCompany } from '../../shared/types/market'
 import { marketBuyTotal, wholeShares } from '../../shared/utils/market'
-import { marketNumber } from '../utils/marketPreview'
+import { marketNumber, marketPercent } from '../utils/marketFormat'
 const props = defineProps<{
   company: MarketCompany
   price: number
@@ -19,6 +19,7 @@ const quote = ref<{
   fee: number
   basis: number
   canAfford: boolean
+  balanceAfter: number | null
 }>()
 const error = ref(''),
   pending = ref(false),
@@ -53,6 +54,11 @@ const shownTotal = computed(
     quote.value?.total ??
     (props.side === 'sell' ? Math.floor(gross.value - fee.value) : gross.value),
 )
+const saleReturn = computed(() => {
+  if (props.side !== 'sell' || !quote.value || quote.value.basis <= 0) return null
+  const amount = quote.value.total - quote.value.basis
+  return { amount, percent: (amount / quote.value.basis) * 100 }
+})
 async function getQuote() {
   const gen = ++generation
   quote.value = undefined
@@ -202,7 +208,21 @@ async function submit() {
             <dd>{{ marketNumber(shownTotal) }} 🍌</dd>
           </div>
         </dl>
-        <p v-if="side === 'buy'">Den samlede købspris rundes op til hele bananer.</p>
+        <p
+          v-if="saleReturn"
+          class="sale-return"
+          :class="{ loss: saleReturn.amount < 0 }"
+        >
+          Du realiserer {{ saleReturn.amount > 0 ? '+' : ''
+          }}{{ marketNumber(saleReturn.amount) }} 🍌 ({{ marketPercent(saleReturn.percent) }}).
+          <span>Afkast efter gebyr og afrunding.</span>
+        </p>
+        <p v-if="side === 'buy'">
+          Efter købet rundes din resterende banansaldo ned til hele bananer.
+          <template v-if="quote?.balanceAfter != null">
+            Saldo efter køb: {{ marketNumber(quote.balanceAfter) }} 🍌.
+          </template>
+        </p>
         <p v-else>Udbetalingen rundes ned til hele bananer.</p>
         <p
           v-if="!tradingEnabled"
@@ -272,6 +292,25 @@ async function submit() {
   font-weight: 700;
   margin-top: 20px;
 }
+.order .sale-return {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #50bb91 12%, transparent);
+  color: #50bb91;
+  font-size: 14px;
+  font-weight: 700;
+}
+.order .sale-return.loss {
+  background: color-mix(in srgb, #e98289 12%, transparent);
+  color: #e98289;
+}
+.sale-return span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
 .quantity {
   display: flex;
   gap: 8px;
@@ -313,7 +352,6 @@ dd {
 }
 .order > .btn {
   width: 100%;
-  opacity: 0.5;
 }
 .cancel {
   width: 100%;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { marketNumber } from '../../utils/marketPreview'
+import { marketNumber } from '../../utils/marketFormat'
 import {
   TRANSACTION_CATEGORIES,
   transactionCategory,

@@ -2,7 +2,7 @@
 import { marketChartTime } from '../../shared/utils/market-hours'
 import type { MarketSeries } from '../../shared/types/market'
 import { marketRanges, marketPeriodPoints, marketPeriodChange } from '../../shared/utils/market'
-import { marketNumber, marketPercent } from '../utils/marketPreview'
+import { marketNumber, marketPercent } from '../utils/marketFormat'
 const props = withDefaults(
   defineProps<{
     series: MarketSeries[]
@@ -10,6 +10,7 @@ const props = withDefaults(
     initialMode?: 'percent' | 'indexed' | 'price'
     label: string
     dualScale?: boolean
+    priceToggle?: boolean
     performance?: boolean
   }>(),
   { opensAt: null, initialMode: 'percent', dualScale: false },
@@ -20,6 +21,7 @@ const mode = useViewState(
   () => (props.dualScale ? 'price' : props.initialMode),
 )
 if (props.performance) mode.value = 'percent'
+if (props.priceToggle && mode.value === 'indexed') mode.value = 'price'
 const box = ref<HTMLElement>(),
   width = ref(360),
   active = ref<number | null>(null)
@@ -36,14 +38,14 @@ const rightPadding = computed(() => (props.dualScale ? 64 : 14))
 const plotWidth = computed(() => width.value - 54 - rightPadding.value)
 const selectedPoints = computed(() =>
   marketPeriodPoints(
-    props.series.find((s) => !hidden.value.includes(s.id))?.points ?? [],
+    props.series.find((s) => props.performance || !hidden.value.includes(s.id))?.points ?? [],
     range.value,
   ),
 )
 const baseline = computed(() => selectedPoints.value[0]?.value ?? 0)
 const periodChange = computed(() =>
   marketPeriodChange(
-    props.series.find((s) => !hidden.value.includes(s.id))?.points ?? [],
+    props.series.find((s) => props.performance || !hidden.value.includes(s.id))?.points ?? [],
     range.value,
   ),
 )
@@ -69,7 +71,7 @@ onBeforeUnmount(() => observer?.disconnect())
 const ranges = computed(() => marketRanges(props.opensAt))
 const visible = computed(() => {
   return props.series
-    .filter((s) => !hidden.value.includes(s.id))
+    .filter((s) => props.performance || !hidden.value.includes(s.id))
     .map((s) => {
       const points = marketPeriodPoints(s.points, range.value)
       const start = points[0]?.value ?? 0
@@ -134,9 +136,13 @@ const referenceValue = computed(() => single.value?.points[0]?.value ?? 0)
 const latest = computed(() => single.value?.points.at(-1))
 const displayPoint = computed(() => (active.value !== null ? sample.value : latest.value))
 const summaryChange = computed(() =>
-  mode.value === 'price' && displayPoint.value
-    ? toPercent(displayPoint.value.value)
-    : (periodChange.value?.percent ?? 0),
+  displayPoint.value
+    ? mode.value === 'price'
+      ? toPercent(displayPoint.value.value)
+      : mode.value === 'percent'
+        ? displayPoint.value.value
+        : displayPoint.value.value - 100
+    : 0,
 )
 const extremes = computed(() => {
   const values = single.value?.points.map((p) => p.value) ?? []
@@ -151,7 +157,7 @@ const valueLabel = (v: number) =>
     ? `${marketNumber(v)} 🍌 · ${marketPercent(toPercent(v))}`
     : mode.value === 'percent'
       ? marketPercent(v)
-      : marketNumber(v)
+      : `${marketNumber(v)}${mode.value === 'price' ? ' 🍌' : ''}`
 const sample = computed(
   () =>
     visible.value[0]?.points[
@@ -205,8 +211,27 @@ function selectRange(id: string) {
   >
     <div class="chart-heading">
       <h2>{{ label }}</h2>
+      <div
+        v-if="priceToggle"
+        class="mode-toggle"
+        role="group"
+        aria-label="Grafens visning"
+      >
+        <button
+          :aria-pressed="mode === 'percent'"
+          @click="mode = 'percent'"
+        >
+          %
+        </button>
+        <button
+          :aria-pressed="mode === 'price'"
+          @click="mode = 'price'"
+        >
+          Bananer
+        </button>
+      </div>
       <select
-        v-if="!dualScale && !performance"
+        v-else-if="!dualScale && !performance"
         v-model="mode"
         aria-label="Grafens visning"
       >
@@ -223,9 +248,15 @@ function selectRange(id: string) {
         <span class="summary-caption">{{
           active !== null ? dateLabel(displayPoint.at) : 'Seneste i perioden'
         }}</span>
-        <strong>{{
-          dualScale ? `${marketNumber(displayPoint.value)} 🍌` : valueLabel(displayPoint.value)
-        }}</strong>
+        <strong
+          :class="{
+            'summary-positive': summaryChange >= 0.005,
+            'summary-negative': summaryChange <= -0.005,
+          }"
+          >{{
+            dualScale ? `${marketNumber(displayPoint.value)} 🍌` : valueLabel(displayPoint.value)
+          }}</strong
+        >
       </div>
       <span
         v-if="periodChange && mode !== 'percent'"
@@ -431,8 +462,21 @@ function selectRange(id: string) {
         {{ r.label }}
       </button>
     </div>
+    <div
+      v-if="performance && series.length > 1"
+      class="comparison-legend"
+      aria-label="Kurver på grafen"
+    >
+      <span
+        v-for="s in series"
+        :key="s.id"
+        ><i :style="{ background: seriesColor(s.id) }" />{{
+          s.id === 'portfolio' ? 'Din portefølje' : s.name
+        }}</span
+      >
+    </div>
     <details
-      v-if="series.length > 1"
+      v-else-if="series.length > 1"
       class="chart-legend"
     >
       <summary>Firmaer på grafen · {{ visible.length }}/{{ series.length }}</summary>
@@ -464,6 +508,25 @@ function selectRange(id: string) {
   </div>
 </template>
 <style scoped>
+.comparison-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.comparison-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.comparison-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
 .chart-heading {
   display: flex;
   align-items: center;
@@ -480,6 +543,34 @@ function selectRange(id: string) {
   margin: 0;
   font: inherit;
   font-weight: 650;
+}
+.mode-toggle {
+  display: flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.mode-toggle button {
+  min-height: 40px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.mode-toggle button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.mode-toggle button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .chart-summary {
   display: flex;
@@ -506,6 +597,12 @@ function selectRange(id: string) {
   font-weight: 750;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+}
+.chart-summary .summary-positive {
+  color: light-dark(#267748, #8ad9a4);
+}
+.chart-summary .summary-negative {
+  color: light-dark(#b23c4d, #f29ba8);
 }
 .trend-pill {
   display: flex;

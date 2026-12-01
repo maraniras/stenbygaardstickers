@@ -41,6 +41,22 @@ function harness(start = '2026-11-30T18:59:00Z') {
   }
 }
 
+test('closed-market reopening label follows the Copenhagen date across midnight and DST', () => {
+  const { hours } = harness()
+  for (const [at, day] of [
+    ['2026-12-01T19:00:00Z', 'i morgen'],
+    ['2026-12-01T23:00:00Z', 'i dag'],
+    ['2026-12-02T06:59:59Z', 'i dag'],
+    ['2026-03-28T22:30:00Z', 'i morgen'],
+    ['2026-03-29T05:59:59Z', 'i dag'],
+    ['2026-10-25T06:59:59Z', 'i dag'],
+  ])
+    assert.equal(
+      hours.marketReopeningLabel(Date.parse(at)),
+      `Åbner igen ${day} kl. 08.00 dansk tid.`,
+    )
+})
+
 test('daily movers include opening jumps and retain the completed session overnight', () => {
   const {
     hours: { marketSessionMovement, marketMovementSession },

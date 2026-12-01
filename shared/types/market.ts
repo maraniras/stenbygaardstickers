@@ -47,6 +47,8 @@ export interface MarketTrade {
   price: number
   fee: number
   total: number
+  /** Fractional wallet remainder discarded after a buy; absent on older trades. */
+  rounding?: number
   at: string
 }
 export interface MarketAccount {

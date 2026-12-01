@@ -19,14 +19,25 @@ export function marketRanges(opensAt: string | null, now = Date.now()) {
 export function wholeShares(value: unknown) {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 1 && value <= 1000000
 }
-/** Round the complete buy order up, never each share separately. */
+/** Preserve the fractional price of the complete order. */
 export function marketBuyTotal(quantity: number, price: number) {
   if (!wholeShares(quantity) || !Number.isFinite(price) || price <= 0)
     throw Error('Ugyldigt antal eller kurs')
   const total = quantity * price
   if (!Number.isFinite(total) || total > Number.MAX_SAFE_INTEGER) throw Error('Ugyldigt beløb')
-  // Ignore binary floating-point noise at whole-banana boundaries.
-  return Math.ceil(total - Number.EPSILON * total * 4)
+  const nearest = Math.round(total)
+  return nearest > 0 && Math.abs(total - nearest) <= Number.EPSILON * total * 4 ? nearest : total
+}
+/** Discard fractional bananas from the wallet after paying for a buy order. */
+export function marketBalanceAfterBuy(balance: number, total: number) {
+  if (!Number.isFinite(balance) || !Number.isFinite(total) || total < 0 || balance < total)
+    throw Error('Ikke nok bananer')
+  const remaining = balance - total
+  // Avoid dropping a whole banana due to binary noise at an integer boundary.
+  const nearest = Math.round(remaining)
+  return Math.abs(remaining - nearest) <= Number.EPSILON * Math.max(balance, total, 1) * 4
+    ? nearest
+    : Math.floor(remaining)
 }
 export function marketPeriodPoints(points: MarketPoint[], range: string) {
   const days = MARKET_RANGES.find((r) => r.id === range)?.days ?? 7

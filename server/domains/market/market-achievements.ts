@@ -1,6 +1,6 @@
 import type { EconomyRecord } from '../../../shared/types/economy'
 import type { MarketProgress } from '../../../shared/types/market-achievements'
-import { marketBuyTotal, wholeShares } from '../../../shared/utils/market'
+import { marketBalanceAfterBuy, marketBuyTotal, wholeShares } from '../../../shared/utils/market'
 import { settleMarketPerformance } from '../../../shared/utils/market-performance'
 
 function progress(record: EconomyRecord): MarketProgress {
@@ -104,6 +104,7 @@ export function applyConfirmedMarketTrade(
   let fee = 0
   let basis = 0
   let total: number
+  let rounding = 0
   if (trade.side === 'buy') {
     total = marketBuyTotal(trade.quantity, trade.price)
     if (next.balance < total) throw new Error('Ikke nok bananer')
@@ -129,7 +130,9 @@ export function applyConfirmedMarketTrade(
     p.companies = [...new Set([...p.companies, trade.companyId])]
     p.stats.companyCount = p.companies.length
     p.stats.buys++
-    next.balance -= total
+    const balanceAfter = marketBalanceAfterBuy(next.balance, total)
+    rounding = Math.max(0, next.balance - balanceAfter - total)
+    next.balance = balanceAfter
   } else {
     if (!holding || holding.quantity < trade.quantity) throw new Error('Ikke nok aktier')
     let remaining = trade.quantity
@@ -167,14 +170,14 @@ export function applyConfirmedMarketTrade(
   next.claims[receipt] = true
   next.history.unshift({
     id: receipt,
-    amount: trade.side === 'buy' ? -total : total,
+    amount: trade.side === 'buy' ? -(total + rounding) : total,
     label: `Aktier · ${trade.side === 'buy' ? 'køb' : 'salg'} · ${trade.companyId}`,
     at: now.toISOString(),
   })
   next.history = next.history.slice(0, 250)
-  account.history.unshift({ ...trade, fee, total, at: now.toISOString() })
+  account.history.unshift({ ...trade, fee, total, rounding, at: now.toISOString() })
   account.history = account.history.slice(0, 250)
-  const receiptDetails = { ...trade, fee, total, basis, at: now.toISOString() }
+  const receiptDetails = { ...trade, fee, total, rounding, basis, at: now.toISOString() }
   if (prices)
     settleMarketPerformance(
       record.market ?? { favorites: [], holdings: [], history: [] },

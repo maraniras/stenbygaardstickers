@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MarketCompany, MarketPriceAlert } from '../../shared/types/market'
-import { marketNumber } from '../utils/marketPreview'
+import { marketNumber } from '../utils/marketFormat'
 const props = defineProps<{
   company: MarketCompany
   price: number

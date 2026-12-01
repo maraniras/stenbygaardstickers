@@ -29,14 +29,7 @@ useHead({ title: 'Hvad er nyt · Stenbygaard Stickers' })
           >Ny</span
         >
       </div>
-      <ul>
-        <li
-          v-for="n in r.notes"
-          :key="n"
-        >
-          {{ n }}
-        </li>
-      </ul>
+      <ReleaseNotes :release="r" />
     </section>
   </div>
 </template>
@@ -74,13 +67,5 @@ useHead({ title: 'Hvad er nyt · Stenbygaard Stickers' })
   color: var(--on-accent);
   font-size: 12px;
   font-weight: 800;
-}
-ul {
-  margin: 10px 0 0;
-  padding-left: 20px;
-}
-li {
-  margin: 4px 0;
-  line-height: 1.45;
 }
 </style>
