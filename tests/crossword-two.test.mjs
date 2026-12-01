@@ -25,6 +25,45 @@ test('crossword two stays locked, including direct submissions, and preview cont
   )
 })
 
+test('admin counts 580 correct, one wrong and eleven empty cells out of all 592 visible cells', () => {
+  const { api: a } = game()
+  const state = { ...a.freshCrossword('2'), opensAt: now.toISOString() }
+  const solution = a.crosswordSolution('2')
+  const answers = { ...solution }
+  const keys = Object.keys(solution)
+  for (const key of keys.slice(0, 11)) delete answers[key]
+  const wrongCell = keys[11]
+  answers[wrongCell] = solution[wrongCell] === 'A' ? 'B' : 'A'
+  a.crosswordHelp(state, 'u:nicole', answers, now)
+  const before = JSON.stringify(state)
+  const result = a.crosswordAdminProgress(state, [{ name: 'Nicole' }])
+  assert.equal(result.totalLetters, 592)
+  assert.equal(result.players.length, 1)
+  assert.equal(Object.keys(result.players[0].letters).length, 581)
+  assert.equal(Object.keys(result.players[0].correctLetters).length, 580)
+  assert.equal(result.players[0].correctLetters[wrongCell], undefined)
+  const letters = new Set()
+  for (const entry of result.puzzle.entries)
+    for (let i = 0; i < entry.length; i++) {
+      const row = entry.row + (entry.down ? i : 0)
+      const col = entry.col + (entry.down ? 0 : i)
+      assert.ok(row >= 0 && row < result.puzzle.rows && col >= 0 && col < result.puzzle.columns)
+      assert.ok(
+        !result.puzzle.entries.some(
+          (other) =>
+            other.image &&
+            row >= other.image.row &&
+            row < other.image.row + other.image.height &&
+            col >= other.image.col &&
+            col < other.image.col + other.image.width,
+        ),
+      )
+      letters.add(`${row}:${col}`)
+    }
+  assert.equal(letters.size, 592)
+  assert.equal(JSON.stringify(state), before)
+})
+
 test('import preserves 592 cells, 253 crossings, displaced clues, photos and wall-free adjacency', () => {
   const { api: a } = game()
   const cells = new Map(),

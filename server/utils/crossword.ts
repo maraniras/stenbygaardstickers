@@ -31,6 +31,7 @@ import {
 import { gameDay, nextGameReset } from '../../shared/utils/game-day'
 import { CROSSWORD_PREVIEW, CROSSWORD_COLUMNS, CROSSWORD_ROWS } from '../data/crossword'
 import { CROSSWORD_2_COLUMNS, CROSSWORD_2_ROWS, CROSSWORD_2_ENTRIES } from '../data/crossword-2'
+import { CROSSWORD_STEAL_LIMIT } from '../../shared/utils/crossword-steals'
 
 const STORE = 'crossword-games'
 const ID = '1'
@@ -168,6 +169,14 @@ export function crosswordLetterShop(
 /** Only the authenticated owner sees their purchased cells, and only after opening. */
 export async function crosswordViewForUser(state: CrosswordState, name?: string, preview = false) {
   const view = crosswordView(state, name, preview)
+  if (view.open && name && !preview) {
+    const steals = state.steals?.[`u:${nameKey(name)}`] ?? []
+    view.stealHelp = {
+      used: steals.length,
+      limit: CROSSWORD_STEAL_LIMIT,
+      cells: steals.map((s) => s.cell),
+    }
+  }
   if (view.id !== '1' && view.open && name && !preview)
     view.letterShop = crosswordLetterShop(await readEconomy(name), view.id)
   return view
@@ -406,7 +415,7 @@ export function submitCrossword(
   return correct
 }
 
-/** Uses filled counts before help, then only the fixed daily correctness snapshot. */
+/** Correctness remains the daily snapshot; filled counts always reflect current progress. */
 export function crosswordLeaderboard(
   state: CrosswordState,
   users: { name: string; deactivatedAt?: string }[],
@@ -468,6 +477,10 @@ export function crosswordLeaderboard(
           ? wordCells.length
           : wordCells.filter((cells) => cells.every((cell) => counted.has(cell))).length,
         letters: finished ? allCells.size : counted.size,
+        filledWords: finished
+          ? wordCells.length
+          : wordCells.filter((cells) => cells.every((cell) => filled.has(cell))).length,
+        filledLetters: finished ? allCells.size : filled.size,
         completed: !!finished,
         winner: !!name && !!state.winner && nameKey(name) === nameKey(state.winner.name),
         startedAt: progress?.startedAt || finished?.at || '',

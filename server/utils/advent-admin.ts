@@ -1,6 +1,61 @@
-import type { AdventPhysicalWinner } from '../../shared/types/advent'
+import type {
+  AdventPhysicalWinner,
+  AdventAdminUser,
+  AdventAdminCalendar,
+} from '../../shared/types/advent'
 import type { EconomyRecord } from '../../shared/types/economy'
-import type { AdventDraw } from './advent-draw'
+import { buildAdventPlan, type AdventDraw } from './advent-draw'
+import { ADVENT_YEAR } from '../data/advent'
+
+export function adventAdminUsers(
+  draw: AdventDraw | undefined,
+  wallets: Record<string, EconomyRecord>,
+  users: { name: string; deactivatedAt?: string }[],
+): AdventAdminUser[] {
+  const people = new Map<string, { name: string; deactivatedAt?: string }>()
+  for (const name of [...Object.keys(wallets), ...(draw?.participants ?? [])])
+    people.set(nameKey(name), { name })
+  for (const user of users) people.set(nameKey(user.name), user)
+  const accounts = new Map(Object.entries(wallets).map(([name, wallet]) => [nameKey(name), wallet]))
+  return [...people.values()]
+    .map((user) => ({
+      name: user.name,
+      deactivated: !!user.deactivatedAt,
+      opened: Object.keys(
+        accounts.get(nameKey(user.name))?.advent?.[String(draw?.year ?? ADVENT_YEAR)] ?? {},
+      ).length,
+    }))
+    .sort(
+      (a, b) => Number(a.deactivated) - Number(b.deactivated) || a.name.localeCompare(b.name, 'da'),
+    )
+}
+
+/** Read-only projection. Never creates a draw, stores a plan or claims a reward. */
+export function adventAdminCalendar(
+  name: string,
+  draw: AdventDraw | undefined,
+  wallet?: EconomyRecord | null,
+): AdventAdminCalendar {
+  const year = draw?.year ?? ADVENT_YEAR
+  const plan =
+    draw?.plans[nameKey(name)] ??
+    wallet?.adventPlans?.[String(year)] ??
+    (draw ? buildAdventPlan(name, draw) : [])
+  return {
+    name,
+    year,
+    days: Array.from({ length: 24 }, (_, i) => {
+      const day = i + 1
+      const opening = wallet?.advent?.[String(year)]?.[String(day)] ?? null
+      return {
+        day,
+        prize: opening?.prize ?? plan.find((entry) => entry.day === day)?.prize ?? null,
+        extras: opening?.extras ?? [],
+        opening,
+      }
+    }),
+  }
+}
 
 /** Admin-only summary; reading it never creates a draw or opens a door. */
 export function adventPhysicalWinners(

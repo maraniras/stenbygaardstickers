@@ -16,6 +16,95 @@ function fixture(redis = false) {
   return { api, draw }
 }
 
+test('admin user calendars preserve saved plans and openings without writing or drawing again', () => {
+  const { api, draw } = fixture()
+  const wallet = api.freshEconomy()
+  const planned = draw.plans.norsk[0].prize
+  wallet.advent = {
+    2026: {
+      1: {
+        day: 1,
+        prize: draw.catalog['banana-single'],
+        amount: 25,
+        openedAt: '2026-12-01T04:30:00Z',
+      },
+    },
+  }
+  const before = JSON.stringify({ draw, wallet })
+  const calendar = api.adventAdminCalendar('Norsk', draw, wallet)
+  assert.equal(calendar.days.length, 24)
+  assert.equal(calendar.days[0].opening.openedAt, wallet.advent[2026][1].openedAt)
+  assert.equal(calendar.days[0].prize.title, wallet.advent[2026][1].prize.title)
+  assert.equal(calendar.days[1].prize.title, draw.plans.norsk[1].prize.title)
+  assert.equal(calendar.days[1].opening, null)
+  assert.ok(planned)
+  const late = api.adventAdminCalendar('Sen bruger', draw, null)
+  const repeated = api.adventAdminCalendar('Sen bruger', draw, null)
+  assert.equal(JSON.stringify(late), JSON.stringify(repeated))
+  assert.equal(late.days.length, 24)
+  assert.ok(late.days.every((day) => day.prize && !day.opening))
+  assert.equal(JSON.stringify({ draw, wallet }), before)
+  assert.equal(
+    api.adventAdminCalendar('Norsk', undefined).days.filter((day) => day.prize).length,
+    0,
+  )
+  const users = api.adventAdminUsers(draw, { norsk: wallet }, [
+    { name: 'Norsk' },
+    { name: 'Anna', deactivatedAt: '2026-11-30' },
+  ])
+  assert.equal(users.find((u) => u.name === 'Norsk').opened, 1)
+  assert.equal(users.at(-1).name, 'Anna')
+})
+
+test('individual calendar API authenticates before reads and exposes no random seed or other calendars', async () => {
+  const { api, draw } = fixture()
+  let allowed = false,
+    reads = 0
+  const headers = {},
+    exports = {}
+  vm.runInNewContext(
+    ts.transpileModule(readFileSync('server/api/admin/advent/user.get.ts', 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS },
+    }).outputText,
+    {
+      ...api,
+      exports,
+      defineEventHandler: (fn) => fn,
+      requireAdmin() {
+        if (!allowed) throw Object.assign(Error('Admin'), { statusCode: 401 })
+      },
+      setHeader: (_event, key, value) => {
+        headers[key] = value
+      },
+      getQuery: (event) => event.query,
+      listUsers: async () => {
+        reads++
+        return [{ name: 'Norsk' }]
+      },
+      readAdventDraw: async () => {
+        reads++
+        return draw
+      },
+      readEconomy: async (name) => {
+        reads++
+        assert.equal(name, 'Norsk')
+        return api.freshEconomy()
+      },
+    },
+  )
+  await assert.rejects(() => exports.default({ query: { name: 'Norsk' } }), { statusCode: 401 })
+  assert.equal(reads, 0)
+  allowed = true
+  await assert.rejects(() => exports.default({ query: { name: [] } }), { statusCode: 400 })
+  assert.equal(reads, 0)
+  const result = await exports.default({ query: { name: 'norsk' } })
+  assert.equal(result.name, 'Norsk')
+  assert.equal(result.days.length, 24)
+  assert.equal(result.seed, undefined)
+  assert.equal(result.plans, undefined)
+  assert.equal(headers['Cache-Control'], 'no-store')
+})
+
 test('admin physical overview preserves legacy bundled finds, including all fourteen prizes', () => {
   const { api, draw } = fixture()
   // Legacy stored draws remain readable even though new draws never bundle prizes.
@@ -224,6 +313,7 @@ test('admin API authenticates before reading wallets or the draw, is uncached an
         reads++
         return {}
       },
+      listUsers: async () => [],
       readAdventDraw: async () => {
         reads++
         return draw

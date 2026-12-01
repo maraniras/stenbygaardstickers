@@ -5,8 +5,10 @@ export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'no-store')
   const wallets = await allEconomyRecords()
   const draw = await readAdventDraw()
+  const users = await listUsers()
   return {
     year: ADVENT_YEAR,
+    users: adventAdminUsers(draw, wallets, users),
     physicalWinners: adventPhysicalWinners(draw, wallets),
     drafts: ADVENT_PRIZES.map(({ day }) => ({ day, published: true })),
     draw: {

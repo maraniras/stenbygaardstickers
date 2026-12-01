@@ -1,5 +1,6 @@
 import type { CrosswordHelp, CrosswordView } from '../../shared/types/crossword'
 import type { CrosswordLetterShop } from '../../shared/utils/crossword-letters'
+import type { CrosswordStealResult } from '../../shared/utils/crossword-steals'
 
 export function useCrossword(
   preview = false,
@@ -69,6 +70,21 @@ export function useCrossword(
     if (view.value) view.value = { ...view.value, letterShop: shop }
     return shop
   }
+  async function stealLetter(cell: string, from: string, request: string) {
+    const owner = name.value,
+      token = userToken()
+    viewRevision++
+    const result = await $fetch<CrosswordStealResult>('/api/games/crossword/steal', {
+      ...options(),
+      method: 'POST',
+      body: { cell, from, request },
+      retry: 0,
+    })
+    if (!alive || name.value !== owner || userToken() !== token)
+      throw new Error('Brugeren er skiftet. Åbn krydsordet igen.')
+    if (view.value) view.value = { ...view.value, stealHelp: result.help }
+    return result
+  }
   watch(name, () => {
     viewRevision++
     view.value = null
@@ -93,5 +109,5 @@ export function useCrossword(
     alive = false
     clearInterval(timer)
   })
-  return { view, error, pending, now, reload, submit, checkHelp, buyLetter }
+  return { view, error, pending, now, reload, submit, checkHelp, buyLetter, stealLetter }
 }

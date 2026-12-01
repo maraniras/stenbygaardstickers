@@ -44,6 +44,7 @@ export interface CrosswordState {
   prizeDeliveredAt?: string
   finished: Record<string, { name: string; at: string }>
   attempts: Record<string, number>
+  steals?: Record<string, { id: string; cell: string; from: string; value: string; at: string }[]>
   progress?: Record<
     string,
     {
@@ -56,6 +57,7 @@ export interface CrosswordState {
   >
 }
 export interface CrosswordView {
+  stealHelp?: import('../utils/crossword-steals').CrosswordStealHelp
   letterShop?: import('../utils/crossword-letters').CrosswordLetterShop
   id: import('../utils/crosswords').CrosswordId
   title: string
@@ -115,6 +117,8 @@ export interface CrosswordLeaderboard {
     label: string
     words: number
     letters: number
+    filledWords: number
+    filledLetters: number
     completed: boolean
     winner: boolean
   }[]

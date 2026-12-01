@@ -11,6 +11,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '2.10.2.0',
+    date: '2026-12-01',
+    notes: [
+      'På Tværs: Stjæl et bogstav fra en ven i op til tre felter pr. krydsord. Bogstavet kan være forkert, og vennen får besked.',
+      'På Tværs: Køb af bogstaver og Stjæl fra en ven er samlet under Livlinier. Se det valgte felt og felterne omkring det, før du vælger hjælp.',
+      'På Tværs: Ranglisten viser fortsat udfyldte ord og bogstaver, når de daglige rigtige svar vises.',
+      'Pakkeleg: Historikken viser nu datoen for hver gave, der bliver taget eller stjålet.',
+    ],
+  },
+  {
     version: '2.10.1.5',
     date: '2026-11-27',
     notes: ['På Tværs: Zoom op til 5× med zoomknapperne eller to fingre på selve krydsordet.'],
