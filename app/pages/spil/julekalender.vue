@@ -487,7 +487,29 @@ onBeforeUnmount(() => {
       </section>
     </AppDialog>
     <footer class="calendar-controls">
-      <div class="calendar-shortcuts">
+      <div class="calendar-primary-actions">
+        <button
+          class="open-today"
+          type="button"
+          :disabled="
+            busy ||
+            autoplay ||
+            claiming ||
+            claimInFlight ||
+            loading ||
+            (phase !== 'revealed' && !canOpen(today))
+          "
+          @click="phase === 'revealed' ? overview() : openDay(today)"
+        >
+          <span>{{
+            phase === 'revealed'
+              ? 'Tilbage til kalenderen'
+              : opened.includes(today)
+                ? 'Se dagens låge'
+                : 'Åbn dagens låge'
+          }}</span
+          ><span aria-hidden="true">{{ phase === 'revealed' ? '↗' : '✦' }}</span>
+        </button>
         <button
           class="finds-button"
           type="button"
@@ -496,38 +518,16 @@ onBeforeUnmount(() => {
         >
           Mine fund <span>{{ opened.length }}/24</span>
         </button>
-        <button
-          v-if="pendingGifts.length"
-          class="finds-button"
-          type="button"
-          :disabled="busy || autoplay || claimInFlight"
-          @click="giftDay = pendingGifts[0]!.day"
-        >
-          {{ testMode ? 'Giv testgaven' : 'Giv en gave'
-          }}<span v-if="pendingGifts.length > 1">({{ pendingGifts.length }})</span>
-        </button>
       </div>
       <button
-        class="open-today"
+        v-if="pendingGifts.length"
+        class="finds-button gift-shortcut"
         type="button"
-        :disabled="
-          busy ||
-          autoplay ||
-          claiming ||
-          claimInFlight ||
-          loading ||
-          (phase !== 'revealed' && !canOpen(today))
-        "
-        @click="phase === 'revealed' ? overview() : openDay(today)"
+        :disabled="busy || autoplay || claimInFlight"
+        @click="giftDay = pendingGifts[0]!.day"
       >
-        <span>{{
-          phase === 'revealed'
-            ? 'Tilbage til kalenderen'
-            : opened.includes(today)
-              ? 'Se dagens låge'
-              : 'Åbn dagens låge'
-        }}</span
-        ><span aria-hidden="true">{{ phase === 'revealed' ? '↗' : '✦' }}</span>
+        {{ testMode ? 'Giv testgaven' : 'Giv en gave'
+        }}<span v-if="pendingGifts.length > 1">({{ pendingGifts.length }})</span>
       </button>
       <div
         v-if="testMode && previewAllowed"
@@ -560,20 +560,24 @@ onBeforeUnmount(() => {
           Prøv igen
         </button>
       </p>
-      <button
-        class="poster-link"
-        type="button"
-        :disabled="busy || autoplay || claimInFlight"
-        @click="showPoster = true"
-      >
-        Se julebilledet
-      </button>
-      <AdventPrizeShowcase
-        v-if="calendar"
-        :year="calendar.year"
-        :preview="testMode"
-        :disabled="busy || autoplay || claimInFlight || showFinds || showPoster || giftDay !== null"
-      />
+      <div class="calendar-links">
+        <button
+          class="poster-link"
+          type="button"
+          :disabled="busy || autoplay || claimInFlight"
+          @click="showPoster = true"
+        >
+          Se julebilledet
+        </button>
+        <AdventPrizeShowcase
+          v-if="calendar"
+          :year="calendar.year"
+          :preview="testMode"
+          :disabled="
+            busy || autoplay || claimInFlight || showFinds || showPoster || giftDay !== null
+          "
+        />
+      </div>
     </footer>
   </div>
 </template>
@@ -581,8 +585,8 @@ onBeforeUnmount(() => {
 <style scoped>
 .poster-link {
   display: block;
-  margin: 4px auto 0;
-  padding: 5px 12px;
+  margin: 0;
+  padding: 5px 0;
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -590,14 +594,33 @@ onBeforeUnmount(() => {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.calendar-shortcuts {
-  display: flex;
+.calendar-primary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 10px;
+  align-items: stretch;
 }
-.calendar-shortcuts .finds-button {
-  flex: 1;
-  width: auto;
+.calendar-primary-actions > button {
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1.15;
+}
+.gift-shortcut {
+  margin-top: 6px;
+}
+.calendar-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.calendar-links :deep(.prize-link) {
+  margin: 0;
+  padding: 5px 0;
 }
 .gift-dialog {
   padding: 22px 20px calc(22px + var(--safe-b));

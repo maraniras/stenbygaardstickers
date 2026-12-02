@@ -253,7 +253,10 @@ watch(
         class="table-scene"
         aria-label="Det fælles julebord"
       >
-        <div class="parcel-table">
+        <div
+          v-if="state.phase !== 'playing' || middle.length > 0"
+          class="parcel-table"
+        >
           <span class="table-title">{{
             middle.length ? `${middle.length} gaver på bordet` : 'Bordet er tomt'
           }}</span>

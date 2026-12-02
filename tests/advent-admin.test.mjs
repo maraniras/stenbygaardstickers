@@ -56,6 +56,37 @@ test('admin user calendars preserve saved plans and openings without writing or 
   assert.equal(users.at(-1).name, 'Anna')
 })
 
+test('calendar totals count actual payouts, pending bonuses and losses but exclude gifts for friends', () => {
+  const { api, draw } = fixture()
+  assert.equal(draw.catalog.santa.amount, 1000)
+  const rewards = ['elf', 'santa', 'mix-max', 'friend-gift', 'banana-single']
+  draw.plans.norsk = rewards.map((reward, i) => ({
+    day: i + 1,
+    published: true,
+    prize: draw.catalog[reward],
+    ...(i === 4 ? { extras: [draw.catalog['banana-single']] } : {}),
+  }))
+  const wallet = api.freshEconomy()
+  wallet.advent = {
+    2026: {
+      1: {
+        day: 1,
+        prize: draw.catalog.elf,
+        amount: -10,
+        openedAt: '2026-12-01T04:30:00Z',
+      },
+    },
+  }
+  const before = JSON.stringify({ draw, wallet })
+  const calendar = api.adventAdminCalendar('Norsk', draw, wallet)
+  assert.equal(calendar.bananas.received, -10)
+  assert.equal(calendar.bananas.remaining, 1300)
+  assert.equal(calendar.bananas.total, 1290)
+  assert.equal(calendar.days[4].extras.length, 1)
+  assert.equal(JSON.stringify({ draw, wallet }), before)
+  assert.equal(api.adventAdminCalendar('Norsk', undefined).bananas.total, 0)
+})
+
 test('individual calendar API authenticates before reads and exposes no random seed or other calendars', async () => {
   const { api, draw } = fixture()
   let allowed = false,
