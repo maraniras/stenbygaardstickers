@@ -46,6 +46,25 @@ const openedAt = (at: string) =>
         </button>
       </p>
       <template v-else-if="data">
+        <section
+          class="banana-summary"
+          aria-label="Kalenderens bananer"
+        >
+          <span>Samlet ved alle 24 låger</span>
+          <strong>{{ data.bananas.total.toLocaleString('da-DK') }} 🍌</strong>
+          <div class="banana-breakdown">
+            <span
+              >Modtaget netto <b>{{ data.bananas.received.toLocaleString('da-DK') }} 🍌</b></span
+            >
+            <span
+              >Resterende låger <b>{{ data.bananas.remaining.toLocaleString('da-DK') }} 🍌</b></span
+            >
+          </div>
+          <p>
+            Inkl. bananer ved fysiske præmier og fratrukket drillenisser. Gaver til venner tæller
+            ikke med. Beløbet kan blive højere, hvis saldoen begrænser et tab.
+          </p>
+        </section>
         <p class="note">Kun visning. Lågerne åbnes ikke, og der uddeles ingen præmier.</p>
         <article
           v-for="day in data.days"
@@ -112,6 +131,32 @@ p {
 }
 .note {
   margin-bottom: 18px;
+}
+.banana-summary {
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--surface-2);
+  font-size: 12px;
+}
+.banana-summary > strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 26px;
+}
+.banana-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.banana-breakdown b {
+  display: block;
+  margin-top: 4px;
+}
+.banana-summary p {
+  margin-bottom: 0;
+  font-size: 11px;
 }
 article {
   display: flex;

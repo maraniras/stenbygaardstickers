@@ -3,6 +3,7 @@ import { buildAdventPlan } from './advent-draw'
 import type { AdventPhysicalWinner } from '../../../shared/types/advent'
 import type { EconomyRecord } from '../../../shared/types/economy'
 import type { AdventDraw } from './advent-draw'
+import { adventPrizeAmount } from '../../../shared/utils/advent-rewards'
 
 /** Admin-only summary; reading it never creates a draw or opens a door. */
 export function adventPhysicalWinners(
@@ -90,18 +91,26 @@ export function adventAdminCalendar(
     draw?.plans[nameKey(name)] ??
     wallet?.adventPlans?.[String(year)] ??
     (draw ? buildAdventPlan(name, draw) : [])
-  return {
-    name,
-    year,
-    days: Array.from({ length: 24 }, (_, i) => {
-      const day = i + 1
-      const opening = wallet?.advent?.[String(year)]?.[String(day)] ?? null
-      return {
-        day,
-        prize: opening?.prize ?? plan.find((entry) => entry.day === day)?.prize ?? null,
-        extras: opening?.extras ?? [],
-        opening,
-      }
-    }),
-  }
+  const days = Array.from({ length: 24 }, (_, i) => {
+    const day = i + 1
+    const opening = wallet?.advent?.[String(year)]?.[String(day)] ?? null
+    const config = plan.find((entry) => entry.day === day)
+    return {
+      day,
+      prize: opening?.prize ?? config?.prize ?? null,
+      extras: opening ? (opening.extras ?? []) : (config?.extras ?? []),
+      opening,
+    }
+  })
+  const received = days.reduce((sum, day) => sum + (day.opening?.amount ?? 0), 0)
+  const remaining = days.reduce(
+    (sum, day) =>
+      sum +
+      (day.opening
+        ? 0
+        : (day.prize ? adventPrizeAmount(day.prize) : 0) +
+          day.extras.reduce((amount, prize) => amount + adventPrizeAmount(prize), 0)),
+    0,
+  )
+  return { name, year, days, bananas: { total: received + remaining, received, remaining } }
 }

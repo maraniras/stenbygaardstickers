@@ -59,6 +59,20 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '2.10.2.1',
+    date: '2026-12-02',
+    notes: [],
+    sections: [
+      {
+        title: 'Mere plads til julen',
+        items: [
+          '**Julekalender:** Mere plads til kalenderen med knapper i to kompakte rækker.',
+          '**Pakkeleg:** Det tomme gavebord skjules under stjælefasen, så der er mere plads til spillerne og deres gaver.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.10.2.0',
     date: '2026-12-01',
     notes: [],

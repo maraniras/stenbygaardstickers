@@ -128,7 +128,7 @@ export const ADVENT_REWARDS: Record<AdventReward, AdventPrize> = {
   santa: {
     kind: 'bananas',
     reward: 'santa',
-    amount: 2500,
+    amount: 1000,
     title: 'Du fandt julemanden!',
     description: 'Kalenderens eneste julemand har en ekstra stor banansæk med.',
   },

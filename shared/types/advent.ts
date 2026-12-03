@@ -90,6 +90,7 @@ export interface AdventAdminUser {
 export interface AdventAdminCalendar {
   name: string
   year: number
+  bananas: { total: number; received: number; remaining: number }
   days: {
     day: number
     prize: AdventPrize | null
