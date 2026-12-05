@@ -1,4 +1,5 @@
 import { trackJob } from '../../domains/platform/jobs'
+import { isCrosswordId } from '../../../shared/utils/crosswords'
 export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'no-store')
   if (!crosswordPushAuthorized(getHeader(event, 'authorization')))
@@ -6,7 +7,7 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const key =
     body &&
-    ['1', 'marvel', '2'].includes(body.id ?? '1') &&
+    isCrosswordId(body.id ?? '1') &&
     ['day-before', 'reminder', 'opened'].includes(body.kind)
       ? `crossword-${body.id ?? '1'}-${body.kind}`
       : 'crossword-callback'

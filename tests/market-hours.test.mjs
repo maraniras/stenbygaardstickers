@@ -51,10 +51,7 @@ test('closed-market reopening label follows the Copenhagen date across midnight 
     ['2026-03-29T05:59:59Z', 'i dag'],
     ['2026-10-25T06:59:59Z', 'i dag'],
   ])
-    assert.equal(
-      hours.marketReopeningLabel(Date.parse(at)),
-      `Åbner igen ${day} kl. 08.00 dansk tid.`,
-    )
+    assert.equal(hours.marketReopeningLabel(Date.parse(at)), `Åbner igen ${day} kl. 08.00.`)
 })
 
 test('daily movers include opening jumps and retain the completed session overnight', () => {

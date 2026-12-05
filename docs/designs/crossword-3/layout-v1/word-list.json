@@ -1,0 +1,432 @@
+[
+  {
+    "id": 0,
+    "word": "MARKANT",
+    "clue": "Væsentligt"
+  },
+  {
+    "id": 1,
+    "word": "KONA",
+    "clue": "VM"
+  },
+  {
+    "id": 2,
+    "word": "HÆRVEJSLØBET",
+    "clue": "Cykelløb"
+  },
+  {
+    "id": 3,
+    "word": "TREKANTEN",
+    "clue": "Cykelrute"
+  },
+  {
+    "id": 4,
+    "word": "AALBORGHALVMARATHON",
+    "clue": "Hjemmebane"
+  },
+  {
+    "id": 5,
+    "word": "MUSSE",
+    "clue": "Kaldenavn"
+  },
+  {
+    "id": 6,
+    "word": "SOFIEBO",
+    "clue": "Arbejdsplads"
+  },
+  {
+    "id": 7,
+    "word": "POLESTAR",
+    "clue": "Bil"
+  },
+  {
+    "id": 8,
+    "word": "JUICE",
+    "clue": "Bedre med vodka"
+  },
+  {
+    "id": 9,
+    "word": "GUFOGKUGLER",
+    "clue": "Cykel Destination"
+  },
+  {
+    "id": 10,
+    "word": "AGGERSUND",
+    "clue": "Har en bro"
+  },
+  {
+    "id": 11,
+    "word": "WATT",
+    "clue": "Effekt"
+  },
+  {
+    "id": 12,
+    "word": "SYREGRÆNSE",
+    "clue": "FTP"
+  },
+  {
+    "id": 13,
+    "word": "STRAVA",
+    "clue": "Virtuelt samlingspunkt"
+  },
+  {
+    "id": 14,
+    "word": "ONSDAGSOMGANGEN",
+    "clue": "Ugentlig tur"
+  },
+  {
+    "id": 15,
+    "word": "TRÆKKE",
+    "clue": "At være forrest"
+  },
+  {
+    "id": 16,
+    "word": "MODVIND",
+    "clue": "Miv"
+  },
+  {
+    "id": 17,
+    "word": "HARDY",
+    "clue": "Party"
+  },
+  {
+    "id": 18,
+    "word": "MEGAFON",
+    "clue": "Højlydt"
+  },
+  {
+    "id": 19,
+    "word": "CHEERZONE",
+    "clue": "En fest"
+  },
+  {
+    "id": 20,
+    "word": "KRIDTGRAVEN",
+    "clue": "Træningssted"
+  },
+  {
+    "id": 21,
+    "word": "KAPTAJN",
+    "clue": "En leder"
+  },
+  {
+    "id": 22,
+    "word": "UDVALG",
+    "clue": "Nogle bestemte"
+  },
+  {
+    "id": 23,
+    "word": "BRICK",
+    "clue": "to i træk"
+  },
+  {
+    "id": 24,
+    "word": "EASY",
+    "clue": "ikke svært"
+  },
+  {
+    "id": 25,
+    "word": "ARBEJDE",
+    "clue": "orker"
+  },
+  {
+    "id": 26,
+    "word": "TIRAMISU",
+    "clue": "med flødeis?"
+  },
+  {
+    "id": 27,
+    "word": "KAFFEKOP",
+    "clue": "Præmie"
+  },
+  {
+    "id": 28,
+    "word": "CASSIOPEIA",
+    "clue": "Uddanelses sted"
+  },
+  {
+    "id": 29,
+    "word": "SKILTE",
+    "clue": "Hælervare"
+  },
+  {
+    "id": 30,
+    "word": "GALIBIER",
+    "clue": "Bjerg"
+  },
+  {
+    "id": 31,
+    "word": "TOURMALET",
+    "clue": "Bjerg"
+  },
+  {
+    "id": 32,
+    "word": "UAE",
+    "clue": "Hold"
+  },
+  {
+    "id": 33,
+    "word": "UNOX",
+    "clue": "Hold"
+  },
+  {
+    "id": 34,
+    "word": "VENTOUX",
+    "clue": "Skaldet"
+  },
+  {
+    "id": 35,
+    "word": "NEWBALANCE",
+    "clue": "Mærke"
+  },
+  {
+    "id": 36,
+    "word": "SCOTT",
+    "clue": "Navn"
+  },
+  {
+    "id": 37,
+    "word": "CERVELO",
+    "clue": "Cykel"
+  },
+  {
+    "id": 38,
+    "word": "AEROBARS",
+    "clue": "Opgradering"
+  },
+  {
+    "id": 39,
+    "word": "HOMETRAINER",
+    "clue": "Møbel"
+  },
+  {
+    "id": 40,
+    "word": "SKRALDESPAND",
+    "clue": "Af pap"
+  },
+  {
+    "id": 41,
+    "word": "HINDBÆRSNITTE",
+    "clue": "Efter tri"
+  },
+  {
+    "id": 42,
+    "word": "BAKKER",
+    "clue": "Hvalpsund"
+  },
+  {
+    "id": 43,
+    "word": "FLADT",
+    "clue": "Tri ved Havnen"
+  },
+  {
+    "id": 44,
+    "word": "TRANSITION",
+    "clue": "Skiftezone"
+  },
+  {
+    "id": 45,
+    "word": "MORTEN",
+    "clue": "Carbs"
+  },
+  {
+    "id": 46,
+    "word": "SKILTESPURT",
+    "clue": "Konkurrence"
+  },
+  {
+    "id": 47,
+    "word": "MOLDBJERG",
+    "clue": "Bakke"
+  },
+  {
+    "id": 48,
+    "word": "PENGEBOKS",
+    "clue": "Zara"
+  },
+  {
+    "id": 49,
+    "word": "AMBULANCE",
+    "clue": "Unik lyd"
+  },
+  {
+    "id": 50,
+    "word": "ALFRED",
+    "clue": "Sulten"
+  },
+  {
+    "id": 51,
+    "word": "LÆRKE",
+    "clue": "Yapper"
+  },
+  {
+    "id": 52,
+    "word": "FUSION",
+    "clue": "Mærke"
+  },
+  {
+    "id": 53,
+    "word": "NØRHOLM",
+    "clue": "Vest"
+  },
+  {
+    "id": 54,
+    "word": "HALS",
+    "clue": "Øst"
+  },
+  {
+    "id": 55,
+    "word": "SKOVTROLDEN",
+    "clue": "Mellem træerne"
+  },
+  {
+    "id": 56,
+    "word": "PACEGRUPPER",
+    "clue": "3 af dem"
+  },
+  {
+    "id": 57,
+    "word": "ORANGE",
+    "clue": "Banefarve"
+  },
+  {
+    "id": 58,
+    "word": "CHATTEN",
+    "clue": "En hjælper"
+  },
+  {
+    "id": 59,
+    "word": "MEDVIND",
+    "clue": "Ja tak"
+  },
+  {
+    "id": 60,
+    "word": "KANDIS",
+    "clue": "Musik"
+  },
+  {
+    "id": 61,
+    "word": "PLAYLIST",
+    "clue": "15 sange"
+  },
+  {
+    "id": 62,
+    "word": "AKTIEMARKED",
+    "clue": "Nyhed"
+  },
+  {
+    "id": 63,
+    "word": "BADGE",
+    "clue": "Belønning"
+  },
+  {
+    "id": 64,
+    "word": "FRIENDS",
+    "clue": "TV-serie"
+  },
+  {
+    "id": 65,
+    "word": "REELS",
+    "clue": "Sender mange"
+  },
+  {
+    "id": 66,
+    "word": "ARNESSTED",
+    "clue": "Social"
+  },
+  {
+    "id": 67,
+    "word": "CHRISTIANSBORG",
+    "clue": "Målområde"
+  },
+  {
+    "id": 68,
+    "word": "FÆRGE",
+    "clue": "Startlinje"
+  },
+  {
+    "id": 69,
+    "word": "TAYLORSWIFT",
+    "clue": "Sanger"
+  },
+  {
+    "id": 70,
+    "word": "FREDERIKSBERG",
+    "clue": "Café"
+  },
+  {
+    "id": 71,
+    "word": "BAR",
+    "clue": "Fri"
+  },
+  {
+    "id": 72,
+    "word": "DUCK",
+    "clue": "Souvenir"
+  },
+  {
+    "id": 73,
+    "word": "THUMBS",
+    "clue": "...... up"
+  },
+  {
+    "id": 74,
+    "word": "TVÆRS",
+    "clue": "På ....."
+  },
+  {
+    "id": 75,
+    "word": "LANGSOMME",
+    "clue": "Emil og Mikkel er"
+  },
+  {
+    "id": 76,
+    "word": "BLÆSER",
+    "clue": "Til hometraineren"
+  },
+  {
+    "id": 77,
+    "word": "SKALBORG",
+    "clue": "Bydel"
+  },
+  {
+    "id": 78,
+    "word": "CITYRINGEN",
+    "clue": "En grænse"
+  },
+  {
+    "id": 79,
+    "word": "ARC",
+    "clue": "Fjenden"
+  },
+  {
+    "id": 80,
+    "word": "FORBRÆNDT",
+    "clue": "Nicole blev det"
+  },
+  {
+    "id": 81,
+    "word": "SINDAL",
+    "clue": "By"
+  },
+  {
+    "id": 82,
+    "word": "RØDT",
+    "clue": "Lys"
+  },
+  {
+    "id": 83,
+    "word": "TWIST",
+    "clue": "Tuborg"
+  },
+  {
+    "id": 84,
+    "word": "TISSE",
+    "clue": ".....mand"
+  },
+  {
+    "id": 85,
+    "word": "IDA",
+    "clue": "Mobber"
+  }
+]

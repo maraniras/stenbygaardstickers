@@ -71,7 +71,7 @@ function submit() {
   overflow: hidden;
   border-radius: 50%;
   background: linear-gradient(160deg, var(--accent-light), var(--accent));
-  box-shadow: 0 20px 50px rgba(255, 185, 0, 0.35);
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .logo img {
   width: 86%;

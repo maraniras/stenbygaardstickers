@@ -4,6 +4,9 @@ import { NEW_BADGE_DEFINITIONS } from './new-badge-definitions'
 
 export const NEW_BADGE_IDS = new Set<string>(NEW_BADGE_DEFINITIONS.map((b) => b.id))
 export const NEW_BADGE_THRESHOLDS: Record<string, number[]> = {
+  'shop-first-purchase': [1],
+  'profile-dresscode': [1],
+  'crossword-no-lifelines': [1],
   'admin-gift': [1],
   'crossword-completions': [3, 5, 10, 15, 25],
   'market-buy': [1],
@@ -19,6 +22,9 @@ export const NEW_BADGE_THRESHOLDS: Record<string, number[]> = {
   'market-magnate': [500, 1000, 5000, 10000, 25000],
 }
 const EMOJI: Record<string, string> = {
+  'shop-first-purchase': '🛍️',
+  'profile-dresscode': '👔',
+  'crossword-no-lifelines': '🧠',
   'admin-gift': '😎',
   'crossword-completions': '📖',
   'market-buy': '🛒',
@@ -36,6 +42,9 @@ const EMOJI: Record<string, string> = {
 export function newBadges(wallet?: EconomyPublic): Badge[] {
   const stats = wallet?.marketAchievements
   const values: Record<string, number> = {
+    'shop-first-purchase': Number(!!wallet?.shopPurchased),
+    'profile-dresscode': Number(!!wallet?.profileDressed),
+    'crossword-no-lifelines': Number(!!wallet?.crosswordUnaided),
     'admin-gift': Number(!!wallet?.adminGiftReceived),
     'crossword-completions': wallet?.crosswordCompletedCount ?? 0,
     'market-buy': stats?.buys ?? 0,

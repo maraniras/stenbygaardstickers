@@ -137,6 +137,7 @@ test('a full backup restores actual economy, crossword, market and archive reade
     },
     crossword: { opensAt: null, winner: null, finished: {}, attempts: {} },
     crosswords: {
+      christmas: { opensAt: null, winner: null, finished: {}, attempts: {} },
       marvel: {
         opensAt: '2026-12-01T12:00:00Z',
         winner: { name: 'Test', at: new Date(at).toISOString() },
@@ -149,6 +150,19 @@ test('a full backup restores actual economy, crossword, market and archive reade
       history: { [key]: packed },
     },
     casino: { shuffleMode: 'continuous' },
+    scheduledPushes: [
+      {
+        id: 'review-test',
+        title: 'Test',
+        body: 'Test',
+        url: '/',
+        at: new Date(at + 60000).toISOString(),
+        recipients: null,
+        status: 'scheduled',
+        delivered: [],
+        lease: { token: 'old', until: at + 5000 },
+      },
+    ],
   }
   const store = {
     getKeys: async () => [...h.storage.keys()],
@@ -167,6 +181,9 @@ test('a full backup restores actual economy, crossword, market and archive reade
   )
   assert.equal(h.storage.get('users').tokens.device, 'test')
   assert.equal(h.storage.has('economy-public-ready:v1'), false)
+  assert.equal(h.storage.get('crossword-games:christmas').winner, null)
+  assert.equal(h.storage.get('push:scheduled')['review-test'].title, 'Test')
+  assert.equal(h.storage.get('push:scheduled')['review-test'].lease, undefined)
   await assert.rejects(() => h.api.restoreBackupToEmptyStore(backup, store), /tomt/)
 })
 function uploads(remote = false) {

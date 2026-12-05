@@ -48,7 +48,7 @@ export async function checkMarketSchedule() {
     await scheduleMarketEngine()
   } catch {
     retryAt = Date.now() + 60000
-    await recordOperation('Aktiemarked', 'error', 'Baggrundsberegning afventer planlægning').catch(
+    await recordOperation('Bananbørsen', 'error', 'Baggrundsberegning afventer planlægning').catch(
       () => {},
     )
   }

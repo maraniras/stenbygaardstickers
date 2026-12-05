@@ -7,7 +7,7 @@ import { settleStickerRewards } from './sticker-rewards'
 import { NEW_YEAR_GIFT, newYearGiftAvailable } from '../../../shared/utils/new-year-gift'
 import { createRewardContextRead } from './reward-context-cache'
 import { readPublicEconomyEntries, publicEconomyFromEntry } from './economy-store'
-import { syncRecordedAchievements } from './new-achievements'
+import { syncRecordedAchievements, recordProfileDresscode } from './new-achievements'
 import { syncMarketAchievements } from '../market/market-achievements'
 
 const contextRead = createRewardContextRead<Awaited<ReturnType<typeof loadEconomyContext>>>()
@@ -114,13 +114,14 @@ export function claimNewYearGift(record: EconomyRecord, now = new Date()) {
 export async function syncEconomy(
   name: string,
   context?: EconomyContext,
-  options: { appOpenedAt?: Date } = {},
+  options: { appOpenedAt?: Date; profile?: Parameters<typeof recordProfileDresscode>[1] } = {},
 ) {
   const data = context ?? (await economyContext())
   return (
     await mutateEconomy(
       name,
       (record) => {
+        if (options.profile) recordProfileDresscode(record, options.profile, options.appOpenedAt)
         if (options.appOpenedAt) claimNewYearGift(record, options.appOpenedAt)
         settleEconomy(record, name, data, options.appOpenedAt)
       },
@@ -137,7 +138,7 @@ export async function syncAllEconomies(names?: string[]) {
   )
   if (!users.length) return
   const context = await economyContext()
-  for (const user of users) await syncEconomy(user.name, context)
+  for (const user of users) await syncEconomy(user.name, context, { profile: user })
 }
 export async function publicEconomies() {
   const entries = await readPublicEconomyEntries()

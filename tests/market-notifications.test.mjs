@@ -219,12 +219,12 @@ test('launch announces once, queues exact day/hour/opening times, and skips stal
   assert.equal(await h.push.scheduleMarketPushes(config, now), 'scheduled')
   await h.push.scheduleMarketPushes(config, now)
   assert.equal(h.sent.length, 1)
-  assert.equal(h.queued.length, 6)
+  assert.equal(h.queued.length, 8)
   assert.deepEqual(
     h.queued
-      .slice(0, 3)
+      .slice(0, 4)
       .map((q) => new Date(Number(q.headers['Upstash-Not-Before']) * 1000).toISOString()),
-    ['2026-12-01T07:00:00.000Z', '2026-12-02T06:00:00.000Z', opensAt],
+    [new Date(now).toISOString(), '2026-12-01T07:00:00.000Z', '2026-12-02T06:00:00.000Z', opensAt],
   )
   assert.equal(h.sent[0].message.url, '/marked')
   const job = { opensAt, kind: 'hour-before' },
@@ -255,7 +255,7 @@ test('failed launch pushes retry without consuming the receipt; token changes ge
   h.api.process.env.QSTASH_TOKEN = 'new-test-token'
   assert.equal(await h.push.marketPushStatus(config), 'pending')
   await h.push.scheduleMarketPushes(config, now)
-  assert.notEqual(original, h.queued[3].headers['Upstash-Deduplication-Id'])
+  assert.notEqual(original, h.queued[4].headers['Upstash-Deduplication-Id'])
   assert.equal(h.sent.length, 1)
 })
 
@@ -276,4 +276,43 @@ test('far-future plans relay below the free delay limit and local scheduling cre
     true,
   )
   assert.equal(h.sent.length, before)
+})
+
+test('preview push is timed exactly 48 hours before launch, respects mute settings and deduplicates callbacks', async () => {
+  const h = harness(true)
+  const opensAt = '2026-12-03T07:00:00.000Z'
+  const config = { ...snapshot, opensAt }
+  h.config(config)
+  await h.push.scheduleMarketPushes(config, now)
+  const queued = h.queued.find((job) => job.body.kind === 'preview')
+  const due = Date.parse(opensAt) - 48 * 3600000
+  assert.equal(Number(queued.headers['Upstash-Not-Before']) * 1000, due)
+  const job = { opensAt, kind: 'preview' }
+  const before = h.sent.length
+  assert.equal((await h.push.deliverMarketPush(job, due - 1)).relayed, true)
+  assert.equal(h.sent.length, before)
+  h.api.mutedEndpoints = async () => new Set(['test-endpoint'])
+  await Promise.all([h.push.deliverMarketPush(job, due), h.push.deliverMarketPush(job, due)])
+  assert.equal(h.sent.length, before + 1)
+  assert.equal(h.sent.at(-1).subs.length, 0)
+  assert.match(h.sent.at(-1).message.title, /smugkig på Bananbørsen/)
+  assert.match(h.sent.at(-1).message.body, /Handel åbner/)
+  assert.equal(h.sent.at(-1).message.url, '/marked')
+  await h.push.deliverMarketPush(job, due + 60000)
+  assert.equal(h.sent.length, before + 1)
+})
+
+test('preview is announced when a date is set within 48 hours, but never after opening or for superseded dates', async () => {
+  const h = harness(true)
+  const opensAt = new Date(now + 12 * 3600000).toISOString()
+  h.config({ ...snapshot, opensAt })
+  await h.push.scheduleMarketPushes({ ...snapshot, opensAt }, now)
+  const queued = h.queued.find((job) => job.body.kind === 'preview')
+  assert.equal(Number(queued.headers['Upstash-Not-Before']) * 1000, now)
+  const job = { opensAt, kind: 'preview' }
+  await h.push.deliverMarketPush(job, now)
+  assert.match(h.sent.at(-1).message.title, /smugkig/)
+  assert.equal((await h.push.deliverMarketPush(job, Date.parse(opensAt))).skipped, true)
+  h.config({ ...snapshot, opensAt: new Date(now + 72 * 3600000).toISOString() })
+  assert.equal((await h.push.deliverMarketPush(job, now)).skipped, true)
 })

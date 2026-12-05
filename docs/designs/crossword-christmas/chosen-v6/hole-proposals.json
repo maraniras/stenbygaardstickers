@@ -1,0 +1,39 @@
+[
+  {
+    "blocks2x4": 1,
+    "name": "ISEN + SÅRE + PÅ + AR",
+    "words": [
+      {
+        "word": "ISEN",
+        "clue": "Skøjteunderlaget",
+        "x": -6,
+        "y": 23,
+        "d": 0
+      },
+      {
+        "word": "SÅRE",
+        "clue": "Gøre ondt",
+        "x": -5,
+        "y": 23,
+        "d": 1
+      },
+      {
+        "word": "PÅ",
+        "clue": "Modsat af",
+        "x": -6,
+        "y": 24,
+        "d": 0
+      },
+      {
+        "word": "AR",
+        "clue": "Efter et sår",
+        "x": -6,
+        "y": 25,
+        "d": 0
+      }
+    ],
+    "newCrossings": 7,
+    "blocks2x2": 5,
+    "walls": 0
+  }
+]

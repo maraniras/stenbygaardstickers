@@ -53,6 +53,7 @@ watch(
           <CommentCount :sticker-id="sticker.id" />
         </div>
         <div class="meta">{{ formatKm(sticker.distanceKm) }} fra Aalborg</div>
+        <StickerPeople :names="sticker.placedBy" />
         <span class="more"
           >Se sticker
           <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>

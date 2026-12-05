@@ -4,7 +4,7 @@ useHead({ title: 'Udforsk · Stenbygaard Stickers' })
 const route = useRoute()
 const router = useRouter()
 const sort = useState<'date' | 'far' | 'stars'>('explore-sort', () => 'date')
-const { stickers, stickersBy, people } = useStickers()
+const { stickers, stickersBy, people, ready, failed } = useStickers()
 const person = computed(() => (typeof route.query.by === 'string' ? route.query.by : ''))
 const country = computed(() => (typeof route.query.country === 'string' ? route.query.country : ''))
 const visible = computed(() =>
@@ -67,14 +67,6 @@ const groups = computed(() => {
         </template>
       </PageHeader>
       <ExploreToolbar view="list" />
-      <button
-        v-if="person"
-        class="chip selected-person"
-        @click="filterPerson()"
-      >
-        Sat op af {{ person }} <span aria-hidden="true">×</span
-        ><span class="sr-only">Fjern filter</span>
-      </button>
       <div class="grid">
         <div class="stat">
           <b>{{ stats.count }}</b
@@ -174,8 +166,12 @@ const groups = computed(() => {
       </div>
     </section>
 
+    <LoadingCards
+      v-if="!ready && !failed"
+      label="Henter stickers…"
+    />
     <p
-      v-if="!visible.length"
+      v-else-if="!visible.length"
       class="empty"
     >
       {{ person || country ? 'Ingen stickers matcher filtrene.' : 'Ingen stickers endnu.' }}

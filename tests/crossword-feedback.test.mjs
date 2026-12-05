@@ -77,6 +77,10 @@ function board() {
   )
   const context = vm.createContext({
     props: { readOnly: false },
+    completionPending: ref(false),
+    completedVisual: ref(false),
+    completionGreen: ref({}),
+    completionLit: ref({}),
     letters: ref({ '0:0': 'A', '0:1': 'B', '0:2': 'C' }),
     cursor: ref('0:0'),
     activeCells: ref(['0:0', '0:1', '0:2', '0:3'].map((key) => ({ key }))),
@@ -112,6 +116,21 @@ test('actual board keyboard cannot replace/delete green letters and skips locked
   assert.equal(b.cursor.value, '0:1', 'backspace skips the green cell')
   assert.equal(b.letters.value['0:2'], 'C')
   assert.equal(b.letters.value['0:1'], undefined)
+})
+test('completed boards stay entirely green and locked; during the sweep only previous and lit cells are green', () => {
+  const b = board()
+  b.props.completed = true
+  assert.equal(b.api.correctCell('0:1'), true)
+  assert.equal(b.api.lockedCell('0:1'), true)
+  b.cursor.value = '0:1'
+  b.api.typeLetter('Z')
+  assert.equal(b.letters.value['0:1'], 'B')
+  b.completionPending.value = true
+  b.completionGreen.value = { '0:0': true }
+  assert.equal(b.api.correctCell('0:0'), true)
+  assert.equal(b.api.correctCell('0:1'), false)
+  b.completionLit.value = { '0:1': true }
+  assert.equal(b.api.correctCell('0:1'), true)
 })
 test('actual board removes red immediately on typing or deletion, including retyping the same value', () => {
   const b = board()

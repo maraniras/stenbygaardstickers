@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { marketPreopeningPreview } from '../../shared/utils/market'
 import { marketHours, marketReopeningLabel } from '../../shared/utils/market-hours'
 const props = defineProps<{
   opensAt?: string | null
   demo?: boolean
   quoteAt?: string | null
   hideOpenStatus?: boolean
+  pausedAt?: string | null
 }>()
 const clock = ref(Date.now())
 let timer: ReturnType<typeof setInterval> | undefined
@@ -15,8 +17,11 @@ onBeforeUnmount(() => clearInterval(timer))
 const launched = computed(
   () => !props.demo && !!props.opensAt && Date.parse(props.opensAt) <= clock.value,
 )
+const preopening = computed(
+  () => !props.demo && marketPreopeningPreview(props.opensAt, clock.value),
+)
 const hours = computed(() => marketHours(clock.value))
-const open = computed(() => launched.value && hours.value.open)
+const open = computed(() => launched.value && !props.pausedAt && hours.value.open)
 const reopening = computed(() => marketReopeningLabel(clock.value))
 const countdown = computed(() => {
   if (!props.opensAt) return null
@@ -32,7 +37,7 @@ const countdown = computed(() => {
 </script>
 <template>
   <section
-    v-if="!demo && !launched"
+    v-if="!demo && !launched && !preopening"
     class="market-launch"
     aria-labelledby="market-launch-title"
   >
@@ -41,8 +46,12 @@ const countdown = computed(() => {
       aria-hidden="true"
       >↗</span
     >
-    <h2 id="market-launch-title">Markedet åbner snart</h2>
+    <h2 id="market-launch-title">Bananbørsen åbner snart</h2>
     <p>Begynd at spare dine bananer op nu</p>
+    <p class="launch-preview-note">
+      48 timer før åbningen kan du udforske Bananbørsen og se alle firmaerne. Handel åbner først på
+      den valgte dato.
+    </p>
     <template v-if="countdown && opensAt">
       <p class="launch-date">
         Åbner
@@ -53,74 +62,70 @@ const countdown = computed(() => {
             timeStyle: 'short',
           })
         }}
-        dansk tid
       </p>
-      <div
-        class="launch-countdown"
-        role="timer"
-        aria-label="Tid til markedet åbner"
-        aria-live="off"
-      >
-        <div
-          v-for="part in countdown"
-          :key="part.label"
-        >
-          <strong>{{ String(part.value).padStart(2, '0') }}</strong>
-          <span>{{ part.label }}</span>
-        </div>
-      </div>
+      <MarketLaunchCountdown :parts="countdown" />
     </template>
   </section>
   <div
     v-else
     class="market-opening"
-    :class="{ 'is-closed': launched && !open, 'is-open': open && !hideOpenStatus }"
+    :class="{ 'is-closed': preopening || (launched && !open), 'is-open': open && !hideOpenStatus }"
     role="status"
   >
     <b v-if="!open || !hideOpenStatus">{{
       demo
         ? 'Lokal demo'
-        : open
-          ? 'Markedet er åbent'
-          : launched
-            ? 'Markedet er lukket'
-            : 'Forhåndsvisning'
-    }}</b
-    ><span v-if="demo">Eksempelkurser og en demoportefølje. Ingen rigtige handler.</span
-    ><span v-else-if="opensAt && Date.parse(opensAt) > clock"
-      >Planlagt åbning
-      {{
-        new Date(opensAt).toLocaleString('da-DK', {
-          timeZone: 'Europe/Copenhagen',
-          dateStyle: 'long',
-          timeStyle: 'short',
-        })
-      }}
-      dansk tid.</span
-    ><span v-else-if="open && !hideOpenStatus"
-      >Du kan købe og sælge aktier hver dag kl. 08–20 dansk tid.</span
-    ><span v-else-if="launched && !open">{{ reopening }} Kurserne står stille om natten.</span
-    ><span v-else-if="!launched">Handel er ikke åbnet endnu. Åbningstidspunktet kommer her.</span>
-    <small
-      v-if="quoteAt && !demo"
-      class="quote-updated"
-      >Kurser opdateret kl.
-      {{
-        new Date(quoteAt).toLocaleTimeString('da-DK', {
-          timeZone: 'Europe/Copenhagen',
-          hour: '2-digit',
-          minute: '2-digit',
-        })
-      }}
-      ·
-      {{
-        new Date(quoteAt).toLocaleDateString('da-DK', {
-          timeZone: 'Europe/Copenhagen',
-          day: 'numeric',
-          month: 'short',
-        })
-      }}</small
-    >
+        : preopening
+          ? 'Bananbørsen er lukket'
+          : pausedAt
+            ? 'Bananbørsen er sat på pause'
+            : open
+              ? 'Bananbørsen er åben'
+              : launched
+                ? 'Bananbørsen er lukket'
+                : 'Forhåndsvisning'
+    }}</b>
+    <MarketLaunchCountdown
+      v-if="preopening && countdown"
+      :parts="countdown"
+    />
+    <template v-else>
+      <span v-if="demo">Eksempelkurser og en demoportefølje. Ingen rigtige handler.</span
+      ><span v-else-if="opensAt && Date.parse(opensAt) > clock"
+        >Planlagt åbning
+        {{
+          new Date(opensAt).toLocaleString('da-DK', {
+            timeZone: 'Europe/Copenhagen',
+            dateStyle: 'long',
+            timeStyle: 'short',
+          })
+        }}.</span
+      ><span v-else-if="pausedAt">Handel og kurser er pauset, indtil Bananbørsen åbnes igen.</span
+      ><span v-else-if="open && !hideOpenStatus"
+        >Du kan købe og sælge aktier hver dag kl. 08–20.</span
+      ><span v-else-if="launched && !open">{{ reopening }} Kurserne står stille om natten.</span
+      ><span v-else-if="!launched">Handel er ikke åbnet endnu. Åbningstidspunktet kommer her.</span>
+      <small
+        v-if="quoteAt && !demo"
+        class="quote-updated"
+        >Kurser opdateret kl.
+        {{
+          new Date(quoteAt).toLocaleTimeString('da-DK', {
+            timeZone: 'Europe/Copenhagen',
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+        }}
+        ·
+        {{
+          new Date(quoteAt).toLocaleDateString('da-DK', {
+            timeZone: 'Europe/Copenhagen',
+            day: 'numeric',
+            month: 'short',
+          })
+        }}</small
+      >
+    </template>
   </div>
 </template>
 <style scoped>
@@ -160,30 +165,9 @@ const countdown = computed(() => {
   margin-top: 28px;
   font-size: 12px;
 }
-.launch-countdown {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+.launch-preview-note {
   max-width: 380px;
-  margin: 16px auto 0;
-}
-.launch-countdown > div {
-  padding: 14px 4px;
-  border: 1px solid var(--hairline);
-  border-radius: 14px;
-  background: var(--surface-2);
-}
-.launch-countdown strong {
-  display: block;
-  color: var(--text);
-  font-size: clamp(22px, 6vw, 32px);
-  font-variant-numeric: tabular-nums;
-}
-.launch-countdown span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 10px;
+  margin: 18px auto 0;
 }
 .market-opening {
   display: flex;

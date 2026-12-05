@@ -13,7 +13,12 @@ export default defineNuxtPlugin(() => {
     if (Date.now() - lastCheck < 5_000 || available.value) return
     lastCheck = Date.now()
     try {
-      const { id } = await $fetch<{ id: string }>('/api/version', { query: { t: Date.now() } })
+      const { id } = await $fetch<{ id: string }>('/api/version', {
+        query: { t: Date.now() },
+        timeout: 8000,
+        retry: 0,
+        cache: 'no-store',
+      })
       if (!id || id === current) return
       const path = router.currentRoute.value.path
       const hasText = [
@@ -24,10 +29,14 @@ export default defineNuxtPlugin(() => {
       const busy =
         path.startsWith('/upload') ||
         path.startsWith('/admin') ||
+        Boolean(document.querySelector('dialog[open]')) ||
         hasText ||
         useState<boolean>('daily-game-animation').value ||
         useState<boolean>('bananjack-animation').value ||
         useState<boolean>('slot-animation').value ||
+        useState<boolean>('roulette-animation').value ||
+        useState<boolean>('crossword-animation').value ||
+        useState<boolean>('crossword-completion-open').value ||
         useState<boolean>('release-news-open').value
       if (onOpen && !busy) window.location.reload()
       else available.value = true
@@ -38,6 +47,8 @@ export default defineNuxtPlugin(() => {
     if (document.visibilityState === 'visible') check(true)
   })
   window.addEventListener('focus', () => check(true))
+  window.addEventListener('pageshow', () => check(true))
+  document.addEventListener('resume', () => check(true))
   setInterval(() => {
     if (document.visibilityState === 'visible') check(false)
   }, 5 * 60_000)

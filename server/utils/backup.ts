@@ -11,10 +11,18 @@ import { readFeatureConfig } from '../domains/platform/features'
 import { pendingEconomyEffects } from '../domains/economy/effects'
 import { marketEngineBackup, marketBackupSnapshot } from '../domains/market/market-engine'
 import { readMarketNotifications } from '../domains/market/market-notification-state'
+import { listScheduledPushes } from '../domains/platform/scheduled-push'
+import { CROSSWORD_IDS } from '../../shared/utils/crosswords'
+import { readShopConfig } from '../domains/platform/shop-config'
+import { scrubErasedBackup } from '../domains/platform/user-erasure'
+import { acquirePrivacyLease, releasePrivacyLease } from '../domains/platform/user-erasure-lock'
+import { randomUUID } from 'node:crypto'
 
 const KEEP = 30
 
 export interface Backup {
+  shop?: Awaited<ReturnType<typeof readShopConfig>>
+  scheduledPushes?: Awaited<ReturnType<typeof listScheduledPushes>>
   effects?: Record<string, string>
   features?: Awaited<ReturnType<typeof readFeatureConfig>>
   journal?: Record<string, import('../../shared/types/economy').BananaTransaction[]>
@@ -60,8 +68,10 @@ async function allRatings(): Promise<Backup['ratings']> {
 
 export async function createBackup(): Promise<Backup> {
   const comments = await allComments()
-  return {
+  return scrubErasedBackup({
     schemaVersion: 2,
+    shop: await readShopConfig(),
+    scheduledPushes: await listScheduledPushes(),
     createdAt: new Date().toISOString(),
     stickers: await listStickers(),
     ratings: await allRatings(),
@@ -73,13 +83,17 @@ export async function createBackup(): Promise<Backup> {
     adventDraw: await readAdventDraw(),
     parcelGames: await parcelBackup(),
     crossword: await readCrossword(),
-    crosswords: { marvel: await readCrossword('marvel'), '2': await readCrossword('2') },
+    crosswords: Object.fromEntries(
+      await Promise.all(
+        CROSSWORD_IDS.filter((id) => id !== '1').map(async (id) => [id, await readCrossword(id)]),
+      ),
+    ),
     market: { ...(await marketBackupSnapshot()), notifications: await readMarketNotifications() },
     casino: { shuffleMode: await readJackShuffleMode() },
     features: await readFeatureConfig(),
     journal: await allEconomyJournals(),
     effects: await pendingEconomyEffects(),
-  }
+  })
 }
 
 export interface BackupFile {
@@ -91,7 +105,16 @@ export interface BackupFile {
 
 /** Gemmer en backup og sletter dem ud over de nyeste 30 */
 export async function storeBackup(event: H3Event) {
-  const backup = await createBackup()
+  const owner = `backup:${randomUUID()}`
+  await acquirePrivacyLease(owner)
+  try {
+    return await storeBackupUnderLease(event)
+  } finally {
+    await releasePrivacyLease(owner)
+  }
+}
+async function storeBackupUnderLease(event: H3Event) {
+  const backup = await scrubErasedBackup(await createBackup())
   const name = `stickers-${backup.createdAt.slice(0, 10)}.json`
   const body = JSON.stringify(backup, null, 2)
   if (!blobEnabled) {

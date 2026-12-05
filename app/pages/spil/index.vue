@@ -11,7 +11,12 @@ const cityDone = computed(() =>
     (state.value?.city.guesses.length ?? 0) >= 5,
   ),
 )
-const wheelDone = computed(() => Boolean(state.value?.wheel))
+const wheelDone = computed(
+  () =>
+    !!state.value &&
+    (state.value.wheelSpinsUsed ?? (state.value.wheel ? 1 : 0)) >=
+      (state.value.wheelSpinLimit ?? 1),
+)
 const wordleDone = computed(() =>
   Boolean(
     state.value?.wordle?.finished ||
@@ -22,10 +27,7 @@ const wordleDone = computed(() =>
 </script>
 <template>
   <div class="daily-page">
-    <PageHeader
-      title="Spil"
-      description="En lille pause. Måske flere bananer."
-    >
+    <PageHeader title="Spil">
       <template #actions
         ><BananaBalance
           v-if="state"
@@ -52,7 +54,7 @@ const wordleDone = computed(() =>
         <b>{{
           cityDone && wheelDone && wordleDone ? 'Du er med igen i morgen' : 'En ny chance hver dag'
         }}</b
-        ><span>Nye spil kl. 04.00 dansk tid</span>
+        ><span>Nye spil kl. 04.00</span>
       </div>
     </div>
     <div
@@ -77,143 +79,116 @@ const wordleDone = computed(() =>
     >
       {{ error }} <button @click="reload">Prøv igen</button>
     </div>
+
     <p
       v-if="loading && !state && name"
-      class="lead"
+      class="loading-note"
       role="status"
     >
-      Henter dine bananer og dagens spil…
+      Henter dagens spil…
     </p>
-    <NuxtLink
-      v-if="features.state('daily').visible"
-      class="wordle-card game-card"
-      :class="{ 'is-complete': wordleDone }"
-      to="/spil/wordle"
-      aria-label="Dagens Wordle"
-    >
-      <div
-        class="wordle-art"
-        aria-hidden="true"
+    <template v-if="features.state('daily').visible">
+      <CompactGameCard
+        title="Wordle"
+        kind="wordle"
+        to="/spil/wordle"
+        :completed="wordleDone"
+        :action="
+          wordleDone ? 'Se resultat' : state?.wordle?.guesses.length ? 'Fortsæt' : 'Spil Wordle'
+        "
+        :meta="wordleDone ? undefined : 'Op til 50 🍌'"
       >
-        <span
-          v-for="(letter, index) in ['O', 'R', 'D', 'E', 'T']"
-          :key="index"
-          :class="{ yellow: index === 1, grey: index === 3 }"
-          >{{ letter }}</span
+        <template #status
+          ><GameStatus
+            :done="wordleDone"
+            :remaining="
+              name && state ? Math.max(0, 6 - (state.wordle?.guesses.length ?? 0)) : undefined
+            "
+            :started="!!state?.wordle?.guesses.length"
+            :loading="!ready || (!!name && !state)"
+        /></template>
+        {{
+          wordleDone
+            ? state?.wordle?.won
+              ? `Dagens ord er løst · +${state.wordle.reward} 🍌`
+              : 'Seks forsøg brugt. Nyt ord i morgen.'
+            : 'Gæt dagens ord på fem bogstaver.'
+        }}
+        <template #art
+          ><div class="letter-art">
+            <span
+              v-for="(letter, index) in ['O', 'R', 'D', 'E', 'T']"
+              :key="index"
+              :class="{ yellow: index === 1, grey: index === 3 }"
+              >{{ letter }}</span
+            >
+          </div></template
         >
-      </div>
-      <div class="card-body">
-        <h2>Wordle</h2>
-        <GameStatus
-          :done="wordleDone"
-          :remaining="
-            name && state ? Math.max(0, 6 - (state.wordle?.guesses.length ?? 0)) : undefined
-          "
-          :started="!!state?.wordle?.guesses.length"
-          :loading="!ready || (!!name && !state)"
-        />
-        <p>
-          {{
-            wordleDone
-              ? state?.wordle?.won
-                ? `Dagens ord er løst · +${state.wordle.reward} 🍌`
-                : 'Seks forsøg brugt. Et nyt ord venter i morgen.'
-              : 'Et ord. Fem bogstaver. Måske en reference?'
-          }}
-        </p>
-        <div class="card-bottom">
-          <span class="game-meta">{{
-            state?.wordle?.guesses.length
-              ? `${state.wordle.guesses.length}/6 forsøg`
-              : 'Seks forsøg · Op til 50 🍌'
-          }}</span
-          ><span class="game-link"
-            >{{
-              wordleDone
-                ? 'Se resultat'
-                : state?.wordle?.guesses.length
-                  ? 'Fortsæt'
-                  : 'Gæt dagens ord'
-            }}
-            →</span
-          >
-        </div>
-      </div>
-    </NuxtLink>
-    <NuxtLink
-      v-if="features.state('daily').visible"
-      class="game-card city-card"
-      :class="{ 'is-complete': cityDone }"
-      to="/spil/byen"
-      aria-label="Emil er faret vild"
-      ><div class="city-visual">
-        <DailyGameArt kind="city" /><span class="game-label">{{
-          cityDone ? 'Dagens by er spillet' : 'Dagens hovedstad'
-        }}</span
-        ><span class="visual-title">Hvor er<br />Emil nu?</span>
-      </div>
-      <div class="card-body">
-        <h2>Emil er faret vild</h2>
-        <GameStatus
-          :done="cityDone"
-          :remaining="name && state ? Math.max(0, 5 - state.city.guesses.length) : undefined"
-          :started="!!state?.city.guesses.length"
-          :loading="!ready || (!!name && !state)"
-        />
-        <p>
-          {{
-            cityDone
-              ? state?.city.won
-                ? `Du fandt ${state.city.answer?.name} · +${state.city.reward} 🍌`
-                : `Emil var i ${state?.city.answer?.name}. En ny by venter i morgen.`
-              : 'Find byen fra oven. Emil har ingen anelse.'
-          }}
-        </p>
-        <div class="card-bottom">
-          <span class="game-meta">{{
-            state?.city.guesses.length && !cityDone
-              ? `${5 - state.city.guesses.length} gæt tilbage`
-              : '5 gæt · 6 byer'
-          }}</span
-          ><span class="game-link"
-            >{{ cityDone ? 'Se resultat' : state?.city.guesses.length ? 'Fortsæt' : 'Find Emil' }}
-            <span aria-hidden="true">→</span></span
-          >
-        </div>
-      </div></NuxtLink
-    >
-    <NuxtLink
-      v-if="features.state('daily').visible"
-      class="wheel-card game-card"
-      :class="{ 'is-complete': wheelDone }"
-      to="/spil/hjulet"
-      aria-label="Dagens lykkehjul"
-      ><div class="wheel-copy">
-        <span class="wheel-kicker">Lidt held skal man have</span>
-        <GameStatus
-          :done="wheelDone"
-          :remaining="name && state ? (wheelDone ? 0 : 1) : undefined"
-          :loading="!ready || (!!name && !state)"
-        />
-        <h2>Dagens<br />lykkehjul</h2>
-        <p>
-          {{
-            wheelDone
-              ? state?.wheel?.prize
-                ? `Du vandt ${state.wheel.prize} 🍌 i dag.`
-                : 'Miv i dag. Måske i morgen?'
-              : 'Ét gratis spin. Bananer eller bare… Miv.'
-          }}
-        </p>
-      </div>
-      <DailyGameArt kind="wheel" />
-      <div class="wheel-bottom">
-        <span class="game-meta">{{ wheelDone ? 'Spillet i dag ✓' : 'Gratis hver dag' }}</span
-        ><span class="game-link"
-          >{{ wheelDone ? 'Se resultat' : 'Spind hjulet' }} <span aria-hidden="true">→</span></span
-        >
-      </div></NuxtLink
-    >
+      </CompactGameCard>
+      <CompactGameCard
+        title="Emil er faret vild"
+        kind="city"
+        to="/spil/byen"
+        :completed="cityDone"
+        :action="cityDone ? 'Se resultat' : state?.city.guesses.length ? 'Fortsæt' : 'Find Emil'"
+        :meta="cityDone ? undefined : 'Op til 50 🍌'"
+      >
+        <template #status
+          ><GameStatus
+            :done="cityDone"
+            :remaining="name && state ? Math.max(0, 5 - state.city.guesses.length) : undefined"
+            :started="!!state?.city.guesses.length"
+            :loading="!ready || (!!name && !state)"
+        /></template>
+        {{
+          cityDone
+            ? state?.city.won
+              ? `Du fandt ${state.city.answer?.name} · +${state.city.reward} 🍌`
+              : `Emil var i ${state?.city.answer?.name}. Ny by i morgen.`
+            : 'Find hovedstaden fra oven.'
+        }}
+        <template #art
+          ><DailyGameArt
+            kind="city"
+            compact
+        /></template>
+      </CompactGameCard>
+      <CompactGameCard
+        title="Dagens lykkehjul"
+        kind="wheel"
+        to="/spil/hjulet"
+        :completed="wheelDone"
+        :action="wheelDone ? 'Se resultat' : 'Spind hjulet'"
+        :meta="wheelDone ? undefined : 'Gratis hver dag'"
+      >
+        <template #status
+          ><GameStatus
+            :done="wheelDone"
+            :remaining="
+              name && state
+                ? Math.max(
+                    0,
+                    (state.wheelSpinLimit ?? 1) - (state.wheelSpinsUsed ?? (state.wheel ? 1 : 0)),
+                  )
+                : undefined
+            "
+            :loading="!ready || (!!name && !state)"
+        /></template>
+        {{
+          wheelDone
+            ? state?.wheel?.prize
+              ? `Du vandt ${state.wheel.prize} 🍌 ${state.wheelSpinLimit > 1 ? 'på dit seneste spin' : 'i dag'}.`
+              : 'Miv i dag. Måske i morgen?'
+            : 'Ét spin. Bananer eller bare… Miv.'
+        }}
+        <template #art
+          ><DailyGameArt
+            kind="wheel"
+            compact
+        /></template>
+      </CompactGameCard>
+    </template>
+
     <div
       v-if="state"
       class="streaks"
@@ -221,7 +196,8 @@ const wordleDone = computed(() =>
       <span
         >🌍 {{ state.wallet.stats.cityStreak }}
         {{ state.wallet.stats.cityStreak === 1 ? 'dags' : 'dages' }} vinderstime</span
-      ><span
+      >
+      <span
         >🎡 {{ state.wallet.stats.wheelStreak }}
         {{ state.wallet.stats.wheelStreak === 1 ? 'dags' : 'dages' }} hjulstime</span
       >
@@ -229,74 +205,23 @@ const wordleDone = computed(() =>
   </div>
 </template>
 <style scoped>
-.wordle-card {
-  display: block;
-  overflow: hidden;
-  background: var(--surface);
-  border-radius: 24px;
-  box-shadow: var(--shadow-sm);
-  color: var(--text);
-}
-.wordle-art {
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-  padding: 24px;
-  background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
-}
-.wordle-art span {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  aspect-ratio: 1;
-  border-radius: 9px;
-  background: #387b57;
-  color: white;
-  font-size: 25px;
-  font-weight: 850;
-  transform: rotate(-4deg);
-  box-shadow: var(--shadow-sm);
-}
-.wordle-art .yellow {
-  background: #a27924;
-  transform: rotate(5deg);
-}
-.wordle-art .grey {
-  background: #646975;
-  transform: rotate(4deg);
-}
-.game-card {
-  margin-bottom: 16px;
-}
-.is-complete {
-  opacity: 0.78;
-}
-.is-complete:hover,
-.is-complete:focus-visible {
-  opacity: 1;
-}
 .daily-page {
   max-width: 480px;
   margin: 0 auto;
   padding: calc(20px + var(--safe-t)) 16px 18px;
 }
-.lead {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-}
 .daily-reset {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 20px 0;
+  gap: 9px;
+  margin: 14px 0;
 }
 .daily-reset > svg {
-  width: 36px;
-  height: 36px;
-  padding: 9px;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
   flex: none;
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--surface);
   fill: none;
   stroke: currentColor;
@@ -312,115 +237,41 @@ const wordleDone = computed(() =>
   font-size: 11px;
   margin-top: 2px;
 }
-.game-card {
-  display: block;
-  color: var(--text);
-  text-decoration: none;
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--surface);
-  box-shadow:
-    var(--shadow-sm),
-    inset 0 0 0 1px var(--hairline);
-}
-.city-visual {
-  position: relative;
-}
-.game-label {
-  position: absolute;
-  top: 16px;
-  left: 18px;
-  padding: 5px 9px;
-  border-radius: 7px;
-  background: #d7ebbe;
-  color: #203e35;
-  font-size: 10px;
-  font-weight: 800;
-}
-.visual-title {
-  position: absolute;
-  left: 18px;
-  top: 57px;
-  color: #f1f8e7;
-  font-size: 27px;
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-}
-.card-body {
-  padding: 19px 18px 10px;
-}
-h2 {
-  font-size: 23px;
-  letter-spacing: -0.04em;
-}
-.card-body > p {
-  margin: 8px 0 10px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.card-bottom,
-.wheel-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.game-meta {
-  color: var(--muted);
-  font-size: 11px;
-}
-.game-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 800;
-  text-decoration: none;
-}
-.game-link span {
-  font-size: 20px;
-}
-.wheel-card {
+.letter-art {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: light-dark(#f7f2fd, #282032);
+  grid-template-columns: repeat(3, 26px);
+  place-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-5deg);
 }
-.wheel-copy {
-  position: relative;
-  z-index: 1;
-  padding: 20px 0 0 18px;
+.letter-art span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 30px;
+  border-radius: 5px;
+  background: #387b57;
+  color: white;
+  font-size: 18px;
+  font-weight: 850;
+  box-shadow: 0 3px 7px #0002;
 }
-.wheel-kicker {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 600;
+.letter-art .yellow {
+  background: #a27924;
+  transform: rotate(7deg);
 }
-.wheel-copy h2 {
-  margin-top: 8px;
-  font-size: 26px;
-}
-.wheel-copy p {
-  margin: 9px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-.wheel-bottom {
-  grid-column: 1 / -1;
-  padding: 0 18px 9px;
+.letter-art .grey {
+  background: #646975;
 }
 .streaks {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px 0 0;
+  gap: 9px;
+  padding-top: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
 }
 .login-box {
   margin-bottom: 16px;
@@ -431,9 +282,12 @@ h2 {
 .login-box b {
   font-size: 15px;
 }
-.login-box p {
+.login-box p,
+.error,
+.loading-note {
   color: var(--muted);
   font-size: 12px;
+  line-height: 1.5;
 }
 .login-box .btn {
   min-height: 44px;
@@ -441,8 +295,6 @@ h2 {
 }
 .error {
   margin-bottom: 15px;
-  font-size: 13px;
-  color: var(--muted);
 }
 .error button {
   min-height: 44px;
@@ -451,15 +303,19 @@ h2 {
   color: var(--text);
   text-decoration: underline;
 }
-a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
 @media (max-width: 350px) {
-  .visual-title,
-  .wheel-copy h2 {
-    font-size: 24px;
+  .letter-art {
+    grid-template-columns: repeat(3, 22px);
+    gap: 4px;
+  }
+  .letter-art span {
+    width: 22px;
+    height: 27px;
+    font-size: 15px;
   }
 }
 </style>

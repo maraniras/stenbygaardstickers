@@ -14,11 +14,19 @@ export default defineEventHandler(async (event) => {
   if (!snapshot.tradingEnabled)
     throw createError({
       statusCode: 409,
-      statusMessage: snapshot.quoteAt
-        ? 'Markedet er lukket. Du kan handle kl. 08–20 dansk tid.'
-        : 'Handel er ikke åbnet endnu',
+      statusMessage: snapshot.pausedAt
+        ? 'Bananbørsen er sat på pause.'
+        : snapshot.quoteAt
+          ? 'Bananbørsen er lukket. Du kan handle kl. 08–20.'
+          : 'Handel er ikke åbnet endnu',
     })
   const price = snapshot.prices[body.companyId]
+  if (
+    snapshot.companies.some(
+      (c) => c.id === body.companyId && c.opensAt && Date.parse(c.opensAt) > Date.now(),
+    )
+  )
+    throw createError({ statusCode: 409, statusMessage: 'Firmaet er ikke åbnet for handel endnu.' })
   if (!price) throw createError({ statusCode: 400, statusMessage: 'Firmaet findes ikke' })
   const original = (await readEconomy(user.name)) ?? freshEconomy()
   const copy = structuredClone(original)

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-defineProps<{ kind: 'city' | 'wheel' }>()
+defineProps<{ kind: 'city' | 'wheel'; compact?: boolean }>()
 const { state } = useEconomy()
 </script>
 
 <template>
   <div
     class="game-art"
-    :class="kind"
+    :class="[kind, { compact }]"
     aria-hidden="true"
   >
     <template v-if="kind === 'city'">
@@ -208,5 +208,47 @@ const { state } = useEconomy()
   background: transparent;
   box-shadow: none;
   transform: none;
+}
+
+.game-art.compact {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+}
+.compact .emil {
+  left: 48%;
+  top: 48%;
+  width: 53px;
+  height: 65px;
+}
+.compact .emil span {
+  width: 22px;
+  height: 22px;
+  font-size: 16px;
+  right: -8px;
+  border-radius: 8px 8px 8px 2px;
+}
+.compact .coordinate {
+  display: none;
+}
+.compact .crosshair {
+  right: 8px;
+  bottom: 8px;
+  font-size: 14px;
+}
+.compact .radar {
+  left: 50%;
+}
+.compact .radar-inner {
+  width: 65px;
+}
+.compact .radar-outer {
+  width: 110px;
+}
+.compact .wheel-wrap {
+  width: 94%;
+}
+.compact .spark {
+  display: none;
 }
 </style>

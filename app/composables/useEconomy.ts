@@ -5,6 +5,7 @@ let started = false
 let dailyReaders = 0
 let privateRequest: Promise<void> | undefined
 let resetTimer: ReturnType<typeof setTimeout> | undefined
+let delayedWallet: { owner: string; response: DailyResponse | WalletResponse } | undefined
 
 export function useEconomy(options: { daily?: boolean } = {}) {
   const { name, ready } = useUser()
@@ -14,8 +15,13 @@ export function useEconomy(options: { daily?: boolean } = {}) {
   const error = useState('economy-error', () => '')
   const loading = useState('economy-loading', () => false)
   const { availability } = useDailyAvailability()
+  const crosswordAnimation = useState('crossword-animation', () => false)
 
   function apply(response: DailyResponse | WalletResponse) {
+    if (crosswordAnimation.value && name.value) {
+      delayedWallet = { owner: name.value, response }
+      return
+    }
     if ('city' in response) state.value = response
     walletState.value = {
       ...response,
@@ -24,7 +30,9 @@ export function useEconomy(options: { daily?: boolean } = {}) {
           ? response.availability
           : {
               city: !response.city.finished,
-              wheel: !response.wheel,
+              wheel:
+                (response.wheelSpinsUsed ?? (response.wheel ? 1 : 0)) <
+                (response.wheelSpinLimit ?? 1),
               boxes: response.boxesActive && !response.boxes,
               wordle: response.wordle ? !response.wordle.finished : false,
             },
@@ -81,8 +89,13 @@ export function useEconomy(options: { daily?: boolean } = {}) {
       const response = await singleFlight('economy-public', () =>
         $fetch<Record<string, EconomyPublic>>('/api/economy/public', { timeout: 15000, retry: 0 }),
       )
-      if (name.value && state.value)
-        response[name.value.toLocaleLowerCase('da')] = state.value.wallet
+      if (name.value && (walletState.value || state.value))
+        response[name.value.toLocaleLowerCase('da')] = (walletState.value || state.value)!.wallet
+      else if (name.value && crosswordAnimation.value) {
+        const key = name.value.toLocaleLowerCase('da')
+        if (people.value[key]) response[key] = people.value[key]!
+        else delete response[key]
+      }
       people.value = response
     } catch {
       /* Preserve known public balances; never invent zero for unknown accounts. */
@@ -119,8 +132,19 @@ export function useEconomy(options: { daily?: boolean } = {}) {
   if (import.meta.client && !started) {
     started = true
     watch(
+      crosswordAnimation,
+      (active) => {
+        if (active || !delayedWallet) return
+        const pending = delayedWallet
+        delayedWallet = undefined
+        if (pending.owner === name.value) apply(pending.response)
+      },
+      { flush: 'sync' },
+    )
+    watch(
       [name, ready],
       () => {
+        delayedWallet = undefined
         state.value = null
         walletState.value = null
         error.value = ''
@@ -149,7 +173,11 @@ export function useEconomy(options: { daily?: boolean } = {}) {
       act('/api/games/city/guess', { day: state.value?.day ?? '', choice }),
     guessWordle: (guess: string, count: number) =>
       act('/api/games/wordle', { day: state.value?.day ?? '', guess, count }),
-    spin: () => act('/api/games/wheel', { day: state.value?.day ?? '' }),
+    spin: () =>
+      act('/api/games/wheel', {
+        day: state.value?.day ?? '',
+        spin: state.value?.wheelSpinsUsed ?? (state.value?.wheel ? 1 : 0),
+      }),
     openBoxes: (choices: number[]) =>
       act('/api/games/boxes', { day: state.value?.day ?? '', choices }),
   }

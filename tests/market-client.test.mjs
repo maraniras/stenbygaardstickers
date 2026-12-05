@@ -79,3 +79,23 @@ test('production ignores the demo query and never substitutes dummy firms when l
   assert.equal(m.tradingEnabled.value, false)
   assert.ok(m.error.value)
 })
+
+test('real preopening exposes companies without demo holdings, history or trading', async () => {
+  const { m, states } = client(false, false)
+  const config = states.get('market-config')
+  const companies = [{ id: 'real', name: 'Firma', initialPrice: 20 }]
+  config.value = { opensAt: null, companies, prices: {}, quoteAt: null, tradingEnabled: false }
+  assert.equal(m.canExplore.value, false)
+  config.value = { ...config.value, opensAt: new Date(Date.now() + 72 * 3600000).toISOString() }
+  assert.equal(m.canExplore.value, false)
+  config.value = { ...config.value, opensAt: new Date(Date.now() + 24 * 3600000).toISOString() }
+  assert.equal(m.canExplore.value, true)
+  assert.equal(m.preopeningPreview.value, true)
+  assert.equal(m.hasOpened.value, false)
+  assert.equal(m.demo.value, false)
+  assert.equal(m.tradingEnabled.value, false)
+  assert.equal(m.companies.value[0].name, 'Firma')
+  assert.equal(m.series.value.length, 0)
+  assert.equal(m.holdings.value.length, 0)
+  assert.equal(m.price('real'), 20)
+})

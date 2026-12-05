@@ -14,6 +14,9 @@ const alarms = useState<PublicAlert[]>('market-user-alerts', () => [])
 const alertOwner = useState<string | null>('market-alerts-owner', () => null)
 const demoAlarms = useState<PublicAlert[]>('market-demo-alerts', () => [])
 const target = ref<number | string>('')
+const targetInput = ref<HTMLInputElement>()
+const loading = ref(false)
+let loadRevision = 0
 const busy = ref(false),
   error = ref(''),
   saved = ref(false)
@@ -32,23 +35,36 @@ const direction = computed(() =>
   Number(target.value) > props.price ? ('above' as const) : ('below' as const),
 )
 async function load() {
-  if (props.demo || !name.value) return
+  if (busy.value) return
+  const revision = ++loadRevision
+  if (props.demo || !name.value) {
+    loading.value = false
+    error.value = ''
+    return
+  }
   const owner = name.value,
     token = userToken()
+  loading.value = true
   try {
     const result = await $fetch<PublicAlert[]>('/api/market/alerts', {
       headers: { 'x-user-token': token },
     })
-    if (owner === name.value && token === userToken()) {
+    if (revision === loadRevision && owner === name.value && token === userToken()) {
       alarms.value = result
       alertOwner.value = owner
+      error.value = ''
     }
   } catch {
-    error.value = 'Kursalarmerne kunne ikke hentes. Prøv igen.'
+    if (revision === loadRevision && owner === name.value && token === userToken())
+      error.value = 'Kursalarmerne kunne ikke hentes. Prøv igen.'
+  } finally {
+    if (revision === loadRevision) loading.value = false
   }
 }
 async function create() {
   if (!valid.value || busy.value || !name.value) return
+  loadRevision++
+  loading.value = false
   busy.value = true
   error.value = ''
   saved.value = false
@@ -84,6 +100,8 @@ async function create() {
 }
 async function remove(id: string) {
   if (busy.value) return
+  loadRevision++
+  loading.value = false
   busy.value = true
   error.value = ''
   try {
@@ -127,6 +145,7 @@ watch(name, () => {
         <label :for="`alarm-target-${company.id}`">Kurs i bananer</label>
         <div class="alert-input">
           <input
+            ref="targetInput"
             :id="`alarm-target-${company.id}`"
             v-model="target"
             type="number"
@@ -155,7 +174,7 @@ watch(name, () => {
           v-else-if="!demo && !quoteAt"
           class="market-subtle"
         >
-          Alarmer kan oprettes, når markedet er åbnet.
+          Alarmer kan oprettes, når Bananbørsen er åbnet.
         </p>
       </form>
       <p
@@ -218,6 +237,24 @@ watch(name, () => {
           </button>
         </li>
       </ul>
+      <MarketEmptyState
+        v-else-if="!loading && !error"
+        title="Ingen kursalarmer på dette firma"
+        :description="
+          !demo && !quoteAt
+            ? 'Du kan oprette din første alarm her, når Bananbørsen er åbnet.'
+            : 'Vælg en kurs over eller under den aktuelle. Vi sender en pushbesked, når kursen rammes, og fjerner derefter alarmen.'
+        "
+      >
+        <button
+          v-if="demo || quoteAt"
+          type="button"
+          class="chip"
+          @click="targetInput?.focus()"
+        >
+          Vælg en kurs
+        </button>
+      </MarketEmptyState>
     </template>
   </section>
 </template>

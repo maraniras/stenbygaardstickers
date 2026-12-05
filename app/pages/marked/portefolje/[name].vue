@@ -17,13 +17,14 @@ useHead({ title: computed(() => `${route.params.name} · Portefølje`) })
     <PageHeader
       :title="`${genitive(String(route.params.name))} portefølje`"
       :back-to="m.demo.value ? '/marked?demo=1' : '/marked'"
-      back-label="Tilbage til Aktiemarked"
+      back-label="Tilbage til Bananbørsen"
       ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template
     ></PageHeader>
     <MarketOpening
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
       :quote-at="m.config.value?.quoteAt"
+      :paused-at="m.config.value?.pausedAt"
     />
     <p
       v-if="m.error.value"

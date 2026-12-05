@@ -157,9 +157,7 @@ const net = computed(() =>
     >
       <section class="boxes-rules">
         <h2>Dagens bokse</h2>
-        <p>
-          Et julespil, der er åbent fra 20. november kl. 04.00 til og med 31. december, dansk tid.
-        </p>
+        <p>Et julespil, der er åbent fra 20. november kl. 04.00 til og med 31. december.</p>
         <p>
           Vælg tre af de 12 bokse. Du kan ændre dine valg, indtil du trykker “Vend 3 bokse”. Alle
           tre vender samtidig.
@@ -184,7 +182,7 @@ const net = computed(() =>
         </ul>
         <p>
           De tre fund lægges sammen. Din saldo kan aldrig komme under nul. Nye bokse hver dag kl.
-          04.00 dansk tid.
+          04.00.
         </p>
         <button
           class="btn"

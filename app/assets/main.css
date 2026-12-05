@@ -10,15 +10,15 @@
   --map-water: #eef3f8;
   --map-land: #d9d9de;
   --map-border: #ffffff;
-  --accent: #ffc928;
-  --accent-light: #ffe07a;
-  --accent-soft: #fff4cc;
+  --accent: #2864bf;
+  --accent-light: #3470c4;
+  --accent-soft: #e8f0fc;
   /* Tekst oven på --accent */
-  --on-accent: #111114;
+  --on-accent: #ffffff;
   --star: #ffb800;
-  --cluster: #111114;
+  --cluster: #285b96;
   /* Mørke flader: aktiv menu, knapper, "Længst væk" … */
-  --ink: #111114;
+  --ink: #224875;
   --shadow-sm: 0 1px 2px rgba(17, 17, 20, 0.06), 0 2px 8px rgba(17, 17, 20, 0.06);
   --shadow: 0 2px 6px rgba(17, 17, 20, 0.06), 0 12px 32px rgba(17, 17, 20, 0.12);
   --radius: 22px;
@@ -363,9 +363,17 @@ button.chip {
   --title: #f4f4f7;
   --ink: #41414d;
   --cluster: #41414d;
-  --accent-soft: #40351a;
+  --accent-soft: #1f3350;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24), 0 2px 8px rgba(0, 0, 0, 0.18);
   --shadow: 0 2px 6px rgba(0, 0, 0, 0.24), 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+:root[data-appearance='dark'][data-theme='normal'] {
+  --accent: #8bb8f4;
+  --accent-light: #b7d4fa;
+  --accent-soft: #1f3350;
+  --on-accent: #10233f;
+  --ink: #345f98;
+  --cluster: #426fa8;
 }
 :root[data-appearance='dark'][data-theme='halloween'] {
   --bg: #1b151f;

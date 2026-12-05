@@ -1,0 +1,98 @@
+{
+  "sofiebo": {
+    "words": [
+      [
+        "KLUB",
+        "Forening",
+        -2,
+        12,
+        0
+      ],
+      [
+        "RO",
+        "Stilhed",
+        0,
+        13,
+        0
+      ],
+      [
+        "UR",
+        "På armen",
+        0,
+        12,
+        1
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 178,
+      "blocks2": 9,
+      "blocks23": 5,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 589,
+      "totalLetters": 767,
+      "minX": -12,
+      "minY": -27,
+      "width": 35,
+      "height": 41
+    }
+  },
+  "recovery": {
+    "words": [
+      [
+        "LOCO",
+        "Skør, på spansk",
+        20,
+        -15,
+        0
+      ],
+      [
+        "BO",
+        "Have adresse",
+        21,
+        -16,
+        1
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 178,
+      "blocks2": 10,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 587,
+      "totalLetters": 765,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 41
+    }
+  },
+  "gear": {
+    "words": [
+      [
+        "GEAR",
+        "På cyklen",
+        21,
+        -12,
+        0
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 175,
+      "blocks2": 8,
+      "blocks23": 5,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 588,
+      "totalLetters": 763,
+      "minX": -12,
+      "minY": -27,
+      "width": 37,
+      "height": 41
+    }
+  }
+}

@@ -11,5 +11,6 @@ export default defineEventHandler(async (event) => {
     equipProfileFrame(current, body.frame)
   })
   if (!user) throw createError({ statusCode: 401, statusMessage: 'Brugeren findes ikke længere' })
+  await syncBadgesLater(event, [user.name])
   return frameInventory(user)
 })

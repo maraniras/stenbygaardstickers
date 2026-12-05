@@ -1,0 +1,48 @@
+[
+  {
+    "word": "ADVENT",
+    "clue": "Fire søndage",
+    "x": 2,
+    "y": 10,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "D",
+        "index": 2,
+        "word": "JULEMARKED",
+        "wordIndex": 10
+      },
+      {
+        "letter": "E",
+        "index": 4,
+        "word": "SOKKER",
+        "wordIndex": 5
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "JANUAR",
+    "clue": "Efter december",
+    "x": -24,
+    "y": 19,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "U",
+        "index": 4,
+        "word": "STARDUST",
+        "wordIndex": 6
+      },
+      {
+        "letter": "R",
+        "index": 6,
+        "word": "RENSDYR",
+        "wordIndex": 7
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  }
+]

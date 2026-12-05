@@ -1,5 +1,7 @@
 # Aktiealgoritme v1 — gemt 25. november 2026
 
+Senere godkendt ændring til 3.0: [v2 med mellem vækstbremse](aktiemarked-algoritme-v2.md). Dette dokument bevarer det historiske v1-grundlag.
+
 Dette er det valgte grundlag for aktiemarkedet til version 3.0. Det er en fast version af simulationsmodellen, ikke en aktiv produktionsmotor. Git-tagget `aktiealgoritme-v1` fastholder kode, parametre, de 20 startaktier og testresultater samlet. Senere ændringer skal beskrives som en ny algoritmeversion.
 
 ## Valgte regler

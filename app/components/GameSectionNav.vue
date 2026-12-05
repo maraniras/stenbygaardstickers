@@ -20,7 +20,7 @@ const features = useFeatures()
       :class="{ active: section === 'daily' }"
       :aria-current="section === 'daily' ? 'page' : undefined"
     >
-      Daglige spil
+      Daglige
       <span
         v-if="dailyReadyCount"
         class="ready"
@@ -43,7 +43,7 @@ const features = useFeatures()
         active: section === 'christmas',
         'has-new': christmasNew || christmasReadyCount > 0,
       }"
-      :aria-label="christmasNew || christmasReadyCount > 0 ? 'Julespil · Nyt at prøve' : 'Julespil'"
+      :aria-label="christmasNew || christmasReadyCount > 0 ? 'Jul · Nyt at prøve' : 'Jul'"
       :aria-current="section === 'christmas' ? 'page' : undefined"
       ><svg
         class="christmas-trim"
@@ -102,7 +102,7 @@ const features = useFeatures()
           />
         </g>
       </svg>
-      Julespil
+      Jul
       <span
         v-if="christmasReadyCount"
         class="ready"

@@ -3,6 +3,7 @@
 export interface ReleaseSection {
   title: string
   intro?: string
+  badges?: string[]
   items: (string | { text: string; children: string[] })[]
 }
 export interface Release {
@@ -18,12 +19,41 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     version: '3.0.0.0',
+    date: '2026-12-05',
+    push: {
+      title: 'Velkommen til Bananbørsen',
+      body: 'Snart kan du investere dine bananer og kalde tab for langsigtet strategi — se alt det nye i 3.0!',
+      url: '/nyheder',
+    },
     notes: [],
     sections: [
       {
+        title: 'På Tværs: Jule Special',
+        items: [
+          'Et nyt krydsord med **141 juleord** er på vej. Starttidspunktet annonceres senere.',
+          'Første korrekte løsning vinder **500 bananer** samt en eksklusiv juleprofilramme og et profilbanner. Øvrige løsninger giver 50 bananer.',
+          '**På Tværs #3** er på vej med **156 ord og 666 bogstavfelter**. Første løsning vinder **1.000 bananer** samt en ny profilramme og et matchende banner. Øvrige løsninger giver 50 bananer.',
+        ],
+      },
+      {
+        title: 'Flere livlinier i På Tværs',
+        items: [
+          'Nye krydsord åbner med en kort fuldskærmsintro, hvor spillepladen bygges frem fra midten.',
+          'Zoom op til **7×** i krydsordene med zoomknapperne eller to fingre.',
+          'Mere plads til spillepladen: zoom og fremgang er samlet, og livlinier ligger ved den valgte ledetråd. Vinderbeskeden øverst vises kun den første uge.',
+          'Spillepladen har fået roligere kanter og tydeligere feltvalg. Normaltemaet bruger blå markering, mens rigtige bogstaver forbliver grønne med et flueben.',
+          'Tydeligere pile i ledetrådene. Forskudte ledetråde viser en forbindelsespil til første bogstav, når du vælger dem.',
+          'Når du løser et krydsord, zoomer pladen roligt ud, hvorefter felter, ledetråde og billeder eksploderer i tilfældig rækkefølge. Den bygges op igen fra centrum i grønt og får et lysglimt, før **Du løste** eller **Du vandt!** vises med konfetti, dine præmier. Når animationen er færdig, kan du trykke hvor som helst for at lukke visningen. Gennemførte plader forbliver grønne, også når du åbner dem igen.',
+          'Saldo og badge-popupper vises tidligst fem sekunder efter afslutningsanimationen. Badge-popupper venter også, til du har lukket vinderoverlayet.',
+          '**Køb et bogstav:** Prisen starter på 25 bananer og stiger med 25 pr. køb, op til 250. Du kan stadig købe højst ti bogstaver pr. krydsord.',
+          '**50/50:** Få to bogstaver at vælge mellem i et felt. Ét er rigtigt. Koster 25 bananer og kan bruges på højst tre felter pr. krydsord.',
+          '**Er ordet rigtigt?** Tjek et udfyldt ord og få ja eller nej. Koster 15 bananer pr. bogstav i ordet.',
+        ],
+      },
+      {
         title: 'Bananbørsen kommer!',
         intro:
-          'Investér dine bananer i **24 firmaer fra Stenbygaardland**. Markedets åbningsdato annonceres senere.',
+          'Investér dine bananer i **24 firmaer fra Stenbygaardland**. Bananbørsens åbningsdato annonceres senere.',
         items: [
           {
             text: '**Følg dine investeringer**',
@@ -36,22 +66,70 @@ export const CHANGELOG: Release[] = [
             text: '**Find dine favoritter**',
             children: [
               'Se dagens største kursbevægelser, gem favoritter, og filtrér firmaerne efter risiko.',
+              'Udforsk firmaerne fra 48 timer før Bananbørsens første åbning, og få en pushbesked, når forhåndsvisningen åbner. Nedtællingen viser, hvornår handel bliver mulig.',
               'Opret kursalarmer og få en pushbesked, når en aktie rammer din valgte kurs.',
+              'Nye firmaer vises med deres åbningsdato og bliver tilgængelige for handel kl. 08.00 på dagen.',
             ],
           },
           '**Hvem ejer hvad?** Udforsk andre brugeres porteføljer, og se aktionærerne i hvert firma.',
         ],
       },
       {
-        title: 'Nye badges og belønninger',
+        title: 'Shoppen åbner 20. december',
         items: [
-          '**13 nye badgeserier** for aktiehandler, gennemførte krydsord og bananer fra admin.',
+          'Find nye **profilrammer og bannere** fra den 20. december kl. 04.00. Indtil da kan du se udvalget og følge nedtællingen.',
+          '**Åbningsudsalg:** Spar 15 % på alt til og med den 31. december.',
+          'Købte rammer og bannere forsvinder fra shoppen og kan vælges på din profil.',
+          'Få en pushbesked, når shoppen åbner.',
+        ],
+      },
+      {
+        title: 'Nye badges og belønninger',
+        badges: [
+          'shop-first-purchase',
+          'profile-dresscode',
+          'crossword-no-lifelines',
+          'admin-gift',
+          'crossword-completions',
+          'market-buy',
+          'market-sell',
+          'market-profit',
+          'market-loss',
+          'market-profit-tiers',
+          'market-big-loss',
+          'market-paper-hands',
+          'market-concentration',
+          'market-companies',
+          'market-holding',
+          'market-magnate',
+        ],
+        items: [
+          '**16 nye badgeserier** for aktiehandler, gennemførte krydsord, shopkøb, profil-look og bananer fra admin.',
+          'Se alle de nye badge-motiver herunder. Tryk på et badge for at se krav og belønninger for hvert niveau.',
+          '**Uden støttehjul:** Løs en På Tværs uden livlinier. Automatisk morgenhjælp er tilladt. Allerede gennemførte På Tværs #1 tæller ikke.',
           '**Opdaterede badgepræmier:** Point og bananbelønninger er justeret. Allerede optjente point og udbetalte bananer bevares.',
         ],
       },
       {
         title: 'Bedre overblik',
         items: [
+          'Ny indlæsning med Emil ved appstart og en diskret animation inde i appen. Krydsord viser ikke længere en lukket-side, mens de hentes.',
+          'Bedre gendannelse efter inaktivitet: appen kontrollerer også ved genoptagelse og tilbyder genåbning, hvis opstarten går i stå.',
+          'Normaltemaet har fået et roligere **blåt look** i både lys og mørk visning. Appikonet beholder sin gule baggrund.',
+          '**Lykkehjulet:** Du får automatisk to spins den 24. og 31. december. Dagsstreaken tæller stadig kun én gang pr. dag.',
+          'Mere plads på hovedsiderne med enklere overskrifter. Spilmenuen bruger nu de korte navne **Daglige** og **Jul**.',
+          'Tilbagepilen står nu ved siden af overskriften inde i spillene. I Bananjack ligger **Spil næste hånd** over indsatserne.',
+          '**Daglige og Casino:** Lavere spilkort med mindre grafik ved siden af titel, status og spiloplysninger giver mindre scroll på mobilen.',
+          '**Stickers:** Profilbobler viser, hvem der har sat stickeren op — både på listekortene og i kortets popup. Op til tre billeder vises, efterfulgt af antallet af øvrige deltagere.',
+          '**På Tværs:** Live spil, planlagte åbninger og nye vindere er samlet øverst. Find dine gennemførte og ældre krydsord på hver sin underside.',
+          '**Badges:** Søg på navn og beskrivelse, brug kategorier på både opnåede og manglende badges, og sortér efter næste niveau.',
+          '**Handelshistorik:** Filtrér på firma, køb/salg og dato. Handlerne er opdelt efter dag med links til firmaerne.',
+          '**Aktive filtre:** Fjern enkelte filtre eller nulstil alle i sticker- og firmaoversigterne.',
+          '**Ny på Bananbørsen?** En kort introduktion hjælper dig i gang. Tomme porteføljer, favoritter, kursalarmer og handelshistorik viser vejen til næste skridt.',
+          '**Dit profil-look:** Prøv ramme og banner sammen, før du gemmer. Vælg et nyt shopkøb med **Brug nu**.',
+          '**Din aktivitet:** Filtrér på ulæste beskeder og beskedtype, med beskederne samlet efter dato.',
+          'Roligere indlæsning med pladsholdere i oversigterne.',
+          '**Casino:** Når dagens casinosaldo er brugt, får du en pausebesked efter rundens resultat — først når kortene eller hjulene er færdige.',
           'Manglende badges er nu opdelt i **kategorier**.',
           'Dine fysiske præmier og deres udleveringsstatus er samlet under **Mine præmier**.',
         ],
@@ -648,7 +726,7 @@ export const CHANGELOG: Release[] = [
       {
         title: 'Julekalender og Dagens bokse',
         items: [
-          'Julekalenderen vises fra 20. november og åbner 1. december **kl. 04**.00 dansk tid',
+          'Julekalenderen vises fra 20. november og åbner 1. december **kl. 04**.00',
           'Dagens bokse kan ses under Spil allerede nu – spillet åbner 20. november **kl. 04**.00',
         ],
       },

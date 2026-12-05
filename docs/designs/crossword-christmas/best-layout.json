@@ -1,0 +1,1100 @@
+{
+  "placed": [
+    {
+      "id": 23,
+      "x": -12,
+      "y": 7,
+      "d": 0
+    },
+    {
+      "id": 1,
+      "x": -4,
+      "y": 2,
+      "d": 1
+    },
+    {
+      "id": 21,
+      "x": -12,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 94,
+      "x": -6,
+      "y": -3,
+      "d": 1
+    },
+    {
+      "id": 64,
+      "x": -21,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 60,
+      "x": -4,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 17,
+      "x": -21,
+      "y": 11,
+      "d": 0
+    },
+    {
+      "id": 92,
+      "x": -21,
+      "y": 5,
+      "d": 1
+    },
+    {
+      "id": 24,
+      "x": -15,
+      "y": 9,
+      "d": 0
+    },
+    {
+      "id": 10,
+      "x": -7,
+      "y": -2,
+      "d": 0
+    },
+    {
+      "id": 58,
+      "x": -17,
+      "y": 7,
+      "d": 1
+    },
+    {
+      "id": 34,
+      "x": -23,
+      "y": 14,
+      "d": 0
+    },
+    {
+      "id": 3,
+      "x": 3,
+      "y": -5,
+      "d": 1
+    },
+    {
+      "id": 89,
+      "x": -4,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "id": 75,
+      "x": -2,
+      "y": 2,
+      "d": 0
+    },
+    {
+      "id": 56,
+      "x": -30,
+      "y": 8,
+      "d": 0
+    },
+    {
+      "id": 68,
+      "x": 5,
+      "y": -6,
+      "d": 1
+    },
+    {
+      "id": 41,
+      "x": -29,
+      "y": 8,
+      "d": 1
+    },
+    {
+      "id": 80,
+      "x": -3,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 44,
+      "x": -23,
+      "y": 12,
+      "d": 1
+    },
+    {
+      "id": 59,
+      "x": 1,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 2,
+      "x": -2,
+      "y": 2,
+      "d": 1
+    },
+    {
+      "id": 49,
+      "x": 1,
+      "y": 2,
+      "d": 1
+    },
+    {
+      "id": 48,
+      "x": -2,
+      "y": 13,
+      "d": 0
+    },
+    {
+      "id": 26,
+      "x": 1,
+      "y": -8,
+      "d": 0
+    },
+    {
+      "id": 84,
+      "x": -19,
+      "y": -1,
+      "d": 1
+    },
+    {
+      "id": 65,
+      "x": -21,
+      "y": -1,
+      "d": 0
+    },
+    {
+      "id": 18,
+      "x": 0,
+      "y": 13,
+      "d": 1
+    },
+    {
+      "id": 91,
+      "x": -4,
+      "y": 17,
+      "d": 0
+    },
+    {
+      "id": 30,
+      "x": -23,
+      "y": 0,
+      "d": 1
+    },
+    {
+      "id": 97,
+      "x": 0,
+      "y": 8,
+      "d": 0
+    },
+    {
+      "id": 31,
+      "x": 4,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 45,
+      "x": 4,
+      "y": 12,
+      "d": 0
+    },
+    {
+      "id": 40,
+      "x": 4,
+      "y": 7,
+      "d": 0
+    },
+    {
+      "id": 76,
+      "x": 0,
+      "y": 6,
+      "d": 0
+    },
+    {
+      "id": 33,
+      "x": -9,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "id": 7,
+      "x": 10,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 29,
+      "x": 7,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 42,
+      "x": 10,
+      "y": 12,
+      "d": 1
+    },
+    {
+      "id": 16,
+      "x": -21,
+      "y": -10,
+      "d": 1
+    },
+    {
+      "id": 74,
+      "x": 7,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 79,
+      "x": -30,
+      "y": 11,
+      "d": 0
+    },
+    {
+      "id": 35,
+      "x": -9,
+      "y": -4,
+      "d": 1
+    },
+    {
+      "id": 67,
+      "x": 9,
+      "y": 16,
+      "d": 0
+    },
+    {
+      "id": 25,
+      "x": -16,
+      "y": -6,
+      "d": 1
+    },
+    {
+      "id": 19,
+      "x": -10,
+      "y": -7,
+      "d": 0
+    },
+    {
+      "id": 6,
+      "x": 10,
+      "y": 14,
+      "d": 0
+    },
+    {
+      "id": 20,
+      "x": -17,
+      "y": -5,
+      "d": 0
+    },
+    {
+      "id": 14,
+      "x": -9,
+      "y": -10,
+      "d": 1
+    },
+    {
+      "id": 51,
+      "x": -21,
+      "y": 3,
+      "d": 0
+    },
+    {
+      "id": 57,
+      "x": -1,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 90,
+      "x": 2,
+      "y": 17,
+      "d": 1
+    },
+    {
+      "id": 9,
+      "x": -14,
+      "y": -11,
+      "d": 1
+    },
+    {
+      "id": 37,
+      "x": -14,
+      "y": 5,
+      "d": 0
+    },
+    {
+      "id": 78,
+      "x": -30,
+      "y": 14,
+      "d": 0
+    },
+    {
+      "id": 13,
+      "x": -19,
+      "y": 7,
+      "d": 0
+    },
+    {
+      "id": 4,
+      "x": -26,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 53,
+      "x": -26,
+      "y": 0,
+      "d": 1
+    },
+    {
+      "id": 47,
+      "x": -7,
+      "y": 11,
+      "d": 0
+    },
+    {
+      "id": 0,
+      "x": -14,
+      "y": -11,
+      "d": 0
+    },
+    {
+      "id": 88,
+      "x": -7,
+      "y": -9,
+      "d": 1
+    },
+    {
+      "id": 73,
+      "x": -27,
+      "y": 7,
+      "d": 1
+    },
+    {
+      "id": 71,
+      "x": -10,
+      "y": -9,
+      "d": 0
+    },
+    {
+      "id": 12,
+      "x": -19,
+      "y": 13,
+      "d": 1
+    },
+    {
+      "id": 81,
+      "x": -2,
+      "y": 17,
+      "d": 1
+    },
+    {
+      "id": 66,
+      "x": -7,
+      "y": -12,
+      "d": 0
+    },
+    {
+      "id": 5,
+      "x": 12,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 28,
+      "x": 6,
+      "y": 9,
+      "d": 0
+    },
+    {
+      "id": 87,
+      "x": -21,
+      "y": 14,
+      "d": 1
+    },
+    {
+      "id": 46,
+      "x": -15,
+      "y": 9,
+      "d": 1
+    },
+    {
+      "id": 54,
+      "x": 6,
+      "y": 12,
+      "d": 1
+    },
+    {
+      "id": 61,
+      "x": 3,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 83,
+      "x": -26,
+      "y": 16,
+      "d": 0
+    },
+    {
+      "id": 85,
+      "x": 3,
+      "y": -11,
+      "d": 0
+    },
+    {
+      "id": 15,
+      "x": -21,
+      "y": 5,
+      "d": 0
+    },
+    {
+      "id": 69,
+      "x": 6,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 36,
+      "x": 7,
+      "y": 11,
+      "d": 1
+    },
+    {
+      "id": 39,
+      "x": 6,
+      "y": 19,
+      "d": 0
+    },
+    {
+      "id": 55,
+      "x": -9,
+      "y": 9,
+      "d": 1
+    },
+    {
+      "id": 32,
+      "x": -18,
+      "y": -8,
+      "d": 0
+    },
+    {
+      "id": 93,
+      "x": -6,
+      "y": 19,
+      "d": 0
+    },
+    {
+      "id": 82,
+      "x": -12,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 77,
+      "x": -5,
+      "y": -10,
+      "d": 0
+    },
+    {
+      "id": 8,
+      "x": -4,
+      "y": 21,
+      "d": 0
+    },
+    {
+      "id": 95,
+      "x": -6,
+      "y": 10,
+      "d": 1
+    },
+    {
+      "id": 43,
+      "x": -22,
+      "y": -3,
+      "d": 0
+    },
+    {
+      "id": 63,
+      "x": -4,
+      "y": 19,
+      "d": 1
+    },
+    {
+      "id": 62,
+      "x": -9,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 72,
+      "x": -27,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 52,
+      "x": -3,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 70,
+      "x": 8,
+      "y": -6,
+      "d": 1
+    },
+    {
+      "id": 22,
+      "x": -2,
+      "y": 22,
+      "d": 0
+    },
+    {
+      "id": 86,
+      "x": -18,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 38,
+      "x": 4,
+      "y": 15,
+      "d": 1
+    },
+    {
+      "id": 50,
+      "x": -24,
+      "y": -6,
+      "d": 0
+    },
+    {
+      "id": 27,
+      "x": -21,
+      "y": -10,
+      "d": 0
+    },
+    {
+      "id": 96,
+      "x": 3,
+      "y": -10,
+      "d": 0
+    },
+    {
+      "id": 11,
+      "x": 0,
+      "y": 19,
+      "d": 1
+    }
+  ],
+  "crossings": 133,
+  "width": 45,
+  "height": 40,
+  "minX": -31,
+  "minY": -13,
+  "walls": 0,
+  "blocks2": 0,
+  "blocks23": 0,
+  "blocks3": 0,
+  "blocks24": 0,
+  "score": 98132998200,
+  "entries": [
+    {
+      "id": 0,
+      "word": "SNYD",
+      "clue": "Annas strategi"
+    },
+    {
+      "id": 1,
+      "word": "PEBERNØDDER",
+      "clue": "Julesmåkage"
+    },
+    {
+      "id": 2,
+      "word": "VANILJEKRANSE",
+      "clue": "Julesmåkage"
+    },
+    {
+      "id": 3,
+      "word": "SKORSTEN",
+      "clue": "Indgang"
+    },
+    {
+      "id": 4,
+      "word": "KANE",
+      "clue": "Transportmiddel"
+    },
+    {
+      "id": 5,
+      "word": "JULEKUGLE",
+      "clue": "RTA"
+    },
+    {
+      "id": 6,
+      "word": "PAP",
+      "clue": "Byggemateriale"
+    },
+    {
+      "id": 7,
+      "word": "SNEMAND",
+      "clue": "Kold fyr"
+    },
+    {
+      "id": 8,
+      "word": "SNE",
+      "clue": "Hvidt"
+    },
+    {
+      "id": 9,
+      "word": "STJERNE",
+      "clue": "På toppen"
+    },
+    {
+      "id": 10,
+      "word": "JULESWEATER",
+      "clue": "Trøje"
+    },
+    {
+      "id": 11,
+      "word": "NISSEHUE",
+      "clue": "Hat"
+    },
+    {
+      "id": 12,
+      "word": "RENSDYR",
+      "clue": "Motorkraft"
+    },
+    {
+      "id": 13,
+      "word": "RUDOLF",
+      "clue": "Lyser op"
+    },
+    {
+      "id": 14,
+      "word": "GAVER",
+      "clue": "I bunden"
+    },
+    {
+      "id": 15,
+      "word": "AND",
+      "clue": "Mums"
+    },
+    {
+      "id": 16,
+      "word": "FLÆSKESTEG",
+      "clue": "Gris"
+    },
+    {
+      "id": 17,
+      "word": "NYTÅRSAFTEN",
+      "clue": "Efter jul"
+    },
+    {
+      "id": 18,
+      "word": "KIRKE",
+      "clue": "Om eftermiddagen"
+    },
+    {
+      "id": 19,
+      "word": "HELLIGDAGE",
+      "clue": "d. 24, 25 og 26"
+    },
+    {
+      "id": 20,
+      "word": "JULETRÆ",
+      "clue": "Grønt"
+    },
+    {
+      "id": 21,
+      "word": "RISALAMANDE",
+      "clue": "Hvidt"
+    },
+    {
+      "id": 22,
+      "word": "RISENGRØD",
+      "clue": "Ad"
+    },
+    {
+      "id": 23,
+      "word": "MISTELTEN",
+      "clue": "En lille busk"
+    },
+    {
+      "id": 24,
+      "word": "TERNING",
+      "clue": "1/6"
+    },
+    {
+      "id": 25,
+      "word": "JULEFROKOST",
+      "clue": "Fest"
+    },
+    {
+      "id": 26,
+      "word": "LÅGER",
+      "clue": "24 af dem"
+    },
+    {
+      "id": 27,
+      "word": "FERIE",
+      "clue": "Pause"
+    },
+    {
+      "id": 28,
+      "word": "BETLEHEM",
+      "clue": "Fødested"
+    },
+    {
+      "id": 29,
+      "word": "KRYBBE",
+      "clue": "Seng"
+    },
+    {
+      "id": 30,
+      "word": "BYTTEMÆRKE",
+      "clue": "Plan B"
+    },
+    {
+      "id": 31,
+      "word": "OFFSEASON",
+      "clue": "Tid på året"
+    },
+    {
+      "id": 32,
+      "word": "PAKKELEG",
+      "clue": "Tyveri"
+    },
+    {
+      "id": 33,
+      "word": "HOVEDKONTORET",
+      "clue": "Nordpolen"
+    },
+    {
+      "id": 34,
+      "word": "ØNSKELISTE",
+      "clue": "Kravsspecifikation"
+    },
+    {
+      "id": 35,
+      "word": "HOHOHO",
+      "clue": "Hilsen"
+    },
+    {
+      "id": 36,
+      "word": "IS",
+      "clue": "Glat"
+    },
+    {
+      "id": 37,
+      "word": "KUL",
+      "clue": "Sort"
+    },
+    {
+      "id": 38,
+      "word": "KÆLKETUR",
+      "clue": "Sjovt"
+    },
+    {
+      "id": 39,
+      "word": "SNEFNUG",
+      "clue": "Unikke"
+    },
+    {
+      "id": 40,
+      "word": "SNEBOLD",
+      "clue": "Ammo"
+    },
+    {
+      "id": 41,
+      "word": "DECEMBER",
+      "clue": "Måneden"
+    },
+    {
+      "id": 42,
+      "word": "APPELSIN",
+      "clue": "Emil siger ad"
+    },
+    {
+      "id": 43,
+      "word": "STJERNESKUD",
+      "clue": "Et ønske"
+    },
+    {
+      "id": 44,
+      "word": "SKØJTE",
+      "clue": "Fodtøj"
+    },
+    {
+      "id": 45,
+      "word": "NISSEFAR",
+      "clue": "Hidsigprop"
+    },
+    {
+      "id": 46,
+      "word": "TRADITION",
+      "clue": "Hvert år"
+    },
+    {
+      "id": 47,
+      "word": "JULEMARKED",
+      "clue": "Destination"
+    },
+    {
+      "id": 48,
+      "word": "SOKKER",
+      "clue": "Til gaver"
+    },
+    {
+      "id": 49,
+      "word": "MADKOMA",
+      "clue": "Efter maden"
+    },
+    {
+      "id": 50,
+      "word": "KRYKKER",
+      "clue": "Mikkels ønske"
+    },
+    {
+      "id": 51,
+      "word": "NYTÅRSFORSÆT",
+      "clue": "Til januar"
+    },
+    {
+      "id": 52,
+      "word": "DYR",
+      "clue": "Julen er …"
+    },
+    {
+      "id": 53,
+      "word": "PANIK",
+      "clue": "d. 23"
+    },
+    {
+      "id": 54,
+      "word": "SKUFFELSE",
+      "clue": "Bløde pakker"
+    },
+    {
+      "id": 55,
+      "word": "GÆLD",
+      "clue": "Efter december"
+    },
+    {
+      "id": 56,
+      "word": "ADVENTSKRANS",
+      "clue": "Rundt"
+    },
+    {
+      "id": 57,
+      "word": "KRAVLENISSE",
+      "clue": "På væggen"
+    },
+    {
+      "id": 58,
+      "word": "DEKORATION",
+      "clue": "Pynt"
+    },
+    {
+      "id": 59,
+      "word": "LUCIA",
+      "clue": "d. 13"
+    },
+    {
+      "id": 60,
+      "word": "BÅND",
+      "clue": "På gaven"
+    },
+    {
+      "id": 61,
+      "word": "GLØGG",
+      "clue": "Form for vin"
+    },
+    {
+      "id": 62,
+      "word": "SMAT",
+      "clue": "Træls at løbe I"
+    },
+    {
+      "id": 63,
+      "word": "GÅS",
+      "clue": "Julefugl"
+    },
+    {
+      "id": 64,
+      "word": "ÆBLESKIVER",
+      "clue": "Rottelort"
+    },
+    {
+      "id": 65,
+      "word": "GLASUR",
+      "clue": "Maling"
+    },
+    {
+      "id": 66,
+      "word": "BJÆLDEKLANG",
+      "clue": "Musik"
+    },
+    {
+      "id": 67,
+      "word": "OLUF",
+      "clue": "Kartoffelavler"
+    },
+    {
+      "id": 68,
+      "word": "TINKA",
+      "clue": "Halv nisse"
+    },
+    {
+      "id": 69,
+      "word": "PYRUS",
+      "clue": "Legenden"
+    },
+    {
+      "id": 70,
+      "word": "VESTERBRO",
+      "clue": "Bydel"
+    },
+    {
+      "id": 71,
+      "word": "MARV",
+      "clue": "En tyv"
+    },
+    {
+      "id": 72,
+      "word": "HARRY",
+      "clue": "En tyv"
+    },
+    {
+      "id": 73,
+      "word": "KEVIN",
+      "clue": "Drengenavn"
+    },
+    {
+      "id": 74,
+      "word": "KRUMME",
+      "clue": "Har en træls underbo"
+    },
+    {
+      "id": 75,
+      "word": "VISMÆND",
+      "clue": "Tre fyre"
+    },
+    {
+      "id": 76,
+      "word": "JOSEF",
+      "clue": "Stedfar"
+    },
+    {
+      "id": 77,
+      "word": "MARIA",
+      "clue": "Mor"
+    },
+    {
+      "id": 78,
+      "word": "GETRUD",
+      "clue": "Under misteltenen"
+    },
+    {
+      "id": 79,
+      "word": "BENNY",
+      "clue": "En gæst"
+    },
+    {
+      "id": 80,
+      "word": "HANSI",
+      "clue": "Altid ham"
+    },
+    {
+      "id": 81,
+      "word": "NÅSÅER",
+      "clue": "Onde"
+    },
+    {
+      "id": 82,
+      "word": "GYLDENGRÅD",
+      "clue": "Den gamle"
+    },
+    {
+      "id": 83,
+      "word": "BERTRAMSEN",
+      "clue": "Rigsarkivar"
+    },
+    {
+      "id": 84,
+      "word": "ALLETIDERS",
+      "clue": "Noget meget godt"
+    },
+    {
+      "id": 85,
+      "word": "LUNTE",
+      "clue": "Laver grød"
+    },
+    {
+      "id": 86,
+      "word": "SKIPPER",
+      "clue": "En leder"
+    },
+    {
+      "id": 87,
+      "word": "STARDUST",
+      "clue": "Efternavn"
+    },
+    {
+      "id": 88,
+      "word": "VALHAL",
+      "clue": "Et sted for guder"
+    },
+    {
+      "id": 89,
+      "word": "TIDSMASKINE",
+      "clue": "Transportmiddel"
+    },
+    {
+      "id": 90,
+      "word": "PAGTEN",
+      "clue": "En aftale"
+    },
+    {
+      "id": 91,
+      "word": "KONGESPILLET",
+      "clue": "Kamp om tronen"
+    },
+    {
+      "id": 92,
+      "word": "ABSALON",
+      "clue": "Har en hemmelighed"
+    },
+    {
+      "id": 93,
+      "word": "MAGASIN",
+      "clue": "Butik"
+    },
+    {
+      "id": 94,
+      "word": "JULEHJERTET",
+      "clue": "Magisk genstand"
+    },
+    {
+      "id": 95,
+      "word": "LUDVIG",
+      "clue": "Bor på et kloster"
+    },
+    {
+      "id": 96,
+      "word": "Ø",
+      "clue": "Nissernes"
+    },
+    {
+      "id": 97,
+      "word": "BAMSE",
+      "clue": "På julerejse"
+    }
+  ],
+  "search": {
+    "trials": 50000,
+    "complete": 47140,
+    "seconds": 37.884
+  }
+}

@@ -17,8 +17,17 @@ import { withLocalEconomyLock, waitForLocalEconomy, waitForLocalEconomies } from
 import { hydrateJournal } from './journal'
 import { migrateBadgeBalance } from './badge-balance'
 import { historicalCrosswordCompletions, syncRecordedAchievements } from './new-achievements'
+import { erasureFingerprint } from '../platform/user-erasure-rules'
 
-export const ECONOMY_CAS = `if ARGV[4] and ARGV[4] ~= '' then
+export const ECONOMY_CAS = `-- Refuse delayed jobs for an erased account, including after the profile is gone.
+local cutoff=redis.call('HGET',KEYS[7],ARGV[9])
+if cutoff then
+ local rawUser=redis.call('HGET',KEYS[8],ARGV[1])
+ if not rawUser then return -3 end
+ local user=cjson.decode(rawUser)
+ if user.deletion or user.createdAt <= cutoff then return -3 end
+end
+if ARGV[4] and ARGV[4] ~= '' then
 local clock = redis.call('TIME')
 if tonumber(clock[1]) * 1000 + math.floor(tonumber(clock[2]) / 1000) >= tonumber(ARGV[4]) then return -1 end
 end
@@ -177,6 +186,16 @@ export async function mutateEconomy<T>(
   const key = nameKey(name)
   if (!redisEnabled) {
     return withLocalEconomyLock(key, async () => {
+      const erased = await useStorage('data').getItem<Record<string, string>>('users:erased')
+      const cutoff = erased?.[erasureFingerprint(name)]
+      if (cutoff) {
+        const found = await findUser(name)
+        if (!found || found.user.deletion || found.user.createdAt <= cutoff)
+          throw createError({
+            statusCode: 403,
+            statusMessage: 'Brugeren er slettet eller ved at blive slettet.',
+          })
+      }
       const { record: before, stored } = await economySnapshot(key)
       const record: EconomyRecord = before ? structuredClone(before) : freshEconomy()
       if (before) await migrateBadgeBalance(record, name)
@@ -240,6 +259,8 @@ export async function mutateEconomy<T>(
         `economy-journal:${key}`,
         `economy-journal-index:${key}`,
         'economy-effects',
+        'users:erased',
+        'users',
       ],
       [
         key,
@@ -252,8 +273,14 @@ export async function mutateEconomy<T>(
         newJournalEntries(before, record, stored?.storageVersion === 2).length
           ? split.wallet.gameRevision!
           : '',
+        erasureFingerprint(name),
       ],
     )
+    if (committed === -3)
+      throw createError({
+        statusCode: 403,
+        statusMessage: 'Brugeren er slettet eller ved at blive slettet.',
+      })
     if (committed === -1)
       throw createError({
         statusCode: 409,
@@ -279,6 +306,9 @@ export function publicEconomy(record: EconomyRecord): EconomyPublic {
     ...(record.market?.holdings.length
       ? { marketHoldings: record.market.holdings.map((h) => ({ ...h })) }
       : {}),
+    shopPurchased: Object.keys(record.shopPurchases ?? {}).length > 0,
+    profileDressed: !!record.profileDressedAt,
+    crosswordUnaided: !!record.crosswordUnaidedAt,
     adminGiftReceived:
       !!record.adminGiftReceivedAt ||
       Object.keys(record.claims).some((id) => id.startsWith('admin-grant:')),

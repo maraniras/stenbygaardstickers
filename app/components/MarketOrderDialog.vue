@@ -146,9 +146,10 @@ async function submit() {
       <p
         v-if="confirmed"
         role="status"
-        class="notice"
+        class="notice trade-success"
       >
-        Handlen er gennemført. Du har {{ side === 'buy' ? 'købt' : 'solgt' }} {{ quantity }} aktier.
+        Handlen er gennemført. Du har {{ side === 'buy' ? 'købt' : 'solgt' }} {{ quantity }}
+        {{ Number(quantity) === 1 ? 'aktie' : 'aktier' }}.
       </p>
       <template v-if="!confirmed">
         <label for="market-quantity">Antal aktier</label>
@@ -228,7 +229,7 @@ async function submit() {
           v-if="!tradingEnabled"
           class="notice"
         >
-          Markedet er lukket. Du kan handle kl. 08–20 dansk tid, når markedet er lanceret.
+          Bananbørsen er lukket. Du kan handle kl. 08–20, når Bananbørsen er lanceret.
         </p>
         <p
           v-if="error"
@@ -255,7 +256,7 @@ async function submit() {
                 ? 'Henter kurs…'
                 : tradingEnabled
                   ? `Bekræft ${side === 'buy' ? 'køb' : 'salg'}`
-                  : 'Markedet er lukket'
+                  : 'Bananbørsen er lukket'
           }}
         </button> </template
       ><button
@@ -285,6 +286,9 @@ async function submit() {
   font-size: 12px;
   line-height: 1.6;
   color: var(--muted);
+}
+.order .trade-success {
+  color: #50bb91;
 }
 .order label {
   display: block;

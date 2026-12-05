@@ -54,7 +54,7 @@ const helper = computed(() => {
   if (error.value) return error.value
   if (loading.value && !calendar.value) return 'Henter kalenderen…'
   if (testMode.value) return 'Testvisning · ingen præmier eller ændringer i saldoen'
-  if (!calendar.value?.availableDay) return 'Første låge åbner 1. december kl. 04.00 dansk tid'
+  if (!calendar.value?.availableDay) return 'Første låge åbner 1. december kl. 04.00'
   if (!name.value) return 'Vælg dit navn for at åbne og gemme dine låger'
   if (!calendar.value.doors.find((door) => door.day === today.value)?.configured)
     return 'Din kalender bliver klar 1. december · tidligere låger kan åbnes senere'

@@ -12,6 +12,7 @@ const props = withDefaults(
     dualScale?: boolean
     priceToggle?: boolean
     performance?: boolean
+    asOf?: number
   }>(),
   { opensAt: null, initialMode: 'percent', dualScale: false },
 )
@@ -68,7 +69,7 @@ onMounted(() => {
   if (box.value) observer.observe(box.value)
 })
 onBeforeUnmount(() => observer?.disconnect())
-const ranges = computed(() => marketRanges(props.opensAt))
+const ranges = computed(() => marketRanges(props.opensAt, props.asOf ?? Date.now()))
 const visible = computed(() => {
   return props.series
     .filter((s) => props.performance || !hidden.value.includes(s.id))
@@ -426,7 +427,7 @@ function selectRange(id: string) {
         {{
           series.length > 1 && !visible.length
             ? 'Vælg mindst ét firma for at vise grafen.'
-            : 'Kursgrafen begynder, når markedet åbner.'
+            : 'Kursgrafen begynder, når Bananbørsen åbner.'
         }}
       </p>
     </div>
@@ -442,12 +443,15 @@ function selectRange(id: string) {
       >
     </div>
     <p
-      v-if="active !== null && sample"
       class="chart-readout"
       aria-live="polite"
     >
-      {{ new Date(sample.at).toLocaleString('da-DK', { timeZone: 'Europe/Copenhagen' })
-      }}<template v-if="visible.length === 1"> · {{ valueLabel(sample.value) }}</template>
+      <template v-if="active !== null && sample">
+        <span>{{
+          new Date(sample.at).toLocaleString('da-DK', { timeZone: 'Europe/Copenhagen' })
+        }}</span>
+        <span v-if="visible.length === 1">{{ valueLabel(sample.value) }}</span>
+      </template>
     </p>
     <div
       class="range-buttons"
@@ -760,8 +764,13 @@ text {
   outline-offset: 1px;
 }
 .chart-readout {
+  height: 2.8em;
+  line-height: 1.4;
   font-size: 11px;
   color: var(--muted);
+}
+.chart-readout span {
+  display: block;
 }
 .chart-legend {
   font-size: 12px;

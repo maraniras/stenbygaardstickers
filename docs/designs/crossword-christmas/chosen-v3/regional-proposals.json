@@ -1,0 +1,134 @@
+[
+  {
+    "name": "NISSEKONE + ILD + STEARIN + SNESTORM + RIBBENSTEG + MARCIPAN",
+    "words": [
+      {
+        "word": "NISSEKONE",
+        "clue": "Nissefars frue",
+        "x": -11,
+        "y": 11,
+        "d": 1
+      },
+      {
+        "word": "ILD",
+        "clue": "I pejsen",
+        "x": -11,
+        "y": 12,
+        "d": 0
+      },
+      {
+        "word": "STEARIN",
+        "clue": "Lysstof",
+        "x": -11,
+        "y": 14,
+        "d": 0
+      },
+      {
+        "word": "SNESTORM",
+        "clue": "Vildt vintervejr",
+        "x": -16,
+        "y": 17,
+        "d": 0
+      },
+      {
+        "word": "RIBBENSTEG",
+        "clue": "Sprød julemad",
+        "x": -19,
+        "y": 19,
+        "d": 0
+      },
+      {
+        "word": "MARCIPAN",
+        "clue": "Til konfekt",
+        "x": -6,
+        "y": 19,
+        "d": 1
+      }
+    ],
+    "newCrossings": 10,
+    "blocks2x2": 0,
+    "walls": 0
+  },
+  {
+    "name": "INDPAKNING + EN",
+    "words": [
+      {
+        "word": "INDPAKNING",
+        "clue": "Skjuler gaven",
+        "x": -15,
+        "y": 15,
+        "d": 0
+      },
+      {
+        "word": "EN",
+        "clue": "Ikke to",
+        "x": -14,
+        "y": 14,
+        "d": 1
+      }
+    ],
+    "newCrossings": 4,
+    "blocks2x2": 1,
+    "walls": 0
+  },
+  {
+    "name": "JULEHYGGE",
+    "words": [
+      {
+        "word": "JULEHYGGE",
+        "clue": "Tæpper og stearinlys",
+        "x": -12,
+        "y": 15,
+        "d": 0
+      }
+    ],
+    "newCrossings": 1,
+    "blocks2x2": 0,
+    "walls": 0
+  },
+  {
+    "name": "NISSESKÆG",
+    "words": [
+      {
+        "word": "NISSESKÆG",
+        "clue": "Hvidt i ansigtet",
+        "x": -15,
+        "y": 17,
+        "d": 0
+      }
+    ],
+    "newCrossings": 1,
+    "blocks2x2": 0,
+    "walls": 0
+  },
+  {
+    "name": "MARCIPAN",
+    "words": [
+      {
+        "word": "MARCIPAN",
+        "clue": "Til konfekt",
+        "x": -6,
+        "y": 19,
+        "d": 1
+      }
+    ],
+    "newCrossings": 1,
+    "blocks2x2": 0,
+    "walls": 0
+  },
+  {
+    "name": "NISSEKONE",
+    "words": [
+      {
+        "word": "NISSEKONE",
+        "clue": "Nissefars frue",
+        "x": -11,
+        "y": 11,
+        "d": 1
+      }
+    ],
+    "newCrossings": 1,
+    "blocks2x2": 0,
+    "walls": 0
+  }
+]

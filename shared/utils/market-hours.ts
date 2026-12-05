@@ -43,7 +43,7 @@ export const marketChartTime = (at: number) => marketHours(at).chartTime
 export function marketReopeningLabel(at = Date.now()) {
   const next = marketHours(at).nextOpensAt
   const day = localDate.format(at) === localDate.format(next) ? 'i dag' : 'i morgen'
-  return `Åbner igen ${day} kl. 08.00 dansk tid.`
+  return `Åbner igen ${day} kl. 08.00.`
 }
 
 /** A launch date always means 08:00 in Denmark, independent of device timezone and DST. */

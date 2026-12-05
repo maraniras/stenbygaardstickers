@@ -267,8 +267,8 @@ async function choose(id: string) {
           gæt zoomer billedet ud.
         </p>
         <p>
-          Rigtigt på 1.–5. gæt giver <b>50 · 40 · 30 · 20 · 10 🍌</b>. En ny opgave venter kl. 04.00
-          dansk tid.
+          Rigtigt på 1.–5. gæt giver <b>50 · 40 · 30 · 20 · 10 🍌</b>. En ny opgave venter kl.
+          04.00.
         </p>
         <section v-if="city?.finished">
           <h3>Dine gæt</h3>

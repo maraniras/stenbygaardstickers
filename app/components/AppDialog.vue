@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ label: string; centered?: boolean; fullscreen?: boolean }>()
+defineProps<{ label: string; centered?: boolean; fullscreen?: boolean; persistent?: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement>()
 onMounted(() => dialog.value?.showModal())
@@ -12,9 +12,9 @@ onBeforeUnmount(() => dialog.value?.close())
       ref="dialog"
       :class="['app-dialog', { centered, fullscreen }]"
       :aria-label="label"
-      @cancel.prevent="emit('close')"
-      @close="emit('close')"
-      @click="$event.target === dialog && emit('close')"
+      @cancel.prevent="!persistent && emit('close')"
+      @close="!persistent && emit('close')"
+      @click="!persistent && $event.target === dialog && emit('close')"
     >
       <slot />
     </dialog>

@@ -1,0 +1,80 @@
+{
+  "boller": {
+    "words": [
+      [
+        "BOLLER",
+        "Til morgenmad",
+        10,
+        -23,
+        0
+      ],
+      [
+        "LOD",
+        "Vægt",
+        12,
+        -23,
+        1
+      ],
+      [
+        "ETC",
+        "Osv.",
+        14,
+        -23,
+        1
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 245,
+      "blocks2": 17,
+      "blocks23": 8,
+      "blocks3": 0,
+      "blocks24": 2,
+      "cells": 666,
+      "totalLetters": 911,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 42
+    }
+  },
+  "boeffer": {
+    "words": [
+      [
+        "BØFFER",
+        "På grillen",
+        10,
+        -23,
+        0
+      ],
+      [
+        "FED",
+        "Ikke tynd",
+        12,
+        -23,
+        1
+      ],
+      [
+        "ETC",
+        "Osv.",
+        14,
+        -23,
+        1
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 245,
+      "blocks2": 17,
+      "blocks23": 8,
+      "blocks3": 0,
+      "blocks24": 2,
+      "cells": 666,
+      "totalLetters": 911,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 42
+    }
+  }
+}

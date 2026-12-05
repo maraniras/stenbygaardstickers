@@ -1,0 +1,42 @@
+{
+  "tool": "built-in image_gen",
+  "designs": [
+    {
+      "id": "bananboersen",
+      "kind": "banner",
+      "prompt": "Use case: stylized-concept. Design ONE premium 3:1 panoramic profile background banner, about 2172x724, opaque, for the Stenbygaard Stickers app. Reference image is the Bananationalbanken brand mascot for palette and materials, not to copy as a flat logo. Scene: a miniature luxurious banana stock exchange in deep emerald green and rich polished gold; on the RIGHT third a gleaming bronze bull in front of a rising emerald candlestick graph made of glass, a few gold coins embossed with banana symbols and small banana accents, subtle architectural columns in the distance. LEFT half and middle calm, dark green velvet and soft light for profile avatar/name overlay. Cinematic tactile 3D game collectible rendering, sophisticated legible composition at mobile size, no lettering or numbers, no watermark, no frame. Distinct from casino: no playing cards, chips, roulette or dice.",
+      "refs": [
+        "C:/Git/StenbygaardStickers/.data/v3.0-aktiemarked/public/market/companies/bananationalbanken.webp"
+      ],
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-e0a0a206-e166-4139-9fb8-dd43286ac934.png"
+    },
+    {
+      "id": "dybhav",
+      "kind": "banner",
+      "prompt": "Use case: stylized-concept. Design ONE premium 3:1 panoramic profile background banner, about 2172x724, opaque, for the Stenbygaard Stickers app. Match the richly rendered cinematic illustrative polish of reference but invent a completely new UNDERWATER scene. Midnight deep ocean blue, turquoise luminous jellyfish and softly glowing corals near the lower right, one beautiful graceful manta ray swimming across the RIGHT side beneath shafts of silver-blue moonlight. Subtle distant ocean reef silhouettes, bioluminescent particles, calm dark open water across middle-left for a user avatar and name. Magical elegant colorful 3D illustrated game art, polished, not childish, not photoreal. No banana, no palm leaves, no ice crystals, no aurora, no text, no watermark, no frame.",
+      "refs": [
+        "C:/Git/StenbygaardStickers/.data/v3.0-aktiemarked/public/shop/banners/nordlys-v1.webp"
+      ],
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-f8626f92-9750-48fb-b16e-0a36e69bf67a.png"
+    },
+    {
+      "id": "boersbaron",
+      "kind": "frame",
+      "prompt": "Use case: stylized-concept. Create ONE square circular PROFILE PHOTO FRAME with REAL TRANSPARENT background both outside the ring AND through its large central circular aperture. 1024x1024 or larger. Reference 1 is the app's bank style/materials; reference 2 demonstrates avatar-ring construction only. Rich polished gold and deep emerald green stock-market theme. A luxurious clean closed circular gold ring, small sculpted gold banana coins tucked into lower left, a compact upward emerald arrow climbing along the outside upper-right arc, emerald glass candlestick bars following the lower-right rim, modest laurel details at bottom, small golden bull head crest centered at bottom. All details remain on the rim, nothing crosses the portrait hole. Perfect front view circular silhouette, no perspective or elliptical ring. Ring spans roughly x5–95%, y5–95%; central aperture about x18–82%, y18–82%, truly empty transparent. Sharp silhouette, lavish tactile collectible 3D app artwork, large readable shapes at 40px, no lettering, no numbers, no card suits, no roulette, no solid background, no white or checkerboard baked in. No person/face in aperture.",
+      "refs": [
+        "C:/Git/StenbygaardStickers/.data/v3.0-aktiemarked/public/market/companies/bananationalbanken.webp",
+        "C:/Git/StenbygaardStickers/.data/v3.0-aktiemarked/public/shop/frames/casino-royal-v1.webp"
+      ],
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-b6325798-2526-47de-a6fd-6e4ecc7078a8.png"
+    },
+    {
+      "id": "kursstorm",
+      "kind": "frame",
+      "prompt": "Use case: stylized-concept. Create ONE square circular PROFILE PHOTO FRAME, real transparent alpha outside AND in the big central circular hole. 1024x1024 or larger. Reference is only ring construction and polished tactile 3D app quality; invent a different stock trader design. A sleek polished dark gunmetal and silver circular rim with deep navy enamel, green rising candlesticks hugging the outer RIGHT arc and red falling candlesticks hugging the outer LEFT arc. Discreet tiny luminous green and red circuit light accents, small sculpted silver lightning-bolt emblem at the very bottom, two small stacked silver coins integrated at lower edge. Deliberately sharper, cooler and more technical than a gold baron design. Large clean readable forms, don't make a messy digital screen. All ornaments confined to rim: central circular aperture x18–82%, y18–82% completely empty and transparent. Outer ring x5–95%,y5–95%, perfectly circular front-facing, no perspective/ellipse. No text, numbers, watermark, person, photo, checkerboard, background, bull, gold, bananas, playing cards or casino chips.",
+      "refs": [
+        "C:/Git/StenbygaardStickers/.data/v3.0-aktiemarked/public/shop/frames/casino-royal-v1.webp"
+      ],
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-4aa48972-f56e-444a-927e-12ba5eb228a1.png"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "word": "SKUMFIDUS",
+    "connector": "GIPS",
+    "audit": {
+      "issues": [],
+      "crossings": 224,
+      "blocks2": 13,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 647,
+      "totalLetters": 871,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 42
+    },
+    "imagesValid": true
+  },
+  {
+    "word": "STEMNING",
+    "connector": "GIPS",
+    "audit": {
+      "issues": [],
+      "crossings": 224,
+      "blocks2": 13,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 646,
+      "totalLetters": 870,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 42
+    },
+    "imagesValid": true
+  },
+  {
+    "word": "SKUM",
+    "connector": "GIPS",
+    "audit": {
+      "issues": [],
+      "crossings": 223,
+      "blocks2": 13,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 643,
+      "totalLetters": 866,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 42
+    },
+    "imagesValid": true
+  }
+]

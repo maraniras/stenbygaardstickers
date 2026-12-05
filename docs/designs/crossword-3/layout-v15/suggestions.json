@@ -1,0 +1,306 @@
+[
+  {
+    "word": "SKOEN",
+    "x": -12,
+    "y": -9,
+    "d": 0,
+    "hits": [
+      {
+        "word": "CERVELO",
+        "letter": "O"
+      },
+      {
+        "word": "TON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "KLOVN",
+    "x": -12,
+    "y": -9,
+    "d": 0,
+    "hits": [
+      {
+        "word": "CERVELO",
+        "letter": "O"
+      },
+      {
+        "word": "TON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "NYLON",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "STRAF",
+    "x": -12,
+    "y": 8,
+    "d": 0,
+    "hits": [
+      {
+        "word": "BAR",
+        "letter": "R"
+      },
+      {
+        "word": "KAFFEKOP",
+        "letter": "F"
+      }
+    ]
+  },
+  {
+    "word": "UROEN",
+    "x": -12,
+    "y": -9,
+    "d": 0,
+    "hits": [
+      {
+        "word": "CERVELO",
+        "letter": "O"
+      },
+      {
+        "word": "TON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "SYDEN",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "JYDEN",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "LYDEN",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "PYTON",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "TYREN",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "MYREN",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "MYTEN",
+    "x": -1,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "YUAN",
+    "x": 0,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "YARN",
+    "x": 0,
+    "y": -1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "Y"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "N"
+      }
+    ]
+  },
+  {
+    "word": "SILO",
+    "x": 0,
+    "y": -2,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "S"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "O"
+      }
+    ]
+  },
+  {
+    "word": "SOLO",
+    "x": 0,
+    "y": -2,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "S"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "O"
+      }
+    ]
+  },
+  {
+    "word": "SAGO",
+    "x": 0,
+    "y": -2,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "S"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "O"
+      }
+    ]
+  },
+  {
+    "word": "SØKO",
+    "x": 0,
+    "y": -2,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "S"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "O"
+      }
+    ]
+  },
+  {
+    "word": "SUMO",
+    "x": 0,
+    "y": -2,
+    "d": 0,
+    "hits": [
+      {
+        "word": "SYREGRÆNSE",
+        "letter": "S"
+      },
+      {
+        "word": "MEGAFON",
+        "letter": "O"
+      }
+    ]
+  }
+]

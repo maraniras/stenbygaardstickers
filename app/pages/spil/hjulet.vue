@@ -22,6 +22,13 @@ const wheelJackpot = computed(() =>
   jackpotWon.value ? (state.value?.wheel?.jackpotAmount ?? prize.value) : jackpotToday.value,
 )
 const reacted = ref(false)
+const spinsLeft = computed(() =>
+  Math.max(
+    0,
+    (state.value?.wheelSpinLimit ?? 1) -
+      (state.value?.wheelSpinsUsed ?? (state.value?.wheel ? 1 : 0)),
+  ),
+)
 watch(
   () => state.value?.day,
   () => {
@@ -41,10 +48,11 @@ onBeforeUnmount(() => {
   animation.value = false
 })
 async function play(direction: 1 | -1 = 1) {
-  if (spinning.value || !state.value || state.value.wheel) return
+  if (spinning.value || !state.value || !spinsLeft.value) return
   const owner = name.value
   spinning.value = true
   animation.value = true
+  reacted.value = false
   error.value = ''
   try {
     const response = await spin()
@@ -114,7 +122,7 @@ async function play(direction: 1 | -1 = 1) {
           :rotation="rotation"
           :spinning="spinning"
           :jackpot="wheelJackpot"
-          :enabled="!!name && !!state && !state.wheel && !spinning"
+          :enabled="!!name && !!state && spinsLeft > 0 && !spinning"
           @spin="play"
         />
       </div>
@@ -154,7 +162,9 @@ async function play(direction: 1 | -1 = 1) {
         <WheelResultReaction
           :kind="prize === 0 ? 'miv' : jackpotWon ? 'jackpot' : 'win'"
           :animate="reacted"
-        /><span class="result-label">Dagens resultat</span>
+        /><span class="result-label">{{
+          (state.wheelSpinLimit ?? 1) > 1 ? 'Seneste spin' : 'Dagens resultat'
+        }}</span>
         <h2>
           {{
             jackpotWon
@@ -177,7 +187,7 @@ async function play(direction: 1 | -1 = 1) {
         </p>
       </div>
       <button
-        v-else
+        v-if="spinsLeft > 0 || spinning"
         class="play"
         :disabled="spinning"
         @click="play()"
@@ -190,7 +200,11 @@ async function play(direction: 1 | -1 = 1) {
         ><span
           >{{ spinning ? 'Kom så, hjulet…' : 'Drej hjulet'
           }}<small>{{
-            spinning ? 'Lidt spænding må der være' : 'Tryk her eller træk i hjulet'
+            spinning
+              ? 'Lidt spænding må der være'
+              : (state.wheelSpinLimit ?? 1) > 1
+                ? `${spinsLeft} af 2 spins tilbage`
+                : 'Tryk her eller træk i hjulet'
           }}</small></span
         ><span
           class="play-arrow"
@@ -288,7 +302,7 @@ async function play(direction: 1 | -1 = 1) {
             </li>
           </ul>
         </details>
-        <small>Ét spin pr. bruger pr. spildøgn. Nyt spin kl. 04.00 dansk tid.</small>
+        <small>Ét spin pr. spildøgn — to den 24. og 31. december. Nye spins kl. 04.00.</small>
       </div>
     </dialog>
   </div>

@@ -1,5 +1,9 @@
 import { CROSSWORD_STEAL_LIMIT } from '../../../shared/utils/crossword-steals'
-import { crosswordDefinition, type CrosswordId } from '../../../shared/utils/crosswords'
+import {
+  crosswordDefinition,
+  crosswordPuzzleReady,
+  type CrosswordId,
+} from '../../../shared/utils/crosswords'
 import {
   CROSSWORD_HELP_THRESHOLDS,
   crosswordHelpPurchaseCount,
@@ -9,7 +13,11 @@ import {
   type CrosswordLetterShop,
 } from '../../../shared/utils/crossword-letters'
 import type { EconomyRecord } from '../../../shared/types/economy'
-import { recordCrosswordCompletion } from '../economy/new-achievements'
+import {
+  recordCrosswordCompletion,
+  recordUnaidedCrossword,
+  canEarnUnaidedCrossword,
+} from '../economy/new-achievements'
 import {
   MARVEL_COLUMNS,
   MARVEL_ROWS,
@@ -24,6 +32,14 @@ import type {
   CrosswordView,
 } from '../../../shared/types/crossword'
 import { createHash } from 'node:crypto'
+import { crosswordFiftyOptions, crosswordWordCheck } from './lifeline-rules'
+import {
+  CROSSWORD_FIFTY_PRICE,
+  CROSSWORD_FIFTY_LIMIT,
+  CROSSWORD_WORD_CHECK_PRICE,
+  type CrosswordLifelineRequest,
+  type CrosswordLifelineResult,
+} from '../../../shared/utils/crossword-lifelines'
 import {
   crosswordOpen,
   crosswordOpeningTime,
@@ -33,10 +49,31 @@ import {
 import { gameDay, nextGameReset } from '../../../shared/utils/game-day'
 import { CROSSWORD_PREVIEW, CROSSWORD_COLUMNS, CROSSWORD_ROWS } from '../../data/crossword'
 import { CROSSWORD_2_COLUMNS, CROSSWORD_2_ROWS, CROSSWORD_2_ENTRIES } from '../../data/crossword-2'
+import { CROSSWORD_3_COLUMNS, CROSSWORD_3_ROWS, CROSSWORD_3_ENTRIES } from '../../data/crossword-3'
+import {
+  CHRISTMAS_COLUMNS,
+  CHRISTMAS_ROWS,
+  CHRISTMAS_ENTRIES,
+} from '../../data/crossword-christmas'
 
 const STORE = 'crossword-games'
 const ID = '1'
 function puzzleData(id: CrosswordId = '1') {
+  if (!crosswordPuzzleReady(id)) return { entries: [], columns: 0, rows: 0, decorations: undefined }
+  if (id === '3')
+    return {
+      entries: CROSSWORD_3_ENTRIES,
+      columns: CROSSWORD_3_COLUMNS,
+      rows: CROSSWORD_3_ROWS,
+      decorations: undefined,
+    }
+  if (id === 'christmas')
+    return {
+      entries: CHRISTMAS_ENTRIES,
+      columns: CHRISTMAS_COLUMNS,
+      rows: CHRISTMAS_ROWS,
+      decorations: undefined,
+    }
   if (id === '2')
     return {
       entries: CROSSWORD_2_ENTRIES,
@@ -62,8 +99,16 @@ const MARVEL_REVISION = createHash('sha256')
   .update(JSON.stringify(MARVEL_ENTRIES))
   .digest('hex')
   .slice(0, 16)
+const CHRISTMAS_REVISION = createHash('sha256')
+  .update(JSON.stringify(CHRISTMAS_ENTRIES))
+  .digest('hex')
+  .slice(0, 16)
 const TWO_REVISION = createHash('sha256')
   .update(JSON.stringify(CROSSWORD_2_ENTRIES))
+  .digest('hex')
+  .slice(0, 16)
+const THREE_REVISION = createHash('sha256')
+  .update(JSON.stringify(CROSSWORD_3_ENTRIES))
   .digest('hex')
   .slice(0, 16)
 const REVISION = createHash('sha256')
@@ -135,12 +180,24 @@ export function crosswordView(
     preview,
     winner: state.winner,
     completed: !!(name && state.finished[`u:${nameKey(name)}`]),
+    ...(!preview && name && state.finished[`u:${nameKey(name)}`]
+      ? { completedLetters: crosswordSolution(id) }
+      : {}),
     helpAt,
     helpAvailable: !!(open && helpAt && Date.parse(helpAt) <= now.getTime()),
-    ...(open || preview
+    ...((open || preview) && crosswordPuzzleReady(id)
       ? {
           puzzle: {
-            revision: id === ID ? REVISION : id === '2' ? TWO_REVISION : MARVEL_REVISION,
+            revision:
+              id === ID
+                ? REVISION
+                : id === '2'
+                  ? TWO_REVISION
+                  : id === '3'
+                    ? THREE_REVISION
+                    : id === 'christmas'
+                      ? CHRISTMAS_REVISION
+                      : MARVEL_REVISION,
             columns: puzzle.columns,
             rows: puzzle.rows,
             decorations: puzzle.decorations,
@@ -171,6 +228,9 @@ export function crosswordLetterShop(
 export async function crosswordViewForUser(state: CrosswordState, name?: string, preview = false) {
   const view = crosswordView(state, name, preview)
   if (view.open && name && !preview) {
+    const wallet = await readEconomy(name)
+    view.lifelines = wallet?.crosswordLifelines?.[view.id] ?? { fifty: {}, wordChecks: [] }
+    if (view.id !== '1') view.letterShop = crosswordLetterShop(wallet, view.id)
     const steals = state.steals?.[`u:${nameKey(name)}`] ?? []
     view.stealHelp = {
       used: steals.length,
@@ -178,9 +238,103 @@ export async function crosswordViewForUser(state: CrosswordState, name?: string,
       cells: steals.map((s) => s.cell),
     }
   }
-  if (view.id !== '1' && view.open && name && !preview)
-    view.letterShop = crosswordLetterShop(await readEconomy(name), view.id)
   return view
+}
+
+/** Price, validation, receipt and debit are server-owned and committed atomically. */
+export async function buyCrosswordLifeline(
+  state: CrosswordState,
+  name: string,
+  input: unknown,
+  now = new Date(),
+): Promise<CrosswordLifelineResult> {
+  const id = state.id || ID
+  if (!crosswordOpen(state, now))
+    throw createError({ statusCode: 403, statusMessage: 'Krydsordet er ikke åbnet.' })
+  if (state.finished[`u:${nameKey(name)}`])
+    throw createError({ statusCode: 409, statusMessage: 'Du har allerede løst krydsordet.' })
+  if (!input || typeof input !== 'object')
+    throw createError({ statusCode: 400, statusMessage: 'Vælg en livlinje.' })
+  const body = input as CrosswordLifelineRequest
+  const solution = crosswordSolution(id)
+  let answer = '',
+    expected = CROSSWORD_FIFTY_PRICE
+  if (body.kind === 'fifty') {
+    if (typeof body.cell !== 'string' || !Object.hasOwn(solution, body.cell))
+      throw createError({ statusCode: 400, statusMessage: 'Vælg et bogstavfelt.' })
+    if (state.progress?.[`u:${nameKey(name)}`]?.correctLetters?.[body.cell])
+      throw createError({ statusCode: 409, statusMessage: 'Feltet er allerede bekræftet korrekt.' })
+  } else if (body.kind === 'word') {
+    const word = Number.isInteger(body.entry) && puzzleData(id).entries[body.entry]
+    if (
+      !word ||
+      typeof body.answer !== 'string' ||
+      body.answer.length !== word.answer.length ||
+      !/^[A-ZÆØÅ]+$/i.test(body.answer)
+    )
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Udfyld hele ordet, før du tjekker det.',
+      })
+    answer = body.answer.toLocaleUpperCase('da-DK')
+    expected = word.answer.length * CROSSWORD_WORD_CHECK_PRICE
+  } else throw createError({ statusCode: 400, statusMessage: 'Vælg en gyldig livlinje.' })
+  if (body.price !== expected)
+    throw createError({ statusCode: 409, statusMessage: 'Bekræft den aktuelle pris på livlinjen.' })
+  const { result } = await mutateEconomy(name, (wallet) => {
+    if (wallet.crosswordCompletions?.[id])
+      throw createError({ statusCode: 409, statusMessage: 'Du har allerede løst krydsordet.' })
+    const saved = wallet.crosswordLifelines?.[id] ?? { fifty: {}, wordChecks: [] }
+    const options = body.kind === 'fifty' ? saved.fifty[body.cell] : undefined
+    const checked =
+      body.kind === 'word'
+        ? saved.wordChecks.find((c) => c.entry === body.entry && c.answer === answer)
+        : undefined
+    if (options || checked)
+      return {
+        kind: body.kind,
+        ...(options ? { options } : { correct: checked!.correct }),
+        charged: 0,
+        help: saved,
+      }
+    if (body.kind === 'fifty' && Object.keys(saved.fifty).length >= CROSSWORD_FIFTY_LIMIT)
+      throw createError({
+        statusCode: 409,
+        statusMessage: 'Du har brugt alle tre 50/50-livlinier i dette krydsord.',
+      })
+    if (body.kind === 'fifty' && wallet.crosswordLetterPurchases?.[id]?.includes(body.cell))
+      throw createError({
+        statusCode: 409,
+        statusMessage: 'Du har allerede købt det rigtige bogstav.',
+      })
+    if (wallet.balance < expected)
+      throw createError({ statusCode: 400, statusMessage: 'Du har ikke nok bananer.' })
+    let response: { options?: string[]; correct?: boolean }
+    let receipt: string
+    if (body.kind === 'fifty') {
+      const correct = solution[body.cell]!
+      const pair = crosswordFiftyOptions(correct)
+      saved.fifty[body.cell] = pair
+      response = { options: pair }
+      receipt = `fifty:${body.cell}`
+    } else {
+      const correct = crosswordWordCheck(puzzleData(id).entries[body.entry]!.answer, answer)
+      saved.wordChecks.push({ entry: body.entry, answer, correct })
+      response = { correct }
+      receipt = `word:${body.entry}:${createHash('sha256').update(answer).digest('hex').slice(0, 20)}`
+    }
+    wallet.balance -= expected
+    ;(wallet.crosswordLifelines ??= {})[id] = saved
+    wallet.history.unshift({
+      id: `crossword:${id}:${receipt}`,
+      amount: -expected,
+      label: `${crosswordDefinition(id).title} · ${body.kind === 'fifty' ? '50/50' : 'Ordtjek'}`,
+      at: now.toISOString(),
+    })
+    wallet.history = wallet.history.slice(0, 250)
+    return { kind: body.kind, ...response, charged: expected, help: saved }
+  })
+  return result
 }
 
 export async function buyCrosswordLetter(
@@ -204,6 +358,8 @@ export async function buyCrosswordLetter(
   if (typeof cell !== 'string' || !Object.hasOwn(solution, cell))
     throw createError({ statusCode: 400, statusMessage: 'Vælg et bogstavfelt.' })
   const { record } = await mutateEconomy(name, (wallet) => {
+    if (wallet.crosswordCompletions?.[id])
+      throw createError({ statusCode: 409, statusMessage: 'Du har allerede løst krydsordet.' })
     const cells = wallet.crosswordLetterPurchases?.[id] ?? []
     // Retrying a lost response restores the same letter without another debit.
     if (cells.includes(cell)) return
@@ -242,6 +398,11 @@ export function crosswordAdminProgress(
   state: CrosswordState,
   users: { name: string }[],
 ): CrosswordAdminProgress {
+  if (!crosswordPuzzleReady(state.id))
+    throw createError({
+      statusCode: 409,
+      statusMessage: 'Krydsordets ord og opsætning er ikke klar endnu.',
+    })
   const solution = crosswordSolution(state.id)
   const subjects = new Map(
     [...new Set([...Object.keys(state.progress || {}), ...Object.keys(state.finished)])].map(
@@ -278,6 +439,11 @@ export function crosswordAdminProgress(
 }
 
 export function scheduleCrossword(state: CrosswordState, value: unknown, now = new Date()) {
+  if (!crosswordPuzzleReady(state.id) && value)
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Ordene og opsætningen skal tilføjes, før krydsordet kan åbnes.',
+    })
   if (state.winner || crosswordOpen(state, now))
     throw createError({
       statusCode: 409,
@@ -409,9 +575,9 @@ export function submitCrossword(
   crosswordHelp(state, key, answers, now)
   state.attempts[key] = now.getTime()
   if (correct) {
-    const finished = { name, at: now.toISOString() }
+    const finished = { name, at: now.toISOString(), lifelineBadgeEligible: true as const }
     state.finished[key] = finished
-    state.winner ??= finished
+    state.winner ??= { name, at: finished.at }
   }
   return correct
 }
@@ -576,9 +742,26 @@ export async function settleCrosswordCompletion(state: CrosswordState, name: str
   const existing = await readEconomy(name)
   const prize =
     state.winner && nameKey(state.winner.name) === nameKey(name) ? 0 : definition.completionPrize
-  if (existing?.crosswordCompletions?.[id] && (!prize || existing.claims[receipt])) return false
+  const mayEarnUnaided = canEarnUnaidedCrossword(
+    existing,
+    id,
+    finished,
+    !!state.steals?.[`u:${nameKey(name)}`]?.length,
+  )
+  if (
+    existing?.crosswordCompletions?.[id] &&
+    (!prize || existing.claims[receipt]) &&
+    !mayEarnUnaided
+  )
+    return false
   const { result } = await mutateEconomy(name, (wallet) => {
     const added = recordCrosswordCompletion(wallet, id, finished.at)
+    const unaided = recordUnaidedCrossword(
+      wallet,
+      id,
+      finished,
+      !!state.steals?.[`u:${nameKey(name)}`]?.length,
+    )
     const paid =
       !!prize &&
       creditBananas(
@@ -588,7 +771,7 @@ export async function settleCrosswordCompletion(state: CrosswordState, name: str
         definition.title + ' · gennemført',
         new Date(finished.at),
       )
-    return added || paid
+    return added || paid || unaided
   })
   return result
 }

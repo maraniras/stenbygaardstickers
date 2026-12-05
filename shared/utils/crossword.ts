@@ -1,4 +1,5 @@
 import type { CrosswordState } from '../types/crossword'
+import { crosswordPuzzleReady } from './crosswords'
 
 export const CROSSWORD_PRIZE = 1000
 export const CROSSWORD_PHYSICAL_PRIZE = {
@@ -8,10 +9,12 @@ export const CROSSWORD_PHYSICAL_PRIZE = {
 } as const
 export const CROSSWORD_WINNER_BADGE = 'crossword-1-winner'
 export function crosswordOpen(state: CrosswordState, now = new Date()) {
-  return !!state.opensAt && Date.parse(state.opensAt) <= now.getTime()
+  return (
+    crosswordPuzzleReady(state.id) && !!state.opensAt && Date.parse(state.opensAt) <= now.getTime()
+  )
 }
 
-/** Opening day plus one full calendar day, then 04:00 in Denmark. */
+/** Help starts on the opening date + 2 calendar days at 04:00 in Copenhagen. */
 export function crosswordHelpAt(state: Pick<CrosswordState, 'opensAt' | 'id'>) {
   if (!state.opensAt) return null
   const openingDate = new Intl.DateTimeFormat('sv-SE', {
@@ -32,7 +35,7 @@ export function crosswordHelpAt(state: Pick<CrosswordState, 'opensAt' | 'id'>) {
 export function crosswordOpeningTime(value: unknown) {
   if (value === null || value === '') return null
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))
-    throw new Error('Vælg dato og tidspunkt i dansk tid.')
+    throw new Error('Vælg dato og tidspunkt.')
   const target = Date.parse(value + ':00Z')
   if (!Number.isFinite(target)) throw new Error('Ugyldigt tidspunkt.')
   const format = new Intl.DateTimeFormat('sv-SE', {
@@ -50,5 +53,5 @@ export function crosswordOpeningTime(value: unknown) {
     if (local === value) return new Date(guess).toISOString()
     guess += target - Date.parse(local + ':00Z')
   }
-  throw new Error('Tidspunktet findes ikke i dansk tid. Vælg et andet tidspunkt.')
+  throw new Error('Det valgte tidspunkt findes ikke. Vælg et andet tidspunkt.')
 }

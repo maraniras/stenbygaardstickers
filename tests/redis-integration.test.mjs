@@ -190,7 +190,9 @@ test('real Redis executes account Lua, concurrent credits, deadline guards, jour
   await t.test(
     'competing real Redis market workers publish one deterministic price path and compressed history',
     async () => {
-      const now = Math.floor(Date.now() / 60000) * 60000
+      // Eight actual trading hours, independent of the wall clock or overnight closure.
+      const day = new Date(Date.now() - 86400000).toISOString().slice(0, 10)
+      const now = Date.parse(`${day}T15:00:00Z`)
       const config = {
         revision: 1,
         opensAt: new Date(now - 8 * 3600000).toISOString(),

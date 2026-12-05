@@ -29,7 +29,7 @@ export async function createMarketAlert(
   if (!snapshot.quoteAt || !current)
     throw createError({
       statusCode: 409,
-      statusMessage: 'Kursalarmer kan oprettes, når markedet er åbnet',
+      statusMessage: 'Kursalarmer kan oprettes, når Bananbørsen er åbnet',
     })
   if (target === current)
     throw createError({

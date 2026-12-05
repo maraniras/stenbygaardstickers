@@ -43,8 +43,11 @@ watch(
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg> Video
       </span>
       <div class="over">
-        <div class="place">{{ sticker.city }}, {{ sticker.country }}</div>
-        <h3>{{ sticker.title }}</h3>
+        <div class="caption-copy">
+          <div class="place">{{ sticker.city }}, {{ sticker.country }}</div>
+          <h3>{{ sticker.title }}</h3>
+        </div>
+        <StickerPeople :names="sticker.placedBy" />
       </div>
     </div>
     <div class="meta">
@@ -122,6 +125,10 @@ watch(
   fill: currentColor;
 }
 .over {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
   position: absolute;
   left: 0;
   right: 0;
@@ -129,6 +136,9 @@ watch(
   padding: 48px 16px 14px;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
   color: #fff;
+}
+.caption-copy {
+  min-width: 0;
 }
 .place {
   font-size: 13px;

@@ -21,7 +21,7 @@ const countdown = computed(() => {
     :class="{ compact }"
   >
     Nyt spil om <b>{{ countdown }}</b
-    ><span>Kl. 04.00 dansk tid</span>
+    ><span>Kl. 04.00</span>
   </p>
 </template>
 <style scoped>

@@ -12,10 +12,7 @@ const boxesDone = computed(() => Boolean(state.value?.boxes))
 </script>
 <template>
   <div class="christmas-page">
-    <PageHeader
-      title="Spil"
-      description="Julehygge, nisser og gaver, der skifter hænder."
-    >
+    <PageHeader title="Spil">
       <template #actions
         ><BananaBalance
           v-if="state"

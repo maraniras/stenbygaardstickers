@@ -20,6 +20,9 @@ export interface BananaTransaction {
   at: string
 }
 export interface EconomyPublic {
+  shopPurchased?: boolean
+  profileDressed?: boolean
+  crosswordUnaided?: boolean
   marketHoldings?: import('./market').MarketHolding[]
   adminGiftReceived?: boolean
   crosswordCompletedCount?: number
@@ -53,12 +56,16 @@ export interface WheelRun {
   jackpotAmount?: number
 }
 export interface EconomyRecord extends EconomyPublic {
+  profileDressedAt?: string
+  crosswordUnaidedAt?: string
+  shopPurchases?: Record<string, import('./shop').ShopPurchase>
   adminGiftReceivedAt?: string
   crosswordCompletions?: Record<string, string>
   marketProgress?: import('./market-achievements').MarketProgress
   market?: import('./market').MarketAccount
   /** Private, durable paid cells. Stored with the debit in the same atomic wallet update. */
   crosswordLetterPurchases?: Record<string, string[]>
+  crosswordLifelines?: Record<string, import('../utils/crossword-lifelines').CrosswordLifelineView>
   /** Private durable snapshots prevent country rewards resetting after deletion or edits. */
   stickerRewards?: {
     version: 2
@@ -104,6 +111,7 @@ export interface EconomyRecord extends EconomyPublic {
     {
       city?: CityRun
       wheel?: WheelRun
+      wheelRuns?: WheelRun[]
       boxes?: import('./boxes').BoxesRun
       wordle?: import('./wordle').WordleRun
     }
@@ -123,6 +131,8 @@ export interface DailyResponse {
   history: BananaTransaction[]
   city: DailyCityState
   wheel: WheelRun | null
+  wheelSpinsUsed: number
+  wheelSpinLimit: number
   boxes: import('./boxes').BoxesRun | null
   wheelJackpot: number
 }

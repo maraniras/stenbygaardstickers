@@ -49,7 +49,7 @@ test('the 24-company catalogue validates and includes the four requested firms',
     ['high', 7],
   ])
     assert.equal(config.companies.filter((c) => c.risk === risk).length, count)
-  assert.throws(() =>
+  assert.doesNotThrow(() =>
     rules().cleanMarketConfig(
       {
         ...config,
@@ -86,7 +86,7 @@ test('favorites accepts all 24 companies and rejects over-limit or unknown entri
   )
   await exports.default({})
   assert.equal(stored.market.favorites.length, 24)
-  for (const invalid of [[...ids, ids[0]], ['missing']]) {
+  for (const invalid of [Array.from({ length: 101 }, () => ids[0]), ['missing']]) {
     body = { ids: invalid }
     await assert.rejects(
       () => exports.default({}),
@@ -153,7 +153,7 @@ test('market rejects duplicate identities/tickers, fractional price precision an
     [{ ...company, initialPrice: 2.555 }],
     [{ ...company, risk: 'unknown' }],
     [{ ...company, ticker: 'bad ticker' }],
-    Array.from({ length: 25 }, (_, i) => ({ ...company, id: `id-${i}`, ticker: `C${i}` })),
+    Array.from({ length: 101 }, (_, i) => ({ ...company, id: `id-${i}`, ticker: `C${i}` })),
   ]) {
     assert.throws(() => a.cleanMarketConfig({ ...base, companies }, 1))
   }
@@ -165,7 +165,7 @@ test('market configuration persists, preserves stable identities and rejects sta
   const first = await h.api.saveMarketConfig({
     revision: 0,
     opensAt: '2027-01-01T07:00:00Z',
-    companies: [company],
+    companies: [{ ...company, opensAt: '2027-01-01T07:00:00.000Z' }],
   })
   assert.equal(first.revision, 1)
   assert.equal((await h.api.readMarketConfig()).opensAt, '2027-01-01T07:00:00.000Z')
@@ -175,14 +175,14 @@ test('market configuration persists, preserves stable identities and rejects sta
   )
   const second = await h.api.saveMarketConfig({
     ...first,
-    companies: [{ ...company, name: 'Nyt navn', ticker: 'BBB' }],
+    companies: [{ ...first.companies[0], name: 'Nyt navn', ticker: 'BBB' }],
   })
   assert.equal(second.companies[0].id, 'first')
   await assert.rejects(
     () =>
       h.api.saveMarketConfig({
         ...second,
-        companies: [{ ...company, logo: 'https://untrusted.example/logo.png' }],
+        companies: [{ ...second.companies[0], logo: 'https://untrusted.example/logo.png' }],
       }),
     (e) => e.statusCode === 400,
   )

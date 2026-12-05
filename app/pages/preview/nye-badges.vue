@@ -50,11 +50,11 @@ function close() {
     <PageHeader
       title="Nye badges"
       back-to="/mig"
-      description="13 motiver · 33 niveauer"
+      :description="`${NEW_BADGE_DESIGNS.length} motiver · ${NEW_BADGE_DESIGNS.reduce((sum, badge) => sum + badge.names.length, 0)} niveauer`"
     />
     <p class="intro">
-      Sugardaddy, krydsord og aktiemarkedet. Tryk på et motiv for at se det større og se alle
-      niveauer.
+      Shop, profil-look, Sugardaddy, krydsord og Bananbørsen. Tryk på et motiv for at se det større
+      og se alle niveauer.
     </p>
     <div
       class="ring-controls"

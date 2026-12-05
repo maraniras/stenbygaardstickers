@@ -1,16 +1,31 @@
 <script setup lang="ts">
 definePageMeta({ key: (route) => route.fullPath })
 import { CROSSWORDS, isCrosswordId } from '../../../shared/utils/crosswords'
+import { crosswordWinnerBannerVisible } from '../../utils/crosswordWinner'
 useHead({ title: 'På Tværs · Stenbygaard Stickers' })
 const route = useRoute()
 const puzzleId = isCrosswordId(route.query.id) ? route.query.id : '1'
 const preview = route.query.preview === '1'
 const marvel = puzzleId === 'marvel'
-const { view, pending, error, reload, submit, checkHelp, buyLetter, stealLetter } = useCrossword(
-  preview,
-  puzzleId,
-)
+const {
+  view,
+  pending,
+  error,
+  now,
+  reload,
+  submit,
+  checkHelp,
+  buyLetter,
+  stealLetter,
+  buyLifeline,
+} = useCrossword(preview, puzzleId)
+const showWinnerBanner = computed(() => crosswordWinnerBannerVisible(view.value?.winner, now.value))
 const { name } = useUser()
+const crosswordAnimation = useState('crossword-animation', () => false)
+const completionOverlayOpen = useState('crossword-completion-open', () => false)
+const showCompletionMessages = computed(
+  () => !crosswordAnimation.value && !completionOverlayOpen.value,
+)
 const showLeaderboard = ref(false)
 const { reload: reloadWallet, reloadPeople } = useEconomy()
 const { reload: reloadUsers } = useUsers()
@@ -34,7 +49,12 @@ const opening = computed(() =>
     class="crossword-game"
   >
     <div
-      v-if="view.winner && !view.preview"
+      v-if="
+        view.winner &&
+        !view.preview &&
+        showWinnerBanner &&
+        (view.winner.name !== name || showCompletionMessages)
+      "
       class="competition-banner"
       role="status"
     >
@@ -45,10 +65,10 @@ const opening = computed(() =>
         vandt {{ view.title }}</strong
       >
       <span>{{
-        puzzleId === '2'
+        puzzleId === '2' || puzzleId === '3' || puzzleId === 'christmas'
           ? view.winner.name === name
-            ? 'Du har vundet 1.000 bananer samt den eksklusive profilramme og profilbanneret! Find dem under dine indstillinger.'
-            : 'Vinderen har fået 1.000 bananer, profilrammen og profilbanneret. Du får 50 bananer, når du løser krydsordet.'
+            ? `Du har vundet ${view.winnerPrize.toLocaleString('da-DK')} bananer samt den eksklusive profilramme og profilbanneret! Find dem under dine indstillinger.`
+            : `Vinderen har fået ${view.winnerPrize.toLocaleString('da-DK')} bananer, profilrammen og profilbanneret. Du får ${view.completionPrize} bananer, når du løser krydsordet.`
           : view.winner.name === name
             ? marvel
               ? 'Du har vundet 500 bananer, vinderbadgen samt den eksklusive profilramme og profilbanneret! Vælg ramme og banner under dine indstillinger.'
@@ -59,13 +79,22 @@ const opening = computed(() =>
       }}</span>
     </div>
     <p
-      v-if="view.completionPrize && view.completed && view.winner?.name !== name && !view.preview"
+      v-if="
+        view.completionPrize &&
+        view.completed &&
+        view.winner?.name !== name &&
+        !view.preview &&
+        showCompletionMessages
+      "
       class="competition-banner"
       role="status"
     >
       Du har løst {{ view.title }} og fået {{ view.completionPrize }} bananer.
     </p>
     <CrosswordBoard
+      opening-intro
+      :lifelines="view.lifelines"
+      :buy-lifeline="buyLifeline"
       :key="view.id + ':' + view.puzzle.revision + ':' + (name || 'anonym') + ':' + preview"
       :title="view.title"
       :puzzle="view.puzzle"
@@ -76,6 +105,9 @@ const opening = computed(() =>
       :help-at="view.helpAt"
       :help-available="view.helpAvailable"
       :completed="view.completed"
+      :completed-letters="view.completedLetters"
+      :winner-prize="view.winnerPrize"
+      :completion-prize="view.completionPrize"
       :check-help="checkHelp"
       :letter-shop="view.letterShop"
       :buy-letter="buyLetter"
@@ -125,14 +157,19 @@ const opening = computed(() =>
       :title="CROSSWORDS[puzzleId].title"
       back-to="/spil/oevrige"
     />
-    <section class="locked-card">
+    <AppLoading
+      v-if="pending && !view"
+      label="Henter krydsordet…"
+    />
+    <section
+      v-else
+      class="locked-card"
+    >
       <span class="eyebrow">{{ CROSSWORDS[puzzleId].title }}</span>
-      <h2>{{ pending ? 'Henter krydsordet…' : 'Krydsordet er ikke åbnet endnu' }}</h2>
+      <h2>Krydsordet er ikke åbnet endnu</h2>
       <p v-if="error">{{ error }}</p>
       <p v-else>
-        {{
-          opening ? 'Åbner ' + opening + ' (dansk tid).' : 'Åbningstidspunktet annonceres senere.'
-        }}
+        {{ opening ? 'Åbner ' + opening + '.' : 'Åbningstidspunktet annonceres senere.' }}
       </p>
       <p>Den første korrekte løsning vinder:</p>
       <CrosswordPrize :puzzle-id="puzzleId" />

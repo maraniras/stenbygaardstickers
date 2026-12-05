@@ -1,4 +1,3 @@
-import { MARKET_MAX_COMPANIES } from '../../shared/utils/market'
 import { marketHours } from '../../shared/utils/market-hours'
 import type { MarketCompany, MarketHolding, MarketSeries } from '../../shared/types/market'
 
@@ -46,19 +45,16 @@ export function marketPreviewPortfolios(companies: MarketCompany[]) {
       })),
   }))
 }
-export const previewCompanies: MarketCompany[] = Array.from(
-  { length: MARKET_MAX_COMPANIES },
-  (_, i) => ({
-    id: `preview-${i + 1}`,
-    name: i === 11 ? 'Minimal Indsats & Vækst A/S' : `Firma ${String(i + 1).padStart(2, '0')}`,
-    ticker: i === 11 ? 'MIV' : `AKT${String(i + 1).padStart(2, '0')}`,
-    logo: null,
-    initialPrice: [
-      1, 2, 3, 4, 5, 7, 10, 13, 16, 20, 25, 30, 38, 45, 52, 60, 70, 80, 90, 100, 18, 40, 65, 75,
-    ][i]!,
-    risk: (['low', 'medium', 'high'] as const)[i % 3]!,
-  }),
-)
+export const previewCompanies: MarketCompany[] = Array.from({ length: 24 }, (_, i) => ({
+  id: `preview-${i + 1}`,
+  name: i === 11 ? 'Minimal Indsats & Vækst A/S' : `Firma ${String(i + 1).padStart(2, '0')}`,
+  ticker: i === 11 ? 'MIV' : `AKT${String(i + 1).padStart(2, '0')}`,
+  logo: null,
+  initialPrice: [
+    1, 2, 3, 4, 5, 7, 10, 13, 16, 20, 25, 30, 38, 45, 52, 60, 70, 80, 90, 100, 18, 40, 65, 75,
+  ][i]!,
+  risk: (['low', 'medium', 'high'] as const)[i % 3]!,
+}))
 /** Presentation fixtures only. Never used by the server or the selected algorithm. */
 export function marketPreviewSeries(companies: MarketCompany[], now: number): MarketSeries[] {
   const end = Math.floor(now / 600000) * 600000

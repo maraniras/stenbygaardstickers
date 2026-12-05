@@ -1,6 +1,11 @@
 // Konfetti (canvas-confetti, hentes først når den skal bruges)
-export async function shootConfetti(size: 'normal' | 'small' = 'normal', waitForParticles = false) {
-  const confetti = (await import('canvas-confetti')).default
+export async function shootConfetti(
+  size: 'normal' | 'small' = 'normal',
+  waitForParticles = false,
+  canvas?: HTMLCanvasElement,
+) {
+  const library = (await import('canvas-confetti')).default
+  const confetti = canvas ? library.create(canvas, { resize: true, useWorker: true }) : library
   const colors = ['#ffc928', '#ff5a36', '#3f8cff', '#2bb673', '#b48cff']
   const base = { colors, zIndex: 1300, disableForReducedMotion: true }
   const first = confetti({

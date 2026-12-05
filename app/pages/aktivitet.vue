@@ -1,9 +1,36 @@
 <script setup lang="ts">
 import { NOTIFY_TYPES } from '../../shared/utils/notify'
 import type { ActivityItem } from '../../shared/types/activity'
+import { activityGroups } from '../../shared/utils/list-filters'
 useHead({ title: 'Din aktivitet · Stenbygaard Stickers' })
 const { name, ready } = useUser()
 const { items, unread, loading, error, reload, markRead } = useActivity()
+const unreadOnly = useViewState(
+  () => `activity:${name.value}:unread`,
+  () => false,
+)
+const type = useViewState(
+  () => `activity:${name.value}:type`,
+  () => 'all',
+)
+const now = ref(Date.now())
+let clock: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  clock = setInterval(() => {
+    now.value = Date.now()
+  }, 60000)
+})
+onBeforeUnmount(() => clearInterval(clock))
+const groups = computed(() =>
+  activityGroups(items.value, { unread: unreadOnly.value, type: type.value }, now.value),
+)
+const typeOptions = computed(() =>
+  NOTIFY_TYPES.filter((t) => items.value.some((i) => i.type === t.type)),
+)
+function resetFilters() {
+  unreadOnly.value = false
+  type.value = 'all'
+}
 onMounted(reload)
 const time = (at: string) =>
   new Date(at).toLocaleString('da-DK', {
@@ -53,6 +80,34 @@ async function open(item: ActivityItem) {
           Markér alle som læst
         </button>
       </div>
+      <div class="activity-filters">
+        <label
+          ><input
+            v-model="unreadOnly"
+            type="checkbox"
+          />
+          Kun ulæste</label
+        >
+        <label
+          >Beskedtype<select v-model="type">
+            <option value="all">Alle beskeder</option>
+            <option
+              v-for="option in typeOptions"
+              :key="option.type"
+              :value="option.type"
+            >
+              {{ option.label }}
+            </option>
+          </select></label
+        >
+        <button
+          v-if="unreadOnly || type !== 'all'"
+          class="chip"
+          @click="resetFilters"
+        >
+          Nulstil filtre
+        </button>
+      </div>
       <p
         v-if="error"
         role="alert"
@@ -65,12 +120,10 @@ async function open(item: ActivityItem) {
           Prøv igen
         </button>
       </p>
-      <p
+      <LoadingCards
         v-if="loading && !items.length"
-        role="status"
-      >
-        Henter aktivitet…
-      </p>
+        label="Henter aktivitet…"
+      />
       <div
         v-else-if="!items.length && !error"
         class="empty"
@@ -81,33 +134,44 @@ async function open(item: ActivityItem) {
           uden push.
         </p>
       </div>
-      <ol
-        v-else
-        class="activities"
-      >
-        <li
-          v-for="item in items"
-          :key="item.id"
+      <div v-else>
+        <p
+          v-if="!groups.length"
+          class="empty"
         >
-          <button
-            class="item"
-            :class="{ unread: !item.readAt }"
-            @click="open(item)"
-          >
-            <span
-              class="icon"
-              aria-hidden="true"
-              >{{ icon(item) }}</span
-            ><span class="copy"
-              ><b>{{ item.title }}</b
-              ><span>{{ item.body }}</span
-              ><time :datetime="item.createdAt"
-                >{{ time(item.createdAt) }}{{ !item.readAt ? ' · Ulæst' : '' }}</time
-              ></span
-            ><span aria-hidden="true">›</span>
-          </button>
-        </li>
-      </ol>
+          Ingen beskeder matcher filtrene.
+        </p>
+        <section
+          v-for="group in groups"
+          :key="group.key"
+        >
+          <h2 class="activity-day">{{ group.label }}</h2>
+          <ol class="activities">
+            <li
+              v-for="item in group.items"
+              :key="item.id"
+            >
+              <button
+                class="item"
+                :class="{ unread: !item.readAt }"
+                @click="open(item)"
+              >
+                <span
+                  class="icon"
+                  aria-hidden="true"
+                  >{{ icon(item) }}</span
+                ><span class="copy"
+                  ><b>{{ item.title }}</b
+                  ><span>{{ item.body }}</span
+                  ><time :datetime="item.createdAt"
+                    >{{ time(item.createdAt) }}{{ !item.readAt ? ' · Ulæst' : '' }}</time
+                  ></span
+                ><span aria-hidden="true">›</span>
+              </button>
+            </li>
+          </ol>
+        </section>
+      </div>
       <p class="hint">
         Dine seneste 100 beskeder gemmes. Pushindstillinger ændrer ikke din indbakke.
       </p>
@@ -115,6 +179,34 @@ async function open(item: ActivityItem) {
   </div>
 </template>
 <style scoped>
+.activity-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 16px;
+}
+.activity-filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.activity-filters select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+}
+.activity-day {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 24px 0 12px;
+}
 .activity-page {
   max-width: 640px;
   margin: auto;

@@ -2,31 +2,38 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { expectJob } from '../platform/jobs'
 import type { CrosswordState } from '../../../shared/types/crossword'
 import type { PushMessage } from '../../utils/push'
+import { CROSSWORD_IDS, isCrosswordId, type CrosswordId } from '../../../shared/utils/crosswords'
 
 type CrosswordPushKind = 'day-before' | 'reminder' | 'opened'
 interface CrosswordPushJob {
-  id?: '1' | 'marvel' | '2'
+  id?: CrosswordId
   opensAt: string
   kind: CrosswordPushKind
 }
 const pushInfo = (state: Pick<CrosswordState, 'id'>) =>
-  state.id === '2'
+  state.id === 'christmas'
     ? {
-        title: 'På Tværs #2',
-        prize: '1.000 bananer, en eksklusiv profilramme og et profilbanner',
-        url: '/spil/krydsord?id=2',
+        title: 'På Tværs: Jule Special',
+        prize: '500 bananer, en eksklusiv juleprofilramme og et profilbanner',
+        url: '/spil/krydsord?id=christmas',
       }
-    : state.id === 'marvel'
+    : state.id === '2' || state.id === '3'
       ? {
-          title: 'På Tværs: Doomsday Special',
-          prize: '500 bananer, en særlig badge og en eksklusiv profilramme og et profilbanner',
-          url: '/spil/krydsord?id=marvel',
+          title: `På Tværs #${state.id}`,
+          prize: '1.000 bananer, en eksklusiv profilramme og et profilbanner',
+          url: `/spil/krydsord?id=${state.id}`,
         }
-      : {
-          title: 'På Tværs #1',
-          prize: 'en RTA-kop, 1.000 bananer, en særlig badge, en profilramme og et profilbanner',
-          url: '/spil/krydsord',
-        }
+      : state.id === 'marvel'
+        ? {
+            title: 'På Tværs: Doomsday Special',
+            prize: '500 bananer, en særlig badge og en eksklusiv profilramme og et profilbanner',
+            url: '/spil/krydsord?id=marvel',
+          }
+        : {
+            title: 'På Tværs #1',
+            prize: 'en RTA-kop, 1.000 bananer, en særlig badge, en profilramme og et profilbanner',
+            url: '/spil/krydsord',
+          }
 const HOUR = 3600_000
 // Stay below the free QStash seven-day delay limit, relaying longer schedules.
 const MAX_DELAY = 6 * 24 * HOUR
@@ -146,7 +153,7 @@ export function checkCrosswordPushSchedule(now = new Date()): Promise<void> {
   if (now.getTime() < retryAt) return Promise.resolve()
   retryAt = now.getTime() + 5 * 60_000
   checking = (async () => {
-    for (const id of ['1', 'marvel', '2'] as const) {
+    for (const id of CROSSWORD_IDS) {
       const state = await readCrossword(id)
       if (!state.opensAt || state.winner || Date.parse(state.opensAt) <= now.getTime()) continue
       if (crosswordPushStatus(state) !== 'scheduled')
@@ -169,7 +176,7 @@ export async function deliverCrosswordPush(body: unknown, now = new Date()) {
   if (
     !candidate ||
     typeof candidate.opensAt !== 'string' ||
-    (candidate.id !== undefined && !['1', 'marvel', '2'].includes(candidate.id)) ||
+    (candidate.id !== undefined && !isCrosswordId(candidate.id)) ||
     !['day-before', 'reminder', 'opened'].includes(candidate.kind || '') ||
     !Number.isFinite(Date.parse(candidate.opensAt))
   )

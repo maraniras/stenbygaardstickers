@@ -22,17 +22,20 @@ const wallet = (a) => {
 }
 const badges = (a, r) => a.badgesFor('Anna', [], {}, { economy: { anna: a.publicEconomy(r) } })
 
-test('catalog has 13 series / 33 levels, correct rewards and market category', () => {
+test('catalog has 16 series / 36 levels, correct rewards and categories', () => {
   const { api: a } = setup(false, ['shared/utils/profile-badge-categories.ts'])
-  assert.equal(a.NEW_BADGE_DEFINITIONS.length, 13)
+  assert.equal(a.NEW_BADGE_DEFINITIONS.length, 16)
   assert.equal(
     a.NEW_BADGE_DEFINITIONS.reduce((sum, d) => sum + d.names.length, 0),
-    33,
+    36,
   )
   for (const d of a.NEW_BADGE_DEFINITIONS) {
     assert.equal(a.badgeCategory(d.id), d.category)
     const r = wallet(a)
     r.adminGiftReceivedAt = now.toISOString()
+    r.shopPurchases = { test: { at: now.toISOString() } }
+    r.profileDressedAt = now.toISOString()
+    r.crosswordUnaidedAt = now.toISOString()
     r.crosswordCompletions = Object.fromEntries(
       Array.from({ length: 25 }, (_, i) => [String(i), now.toISOString()]),
     )
@@ -84,7 +87,7 @@ test('projection backfills old first crossword non-winner completions without ad
     finished: { 'u:anna': { name: 'Anna', at: `${id}:finished` } },
   })
   const entries = await a.readPublicEconomyEntries()
-  assert.equal(entries.anna.wallet.crosswordCompletedCount, 3)
+  assert.equal(entries.anna.wallet.crosswordCompletedCount, a.CROSSWORD_IDS.length)
   assert.equal((await a.readEconomy('Anna')).balance, 75)
 })
 
@@ -101,7 +104,7 @@ test('winner and ordinary solver count once, including the first crossword with 
   assert.equal(await a.settleCrosswordCompletion(state, 'Nobody'), false)
 })
 
-test('confirmed orders round whole bananas, use net return and cannot debit twice or partially fail', () => {
+test('confirmed orders keep decimal cost, floor wallet balances and cannot debit twice or partially fail', () => {
   const { api: a } = setup()
   const r = wallet(a)
   trade(a, r, 'buy', 'buy', 100.01)
@@ -111,8 +114,8 @@ test('confirmed orders round whole bananas, use net return and cannot debit twic
   assert.throws(() => trade(a, r, 'bad', 'sell', 120, 2))
   assert.equal(JSON.stringify(r), before)
   trade(a, r, 'sell', 'sell', 110)
-  assert.equal(r.balance, 100008) // floor(110 - .05 * (110 - 101)) = 109
-  assert.equal(r.marketProgress.stats.realizedProfit, 8)
+  assert.equal(r.balance, 100008) // Buy for 100.01, floor wallet; sell payout floors to 109.
+  assert.ok(Math.abs(r.marketProgress.stats.realizedProfit - 8.99) < 1e-9)
   assert.equal(badges(a, r).find((b) => b.id === 'market-profit').earned, true)
 })
 

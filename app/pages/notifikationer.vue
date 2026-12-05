@@ -24,7 +24,9 @@ const deviceOn = computed(() => all.on.value || (Boolean(name.value) && badgePus
 const types = computed(() =>
   name.value
     ? NOTIFY_TYPES
-    : NOTIFY_TYPES.filter((t) => ['stickers', 'updates', 'crossword', 'market'].includes(t.type)),
+    : NOTIFY_TYPES.filter((t) =>
+        ['stickers', 'updates', 'crossword', 'market', 'messages'].includes(t.type),
+      ),
 )
 const preferences = computed(() => (name.value ? notify.value : all.notify.value))
 
@@ -57,7 +59,13 @@ function toggleType(type: NotifyType) {
   return run(async () => {
     const value = !wants(preferences.value, type)
     if (name.value) await setNotify(type, value)
-    else if (type === 'stickers' || type === 'updates' || type === 'crossword' || type === 'market')
+    else if (
+      type === 'stickers' ||
+      type === 'updates' ||
+      type === 'crossword' ||
+      type === 'market' ||
+      type === 'messages'
+    )
       await all.setNotify(type, value)
   })
 }

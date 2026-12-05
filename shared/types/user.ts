@@ -35,6 +35,7 @@ export interface PublicUser {
 
 /** Til admin */
 export interface UserSummary {
+  deleting?: boolean
   deactivatedAt?: string
   name: string
   createdAt: string

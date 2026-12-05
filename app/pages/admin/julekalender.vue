@@ -74,7 +74,7 @@ async function setDelivered(entry: AdventPhysicalWinner) {
         {{
           data.draw.locked
             ? `Lodtrækning låst · ${data.draw.participants.length} deltagere`
-            : 'Deltagerlisten låses 1. december kl. 00.00 dansk tid.'
+            : 'Deltagerlisten låses 1. december kl. 00.00.'
         }}
       </p>
       <h2>Virkelige præmier · {{ data.year }}</h2>

@@ -14,7 +14,7 @@ const query = useState('people-search', () => '')
 const registeredOnly = useState('people-registered', () => false)
 const busy = ref(false)
 const { name: me } = useUser()
-const { people: economies, reloadPeople } = useEconomy()
+const { people: economies, reloadPeople, walletState } = useEconomy()
 const { users, bannerFor, failed: usersFailed, reload: reloadUsers } = useUsers()
 const { stickers, people } = useStickers()
 const { ratings, enabled: ratingsEnabled, reload: reloadRatings } = useRatings()
@@ -89,10 +89,14 @@ function unit(n: number | null) {
 
 <template>
   <div class="rank-page">
-    <PageHeader
-      title="Brugere"
-      description="Find en bruger, eller sammenlign badges, level, stickers og bananer."
-    />
+    <PageHeader title="Brugere">
+      <template #actions>
+        <BananaBalance
+          v-if="walletState"
+          :balance="walletState.wallet.balance"
+        />
+      </template>
+    </PageHeader>
 
     <div
       v-if="mine && !usersFailed"
@@ -153,13 +157,10 @@ function unit(n: number | null) {
       }}</span
       ><span>{{ selected.label }}</span>
     </div>
-    <p
+    <LoadingCards
       v-if="busy && !rows.length"
-      class="empty"
-      role="status"
-    >
-      Henter fællesskabet…
-    </p>
+      label="Henter fællesskabet…"
+    />
     <div
       v-else-if="usersFailed && !rows.length"
       class="empty"

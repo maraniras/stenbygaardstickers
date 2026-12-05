@@ -1,0 +1,290 @@
+[
+  {
+    "word": "SUKKER",
+    "x": -7,
+    "y": -7,
+    "d": 1,
+    "hits": [
+      {
+        "word": "KAPTAJN",
+        "letter": "K"
+      },
+      {
+        "word": "TIRAMISU",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "SOMMER",
+    "x": -4,
+    "y": -24,
+    "d": 1,
+    "hits": [
+      {
+        "word": "AMBULANCE",
+        "letter": "M"
+      },
+      {
+        "word": "ARNESSTED",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "SOKKER",
+    "x": -7,
+    "y": -7,
+    "d": 1,
+    "hits": [
+      {
+        "word": "KAPTAJN",
+        "letter": "K"
+      },
+      {
+        "word": "TIRAMISU",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "SALAT",
+    "x": -6,
+    "y": -5,
+    "d": 1,
+    "hits": [
+      {
+        "word": "KAPTAJN",
+        "letter": "A"
+      },
+      {
+        "word": "TIRAMISU",
+        "letter": "A"
+      }
+    ]
+  },
+  {
+    "word": "LILLA",
+    "x": 10,
+    "y": 8,
+    "d": 1,
+    "hits": [
+      {
+        "word": "LÆRKE",
+        "letter": "L"
+      },
+      {
+        "word": "NØRHOLM",
+        "letter": "L"
+      }
+    ]
+  },
+  {
+    "word": "TRØJE",
+    "x": -1,
+    "y": 7,
+    "d": 1,
+    "hits": [
+      {
+        "word": "SKILTESPURT",
+        "letter": "T"
+      },
+      {
+        "word": "JUICE",
+        "letter": "J"
+      }
+    ]
+  },
+  {
+    "word": "SMØR",
+    "x": -4,
+    "y": -22,
+    "d": 1,
+    "hits": [
+      {
+        "word": "AMBULANCE",
+        "letter": "M"
+      },
+      {
+        "word": "ARNESSTED",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "KURS",
+    "x": -7,
+    "y": -4,
+    "d": 1,
+    "hits": [
+      {
+        "word": "KAPTAJN",
+        "letter": "K"
+      },
+      {
+        "word": "TIRAMISU",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "KORT",
+    "x": -7,
+    "y": -4,
+    "d": 1,
+    "hits": [
+      {
+        "word": "KAPTAJN",
+        "letter": "K"
+      },
+      {
+        "word": "TIRAMISU",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "OVER",
+    "x": 16,
+    "y": -9,
+    "d": 1,
+    "hits": [
+      {
+        "word": "TVÆRS",
+        "letter": "V"
+      },
+      {
+        "word": "FÆRGE",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "GULV",
+    "x": 2,
+    "y": 2,
+    "d": 0,
+    "hits": [
+      {
+        "word": "GUFOGKUGLER",
+        "letter": "U"
+      },
+      {
+        "word": "AALBORGHALVMARATHON",
+        "letter": "V"
+      }
+    ]
+  },
+  {
+    "word": "NORD",
+    "x": -3,
+    "y": -19,
+    "d": 1,
+    "hits": [
+      {
+        "word": "ARNESSTED",
+        "letter": "N"
+      },
+      {
+        "word": "SKALBORG",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "GEL",
+    "x": 3,
+    "y": 1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "GUFOGKUGLER",
+        "letter": "G"
+      },
+      {
+        "word": "AALBORGHALVMARATHON",
+        "letter": "L"
+      }
+    ]
+  },
+  {
+    "word": "ROM",
+    "x": 16,
+    "y": -6,
+    "d": 1,
+    "hits": [
+      {
+        "word": "FÆRGE",
+        "letter": "R"
+      },
+      {
+        "word": "THUMBS",
+        "letter": "M"
+      }
+    ]
+  },
+  {
+    "word": "MOR",
+    "x": -4,
+    "y": -21,
+    "d": 1,
+    "hits": [
+      {
+        "word": "AMBULANCE",
+        "letter": "M"
+      },
+      {
+        "word": "ARNESSTED",
+        "letter": "R"
+      }
+    ]
+  },
+  {
+    "word": "GUL",
+    "x": 3,
+    "y": 1,
+    "d": 0,
+    "hits": [
+      {
+        "word": "GUFOGKUGLER",
+        "letter": "G"
+      },
+      {
+        "word": "AALBORGHALVMARATHON",
+        "letter": "L"
+      }
+    ]
+  },
+  {
+    "word": "VED",
+    "x": 5,
+    "y": 2,
+    "d": 0,
+    "hits": [
+      {
+        "word": "AALBORGHALVMARATHON",
+        "letter": "V"
+      },
+      {
+        "word": "FREDERIKSBERG",
+        "letter": "D"
+      }
+    ]
+  },
+  {
+    "word": "REN",
+    "x": 7,
+    "y": 4,
+    "d": 0,
+    "hits": [
+      {
+        "word": "FREDERIKSBERG",
+        "letter": "R"
+      },
+      {
+        "word": "NEWBALANCE",
+        "letter": "N"
+      }
+    ]
+  }
+]

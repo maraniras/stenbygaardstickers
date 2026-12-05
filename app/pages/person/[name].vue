@@ -2,7 +2,7 @@
 import {
   BADGE_CATEGORIES,
   badgeCategory,
-  badgeProximity,
+  filterProfileBadges,
   badgeSeasonHint,
   type BadgeCategory,
 } from '../../../shared/utils/profile-badge-categories'
@@ -13,6 +13,8 @@ const { ratings } = useRatings()
 const { commentStats } = useCommentStats()
 const { people: economy } = useEconomy()
 const { name: me, isMe, markSeen } = useUser()
+const { admin, check: checkAdmin } = useAdmin()
+onMounted(checkAdmin)
 const router = useRouter()
 const profileTab = useViewState(
   () => `profile:${route.params.name}:tab`,
@@ -64,17 +66,31 @@ const category = useViewState<BadgeCategory>(
   () => 'all',
 )
 const missingBadges = computed(() => badges.value.filter((b) => !b.earned))
+const badgeSearch = useViewState(
+  () => `profile:${route.params.name}:badge-search`,
+  () => '',
+)
+const badgeSort = useViewState(
+  () => `profile:${route.params.name}:badge-sort`,
+  () => 'closest',
+)
+const badgePool = computed(() =>
+  badgeTab.value === 'earned' ? badges.value.filter((b) => b.earned) : missingBadges.value,
+)
 const shownBadges = computed(() =>
-  badgeTab.value === 'earned'
-    ? badges.value.filter((b) => b.earned)
-    : missingBadges.value
-        .filter((b) => category.value === 'all' || badgeCategory(b.id) === category.value)
-        .sort(
-          (a, b) => badgeProximity(b) - badgeProximity(a) || a.name.localeCompare(b.name, 'da'),
-        ),
+  filterProfileBadges(badges.value, {
+    earned: badgeTab.value === 'earned',
+    category: category.value,
+    search: badgeSearch.value,
+    sort: badgeSort.value,
+  }),
 )
 const categoryCount = (id: BadgeCategory) =>
-  missingBadges.value.filter((b) => id === 'all' || badgeCategory(b.id) === id).length
+  badgePool.value.filter((b) => id === 'all' || badgeCategory(b.id) === id).length
+function resetBadgeFilters() {
+  badgeSearch.value = ''
+  category.value = 'all'
+}
 
 useHead(() => ({ title: `${displayName.value} · Stenbygaard Stickers` }))
 
@@ -137,6 +153,21 @@ watch(
         /></template>
         <template #actions>
           <ActivityButton v-if="isMe(displayName)" />
+          <NuxtLink
+            v-if="admin"
+            class="page-icon-button"
+            to="/admin"
+            aria-label="Åbn admin"
+            title="Admin"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z" />
+              <path d="m8.5 12 2.5 2.5 4.5-5" />
+            </svg>
+          </NuxtLink>
           <NuxtLink
             v-if="isMe(displayName)"
             class="page-icon-button"
@@ -294,7 +325,6 @@ watch(
           </button>
         </div>
         <div
-          v-if="badgeTab === 'missing'"
           class="badge-categories"
           role="group"
           aria-label="Badgekategorier"
@@ -308,6 +338,20 @@ watch(
           >
             {{ item.label }} · {{ categoryCount(item.id) }}
           </button>
+        </div>
+        <div class="badge-controls">
+          <label
+            >Søg badges<input
+              v-model="badgeSearch"
+              type="search"
+              placeholder="Søg navn eller beskrivelse"
+          /></label>
+          <label
+            >Sortér<select v-model="badgeSort">
+              <option value="closest">Tættest på næste niveau</option>
+              <option value="name">Navn</option>
+            </select></label
+          >
         </div>
         <div
           v-if="shownBadges.length"
@@ -333,13 +377,22 @@ watch(
           class="empty"
         >
           {{
-            badgeTab === 'earned'
-              ? 'Ingen badges endnu – sæt en sticker op!'
-              : category === 'all'
-                ? 'Alle badges er taget 🎉'
-                : 'Ingen manglende badges i denne kategori.'
+            badgeSearch.trim() || category !== 'all'
+              ? 'Ingen badges matcher filtrene.'
+              : badgeTab === 'earned'
+                ? 'Ingen badges endnu – sæt en sticker op!'
+                : category === 'all'
+                  ? 'Alle badges er taget 🎉'
+                  : 'Ingen manglende badges i denne kategori.'
           }}
         </p>
+        <button
+          v-if="badgeSearch.trim() || category !== 'all'"
+          class="chip"
+          @click="resetBadgeFilters"
+        >
+          Nulstil filtre
+        </button>
       </section>
     </section>
     <section
@@ -392,6 +445,31 @@ watch(
   </div>
 </template>
 <style scoped>
+.badge-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.badge-controls label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.badge-controls input,
+.badge-controls select {
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
 .badge-categories {
   display: flex;
   flex-wrap: wrap;

@@ -1,6 +1,32 @@
 // Shared definitions for achievement rules, rewards, artwork and preview.
 export const NEW_BADGE_DEFINITIONS = [
   {
+    id: 'shop-first-purchase',
+    category: 'community',
+    names: ['Ny garderobe'],
+    requirements: ['Køb din første profilramme eller dit første banner i shoppen'],
+    points: [1],
+    bananas: [25],
+  },
+  {
+    id: 'profile-dresscode',
+    category: 'community',
+    names: ['Dresscode'],
+    requirements: ['Udstyr både en profilramme og et profilbanner. Vinderpræmier tæller også'],
+    points: [1],
+    bananas: [25],
+  },
+  {
+    id: 'crossword-no-lifelines',
+    category: 'crosswords',
+    names: ['Uden støttehjul'],
+    requirements: [
+      'Gennemfør en På Tværs uden livlinier. Automatisk morgenhjælp er tilladt; tidligere gennemførelser af På Tværs #1 tæller ikke',
+    ],
+    points: [3],
+    bananas: [100],
+  },
+  {
     id: 'admin-gift',
     category: 'community',
     names: ['Sugardaddy'],

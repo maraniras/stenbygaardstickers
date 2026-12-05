@@ -12,7 +12,7 @@ const active = computed(() =>
 <template>
   <nav
     class="market-tabs"
-    aria-label="Aktiemarked"
+    aria-label="Bananbørsen"
   >
     <NuxtLink
       :to="{ path: '/marked', query }"

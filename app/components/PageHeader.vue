@@ -5,8 +5,11 @@ const props = defineProps<{
   backTo?: string
   backLabel?: string
   compact?: boolean
+  inlineBack?: boolean
 }>()
 const router = useRouter()
+const route = useRoute()
+const inlineBack = computed(() => props.inlineBack || route.path.startsWith('/spil/'))
 const destination = computed(() => {
   if (props.backLabel)
     return props.backLabel
@@ -20,9 +23,9 @@ const destination = computed(() => {
       {
         '/': 'Udforsk',
         '/liste': 'Udforsk',
-        '/spil': 'Daglige spil',
+        '/spil': 'Daglige',
         '/spil/casino': 'Casino',
-        '/spil/jul': 'Julespil',
+        '/spil/jul': 'Jul',
         '/spil/oevrige': 'Øvrige spil',
         '/mig': 'Indstillinger',
         '/rangliste': 'Brugere',
@@ -45,7 +48,7 @@ function back() {
 <template>
   <div
     class="page-heading"
-    :class="{ compact }"
+    :class="{ compact, 'inline-back': inlineBack && !!backTo }"
   >
     <button
       v-if="backTo"
@@ -88,6 +91,22 @@ function back() {
   flex: none;
   margin-bottom: 20px;
 }
+.page-heading.inline-back {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+}
+.inline-back .back-link {
+  width: 28px;
+  min-height: 40px;
+  padding: 4px;
+  margin: 0;
+  font-size: 0;
+}
+.inline-back .heading-description {
+  grid-column: 1 / -1;
+}
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -120,6 +139,17 @@ function back() {
 .compact .back-link {
   min-height: 28px;
   margin-bottom: 2px;
+}
+.inline-back .back-link {
+  align-self: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  line-height: 1;
+}
+.inline-back .back-link svg {
+  display: block;
+  flex: none;
 }
 .heading-row {
   display: flex;

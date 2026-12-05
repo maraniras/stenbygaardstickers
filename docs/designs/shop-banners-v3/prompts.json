@@ -1,0 +1,25 @@
+{
+  "tool": "built-in image_gen",
+  "banners": [
+    {
+      "id": "casino-aften",
+      "prompt": "Use case: stylized-concept. Asset type: premium profile background banner for the Danish Stenbygaard Stickers mobile app. Create ONE final wide panoramic 3:1 image, 1536x512 or larger, no text, no watermark, no frame, fully opaque. Rich dimensional illustrated 3D collectible game art, polished tactile materials and cinematic light. Keep central-left area calm and dark enough behind a profile avatar/name, place the most legible objects toward the right and edges. Must read at small mobile banner size. Theme: luxury casino night, emerald green felt, mahogany roulette wheel on right, crimson and black roulette pockets, a few glossy dice, stacked red/black/ivory casino chips with gold rims, subtle golden bokeh in deep forest green atmosphere. This is general casino imagery, roulette is the hero rather than playing cards.",
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-0b1749ca-d66f-45fb-a3bb-40469773026c.png"
+    },
+    {
+      "id": "bananjack-bord",
+      "prompt": "Use case: stylized-concept. Asset type: premium profile background banner for the Danish Stenbygaard Stickers mobile app. Create ONE final wide panoramic 3:1 image, 1536x512 or larger, no text, no watermark, no frame, fully opaque. Rich dimensional illustrated 3D collectible game art, polished tactile materials and cinematic light. Keep central-left area calm and dark enough behind a profile avatar/name, place the most legible objects toward the right and edges. Must read at small mobile banner size. Theme: playful banana blackjack, emerald blackjack table, a beautifully rendered ace of spades and king card as a blackjack hand on right, ripe golden bananas playfully sitting among poker chips, decorative small gold card suits and warm casino lights. No dealer/person. Deep emerald and dark velvet, warm banana yellow and ruby accents. The supplied round frame is a STYLE reference, do not draw a frame or circle.",
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-3f4b5c21-57bf-4416-9f71-1c2fdad19051.png"
+    },
+    {
+      "id": "hvor-er-emil",
+      "prompt": "Use case: stylized-concept. Asset type: premium profile background banner for the Danish Stenbygaard Stickers mobile app. Create ONE final wide panoramic 3:1 image, 1536x512 or larger, no text, no watermark, no frame, fully opaque. Rich dimensional illustrated 3D collectible game art, polished tactile materials and cinematic light. Keep central-left area calm and dark enough behind a profile avatar/name, place the most legible objects toward the right and edges. Must read at small mobile banner size. Theme: Where is Emil geographical hide-and-seek world exploration game. Dark teal illustrated globe and folded maps, tiny distant city silhouettes and mountains, a magnifying glass in the right third that reveals a small sticker of the exact expressive brown-haired man's shouting side-profile from reference image 1, plus a subtle map pin and dashed travel route. Preserve his recognizable brown hair and long side-profile nose in the small sticker. Reference 2 is palette/render polish only. No Santa, no winter theme, no lettering. Scene feels adventurous and playful, blue and jade twilight with warm gold highlights.",
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-675d5795-9bf6-4686-b957-6d19717b7fe8.png"
+    },
+    {
+      "id": "sticker-samling",
+      "prompt": "Use case: stylized-concept. Asset type: premium profile background banner for the Danish Stenbygaard Stickers mobile app. Create ONE final wide panoramic 3:1 image, 1536x512 or larger, no text, no watermark, no frame, fully opaque. Rich dimensional illustrated 3D collectible game art, polished tactile materials and cinematic light. Keep central-left area calm and dark enough behind a profile avatar/name, place the most legible objects toward the right and edges. Must read at small mobile banner size. Theme: the sticker collecting app itself, a tactile layered collage of die-cut vinyl stickers featuring the exact expressive brown-haired shouting man's side-profile from reference image 1. Arrange a handful of different sized white-edged face stickers clustered at the right and lower outer corners, one with a peel curling up to reveal glossy adhesive backing. Background dark midnight navy and deep green textured wall with subtle map-route motifs. Vibrant limited touches yellow, coral and teal. Calm central-left area. Faces clearly recognizable, preserve side-profile facial shape. Reference 2 is rendering/style mood only. No writing or random lettering, no other people.",
+      "source": "C:\\Users\\MARA\\.codex\\generated_images\\01a181c6-2fab-71d2-8c4e-29693ebc8fea\\exec-43197885-b5d8-48d5-9caa-cdcfcde1bfec.png"
+    }
+  ]
+}

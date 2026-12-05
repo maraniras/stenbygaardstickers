@@ -79,11 +79,6 @@ function openFromQuery() {
   router.replace({ query: rest })
 }
 
-function clearPerson() {
-  const { by: _, ...query } = route.query
-  router.replace({ query })
-}
-
 // Emils rejse (app/utils/journey.ts). Mens den kører, er de almindelige nåle skjult.
 let Lf: typeof import('leaflet') | undefined
 let journeyAbort: AbortController | undefined
@@ -262,19 +257,6 @@ function showOverview() {
         />
       </div>
       <ExploreToolbar view="map" />
-      <div
-        v-if="!journey && person"
-        class="chips"
-      >
-        <button
-          v-if="person"
-          class="chip glass filter"
-          @click="clearPerson"
-        >
-          Sat op af {{ person }}
-          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
-        </button>
-      </div>
     </header>
 
     <template v-if="!selected && !journey">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { compareAdminUsers } from '../../shared/utils/admin-user-order'
+import { canDeleteUser, userDeletionAt } from '../../shared/utils/user-deletion'
 // Hjælp en bruger tilbage på sin eksisterende profil, hvis alle enheder er logget ud.
 const users = ref<UserSummary[]>()
 const orderedUsers = computed(() => [...(users.value ?? [])].sort(compareAdminUsers))
@@ -7,7 +8,68 @@ const recovery = ref<{ name: string; code: string; expiresAt: string }>()
 const busy = ref(false)
 const error = ref('')
 const transactionUser = ref<string>()
+const deletingUser = ref<UserSummary>()
+const confirmation = ref('')
+const deleteStage = ref('')
+const now = ref(Date.now())
+let clock: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  clock = setInterval(() => {
+    now.value = Date.now()
+  }, 60000)
+})
+onBeforeUnmount(() => clearInterval(clock))
+const deleteStages: Record<string, string> = {
+  init: 'Forbereder sletning…',
+  data: 'Fjerner brugerdata…',
+  backups: 'Renser backups…',
+  assets: 'Renser arkiver og filer…',
+  finish: 'Afslutter sletning…',
+}
+function showDeletion(user: UserSummary) {
+  deletingUser.value = user
+  confirmation.value = ''
+  error.value = ''
+  deleteStage.value = ''
+}
+async function eraseUser() {
+  const user = deletingUser.value
+  if (
+    !user ||
+    busy.value ||
+    confirmation.value.trim().toLocaleLowerCase('da') !== user.name.toLocaleLowerCase('da')
+  )
+    return
+  busy.value = true
+  error.value = ''
+  try {
+    let done = false
+    while (!done) {
+      const response = await $fetch<{ done: boolean; stage: string }>(
+        `/api/admin/users/${encodeURIComponent(user.name)}`,
+        { method: 'DELETE', body: { confirmName: confirmation.value.trim() } },
+      )
+      done = response.done
+      deleteStage.value = deleteStages[response.stage] || 'Sletter…'
+      user.deleting = !done
+    }
+    users.value = users.value?.filter((u) => u.name !== user.name)
+    if (recovery.value?.name === user.name) recovery.value = undefined
+    if (transactionUser.value === user.name) transactionUser.value = undefined
+    deletingUser.value = undefined
+    await Promise.allSettled([reloadPublicUsers(), reloadStickers(), reloadPeople()])
+  } catch (err: any) {
+    error.value =
+      err?.data?.statusMessage ||
+      'Sletningen blev afbrudt. Tryk Slet permanent igen for at genoptage.'
+    await load()
+  } finally {
+    busy.value = false
+  }
+}
 const { reload: reloadPublicUsers } = useUsers()
+const { reload: reloadStickers } = useStickers()
+const { reloadPeople } = useEconomy()
 
 async function changeStatus(user: UserSummary) {
   if (busy.value) return
@@ -67,7 +129,8 @@ onMounted(load)
     </p>
     <p class="hint-text">
       Deaktiverede brugere er skjult fra ranglisterne og kan ikke deltage i spil, lodtrækninger
-      eller modtage nye julegaver. Profil og historik bevares, og du kan altid genaktivere dem.
+      eller modtage nye julegaver. Profil og historik bevares, og du kan genaktivere dem, indtil en
+      sletning er startet. Efter 30 dages deaktivering kan du slette brugerens data permanent.
     </p>
     <p
       v-if="error"
@@ -123,7 +186,7 @@ onMounted(load)
           <button
             type="button"
             class="chip"
-            :disabled="busy"
+            :disabled="busy || u.deleting"
             :aria-label="`${u.deactivatedAt ? 'Genaktiver' : 'Deaktiver'} ${u.name}`"
             @click="changeStatus(u)"
           >
@@ -141,10 +204,26 @@ onMounted(load)
             class="chip"
             :disabled="busy"
             :aria-label="`Gendan adgang for ${u.name}`"
-            @click="recover(u.name)"
+            :aria-disabled="u.deleting || undefined"
+            @click="!u.deleting && recover(u.name)"
           >
             Gendan adgang
           </button>
+          <button
+            v-if="u.deactivatedAt"
+            type="button"
+            class="chip delete-user"
+            :disabled="busy || !canDeleteUser(u.deactivatedAt, now)"
+            @click="showDeletion(u)"
+          >
+            {{ u.deleting ? 'Genoptag sletning' : 'Slet bruger' }}
+          </button>
+          <small
+            v-if="u.deactivatedAt && !canDeleteUser(u.deactivatedAt, now)"
+            class="delete-wait"
+          >
+            Kan slettes {{ when(new Date(userDeletionAt(u.deactivatedAt)!).toISOString()) }}
+          </small>
         </div>
       </li>
     </ul>
@@ -161,6 +240,59 @@ onMounted(load)
     :name="transactionUser"
     @close="transactionUser = undefined"
   />
+  <AppDialog
+    v-if="deletingUser"
+    centered
+    label="Slet bruger permanent"
+    :persistent="busy"
+    @close="deletingUser = undefined"
+  >
+    <section class="delete-dialog">
+      <h2>Slet {{ deletingUser.name }} permanent?</h2>
+      <p>
+        Profil, spil, bananer, kommentarer og personlige data slettes. Referencer i fælles indhold
+        anonymiseres, og backups og arkiver renses. Det kan ikke fortrydes.
+      </p>
+      <label
+        >Skriv <strong>{{ deletingUser.name }}</strong> for at bekræfte
+        <input
+          v-model="confirmation"
+          :disabled="busy"
+          autocomplete="off"
+        />
+      </label>
+      <p
+        v-if="error"
+        class="err"
+        role="alert"
+      >
+        {{ error }}
+      </p>
+      <p
+        v-if="deleteStage"
+        role="status"
+      >
+        {{ deleteStage }}
+      </p>
+      <button
+        class="btn"
+        :disabled="
+          busy ||
+          confirmation.trim().toLocaleLowerCase('da') !== deletingUser.name.toLocaleLowerCase('da')
+        "
+        @click="eraseUser"
+      >
+        {{ busy ? 'Sletter…' : 'Slet permanent' }}
+      </button>
+      <button
+        class="chip"
+        :disabled="busy"
+        @click="deletingUser = undefined"
+      >
+        Annuller
+      </button>
+    </section>
+  </AppDialog>
 </template>
 
 <style scoped>
@@ -171,6 +303,46 @@ onMounted(load)
   margin-top: 40px;
   padding-top: 20px;
   border-top: 1px solid var(--hairline);
+}
+.delete-dialog {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+.delete-dialog h2 {
+  font-size: 22px;
+}
+.delete-dialog p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.delete-dialog label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.delete-dialog input {
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.delete-dialog .chip {
+  justify-content: center;
+}
+.delete-user {
+  color: light-dark(#a72736, #ff9aa6);
+}
+.delete-wait {
+  align-self: center;
+  font-size: 11px;
+  color: var(--muted);
 }
 .hint-text {
   margin: 0;

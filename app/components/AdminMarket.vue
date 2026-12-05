@@ -20,8 +20,37 @@ const blank = (): MarketCompany => ({
   risk: 'medium',
 })
 const form = ref(blank())
+const companyDate = ref('')
 const backgroundStatus = ref('')
 const pushStatus = ref('')
+const clock = ref(Date.now())
+const launched = computed(
+  () => !!config.value?.opensAt && Date.parse(config.value.opensAt) <= clock.value,
+)
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  timer = setInterval(() => {
+    clock.value = Date.now()
+  }, 1000)
+})
+onBeforeUnmount(() => clearInterval(timer))
+async function togglePause() {
+  if (!config.value || busy.value) return
+  busy.value = true
+  error.value = ''
+  saved.value = false
+  try {
+    config.value = await $fetch<MarketConfig>('/api/admin/market-state', {
+      method: 'POST',
+      body: { revision: config.value.revision, action: config.value.pausedAt ? 'resume' : 'pause' },
+    })
+    saved.value = true
+  } catch (e: any) {
+    error.value = e?.data?.statusMessage || 'Kunne ikke ændre Bananbørsens status.'
+  } finally {
+    busy.value = false
+  }
+}
 onMounted(async () => {
   try {
     const loaded = await $fetch<MarketConfig & { backgroundStatus: string; pushStatus: string }>(
@@ -70,23 +99,34 @@ async function persist(companies: MarketCompany[]) {
 }
 async function saveCompany() {
   if (!config.value) return
-  const company = { ...form.value, id: editing.value ?? crypto.randomUUID() }
+  if (!editing.value && !companyDate.value) {
+    error.value = 'Vælg en åbningsdag for firmaet.'
+    return
+  }
+  const company = {
+    ...form.value,
+    id: editing.value ?? crypto.randomUUID(),
+    ...(companyDate.value ? { opensAt: marketStartAt(companyDate.value) } : {}),
+  }
   const companies = editing.value
     ? config.value.companies.map((c) => (c.id === editing.value ? company : c))
     : [...config.value.companies, company]
   if (await persist(companies)) {
     editing.value = null
     form.value = blank()
+    companyDate.value = ''
   }
 }
 function edit(company: MarketCompany) {
   form.value = { ...company }
   editing.value = company.id
+  companyDate.value = marketStartDate(company.opensAt ?? null)
   saved.value = false
 }
 function resetEditor() {
   editing.value = null
   form.value = blank()
+  companyDate.value = ''
 }
 async function logo(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0]
@@ -122,38 +162,43 @@ async function logo(event: Event) {
       Ændringerne er gemt.
     </p>
     <template v-if="config"
-      ><section class="market-card">
-        <h2>Åbning af aktiemarkedet</h2>
+      ><section
+        v-if="launched"
+        class="market-card"
+      >
+        <h2>{{ config.pausedAt ? 'Bananbørsen er sat på pause' : 'Markedsstatus' }}</h2>
         <p class="market-subtle">
-          Markedet vises som forhåndsvisning indtil åbningen. På den valgte dato kl. 08.00 dansk tid
-          starter kurser og handel automatisk. Startkurs og risiko låses ved åbningen.
+          {{
+            config.pausedAt
+              ? 'Handel og kurser står stille, indtil du åbner Bananbørsen igen.'
+              : 'En pause stopper både køb, salg og kursudvikling. Bananbørsen åbner først igen, når du vælger det her.'
+          }}
         </p>
-        <p
-          v-if="['not-configured', 'failed', 'pending'].includes(backgroundStatus)"
-          class="err"
-        >
-          Baggrundsberegningen er ikke klar. Kontrollér QSTASH_TOKEN i Production og gem igen.
-        </p>
-        <label
-          >Startdato · åbner kl. 08.00 dansk tid<input
-            v-model="opening"
-            type="date"
-            :disabled="!!config.opensAt && Date.parse(config.opensAt) <= Date.now()" /></label
-        ><button
+        <button
           class="btn"
           :disabled="busy"
-          @click="persist(config.companies)"
+          @click="togglePause"
         >
-          {{ busy ? 'Gemmer…' : 'Gem startdato' }}
+          {{ busy ? 'Gemmer…' : config.pausedAt ? 'Åbn Bananbørsen igen' : 'Pause Bananbørsen' }}
         </button>
+        <p
+          v-if="config.pausedAt"
+          class="market-subtle"
+        >
+          Når du åbner igen, gælder de normale åbningstider kl. 08–20.
+        </p>
       </section>
-      <p
-        v-if="config.opensAt && ['not-configured', 'failed', 'pending'].includes(pushStatus)"
-        class="err"
-      >
-        Åbningspåmindelser mangler opsætning eller planlægning. Kontrollér QSTASH_TOKEN i Production
-        og gem startdatoen igen.
-      </p>
+      <AdminMarketStart
+        v-if="!launched"
+        v-model="opening"
+        :locked="false"
+        :busy="busy"
+        :background-status="backgroundStatus"
+        :push-status="pushStatus"
+        :opens-at="config.opensAt"
+        @save="persist(config.companies)"
+      />
+
       <section class="market-card">
         <div class="company-list-heading">
           <h2>Firmaer</h2>
@@ -163,7 +208,7 @@ async function logo(event: Event) {
           v-if="!config.companies.length"
           class="market-subtle"
         >
-          Ingen firmaer oprettet endnu. Markedet viser navngivne pladsholdere indtil da.
+          Ingen firmaer oprettet endnu. Bananbørsen viser navngivne pladsholdere indtil da.
         </p>
         <div
           v-for="company in config.companies"
@@ -173,7 +218,9 @@ async function logo(event: Event) {
           <MarketLogo :company="company" /><span
             ><b>{{ company.name }}</b
             ><small>{{ company.ticker }} · {{ company.initialPrice }} 🍌</small
-            ><MarketRiskBadge :risk="company.risk" /></span
+            ><MarketRiskBadge :risk="company.risk" /><MarketListingBadge
+              :company="company"
+              :now="clock" /></span
           ><button
             class="chip"
             @click="edit(company)"
@@ -187,6 +234,13 @@ async function logo(event: Event) {
         @submit.prevent="saveCompany"
       >
         <h2>{{ editing ? 'Redigér firma' : 'Opret firma' }}</h2>
+        <label
+          >Åbningsdag · kl. 08.00<input
+            v-model="companyDate"
+            type="date"
+            :required="!editing"
+            :disabled="!!editing && launched"
+        /></label>
         <div class="logo-edit">
           <MarketLogo :company="form" /><label class="chip"
             >{{ uploading ? 'Uploader…' : 'Vælg logo'
@@ -249,8 +303,18 @@ async function logo(event: Event) {
         >
           Annullér redigering
         </button>
-      </form></template
-    >
+      </form>
+      <AdminMarketStart
+        v-if="launched"
+        v-model="opening"
+        :locked="true"
+        :busy="busy"
+        :background-status="backgroundStatus"
+        :push-status="pushStatus"
+        :opens-at="config.opensAt"
+        @save="persist(config.companies)"
+      />
+    </template>
   </div>
 </template>
 <style scoped>

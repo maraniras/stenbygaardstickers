@@ -1,0 +1,71 @@
+[
+  {
+    "word": "ANDET",
+    "clue": "Ikke det første",
+    "x": -25,
+    "y": 4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "A",
+        "index": 1,
+        "word": "KANE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "T",
+        "index": 5,
+        "word": "ADVENTSKRANS",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "ANGST",
+    "clue": "Frygt",
+    "x": -25,
+    "y": 4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "A",
+        "index": 1,
+        "word": "KANE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "T",
+        "index": 5,
+        "word": "ADVENTSKRANS",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "AGENT",
+    "clue": "007",
+    "x": -25,
+    "y": 4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "A",
+        "index": 1,
+        "word": "KANE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "T",
+        "index": 5,
+        "word": "ADVENTSKRANS",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  }
+]

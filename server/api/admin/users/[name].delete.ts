@@ -1,9 +1,13 @@
-/** Frigiv et navn: brugeren, alle dens enheder og profilbilledet slettes */
+import { eraseUserStep } from '../../../domains/platform/user-erasure'
+/** Explicit, resumable erasure after at least 30 days of deactivation. */
 export default defineEventHandler(async (event) => {
   requireAdmin(event)
   const name = decodeURIComponent(getRouterParam(event, 'name') ?? '')
-  const user = await deleteUser(nameKey(name))
-  if (!user) throw createError({ statusCode: 404, statusMessage: 'Findes ikke' })
-  await deleteAvatar(event, user.avatar)
-  return { ok: true }
+  const body = await readBody<{ confirmName?: unknown }>(event)
+  if (typeof body?.confirmName !== 'string' || nameKey(body.confirmName.trim()) !== nameKey(name))
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Skriv brugerens navn for at bekræfte sletningen.',
+    })
+  return eraseUserStep(name, event)
 })

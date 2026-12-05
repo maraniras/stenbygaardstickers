@@ -2,6 +2,32 @@
 defineProps<{ view: 'map' | 'list' }>()
 const { target } = useExplore()
 const route = useRoute()
+const router = useRouter()
+const { stickers } = useStickers()
+const activeFilters = computed(() => [
+  ...(typeof route.query.by === 'string' && route.query.by
+    ? [{ id: 'by', label: `Sat op af ${route.query.by}` }]
+    : []),
+  ...(typeof route.query.country === 'string' && route.query.country
+    ? [
+        {
+          id: 'country',
+          label:
+            stickers.value.find((s) => s.countryCode === route.query.country)?.country ??
+            route.query.country,
+        },
+      ]
+    : []),
+])
+function removeFilter(id?: string) {
+  const query = { ...route.query }
+  if (id) delete query[id]
+  else {
+    delete query.by
+    delete query.country
+  }
+  void router.replace({ path: route.path, query })
+}
 const filtersOpen = ref(false)
 const filterCount = computed(() => Number(!!route.query.by) + Number(!!route.query.country))
 onDeactivated(() => {
@@ -10,51 +36,61 @@ onDeactivated(() => {
 </script>
 
 <template>
-  <div class="explore-toolbar">
-    <nav
-      class="view-switch glass"
-      aria-label="Vis stickers som"
-    >
-      <NuxtLink
-        :to="target('/')"
-        :class="{ active: view === 'map' }"
-        :aria-current="view === 'map' ? 'page' : undefined"
-        >Kort</NuxtLink
+  <div class="explore-controls">
+    <div class="explore-toolbar">
+      <nav
+        class="view-switch glass"
+        aria-label="Vis stickers som"
       >
-      <NuxtLink
-        :to="target('/liste')"
-        :class="{ active: view === 'list' }"
-        :aria-current="view === 'list' ? 'page' : undefined"
-        >Liste</NuxtLink
+        <NuxtLink
+          :to="target('/')"
+          :class="{ active: view === 'map' }"
+          :aria-current="view === 'map' ? 'page' : undefined"
+          >Kort</NuxtLink
+        >
+        <NuxtLink
+          :to="target('/liste')"
+          :class="{ active: view === 'list' }"
+          :aria-current="view === 'list' ? 'page' : undefined"
+          >Liste</NuxtLink
+        >
+      </nav>
+      <UploadButton />
+      <button
+        class="filter-button glass"
+        :aria-label="filterCount ? `Filtre, ${filterCount} aktive` : 'Filtre'"
+        :aria-expanded="filtersOpen"
+        aria-haspopup="dialog"
+        @click="filtersOpen = true"
       >
-    </nav>
-    <UploadButton />
-    <button
-      class="filter-button glass"
-      :aria-label="filterCount ? `Filtre, ${filterCount} aktive` : 'Filtre'"
-      :aria-expanded="filtersOpen"
-      aria-haspopup="dialog"
-      @click="filtersOpen = true"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d="M4 7h16M7 12h10M10 17h4" /></svg
-      ><span
-        v-if="filterCount"
-        class="filter-count"
-        >{{ filterCount }}</span
-      >
-    </button>
-    <ExploreFilters
-      v-if="filtersOpen"
-      @close="filtersOpen = false"
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M7 12h10M10 17h4" /></svg
+        ><span
+          v-if="filterCount"
+          class="filter-count"
+          >{{ filterCount }}</span
+        >
+      </button>
+      <ExploreFilters
+        v-if="filtersOpen"
+        @close="filtersOpen = false"
+      />
+    </div>
+    <ActiveFilters
+      :filters="activeFilters"
+      @remove="removeFilter"
+      @reset="removeFilter()"
     />
   </div>
 </template>
 
 <style scoped>
+.explore-controls {
+  min-width: 0;
+}
 .explore-toolbar {
   display: flex;
   align-items: center;

@@ -1,0 +1,143 @@
+<div id="christmas-crossword">
+  <div class="viz-controls">
+    <button class="btn" type="button" data-action="out" aria-label="Zoom ud">−</button>
+    <button class="btn" type="button" data-action="fit">Hele krydsordet</button>
+    <button class="btn" type="button" data-action="in" aria-label="Zoom ind">+</button>
+    <label class="form-label">Ord <select class="form-select" aria-label="Vælg ord"></select></label>
+  </div>
+  <div class="card selected" aria-live="polite">Vælg et ord for at se ledetråden.</div>
+  <canvas class="crossword cursor-interaction" role="img" aria-label="Julekrydsord med 98 ord og 133 krydsninger, uden vægge. Træk for at flytte, og vælg ord i listen for at se ledetrådene."></canvas>
+  <div class="text-small text-muted">98 ord · 133 krydsninger · 571 bogstavfelter · 45 × 40 · Træk for at flytte</div>
+  <script type="application/json" id="christmas-crossword-data">__LAYOUT_DATA__</script>
+</div>
+<style>
+#christmas-crossword { display: grid; gap: calc(var(--font-size-base) * .75); }
+#christmas-crossword .selected { min-height: 1.5em; overflow-wrap: anywhere; }
+#christmas-crossword .crossword { display: block; width: 100%; height: clamp(440px, 85vw, 680px); touch-action: none; }
+#christmas-crossword .form-label { min-width: 0; }
+#christmas-crossword select { max-width: 100%; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('christmas-crossword')
+  const layout = JSON.parse(document.getElementById('christmas-crossword-data').textContent)
+  const canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d')
+  const select = root.querySelector('select'), summary = root.querySelector('.selected')
+  const cells = new Map(), clues = new Map(), k = (x,y) => x+','+y
+  for (const p of layout.placed) {
+    const e = layout.entries[p.id]
+    for (let i=0;i<e.word.length;i++) {
+      const x=p.x+(p.d===0?i:0), y=p.y+(p.d===1?i:0), key=k(x,y)
+      const cell=cells.get(key) || {x,y,l:e.word[i],ids:[]}
+      cell.ids.push(p.id);cells.set(key,cell)
+    }
+    const x=p.x-(1-p.d),y=p.y-p.d,key=k(x,y)
+    const clue=clues.get(key) || {x,y,ps:[]}
+    clue.ps.push(p);clues.set(key,clue)
+  }
+  const blank=document.createElement('option');blank.value='';blank.textContent='Vælg et ord';select.append(blank)
+  for(const e of [...layout.entries].sort((a,b)=>a.word.localeCompare(b.word,'da'))) {
+    const option=document.createElement('option');option.value=e.id;option.textContent=e.word;select.append(option)
+  }
+  let selected=null, size=17, ox=0,oy=0,width=0,height=0,drag=null
+  const pictures = new Map()
+  const theme = name => getComputedStyle(root).getPropertyValue(name).trim()
+  function draw() {
+    const dpr=window.devicePixelRatio || 1
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height)
+    const fill=theme('--card'),ink=theme('--foreground'),line=theme('--border')
+    const clueFill=theme('--muted'),active=theme('--accent'),activeInk=theme('--accent-foreground')
+    ctx.lineWidth=.6
+    for(const p of layout.placed.filter(p=>p.image)) {
+      const b=p.image,x=ox+(b.x-layout.minX)*size,y=oy+(b.y-layout.minY)*size,w=b.width*size,h=b.height*size
+      ctx.fillStyle=p.id===selected?active:clueFill;ctx.fillRect(x,y,w,h)
+      const picture=pictures.get(p.id)
+      if(picture?.complete && picture.naturalWidth) {
+        const scale=Math.min(w/picture.naturalWidth,h/picture.naturalHeight)
+        const iw=picture.naturalWidth*scale,ih=picture.naturalHeight*scale
+        ctx.drawImage(picture,x+(w-iw)/2,y+(h-ih)/2,iw,ih)
+        ctx.strokeStyle=line;ctx.strokeRect(x,y,w,h)
+        continue
+      }
+      ctx.strokeStyle=line;ctx.strokeRect(x,y,w,h)
+      ctx.fillStyle=p.id===selected?activeInk:ink;ctx.font='500 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+      const word=layout.entries[p.id].word
+      const pieces=word.length>8?[word.slice(0,6),word.slice(6)]:[word]
+      const lines=['Billede',...pieces,b.width+'×'+b.height]
+      lines.forEach((text,i)=>ctx.fillText(text,x+w/2,y+h/2+(i-(lines.length-1)/2)*13))
+    }
+    for(const c of cells.values()) {
+      const x=ox+(c.x-layout.minX)*size,y=oy+(c.y-layout.minY)*size
+      if(x+size<0||y+size<0||x>width||y>height) continue
+      ctx.fillStyle=c.ids.includes(selected)?active:fill;ctx.fillRect(x,y,size,size)
+      ctx.strokeStyle=line;ctx.strokeRect(x,y,size,size)
+      ctx.fillStyle=c.ids.includes(selected)?activeInk:ink
+      ctx.font='500 '+Math.max(11,Math.floor(size*.63))+'px system-ui'
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.l,x+size/2,y+size*.54)
+    }
+    for(const c of clues.values()) {
+      const x=ox+(c.x-layout.minX)*size,y=oy+(c.y-layout.minY)*size
+      ctx.fillStyle=clueFill;ctx.fillRect(x,y,size,size);ctx.strokeStyle=line;ctx.strokeRect(x,y,size,size)
+      ctx.fillStyle=ink;ctx.font='500 '+Math.max(11,Math.floor(size*.57))+'px system-ui'
+      ctx.textAlign='center';ctx.textBaseline='middle'
+      ctx.fillText(c.ps.map(p=>p.d?'↓':'→').join(''),x+size/2,y+size/2)
+    }
+  }
+  function fit() {
+    size=Math.max(16,Math.min((width-16)/layout.width,(height-16)/layout.height))
+    ox=(width-layout.width*size)/2;oy=(height-layout.height*size)/2;draw()
+  }
+  function pick(id) {
+    selected=id;select.value=id===null?'':String(id)
+    summary.textContent=id===null?'Vælg et ord for at se ledetråden.':layout.entries[id].word+' — '+layout.entries[id].clue
+    draw()
+  }
+  function remember() {
+    if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{word:selected===null?null:layout.entries[selected].word},privateContent:{selected}}).catch(()=>{})
+  }
+  select.addEventListener('change',()=>{
+    pick(select.value===''?null:Number(select.value))
+    if(selected!==null) {
+      const p=layout.placed.find(p=>p.id===selected),e=layout.entries[selected]
+      ox=width/2-(p.x-layout.minX+(p.d===0?e.word.length/2:.5))*size
+      oy=height/2-(p.y-layout.minY+(p.d===1?e.word.length/2:.5))*size;draw()
+    }
+    remember()
+  })
+  function zoom(factor) {
+    const next=Math.max(16,Math.min(64,size*factor)),r=next/size
+    ox=width/2-(width/2-ox)*r;oy=height/2-(height/2-oy)*r;size=next;draw()
+  }
+  root.querySelector('[data-action="in"]').addEventListener('click',()=>zoom(1.35))
+  root.querySelector('[data-action="out"]').addEventListener('click',()=>zoom(1/1.35))
+  root.querySelector('[data-action="fit"]').addEventListener('click',fit)
+  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};canvas.setPointerCapture(e.pointerId)})
+  canvas.addEventListener('pointermove',e=>{if(!drag)return;ox+=e.clientX-drag.x;oy+=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;draw()})
+  canvas.addEventListener('pointerup',e=>{
+    if(drag && Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<5) {
+      const rect=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left-ox)/size)+layout.minX,y=Math.floor((e.clientY-rect.top-oy)/size)+layout.minY
+      const image=layout.placed.find(p=>p.image&&x>=p.image.x&&x<p.image.x+p.image.width&&y>=p.image.y&&y<p.image.y+p.image.height)
+      const ids=cells.get(k(x,y))?.ids || clues.get(k(x,y))?.ps.map(p=>p.id) || (image?[image.id]:[])
+      if(ids.length){pick(ids[(ids.indexOf(selected)+1)%ids.length]);remember()}
+    }
+    drag=null
+  })
+  canvas.addEventListener('pointercancel',()=>{drag=null})
+  for(const p of layout.placed.filter(p=>p.image?.src)) {
+    const picture=new Image();pictures.set(p.id,picture)
+    picture.onload=draw
+    picture.src=p.image.src
+  }
+  const observer=new ResizeObserver(()=>{
+    const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1
+    width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);fit()
+  });observer.observe(canvas)
+  const saved=window.openai?.widgetState?.privateContent?.selected
+  if(Number.isInteger(saved)&&layout.entries[saved])pick(saved)
+  window.addEventListener('openai:set_globals',e=>{
+    const id=e.detail?.globals?.widgetState?.privateContent?.selected
+    if(id===null || (Number.isInteger(id)&&layout.entries[id]))pick(id)
+  })
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']})
+})()
+</script>

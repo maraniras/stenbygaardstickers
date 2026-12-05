@@ -27,6 +27,10 @@ defineProps<{ release: Release }>()
             </ul>
           </li>
         </ul>
+        <ReleaseBadges
+          v-if="section.badges?.length"
+          :ids="section.badges"
+        />
       </section>
     </template>
     <ul v-else>

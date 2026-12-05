@@ -71,6 +71,12 @@ test('market remains closed until the exact opening; public snapshots reveal no 
 test('background history is durable, backed up with engine state and restart continues the same trajectory', async () => {
   const h = harness(),
     a = h.api
+  // Retention must use the same historical clock as the generated price path.
+  a.Date = class extends Date {
+    static now() {
+      return start + 3600000
+    }
+  }
   await a.marketSnapshot(config, start + 3600000)
   const backup = await a.marketBackupSnapshot()
   assert.ok(Object.keys(backup.history).length >= 3)

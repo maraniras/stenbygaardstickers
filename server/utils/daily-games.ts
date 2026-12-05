@@ -5,6 +5,7 @@ import { casinoDailyLimit } from './casino-limit'
 import { boxesSeason } from '../../shared/utils/boxes'
 import { wordleView } from './wordle'
 import { dailyWordleAnswer } from './wordle-draw'
+import { dailyWheelSpinLimit, usedWheelSpins } from '../../shared/utils/wheel-spins'
 
 // Keep previously credited rewards readable under the current badge names.
 const renamedBadgeLabels: Record<string, string> = {
@@ -83,6 +84,8 @@ export async function dailyResponse(
         : {}),
     },
     wheel: record.days[day]?.wheel ?? null,
+    wheelSpinsUsed: usedWheelSpins(record.days[day]),
+    wheelSpinLimit: dailyWheelSpinLimit(day),
     boxes: record.days[day]?.boxes ?? null,
   }
 }
@@ -136,6 +139,7 @@ export function applyWheelSpin(
   now = new Date(),
   ticket = () => randomInt(10000),
   jackpot = 500,
+  expectedSpin = 0,
 ) {
   if (gameDay(now) !== day)
     throw createError({
@@ -143,13 +147,20 @@ export function applyWheelSpin(
       statusMessage: 'Et nyt spildøgn er startet. Hent dagens spil igen.',
     })
   const daily = (record.days[day] ??= {})
-  if (daily.wheel) return
+  const used = usedWheelSpins(daily)
+  // The expected index makes retries and simultaneous requests consume the same spin.
+  if (expectedSpin < used || used >= dailyWheelSpinLimit(day)) return
+  if (!Number.isInteger(expectedSpin) || expectedSpin !== used)
+    throw createError({ statusCode: 409, statusMessage: 'Hent dine spins igen.' })
   const prize = wheelPrizeFor(ticket(), jackpot)
   const isJackpot = prize === jackpot
+  daily.wheelRuns ??= daily.wheel ? [daily.wheel] : []
   daily.wheel = { prize, jackpot: isJackpot, jackpotAmount: jackpot }
+  daily.wheelRuns.push(daily.wheel)
   const stats = record.stats
   stats.wheelSpins++
-  stats.wheelStreak = stats.lastWheelDay === previousGameDay(day) ? stats.wheelStreak + 1 : 1
+  if (stats.lastWheelDay !== day)
+    stats.wheelStreak = stats.lastWheelDay === previousGameDay(day) ? stats.wheelStreak + 1 : 1
   stats.bestWheelStreak = Math.max(stats.bestWheelStreak, stats.wheelStreak)
   stats.lastWheelDay = day
   if (isJackpot) stats.wheelJackpots++
@@ -158,7 +169,7 @@ export function applyWheelSpin(
   if (prize)
     creditBananas(
       record,
-      `wheel:${day}`,
+      used === 0 ? `wheel:${day}` : `wheel:${day}:${used + 1}`,
       prize,
       isJackpot ? 'Lykkehjulet · jackpot!' : 'Dagens lykkehjul',
       now,

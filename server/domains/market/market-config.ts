@@ -15,7 +15,7 @@ export async function readMarketConfig(): Promise<MarketConfig> {
   const raw = await marketRaw()
   return raw ? JSON.parse(raw) : initialMarketConfig()
 }
-export async function saveMarketConfig(input: unknown) {
+export async function saveMarketConfig(input: unknown, action?: 'pause' | 'resume') {
   const previous = queue
   let release = () => {}
   queue = new Promise<void>((resolve) => {
@@ -36,6 +36,21 @@ export async function saveMarketConfig(input: unknown) {
     } catch (err) {
       throw createError({ statusCode: 400, statusMessage: (err as Error).message })
     }
+    // Pause history is server-owned; ordinary company edits must preserve it.
+    if (current.pausedAt !== undefined) next.pausedAt = current.pausedAt
+    if (current.pauses !== undefined) next.pauses = current.pauses
+    if (action) {
+      if (!current.opensAt || Date.parse(current.opensAt) > Date.now())
+        throw createError({ statusCode: 409, statusMessage: 'Bananbørsen er ikke åbnet endnu.' })
+      if (action === 'pause' && !current.pausedAt) next.pausedAt = new Date().toISOString()
+      if (action === 'resume' && current.pausedAt) {
+        next.pauses = [
+          ...(current.pauses ?? []),
+          { from: current.pausedAt, to: new Date().toISOString() },
+        ]
+        next.pausedAt = null
+      }
+    }
     if (next.companies.some((c) => c.logo && !isAvatarFile(c.logo)))
       throw createError({
         statusCode: 400,
@@ -45,11 +60,14 @@ export async function saveMarketConfig(input: unknown) {
     if (current.opensAt && Date.parse(current.opensAt) <= Date.now()) {
       if (
         next.opensAt !== current.opensAt ||
-        next.companies.length !== current.companies.length ||
         current.companies.some(
           (c) =>
             !next.companies.some(
-              (n) => n.id === c.id && n.initialPrice === c.initialPrice && n.risk === c.risk,
+              (n) =>
+                n.id === c.id &&
+                n.initialPrice === c.initialPrice &&
+                n.risk === c.risk &&
+                n.opensAt === c.opensAt,
             ),
         )
       )
@@ -65,8 +83,24 @@ export async function saveMarketConfig(input: unknown) {
     ) {
       throw createError({
         statusCode: 400,
-        statusMessage: 'Opret mindst ét firma og vælg en fremtidig startdato kl. 08.00 dansk tid.',
+        statusMessage: 'Opret mindst ét firma og vælg en fremtidig startdato kl. 08.00.',
       })
+    }
+    for (const company of next.companies) {
+      const existing = current.companies.find((c) => c.id === company.id)
+      if (!existing || company.opensAt !== existing.opensAt) {
+        if (
+          !company.opensAt ||
+          Date.parse(company.opensAt) <= Date.now() ||
+          Date.parse(company.opensAt) !== marketHours(Date.parse(company.opensAt)).opensAt ||
+          (next.opensAt && Date.parse(company.opensAt) < Date.parse(next.opensAt))
+        )
+          throw createError({
+            statusCode: 400,
+            statusMessage:
+              'Vælg en fremtidig åbningsdag kl. 08.00, tidligst Bananbørsens startdato.',
+          })
+      }
     }
     if (redisEnabled) {
       if ((await redisEval(CAS, [KEY], [raw, JSON.stringify(next)])) !== 1)

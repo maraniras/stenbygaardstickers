@@ -11,6 +11,32 @@ export const redisEnabled = Boolean(url && token)
 // vi bruger har nøglen som første argument.
 export const isPreview = process.env.VERCEL_ENV === 'preview'
 
+/** SCAN has a cursor, not a key; never send it through the ordinary key-prefix wrapper. */
+export async function redisDataKeys() {
+  const found = new Set<string>()
+  let cursor = '0'
+  do {
+    const response = await $fetch<{ result: [string, string[]]; error?: string }[]>(
+      `${url}/pipeline`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        timeout: 15000,
+        body: [['SCAN', cursor, 'MATCH', isPreview ? 'dev:*' : '*', 'COUNT', 250]],
+      },
+    )
+    if (response[0]?.error) throw new Error(response[0].error)
+    const result = response[0]!.result
+    cursor = result[0]
+    for (const key of result[1]) {
+      if (isPreview) {
+        if (key.startsWith('dev:')) found.add(key.slice(4))
+      } else if (!key.startsWith('dev:')) found.add(key)
+    }
+  } while (cursor !== '0')
+  return [...found]
+}
+
 // Source changes and their revision advance are indivisible to other workers.
 // Increment first so a runtime command error also invalidates an older snapshot.
 const SOURCE_WRITE = `redis.call('INCR', KEYS[1])

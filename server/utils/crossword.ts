@@ -7,6 +7,7 @@ export {
   crosswordLetterShop,
   crosswordViewForUser,
   buyCrosswordLetter,
+  buyCrosswordLifeline,
   crosswordAdminProgress,
   scheduleCrossword,
   crosswordSolution,

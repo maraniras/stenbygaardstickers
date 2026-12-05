@@ -11,7 +11,8 @@ function board(overrides = {}) {
     source.indexOf('let celebratedCompletion ='),
     source.indexOf('\nwatch(\n  [letters, loaded]'),
   )
-  let bursts = 0
+  let blocked = false,
+    starts = 0
   const context = vm.createContext({
     props: {
       readOnly: false,
@@ -27,68 +28,79 @@ function board(overrides = {}) {
     retryable: ref(false),
     result: ref(''),
     checkRevision: 0,
-    nextTick: async () => {},
-    shootConfetti: async () => {
-      bursts++
+    celebrationId: 0,
+    prepareCompletion: () => {},
+    cancelCompletion: () => {
+      blocked = false
+    },
+    startBoardCompletion: async () => {
+      context.completing.value = true
+    },
+    completing: ref(false),
+    completionWon: ref(false),
+    celebration: {
+      begin: () => {
+        blocked = true
+        return ++starts
+      },
+      cancel: () => {
+        blocked = false
+      },
     },
   })
   vm.runInContext(
-    ts.transpileModule(code + '\nglobalThis.check = checkWholePuzzle', {
+    ts.transpileModule(code + '\nglobalThis.check=checkWholePuzzle', {
       compilerOptions: { target: ts.ScriptTarget.ES2022 },
     }).outputText,
     context,
   )
-  return { context, bursts: () => bursts }
+  return { context, blocked: () => blocked, starts: () => starts }
 }
-
-test('a new completion celebrates once, after the successful result is visible', async () => {
+test('submission blocks rewards before the request and a first-place result starts the winner animation once', async () => {
   const b = board()
   b.context.props.checkAnswers = async () => {
+    assert.equal(b.blocked(), true)
     b.context.props.completed = true
-    return { correct: true }
-  }
-  b.context.nextTick = async () => {
-    assert.equal(b.context.result.value, 'Hele krydsordet er korrekt!')
-    assert.equal(b.bursts(), 0)
+    return { correct: true, won: true }
   }
   await b.context.check()
+  assert.equal(b.context.completing.value, true)
+  assert.equal(b.context.completionWon.value, true)
+  assert.equal(b.blocked(), true)
   await b.context.check()
-  assert.equal(b.bursts(), 1)
+  assert.equal(b.starts(), 1)
 })
-
-test('incorrect answers do not celebrate; a subsequent correction does', async () => {
+test('ordinary completion uses the solved title; incorrect answers release rewards and allow retry', async () => {
   const b = board({ checkAnswers: async () => ({ correct: false }) })
   await b.context.check()
-  assert.equal(b.bursts(), 0)
-  b.context.props.checkAnswers = async () => ({ correct: true })
+  assert.equal(b.blocked(), false)
+  assert.equal(b.context.completing.value, false)
+  b.context.props.checkAnswers = async () => ({ correct: true, won: false })
   await b.context.check()
-  assert.equal(b.bursts(), 1)
+  assert.equal(b.context.completing.value, true)
+  assert.equal(b.context.completionWon.value, false)
 })
-
-test('preview, admin read-only and previously completed puzzles do not celebrate', async () => {
+test('preview, admin and already completed puzzles never begin the reward gate', async () => {
   for (const props of [{ preview: true }, { readOnly: true }, { completed: true }]) {
     const b = board(props)
     await b.context.check()
-    assert.equal(b.bursts(), 0)
+    assert.equal(b.starts(), 0)
+    assert.equal(b.context.completing.value, false)
   }
 })
-
-test('a stale submission cannot celebrate', async () => {
+test('stale or failed submissions release the gate without an animation', async () => {
   const b = board()
   b.context.props.checkAnswers = async () => {
     b.context.checkRevision++
     return { correct: true }
   }
   await b.context.check()
-  assert.equal(b.bursts(), 0)
-})
-
-test('an animation failure cannot turn a correct solution into an error', async () => {
-  const b = board()
-  b.context.shootConfetti = async () => {
-    throw new Error('animation unavailable')
+  assert.equal(b.blocked(), false)
+  assert.equal(b.context.completing.value, false)
+  b.context.props.checkAnswers = async () => {
+    throw Error('Offline')
   }
   await b.context.check()
-  assert.equal(b.context.result.value, 'Hele krydsordet er korrekt!')
-  assert.equal(b.context.retryable.value, false)
+  assert.equal(b.blocked(), false)
+  assert.equal(b.context.retryable.value, true)
 })

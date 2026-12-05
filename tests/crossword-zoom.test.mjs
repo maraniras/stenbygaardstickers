@@ -35,12 +35,14 @@ function setup() {
     ref,
     computed,
     nextTick,
+    completionPending: ref(false),
     board: ref(element),
     boardViewport: ref(viewport),
   })
   vm.runInContext(
     ts.transpileModule(
-      code + '\n globalThis.api={zoom,zoomLabel,startPinch,movePinch,endPinch,setZoom};',
+      code +
+        '\n globalThis.api={zoom,zoomLabel,startPinch,movePinch,endPinch,setZoom,completionPending};',
       { compilerOptions: { target: ts.ScriptTarget.ES2022 } },
     ).outputText,
     context,
@@ -72,8 +74,13 @@ test('pinch prevents page zoom, scales just the board and preserves the point be
   assert.ok(Math.abs(a.viewport.scrollTop - 60) < 0.001)
   await a.movePinch(a.touch(500))
   assert.equal(a.zoom.value, 5)
+  await a.movePinch(a.touch(700))
+  assert.equal(a.zoom.value, 7)
+  a.completionPending.value = true
+  await a.setZoom(1)
+  assert.equal(a.zoom.value, 7, 'completion animation locks zoom controls')
   await a.movePinch(a.touch(900))
-  assert.equal(a.zoom.value, 5)
+  assert.equal(a.zoom.value, 7)
   await a.movePinch(a.touch(10))
   assert.equal(a.zoom.value, 1)
 })
@@ -105,15 +112,19 @@ test('zoom buttons override fractional and queued gesture zoom; one-finger scrol
   assert.equal(a.zoom.value, 4)
   await a.setZoom(5)
   assert.equal(a.zoom.value, 5)
+  await a.setZoom(6)
+  assert.equal(a.zoom.value, 6)
+  await a.setZoom(7)
+  assert.equal(a.zoom.value, 7)
   await a.setZoom(99)
-  assert.equal(a.zoom.value, 5)
+  assert.equal(a.zoom.value, 7)
   a.startPinch(a.touch(100))
   await a.movePinch(a.touch(92))
-  assert.equal(a.zoomLabel.value, '4.6×')
+  assert.equal(a.zoomLabel.value, '6.4×')
   await a.setZoom(Math.floor(a.zoom.value - 0.001))
-  assert.equal(a.zoom.value, 4)
+  assert.equal(a.zoom.value, 6)
   await a.setZoom(Math.ceil(a.zoom.value + 0.001))
-  assert.equal(a.zoom.value, 5)
+  assert.equal(a.zoom.value, 7)
 })
 test('board disables native pinch at all scales and successful saving takes no vertical space', () => {
   assert.match(source, /\.board-scroll\s*\{[^}]*touch-action: pan-x pan-y;/)
@@ -121,6 +132,6 @@ test('board disables native pinch at all scales and successful saving takes no v
   assert.doesNotMatch(source, /Gemt på denne enhed/)
   assert.doesNotMatch(source, /class="preview-note"/)
   const page = readFileSync('app/pages/spil/krydsord.vue', 'utf8')
-  assert.match(page, /v-if="view.winner && !view.preview"/)
+  assert.match(page, /view\.winner\s*&&\s*!view\.preview\s*&&\s*showWinnerBanner/)
   assert.doesNotMatch(page, /Første korrekte løsning vinder/)
 })

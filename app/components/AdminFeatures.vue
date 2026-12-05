@@ -53,7 +53,7 @@ onMounted(load)
     <p>
       Disse indstillinger kan begrænse adgang. Spillets egne sæsoner, starttider og indsatsregler
       gælder stadig. Krydsordsstart og pushbeskeder sættes under Krydsord; aktieåbning under
-      Aktiemarked.
+      Bananbørsen.
     </p>
     <form
       v-if="draft"

@@ -1,5 +1,21 @@
 import type { MarketCompany, MarketConfig, MarketPoint } from '../types/market'
-export const MARKET_MAX_COMPANIES = 24
+export const MARKET_MAX_COMPANIES = 100
+export const MARKET_PREVIEW_WINDOW = 48 * 3600000
+export function marketPreopeningPreview(opensAt?: string | null, now = Date.now()) {
+  if (!opensAt) return false
+  const remaining = Date.parse(opensAt) - now
+  return remaining > 0 && remaining <= MARKET_PREVIEW_WINDOW
+}
+export function marketCompanyOpened(company: MarketCompany, now = Date.now()) {
+  return !company.opensAt || Date.parse(company.opensAt) <= now
+}
+export function marketCompanyNew(company: MarketCompany, now = Date.now()) {
+  return (
+    !!company.opensAt &&
+    marketCompanyOpened(company, now) &&
+    now - Date.parse(company.opensAt) < 7 * 86400000
+  )
+}
 export const MARKET_RANGES = [
   { id: '1h', label: '1 time', days: 1 / 24 },
   { id: '6h', label: '6 timer', days: 1 / 4 },
@@ -81,7 +97,20 @@ export function cleanMarketConfig(input: unknown, revision: number): MarketConfi
       throw Error('Ugyldigt logo')
     ids.add(c.id)
     tickers.add(ticker)
-    return { id: c.id, name, ticker, logo: c.logo, initialPrice: c.initialPrice, risk: c.risk }
+    if (
+      c.opensAt != null &&
+      (typeof c.opensAt !== 'string' || !Number.isFinite(Date.parse(c.opensAt)))
+    )
+      throw Error('Vælg en gyldig åbningsdato for firmaet')
+    return {
+      id: c.id,
+      name,
+      ticker,
+      logo: c.logo,
+      initialPrice: c.initialPrice,
+      risk: c.risk,
+      ...(c.opensAt ? { opensAt: new Date(c.opensAt).toISOString() } : {}),
+    }
   })
   return {
     revision,

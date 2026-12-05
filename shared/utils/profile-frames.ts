@@ -9,6 +9,32 @@ export interface ProfileFrame {
 
 export const SHOP_PROFILE_FRAMES: ProfileFrame[] = [
   {
+    id: 'boersbaron',
+    name: 'Børsbaron',
+    image: '/shop/frames/boersbaron-v1.webp',
+    description: 'Guld, bananmønter og en tyr under grønne kursstigninger.',
+    portrait: {
+      left: 11.81088843723238,
+      top: 13.690424501867653,
+      width: 73.05791062553524,
+      height: 68.5175884962647,
+      mask: '/shop/frames/boersbaron-portrait-mask.svg',
+    },
+  },
+  {
+    id: 'kursstorm',
+    name: 'Kursstorm',
+    image: '/shop/frames/kursstorm-v1.webp',
+    description: 'Sølv og mørkeblå med røde og grønne kurslys og et lyn i bunden.',
+    portrait: {
+      left: 14.45881483118232,
+      top: 14.269939954012967,
+      width: 70.30112033763535,
+      height: 68.72574509197406,
+      mask: '/shop/frames/kursstorm-portrait-mask.svg',
+    },
+  },
+  {
     id: 'bananbande',
     portrait: { left: 15.41, top: 17.57, width: 65.85, height: 64.48 },
     name: 'Bananbande',
@@ -116,7 +142,37 @@ export const SECOND_FRAME: ProfileFrame = {
   },
 }
 
+export const CHRISTMAS_FRAME: ProfileFrame = {
+  id: 'crossword-christmas-winner',
+  name: 'På Tværs: Jule Special · Vinder',
+  image: '/games/crossword-christmas/winner-frame.webp',
+  description: 'Eksklusiv juleprofilramme til vinderen af På Tværs: Jule Special.',
+  portrait: {
+    left: 13.8671875,
+    top: 16.2109375,
+    width: 69.140625,
+    height: 69.140625,
+    mask: '/games/crossword-christmas/winner-portrait-mask.svg',
+  },
+}
+
+export const THIRD_FRAME: ProfileFrame = {
+  id: 'crossword-3-winner',
+  name: 'På Tværs #3 · Vinder',
+  image: '/games/crossword-3/winner-frame.webp',
+  description: 'Eksklusiv profilramme i sølv og safirblå til vinderen af På Tværs #3.',
+  portrait: {
+    left: 13.671875,
+    top: 15.625,
+    width: 70.703125,
+    height: 70.1171875,
+    mask: '/games/crossword-3/winner-portrait-mask.svg',
+  },
+}
+
 export function profileFrame(id: unknown): ProfileFrame | undefined {
+  if (id === THIRD_FRAME.id) return THIRD_FRAME
+  if (id === CHRISTMAS_FRAME.id) return CHRISTMAS_FRAME
   if (id === SECOND_FRAME.id) return SECOND_FRAME
   if (id === ORIGINAL_FRAME.id) return ORIGINAL_FRAME
   if (id === PRIZE_FRAME.id) return PRIZE_FRAME

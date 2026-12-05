@@ -1,0 +1,623 @@
+[
+  {
+    "word": "RIS",
+    "clue": "I julegrøden",
+    "x": -18,
+    "y": -3,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "R",
+        "index": 1,
+        "word": "STJERNESKUD",
+        "wordIndex": 5
+      },
+      {
+        "letter": "S",
+        "index": 3,
+        "word": "GLASUR",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "TØR",
+    "clue": "Ikke våd",
+    "x": 1,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "JULESWEATER",
+        "wordIndex": 9
+      },
+      {
+        "letter": "R",
+        "index": 3,
+        "word": "HOVEDKONTORET",
+        "wordIndex": 11
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "TRE",
+    "clue": "Vismændenes antal",
+    "x": -6,
+    "y": 5,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "JULEHJERTET",
+        "wordIndex": 9
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "PEBERNØDDER",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "TRE",
+    "clue": "Vismændenes antal",
+    "x": -4,
+    "y": -4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "TIDSMASKINE",
+        "wordIndex": 1
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "JULESWEATER",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "TRE",
+    "clue": "Vismændenes antal",
+    "x": 4,
+    "y": 20,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "KÆLKETUR",
+        "wordIndex": 6
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "SKUFFELSE",
+        "wordIndex": 9
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "HUL",
+    "clue": "I sokken",
+    "x": -9,
+    "y": -4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "H",
+        "index": 1,
+        "word": "HOHOHO",
+        "wordIndex": 1
+      },
+      {
+        "letter": "L",
+        "index": 3,
+        "word": "VALHAL",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "SKO",
+    "clue": "På fødderne",
+    "x": -3,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "S",
+        "index": 1,
+        "word": "JULESWEATER",
+        "wordIndex": 5
+      },
+      {
+        "letter": "O",
+        "index": 3,
+        "word": "HOVEDKONTORET",
+        "wordIndex": 7
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "SMØR",
+    "clue": "I smørhullet",
+    "x": -9,
+    "y": 4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "S",
+        "index": 1,
+        "word": "SMAT",
+        "wordIndex": 1
+      },
+      {
+        "letter": "R",
+        "index": 4,
+        "word": "JULEHJERTET",
+        "wordIndex": 8
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "SNOR",
+    "clue": "Om pakken",
+    "x": -3,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "S",
+        "index": 1,
+        "word": "JULESWEATER",
+        "wordIndex": 5
+      },
+      {
+        "letter": "O",
+        "index": 3,
+        "word": "HOVEDKONTORET",
+        "wordIndex": 7
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "SNOR",
+    "clue": "Om pakken",
+    "x": -9,
+    "y": 4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "S",
+        "index": 1,
+        "word": "SMAT",
+        "wordIndex": 1
+      },
+      {
+        "letter": "R",
+        "index": 4,
+        "word": "JULEHJERTET",
+        "wordIndex": 8
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "ASKE",
+    "clue": "Efter ilden",
+    "x": 5,
+    "y": -2,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "A",
+        "index": 1,
+        "word": "TINKA",
+        "wordIndex": 5
+      },
+      {
+        "letter": "E",
+        "index": 4,
+        "word": "VESTERBRO",
+        "wordIndex": 5
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "KRUS",
+    "clue": "Til kakao",
+    "x": -18,
+    "y": -4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "R",
+        "index": 2,
+        "word": "STJERNESKUD",
+        "wordIndex": 5
+      },
+      {
+        "letter": "S",
+        "index": 4,
+        "word": "GLASUR",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1716,
+    "clueShared": true
+  },
+  {
+    "word": "SPOR",
+    "clue": "I sneen",
+    "x": -3,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "S",
+        "index": 1,
+        "word": "JULESWEATER",
+        "wordIndex": 5
+      },
+      {
+        "letter": "O",
+        "index": 3,
+        "word": "HOVEDKONTORET",
+        "wordIndex": 7
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "SPOR",
+    "clue": "I sneen",
+    "x": -9,
+    "y": 4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "S",
+        "index": 1,
+        "word": "SMAT",
+        "wordIndex": 1
+      },
+      {
+        "letter": "R",
+        "index": 4,
+        "word": "JULEHJERTET",
+        "wordIndex": 8
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "LEGE",
+    "clue": "Spille pakkeleg",
+    "x": -7,
+    "y": 3,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "E",
+        "index": 2,
+        "word": "JULEHJERTET",
+        "wordIndex": 7
+      },
+      {
+        "letter": "E",
+        "index": 4,
+        "word": "PEBERNØDDER",
+        "wordIndex": 2
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "STUE",
+    "clue": "Juletræets værelse",
+    "x": -7,
+    "y": 5,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 2,
+        "word": "JULEHJERTET",
+        "wordIndex": 9
+      },
+      {
+        "letter": "E",
+        "index": 4,
+        "word": "PEBERNØDDER",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "PRIS",
+    "clue": "På gaven",
+    "x": -18,
+    "y": -4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "R",
+        "index": 2,
+        "word": "STJERNESKUD",
+        "wordIndex": 5
+      },
+      {
+        "letter": "S",
+        "index": 4,
+        "word": "GLASUR",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1716,
+    "clueShared": true
+  },
+  {
+    "word": "AFTEN",
+    "clue": "Den 24. om ...",
+    "x": 5,
+    "y": -2,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "A",
+        "index": 1,
+        "word": "TINKA",
+        "wordIndex": 5
+      },
+      {
+        "letter": "E",
+        "index": 4,
+        "word": "VESTERBRO",
+        "wordIndex": 5
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "TRAVL",
+    "clue": "Som julemanden",
+    "x": 5,
+    "y": -6,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "TINKA",
+        "wordIndex": 1
+      },
+      {
+        "letter": "V",
+        "index": 4,
+        "word": "VESTERBRO",
+        "wordIndex": 1
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "ALENE",
+    "clue": "... hjemme",
+    "x": -8,
+    "y": 3,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "JULEHJERTET",
+        "wordIndex": 7
+      },
+      {
+        "letter": "E",
+        "index": 5,
+        "word": "PEBERNØDDER",
+        "wordIndex": 2
+      }
+    ],
+    "area": 1716,
+    "clueShared": true
+  },
+  {
+    "word": "NØDDER",
+    "clue": "Til nøddeknækkeren",
+    "x": -25,
+    "y": 12,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "D",
+        "index": 3,
+        "word": "GETRUD",
+        "wordIndex": 6
+      },
+      {
+        "letter": "E",
+        "index": 5,
+        "word": "BERTRAMSEN",
+        "wordIndex": 2
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "FØDSEL",
+    "clue": "I Betlehem",
+    "x": -25,
+    "y": 12,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "D",
+        "index": 3,
+        "word": "GETRUD",
+        "wordIndex": 6
+      },
+      {
+        "letter": "E",
+        "index": 5,
+        "word": "BERTRAMSEN",
+        "wordIndex": 2
+      }
+    ],
+    "area": 1716,
+    "clueShared": false
+  },
+  {
+    "word": "VINTER",
+    "clue": "Den kolde årstid",
+    "x": 5,
+    "y": -13,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "N",
+        "index": 3,
+        "word": "LUNTE",
+        "wordIndex": 3
+      },
+      {
+        "letter": "R",
+        "index": 6,
+        "word": "LÅGER",
+        "wordIndex": 5
+      }
+    ],
+    "area": 1760,
+    "clueShared": false
+  },
+  {
+    "word": "VANTER",
+    "clue": "Til kolde hænder",
+    "x": 5,
+    "y": -13,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "N",
+        "index": 3,
+        "word": "LUNTE",
+        "wordIndex": 3
+      },
+      {
+        "letter": "R",
+        "index": 6,
+        "word": "LÅGER",
+        "wordIndex": 5
+      }
+    ],
+    "area": 1760,
+    "clueShared": false
+  },
+  {
+    "word": "VENNER",
+    "clue": "Til julefrokosten",
+    "x": 5,
+    "y": -13,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "N",
+        "index": 3,
+        "word": "LUNTE",
+        "wordIndex": 3
+      },
+      {
+        "letter": "R",
+        "index": 6,
+        "word": "LÅGER",
+        "wordIndex": 5
+      }
+    ],
+    "area": 1760,
+    "clueShared": false
+  },
+  {
+    "word": "NOUGAT",
+    "clue": "I konfekten",
+    "x": 10,
+    "y": 2,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "N",
+        "index": 1,
+        "word": "SNEMAND",
+        "wordIndex": 2
+      },
+      {
+        "letter": "U",
+        "index": 3,
+        "word": "JULEKUGLE",
+        "wordIndex": 2
+      }
+    ],
+    "area": 1794,
+    "clueShared": false
+  },
+  {
+    "word": "NOUGAT",
+    "clue": "I konfekten",
+    "x": 10,
+    "y": 6,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "N",
+        "index": 1,
+        "word": "SNEMAND",
+        "wordIndex": 6
+      },
+      {
+        "letter": "U",
+        "index": 3,
+        "word": "JULEKUGLE",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1794,
+    "clueShared": false
+  }
+]

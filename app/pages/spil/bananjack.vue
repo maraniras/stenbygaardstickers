@@ -37,10 +37,21 @@ const {
   refresh,
   play,
 } = useBananjack()
+const pause = useCasinoPause(() => ({
+  owner: name.value,
+  round: game.value?.id,
+  resultReady: completed.value,
+  net: net.value,
+  limit: dailyLimit.value,
+}))
 </script>
 
 <template>
   <div class="jack-page">
+    <CasinoPauseDialog
+      v-if="pause.open.value"
+      @close="pause.close"
+    />
     <PageHeader
       back-to="/spil/casino"
       compact
@@ -77,13 +88,11 @@ const {
         Hent hånden igen
       </button>
     </div>
-    <p
+    <AppLoading
       v-if="loading && !data"
-      role="status"
-      class="note"
-    >
-      Finder din plads ved bordet…
-    </p>
+      compact
+      label="Finder din plads ved bordet…"
+    />
     <section
       class="table"
       :class="{ dealing: animating, ['round-' + outcome]: completed }"
@@ -198,7 +207,7 @@ const {
       <b>Ikke plads til en ny hånd i dagens tabsgrænse</b>
       <p>
         {{ dailyLimit!.remaining.toLocaleString('da-DK') }} 🍌 tilbage til nye indsatser. Mindste
-        indsats er 10 🍌. Casinoets fælles grænse nulstilles {{ resetTime }} dansk tid.
+        indsats er 10 🍌. Casinoets fælles grænse nulstilles {{ resetTime }}.
       </p>
       <NuxtLink to="/spil">Se de daglige spil →</NuxtLink>
     </div>
@@ -206,6 +215,13 @@ const {
       v-else-if="name"
       class="bet-panel"
     >
+      <button
+        class="deal-button"
+        :disabled="locked || !canBet(bet)"
+        @click="play('deal')"
+      >
+        {{ game ? 'Spil næste hånd' : 'Giv kort' }} · {{ bet }} 🍌
+      </button>
       <fieldset :disabled="busy || loading">
         <legend>
           Din indsats
@@ -226,13 +242,7 @@ const {
           </button>
         </div>
       </fieldset>
-      <button
-        class="deal-button"
-        :disabled="locked || !canBet(bet)"
-        @click="play('deal')"
-      >
-        {{ game ? 'Spil næste hånd' : 'Giv kort' }} · {{ bet }} 🍌</button
-      ><NuxtLink
+      <NuxtLink
         v-if="!locked && data && data.balance < 10"
         class="note"
         to="/spil"
@@ -304,7 +314,7 @@ const {
             pr. dag på tværs af casinoet og dine enheder. Gevinster giver plads tilbage; badges og
             daglige spil tæller ikke med. Aktive hænder reserverer deres fulde indsats, også ved
             double og split. En hånd, der krydser kl. 04.00, tælles med på den dag, den afsluttes.
-            Grænsen nulstilles kl. 04.00 dansk tid.
+            Grænsen nulstilles kl. 04.00.
           </li>
           <li>
             Ingen forsikring eller surrender. Din igangværende hånd gemmes, når du forlader siden.

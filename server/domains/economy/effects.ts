@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { withLocalEconomyLock } from './local-lock'
+import { syncShopPurchases } from './shop'
 export async function pendingEconomyEffects(): Promise<Record<string, string>> {
   if (redisEnabled) {
     const [flat] = (await redis([['HGETALL', 'economy-effects']])) as [string[]]
@@ -47,6 +48,7 @@ export async function processEconomyEffects(limit = 10) {
     try {
       const found = await findUser(name)
       if (found && !found.user.deactivatedAt) await syncBadges([found.user.name], { strict: true })
+      if (found && !found.user.deactivatedAt) await syncShopPurchases(found.user.name)
       await acknowledgeEconomyEffect(name, revision)
       processed++
     } catch {

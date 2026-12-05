@@ -13,12 +13,12 @@ function game(remote = false) {
   return h
 }
 for (const remote of [false, true]) {
-  test(`ten paid letters debit 50 through 500 once, persist and stay private (${remote})`, async () => {
+  test(`ten paid letters debit 25 through 250 once, persist and stay private (${remote})`, async () => {
     const { api: a, state, cells } = game(remote)
     await a.mutateEconomy('Anna', (w) => {
       w.balance = 5000
     })
-    for (const [i, price] of [50, 100, 150, 200, 250, 300, 350, 400, 450, 500].entries()) {
+    for (const [i, price] of [25, 50, 75, 100, 125, 150, 175, 200, 225, 250].entries()) {
       const results = await Promise.all(
         Array.from({ length: 8 }, () => a.buyCrosswordLetter(state, 'Anna', cells[i], price, now)),
       )
@@ -28,21 +28,21 @@ for (const remote of [false, true]) {
       }
     }
     const wallet = await a.readEconomy('Anna')
-    assert.equal(wallet.balance, 2250)
+    assert.equal(wallet.balance, 3625)
     assert.equal(wallet.history.length, 10)
     assert.deepEqual(
       Array.from(wallet.history, (entry) => entry.amount),
-      [-500, -450, -400, -350, -300, -250, -200, -150, -100, -50],
+      [-250, -225, -200, -175, -150, -125, -100, -75, -50, -25],
     )
     const shop = a.crosswordLetterShop(wallet, 'marvel')
     assert.equal(shop.nextPrice, null)
     assert.equal(shop.limit, 10)
     assert.equal(Object.keys(shop.letters).length, 10)
     assert.match(wallet.history[0].label, /bogstav 10\/10$/)
-    await assert.rejects(a.buyCrosswordLetter(state, 'Anna', cells[10], 550, now), {
+    await assert.rejects(a.buyCrosswordLetter(state, 'Anna', cells[10], 275, now), {
       statusCode: 409,
     })
-    assert.equal((await a.readEconomy('Anna')).balance, 2250)
+    assert.equal((await a.readEconomy('Anna')).balance, 3625)
     assert.equal('crosswordLetterPurchases' in a.publicEconomy(wallet), false)
     assert.equal(a.crosswordLetterShop(await a.readEconomy('Emil'), 'marvel').bought, 0)
   })
@@ -52,22 +52,22 @@ for (const remote of [false, true]) {
       w.balance = 5000
     })
     let attempts = await Promise.allSettled(
-      cells.slice(0, 10).map((cell) => a.buyCrosswordLetter(state, 'Anna', cell, 50, now)),
+      cells.slice(0, 10).map((cell) => a.buyCrosswordLetter(state, 'Anna', cell, 25, now)),
     )
     assert.equal(attempts.filter((r) => r.status === 'fulfilled').length, 1)
     const bought = (await a.readEconomy('Anna')).crosswordLetterPurchases.marvel
     const remaining = cells.filter((cell) => !bought.includes(cell))
-    for (const [i, price] of [100, 150, 200, 250, 300, 350, 400, 450].entries())
+    for (const [i, price] of [50, 75, 100, 125, 150, 175, 200, 225].entries())
       await a.buyCrosswordLetter(state, 'Anna', remaining[i], price, now)
     attempts = await Promise.allSettled(
-      remaining.slice(8, 18).map((cell) => a.buyCrosswordLetter(state, 'Anna', cell, 500, now)),
+      remaining.slice(8, 18).map((cell) => a.buyCrosswordLetter(state, 'Anna', cell, 250, now)),
     )
     assert.equal(attempts.filter((r) => r.status === 'fulfilled').length, 1)
     const wallet = await a.readEconomy('Anna')
     assert.equal(wallet.crosswordLetterPurchases.marvel.length, 10)
-    assert.equal(wallet.balance, 2250)
+    assert.equal(wallet.balance, 3625)
   })
-  test(`a different crossword starts at 50 with ten purchases available while badge progress carries over (${remote})`, async () => {
+  test(`a different crossword starts at 25 with ten purchases available while badge progress carries over (${remote})`, async () => {
     const { api: a, state, cells } = game(remote)
     await a.mutateEconomy('Anna', (w) => {
       w.balance = 1000
@@ -76,12 +76,12 @@ for (const remote of [false, true]) {
     const before = a.crosswordLetterShop(await a.readEconomy('Anna'), 'marvel')
     assert.equal(before.bought, 0)
     assert.equal(before.limit, 10)
-    assert.equal(before.nextPrice, 50)
-    await a.buyCrosswordLetter(state, 'Anna', cells[0], 50, now)
+    assert.equal(before.nextPrice, 25)
+    await a.buyCrosswordLetter(state, 'Anna', cells[0], 25, now)
     const wallet = await a.readEconomy('Anna')
-    assert.equal(wallet.balance, 950)
+    assert.equal(wallet.balance, 975)
     assert.equal(wallet.crosswordLetterPurchases['previous-puzzle'].length, 10)
-    assert.equal(a.crosswordLetterShop(wallet, 'marvel').nextPrice, 100)
+    assert.equal(a.crosswordLetterShop(wallet, 'marvel').nextPrice, 50)
     assert.equal(a.publicEconomy(wallet).crosswordHelpPurchases, 11)
   })
 }
@@ -89,26 +89,26 @@ for (const remote of [false, true]) {
 test('locked games, legacy, invalid cells, no funds and completed games reveal nothing and spend nothing', async () => {
   const { api: a, state, cells } = game()
   await a.mutateEconomy('Anna', (w) => {
-    w.balance = 49
+    w.balance = 24
   })
   for (const [board, cell, price, status] of [
-    [{ ...state, opensAt: null }, cells[0], 50, 403],
-    [{ ...state, id: undefined }, cells[0], 50, 403],
-    [state, '__proto__', 50, 400],
-    [state, '0:0', 50, 400],
+    [{ ...state, opensAt: null }, cells[0], 25, 403],
+    [{ ...state, id: undefined }, cells[0], 25, 403],
+    [state, '__proto__', 25, 400],
+    [state, '0:0', 25, 400],
     [state, cells[0], 1, 409],
-    [state, cells[0], 50, 400],
+    [state, cells[0], 25, 400],
     [
       { ...state, finished: { 'u:anna': { name: 'Anna', at: now.toISOString() } } },
       cells[0],
-      50,
+      25,
       409,
     ],
   ])
     await assert.rejects(a.buyCrosswordLetter(board, 'Anna', cell, price, now), {
       statusCode: status,
     })
-  assert.equal((await a.readEconomy('Anna')).balance, 49)
+  assert.equal((await a.readEconomy('Anna')).balance, 24)
   assert.equal((await a.readEconomy('Anna')).history.length, 0)
 })
 
@@ -117,9 +117,9 @@ test('owner-only purchased view survives another device; preview, guests and leg
   // Open relative to the actual clock for the view helper.
   state.opensAt = '2026-01-01T00:00:00Z'
   await a.mutateEconomy('Anna', (w) => {
-    w.balance = 100
+    w.balance = 50
   })
-  await a.buyCrosswordLetter(state, 'Anna', cells[0], 50, now)
+  await a.buyCrosswordLetter(state, 'Anna', cells[0], 25, now)
   assert.equal(
     Object.keys((await a.crosswordViewForUser(state, 'Anna')).letterShop.letters).length,
     1,
@@ -142,7 +142,7 @@ test('letter API authenticates users, rejects preview and ignores forged identit
   state.opensAt = '2026-01-01T00:00:00Z'
   await a.mutateCrossword((s) => Object.assign(s, state), 'marvel')
   await a.mutateEconomy('Anna', (w) => {
-    w.balance = 100
+    w.balance = 50
   })
   a.defineEventHandler = (f) => f
   a.syncBadgesLater = async () => {}
@@ -161,7 +161,7 @@ test('letter API authenticates users, rejects preview and ignores forged identit
   const request = {
     name: 'Anna',
     query: { id: 'marvel' },
-    body: { cell: cells[0], price: 50, name: 'Emil' },
+    body: { cell: cells[0], price: 25, name: 'Emil' },
   }
   await assert.rejects(exports.default({ ...request, name: null }), { statusCode: 401 })
   await assert.rejects(exports.default({ ...request, query: { id: 'marvel', preview: '1' } }), {
@@ -169,6 +169,6 @@ test('letter API authenticates users, rejects preview and ignores forged identit
   })
   const shop = await exports.default(request)
   assert.equal(shop.bought, 1)
-  assert.equal((await a.readEconomy('Anna')).balance, 50)
+  assert.equal((await a.readEconomy('Anna')).balance, 25)
   assert.equal(await a.readEconomy('Emil'), undefined)
 })

@@ -3,7 +3,7 @@ export const FEATURES = [
   { id: 'daily', label: 'Daglige spil' },
   { id: 'casino', label: 'Casino' },
   { id: 'crosswords', label: 'På Tværs' },
-  { id: 'market', label: 'Aktiemarked' },
+  { id: 'market', label: 'Bananbørsen' },
   { id: 'shop', label: 'Shop' },
   { id: 'christmas', label: 'Julespil' },
   { id: 'sport', label: 'Sport' },

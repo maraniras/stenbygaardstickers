@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   if (!marketPushAuthorized(getHeader(event, 'authorization')))
     throw createError({ statusCode: 401 })
   const body = await readBody(event)
-  return trackJob(`market-launch-${body?.kind ?? 'callback'}`, 'Aktiemarked · åbningsbesked', () =>
+  return trackJob(`market-launch-${body?.kind ?? 'callback'}`, 'Bananbørsen · åbningsbesked', () =>
     deliverMarketPush(body),
   )
 })

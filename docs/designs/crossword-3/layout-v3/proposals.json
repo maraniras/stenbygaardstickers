@@ -1,0 +1,62 @@
+[
+  {
+    "word": "IVER",
+    "issues": [],
+    "crossings": 154,
+    "blocks2": 4,
+    "blocks23": 3,
+    "blocks3": 0,
+    "blocks24": 1,
+    "cells": 561,
+    "totalLetters": 715,
+    "minX": -12,
+    "minY": -27,
+    "width": 35,
+    "height": 41
+  },
+  {
+    "word": "ISÆR",
+    "issues": [],
+    "crossings": 154,
+    "blocks2": 4,
+    "blocks23": 3,
+    "blocks3": 0,
+    "blocks24": 1,
+    "cells": 561,
+    "totalLetters": 715,
+    "minX": -12,
+    "minY": -27,
+    "width": 35,
+    "height": 41
+  },
+  {
+    "word": "IGÅR",
+    "issues": [],
+    "crossings": 154,
+    "blocks2": 4,
+    "blocks23": 3,
+    "blocks3": 0,
+    "blocks24": 1,
+    "cells": 561,
+    "totalLetters": 715,
+    "minX": -12,
+    "minY": -27,
+    "width": 35,
+    "height": 41
+  },
+  {
+    "word": "UDVID + ED",
+    "issues": [],
+    "crossings": 157,
+    "blocks2": 6,
+    "blocks23": 4,
+    "blocks3": 0,
+    "blocks24": 1,
+    "cells": 561,
+    "totalLetters": 718,
+    "minX": -12,
+    "minY": -27,
+    "width": 35,
+    "height": 41
+  }
+]

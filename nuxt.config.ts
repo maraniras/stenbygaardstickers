@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
   ssr: false,
+  spaLoadingTemplate: 'spa-loading-template.html',
   devtools: { enabled: false },
   runtimeConfig: {
     public: {
@@ -37,6 +38,7 @@ export default defineNuxtConfig({
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
         { name: 'apple-mobile-web-app-title', content: 'Stickers' },
       ],
+      script: [{ src: '/app-startup.js', tagPosition: 'head' }],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },

@@ -5,7 +5,7 @@ const open = ref(false)
   <button
     class="market-info-button"
     type="button"
-    aria-label="Sådan fungerer aktiemarkedet"
+    aria-label="Sådan fungerer Bananbørsen"
     @click="open = true"
   >
     <svg
@@ -23,7 +23,7 @@ const open = ref(false)
   </button>
   <AppDialog
     v-if="open"
-    label="Sådan fungerer aktiemarkedet"
+    label="Sådan fungerer Bananbørsen"
     @close="open = false"
   >
     <section class="market-info">
@@ -34,7 +34,7 @@ const open = ref(false)
       <dl>
         <dt>Åbent kl. 08–20</dt>
         <dd>
-          Du kan handle hver dag i dansk tid. Om natten står kurserne stille. Ved åbningen kan der
+          Du kan handle hver dag kl. 08–20. Om natten står kurserne stille. Ved åbningen kan der
           komme et kursryk.
         </dd>
         <dt>Køb med bananer</dt>
@@ -59,7 +59,7 @@ const open = ref(false)
         </dd>
         <dt>Dagens bevægelser</dt>
         <dd>
-          Viser ændringen fra sidste lukkekurs, inklusive dagens åbningsryk. Mens markedet er
+          Viser ændringen fra sidste lukkekurs, inklusive dagens åbningsryk. Mens Bananbørsen er
           lukket, vises den senest afsluttede handelsdag.
         </dd>
         <dt>Kursalarmer</dt>

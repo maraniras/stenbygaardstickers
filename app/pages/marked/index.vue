@@ -2,20 +2,49 @@
 import { marketNumber, marketPercent } from '../../utils/marketFormat'
 import { MARKET_RANGES, marketPeriodChange } from '../../../shared/utils/market'
 import { marketHours } from '../../../shared/utils/market-hours'
-useHead({ title: 'Aktiemarked · Stenbygaard Stickers' })
+useHead({ title: 'Bananbørsen · Stenbygaard Stickers' })
 const m = useMarket(),
   route = useRoute()
 const launchPreview = computed(() =>
-  import.meta.dev && ['soon', 'countdown'].includes(String(route.query.launchPreview))
+  import.meta.dev && ['soon', 'countdown', 'preopening'].includes(String(route.query.launchPreview))
     ? String(route.query.launchPreview)
     : '',
 )
-const previewOpening = new Date(marketHours().nextOpensAt).toISOString()
+const previewOpening = new Date(marketHours().nextOpensAt + 3 * 86400000).toISOString()
+const previewBrowsingOpening = new Date(marketHours().nextOpensAt).toISOString()
 const filter = useViewState('market-filter', () => 'all'),
   riskFilter = useViewState('market-risk-filter', () => 'all'),
   search = useViewState('market-search', () => ''),
   sort = useViewState('market-sort', () => 'name')
 const query = computed(() => (m.demo.value ? { demo: '1' } : {}))
+const activeFilters = computed(() => [
+  ...(search.value.trim() ? [{ id: 'search', label: `Søg: ${search.value.trim()}` }] : []),
+  ...(filter.value === 'favorites' ? [{ id: 'favorites', label: 'Favoritter' }] : []),
+  ...(riskFilter.value !== 'all'
+    ? [
+        {
+          id: 'risk',
+          label:
+            (
+              { low: 'Lav risiko', medium: 'Mellem risiko', high: 'Høj risiko' } as Record<
+                string,
+                string
+              >
+            )[riskFilter.value] ?? riskFilter.value,
+        },
+      ]
+    : []),
+])
+function removeFilter(id: string) {
+  if (id === 'search') search.value = ''
+  if (id === 'favorites') filter.value = 'all'
+  if (id === 'risk') riskFilter.value = 'all'
+}
+function resetFilters() {
+  search.value = ''
+  filter.value = 'all'
+  riskFilter.value = 'all'
+}
 const sessionLabel = computed(() =>
   marketHours(m.now.value).open ? 'i dag' : 'seneste handelsdag',
 )
@@ -113,19 +142,23 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
 <template>
   <div class="market-page">
     <PageHeader
-      title="Aktiemarked"
+      title="Bananbørsen"
       back-to="/"
       ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
     ><MarketOpening
+      v-if="m.config.value || m.demo.value || launchPreview"
       :opens-at="
         launchPreview
-          ? launchPreview === 'countdown'
-            ? previewOpening
-            : null
+          ? launchPreview === 'preopening'
+            ? previewBrowsingOpening
+            : launchPreview === 'countdown'
+              ? previewOpening
+              : null
           : m.config.value?.opensAt
       "
       :demo="m.demo.value"
       :quote-at="launchPreview ? null : m.config.value?.quoteAt"
+      :paused-at="launchPreview ? null : m.config.value?.pausedAt"
     />
     <p
       v-if="m.error.value"
@@ -140,8 +173,24 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
         Prøv igen
       </button>
     </p>
-    <template v-if="!launchPreview && (m.demo.value || m.hasOpened.value)">
+    <LoadingCards
+      v-if="!launchPreview && !m.config.value && !m.error.value"
+      label="Henter Bananbørsen…"
+    />
+    <template v-if="!launchPreview && m.canExplore.value">
       <MarketTabs />
+      <MarketWelcome />
+      <MarketEmptyState
+        v-if="!m.busy.value && !m.error.value && !m.holdings.value.length && page === 'portfolio'"
+        title="Du har ingen aktier lige nu"
+        description="Udforsk firmaerne, se deres risiko og vælg, hvor du vil investere. Du kan købe på firmasiden, når Bananbørsen er åben."
+      >
+        <NuxtLink
+          class="btn"
+          :to="{ path: '/marked', query: { ...query, view: 'companies' } }"
+          >Udforsk firmaer</NuxtLink
+        >
+      </MarketEmptyState>
       <template v-if="page === 'portfolio'"
         ><section class="market-card portfolio">
           <span class="eyebrow">{{ m.demo.value ? 'Demoportefølje' : 'Din portefølje' }}</span>
@@ -327,6 +376,11 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             <option value="risk-high">Højeste risiko først</option>
           </select>
         </div>
+        <ActiveFilters
+          :filters="activeFilters"
+          @remove="removeFilter"
+          @reset="resetFilters"
+        />
         <div
           v-for="c in listed"
           :key="c.id"
@@ -336,7 +390,9 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             ><MarketLogo :company="c" /><span
               ><b>{{ c.name }}</b
               ><small>{{ c.ticker }}</small
-              ><MarketRiskBadge :risk="c.risk" /></span
+              ><MarketRiskBadge :risk="c.risk" /><MarketListingBadge
+                :company="c"
+                :now="m.now.value" /></span
             ><span class="company-price"
               ><b>{{ marketNumber(m.price(c.id)) }} 🍌</b
               ><small
@@ -355,12 +411,27 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             {{ m.favorites.value.includes(c.id) ? '★' : '☆' }}
           </button>
         </div>
-        <p
-          v-if="!listed.length"
-          class="market-subtle"
+        <MarketEmptyState
+          v-if="!listed.length && !m.busy.value && !m.error.value"
+          :title="
+            filter === 'favorites' && !m.favorites.value.length
+              ? 'Dine favoritter starter her'
+              : 'Ingen firmaer matcher'
+          "
+          :description="
+            filter === 'favorites' && !m.favorites.value.length
+              ? 'Tryk på stjernen ved et firma for at samle dine favoritter her.'
+              : 'Prøv en anden søgning, eller fjern filtrene for at se alle firmaer.'
+          "
         >
-          Ingen firmaer matcher.
-        </p>
+          <button
+            type="button"
+            class="chip"
+            @click="resetFilters"
+          >
+            Vis alle firmaer
+          </button>
+        </MarketEmptyState>
       </section>
     </template>
   </div>

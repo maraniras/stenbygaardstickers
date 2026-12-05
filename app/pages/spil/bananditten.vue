@@ -43,6 +43,13 @@ const prizeExamples = SLOT_PRIZES.map((prize) => ({
       : ['strawberry', 'banana-peel', 'banana-leaf'],
 }))
 const net = computed(() => (result.value ? result.value.payout - result.value.bet : 0))
+const pause = useCasinoPause(() => ({
+  owner: name.value,
+  round: result.value?.id,
+  resultReady: !rolling.value && !busy.value && !!result.value,
+  net: net.value,
+  limit: budget.value,
+}))
 const outcome = computed(() => SLOT_PRIZES.find((p) => p.multiplier === result.value?.multiplier))
 const resultNames = computed(() =>
   result.value?.reels.map((id) => SLOT_SYMBOLS.find((s) => s.id === id)?.name).join(' · '),
@@ -61,6 +68,10 @@ const resetLabel = computed(() =>
 </script>
 <template>
   <div class="slots-page">
+    <CasinoPauseDialog
+      v-if="pause.open.value"
+      @close="pause.close"
+    />
     <PageHeader
       back-to="/spil/casino"
       compact
@@ -258,7 +269,7 @@ const resetLabel = computed(() =>
         Indsatser: 5–25 bananer. Du kan højst tabe {{ CASINO_DAILY_LOSS_LIMIT }} bananer netto pr.
         dag på tværs af casinoet og dine enheder. Gevinster giver plads tilbage; badges og daglige
         spil tæller ikke med. Indsatser i en aktiv Bananjack-hånd reserveres også i grænsen. Den
-        nulstilles kl. 04.00 dansk tid.
+        nulstilles kl. 04.00.
       </p>
     </dialog>
   </div>

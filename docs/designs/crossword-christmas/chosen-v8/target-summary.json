@@ -1,0 +1,599 @@
+{
+  "stearin": [
+    {
+      "word": "JA",
+      "clue": "Det ønskede jeg mig!",
+      "x": -8,
+      "y": 13,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 2,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "AV",
+      "clue": "Fald på isen",
+      "x": -8,
+      "y": 14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 1,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "AD",
+      "clue": "Risengrød, ifølge nogen",
+      "x": -8,
+      "y": 14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 1,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "AH",
+      "clue": "Varm kakao",
+      "x": -8,
+      "y": 14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 1,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "AF",
+      "clue": "Lavet ... papir",
+      "x": -8,
+      "y": 14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 1,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "HA",
+      "clue": "Latter",
+      "x": -8,
+      "y": 13,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 2,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "FAD",
+      "clue": "Til julemaden",
+      "x": -8,
+      "y": 13,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 2,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "LAM",
+      "clue": "Lille får",
+      "x": -8,
+      "y": 13,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 2,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "NAT",
+      "clue": "Stille ...",
+      "x": -8,
+      "y": 13,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 2,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "DAG",
+      "clue": "Hellig...",
+      "x": -8,
+      "y": 13,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 2,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "ALF",
+      "clue": "Julemandens hjælper",
+      "x": -8,
+      "y": 14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 1,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    },
+    {
+      "word": "TAK",
+      "clue": "Efter gaven",
+      "x": -8,
+      "y": 13,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "A",
+          "index": 2,
+          "word": "STEARIN",
+          "wordIndex": 4
+        }
+      ]
+    }
+  ],
+  "krykker": [
+    {
+      "word": "ÅR",
+      "clue": "Slutter efter jul",
+      "x": -23,
+      "y": -7,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 2,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "UR",
+      "clue": "På armen",
+      "x": -23,
+      "y": -7,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 2,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "FÅR",
+      "clue": "På marken",
+      "x": -23,
+      "y": -8,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 3,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "TØR",
+      "clue": "Ikke våd",
+      "x": -23,
+      "y": -8,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 3,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "KÆR",
+      "clue": "Sød",
+      "x": -23,
+      "y": -8,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 3,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "FYR",
+      "clue": "Tænd raketten",
+      "x": -23,
+      "y": -8,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 3,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "LUR",
+      "clue": "Efter julemiddagen",
+      "x": -23,
+      "y": -8,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 3,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "TUR",
+      "clue": "På kælken",
+      "x": -23,
+      "y": -8,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 3,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "FØR",
+      "clue": "Inden",
+      "x": -23,
+      "y": -8,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 3,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "SNOR",
+      "clue": "Om pakken",
+      "x": -23,
+      "y": -9,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 4,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "KLAR",
+      "clue": "Parat",
+      "x": -23,
+      "y": -9,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 4,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "HVER",
+      "clue": "Alle enkeltvis",
+      "x": -23,
+      "y": -9,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "R",
+          "index": 4,
+          "word": "KRYKKER",
+          "wordIndex": 2
+        }
+      ]
+    }
+  ],
+  "bjaelde": [
+    {
+      "word": "JA",
+      "clue": "Det ønskede jeg mig!",
+      "x": -6,
+      "y": -12,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 1,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "DEJ",
+      "clue": "Før kagen",
+      "x": -6,
+      "y": -14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 3,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "NEJ",
+      "clue": "Ikke den gave!",
+      "x": -6,
+      "y": -14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 3,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "PEJS",
+      "clue": "Varmekilde",
+      "x": -6,
+      "y": -14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 3,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "FEJG",
+      "clue": "Ikke modig",
+      "x": -6,
+      "y": -14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 3,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "REJS",
+      "clue": "Tag hjem til jul",
+      "x": -6,
+      "y": -14,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 3,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "TØVEJR",
+      "clue": "Snemandens fjende",
+      "x": -6,
+      "y": -16,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 5,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "SNEVEJR",
+      "clue": "Hvid nedbør",
+      "x": -6,
+      "y": -17,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 6,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "KAGEDEJ",
+      "clue": "Før ovnen",
+      "x": -6,
+      "y": -18,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 7,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "REGNVEJR",
+      "clue": "Emmas løbevejr",
+      "x": -6,
+      "y": -18,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 7,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "FROSTVEJR",
+      "clue": "Under nul",
+      "x": -6,
+      "y": -19,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 8,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    },
+    {
+      "word": "VINTERTØJ",
+      "clue": "Holder kulden ude",
+      "x": -6,
+      "y": -20,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "J",
+          "index": 9,
+          "word": "BJÆLDEKLANG",
+          "wordIndex": 2
+        }
+      ]
+    }
+  ],
+  "olufSne": [],
+  "sneEF": [
+    {
+      "word": "TE",
+      "clue": "Varm drik",
+      "x": 8,
+      "y": 18,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "E",
+          "index": 2,
+          "word": "SNEFNUG",
+          "wordIndex": 3
+        }
+      ]
+    },
+    {
+      "word": "SE",
+      "clue": "Kig",
+      "x": 8,
+      "y": 18,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "E",
+          "index": 2,
+          "word": "SNEFNUG",
+          "wordIndex": 3
+        }
+      ]
+    },
+    {
+      "word": "LE",
+      "clue": "Grine",
+      "x": 8,
+      "y": 18,
+      "d": 1,
+      "cross": [
+        {
+          "letter": "E",
+          "index": 2,
+          "word": "SNEFNUG",
+          "wordIndex": 3
+        }
+      ]
+    }
+  ],
+  "skifte": [],
+  "betlehem": [],
+  "stjerneskud": []
+}

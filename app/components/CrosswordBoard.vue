@@ -1,7 +1,28 @@
 <script setup lang="ts">
 import type { CrosswordHelp, CrosswordView } from '../../shared/types/crossword'
 import { DANISH_KEY_ROWS } from '../../shared/utils/danish-keyboard'
+import { crosswordClueCells } from '../utils/crosswordClues'
+import { crosswordDirection } from '../utils/crosswordDirections'
+import {
+  crosswordExplosionPlan,
+  crosswordCompletionRadius,
+  crosswordCompletionTiles,
+  crosswordCompletionTiming,
+} from '../utils/crosswordCompletion'
+import {
+  crosswordOpeningKey,
+  crosswordOpeningTiles,
+  shouldPlayCrosswordOpening,
+} from '../utils/crosswordOpening'
 import type { CrosswordStealHelp, CrosswordStealResult } from '../../shared/utils/crossword-steals'
+import {
+  CROSSWORD_FIFTY_PRICE,
+  CROSSWORD_FIFTY_LIMIT,
+  CROSSWORD_WORD_CHECK_PRICE,
+  type CrosswordLifelineView,
+  type CrosswordLifelineRequest,
+  type CrosswordLifelineResult,
+} from '../../shared/utils/crossword-lifelines'
 import {
   CROSSWORD_LETTER_PRICES,
   type CrosswordLetterShop,
@@ -12,8 +33,9 @@ const props = defineProps<{
   owner: string
   preview: boolean
   localDemo?: boolean
+  openingIntro?: boolean
   stealFriends?: string[]
-  checkAnswers?: (answers: Record<string, string>) => Promise<{ correct: boolean }>
+  checkAnswers?: (answers: Record<string, string>) => Promise<{ correct: boolean; won?: boolean }>
   readOnly?: boolean
   solution?: Record<string, string>
   correctLetters?: Record<string, string>
@@ -23,13 +45,45 @@ const props = defineProps<{
   helpAt?: string | null
   helpAvailable?: boolean
   completed?: boolean
+  completedLetters?: Record<string, string>
+  winnerPrize?: number
+  completionPrize?: number
   checkHelp?: (answers: Record<string, string>) => Promise<CrosswordHelp>
   letterShop?: CrosswordLetterShop
   buyLetter?: (cell: string, price: number) => Promise<CrosswordLetterShop>
   stealHelp?: CrosswordStealHelp
+  lifelines?: CrosswordLifelineView
+  buyLifeline?: (input: CrosswordLifelineRequest) => Promise<CrosswordLifelineResult>
   stealLetter?: (cell: string, from: string, request: string) => Promise<CrosswordStealResult>
 }>()
+const opening = ref(false)
+const showIntroPreview = computed(
+  () => import.meta.dev && props.openingIntro && props.preview && !props.readOnly,
+)
+const revealingBoard = ref(false)
+let openingRevealTimer: ReturnType<typeof setTimeout> | undefined
+function rememberOpening() {
+  if (!props.openingIntro || props.preview || props.readOnly) return
+  try {
+    localStorage.setItem(crosswordOpeningKey(props.puzzleId, props.owner), '1')
+  } catch {}
+}
+function finishOpening() {
+  if (!opening.value) return
+  rememberOpening()
+  opening.value = false
+  revealingBoard.value = true
+  clearTimeout(openingRevealTimer)
+  openingRevealTimer = setTimeout(() => {
+    revealingBoard.value = false
+  }, 1100)
+}
+const openingTiles = crosswordOpeningTiles(props.puzzle)
+const openingOrder = new Map(openingTiles.map((tile, index) => [`${tile.row}:${tile.col}`, index]))
+const buildDelay = (row: number, col: number) =>
+  `${((openingOrder.get(`${row}:${col}`) ?? 0) / Math.max(1, openingTiles.length - 1)) * 600}ms`
 const entries = props.puzzle.entries
+const directions = entries.map(crosswordDirection)
 const columns = props.puzzle.columns
 const rows = props.puzzle.rows
 const imageEntries = entries.flatMap((entry, index) =>
@@ -66,15 +120,7 @@ const wordCells = entries.map((entry) =>
   })),
 )
 const answerCells = Object.fromEntries(wordCells.flat().map((cell) => [cell.key, true]))
-const clueCells = new Map<string, number[]>()
-entries.forEach((entry, index) => {
-  if (entry.image) return
-  const cell = key(
-    entry.clueRow ?? entry.row - (entry.down ? 1 : 0),
-    entry.clueCol ?? entry.col - (entry.down ? 0 : 1),
-  )
-  clueCells.set(cell, [...(clueCells.get(cell) || []), index])
-})
+const clueCells = crosswordClueCells(entries)
 const decorations = props.puzzle.decorations || []
 const cells = Array.from({ length: columns * rows }, (_, index) => {
   const row = Math.floor(index / columns)
@@ -133,7 +179,7 @@ const lifelinePreview = computed(() => {
 const board = ref<HTMLElement>()
 const boardViewport = ref<HTMLElement>()
 const zoom = ref(1)
-const MAX_ZOOM = 5
+const MAX_ZOOM = 7
 const zoomed = computed(() => zoom.value > 1)
 const zoomLabel = computed(() => `${Number(zoom.value.toFixed(1))}×`)
 const showInfo = ref(false)
@@ -228,6 +274,7 @@ function endPinch(event: TouchEvent) {
   if (event.touches.length < 2) pinch = undefined
 }
 async function setZoom(value: number) {
+  if (completionPending.value) return
   pinch = undefined
   zoomRevision++
   zoom.value = Math.max(1, Math.min(MAX_ZOOM, Math.round(value)))
@@ -322,6 +369,69 @@ watch(
   { deep: true },
 )
 const dailyHelp = ref<CrosswordHelp | null>(null)
+const completionPending = ref(false)
+const completionSweep = ref(false)
+const completionStage = ref<'idle' | 'zoom' | 'explode' | 'rebuild' | 'flash'>('idle')
+const completionBuilt = ref(false)
+const explosionStyles = ref<Record<string, Record<string, string>>>({})
+const explosionLast = ref('')
+function prepareExplosion() {
+  const keys = [
+    ...cells.flatMap((cell) =>
+      cell.clue !== undefined
+        ? [`clue:${cell.key}`]
+        : cell.key in answerCells
+          ? [`letter:${cell.key}`]
+          : [],
+    ),
+    ...imageEntries.map((image) => `image:${image.index}`),
+    ...decorations.map((decoration) => `decoration:${decoration.src}`),
+  ]
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const plan = crosswordExplosionPlan(keys, reduced)
+  explosionLast.value = plan.at(-1)?.key ?? ''
+  explosionStyles.value = Object.fromEntries(
+    plan.map((item) => [
+      item.key,
+      {
+        '--explosion-delay': `${item.delay}ms`,
+        '--explosion-duration': reduced ? '120ms' : '460ms',
+        '--explosion-x': `${item.x}px`,
+        '--explosion-y': `${item.y}px`,
+        '--explosion-rotation': `${item.rotation}deg`,
+      },
+    ]),
+  )
+}
+const completedVisual = ref(false)
+const completionGreen = ref<Record<string, true>>({})
+const completionLit = ref<Record<string, true>>({})
+const completionPlan = ref<ReturnType<typeof crosswordCompletionTiles>>([])
+const completionTiming = crosswordCompletionTiming(
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+)
+const completionRadii = new Map(
+  openingTiles.map((tile) => [
+    `${tile.row}:${tile.col}`,
+    crosswordCompletionRadius(props.puzzle, tile.row, tile.col),
+  ]),
+)
+function completionBuildDelay(row: number, col: number) {
+  const radius =
+    completionRadii.get(`${row}:${col}`) ?? crosswordCompletionRadius(props.puzzle, row, col)
+  return `${radius * completionTiming.fill}ms`
+}
+const completionDelays = computed(() =>
+  Object.fromEntries(
+    completionPlan.value.map((tile) => [
+      `${tile.row}:${tile.col}`,
+      completionBuildDelay(tile.row, tile.col),
+    ]),
+  ),
+)
+// CSS paints individual cells; Vue only updates when the whole wave finishes.
+const completionEnded = new Set<string>()
+let completionFrame: number | undefined
 const clearedIncorrect = ref<Record<string, true>>({})
 let feedbackDay: string | null = null
 const helpError = ref(false)
@@ -344,6 +454,9 @@ const firstHelpTime = computed(() =>
 )
 function lockedCell(cell: string) {
   return (
+    !!props.completed ||
+    completedVisual.value ||
+    completionPending.value ||
     !!props.letterShop?.letters[cell] ||
     !!(dailyHelp.value?.available && dailyHelp.value.correctLetters[cell])
   )
@@ -369,6 +482,8 @@ function clearIncorrect(cell: string) {
   } catch {}
 }
 function correctCell(cell: string) {
+  if (completionPending.value) return !!(completionGreen.value[cell] || completionLit.value[cell])
+  if ((!props.preview && !props.readOnly && props.completed) || completedVisual.value) return true
   if (props.letterShop?.letters[cell] && props.letterShop.letters[cell] === letters.value[cell])
     return true
   if (props.readOnly)
@@ -437,7 +552,104 @@ watch([letters, loaded, () => props.helpAvailable], () => scheduleProgress(), { 
 const saveError = ref(false)
 const activeEntry = computed(() => entries[selected.value]!)
 const activeCells = computed(() => wordCells[selected.value]!)
+const canPaidLifeline = computed(
+  () =>
+    !!props.lifelines &&
+    !!props.buyLifeline &&
+    (!props.preview || demoMode.value) &&
+    !props.readOnly &&
+    !props.completed,
+)
+const activeAnswer = computed(() =>
+  activeCells.value.map((cell) => letters.value[cell.key] || '').join(''),
+)
+const wordFilled = computed(() => activeCells.value.every((cell) => !!letters.value[cell.key]))
+const wordCheckPrice = computed(() => activeEntry.value.length * CROSSWORD_WORD_CHECK_PRICE)
+const fiftyUsed = computed(() => Object.keys(props.lifelines?.fifty ?? {}).length)
+const fiftyAvailable = computed(
+  () => !!props.lifelines?.fifty[cursor.value] || fiftyUsed.value < CROSSWORD_FIFTY_LIMIT,
+)
+const cachedWordCheck = computed(() =>
+  props.lifelines?.wordChecks.find(
+    (check) => check.entry === selected.value && check.answer === activeAnswer.value,
+  ),
+)
+const lifelineOffer = ref<CrosswordLifelineRequest | null>(null)
+const lifelineResult = ref<CrosswordLifelineResult | null>(null)
+const lifelineBusy = ref(false)
+const lifelineError = ref('')
+function openLifelines() {
+  lifelineOffer.value = null
+  lifelineResult.value = null
+  lifelineError.value = ''
+  lifelinesOpen.value = true
+}
+function offerFifty() {
+  if (!fiftyAvailable.value) return
+  lifelineOffer.value = { kind: 'fifty', cell: cursor.value, price: CROSSWORD_FIFTY_PRICE }
+  lifelineResult.value = props.lifelines?.fifty[cursor.value]
+    ? {
+        kind: 'fifty',
+        options: props.lifelines.fifty[cursor.value],
+        charged: 0,
+        help: props.lifelines,
+      }
+    : null
+  lifelineError.value = ''
+}
+function offerWordCheck() {
+  lifelineOffer.value = {
+    kind: 'word',
+    entry: selected.value,
+    answer: activeAnswer.value,
+    price: wordCheckPrice.value,
+  }
+  lifelineResult.value = cachedWordCheck.value
+    ? { kind: 'word', correct: cachedWordCheck.value.correct, charged: 0, help: props.lifelines! }
+    : null
+  lifelineError.value = ''
+}
+async function confirmLifeline() {
+  if (!lifelineOffer.value || !props.buyLifeline || lifelineBusy.value) return
+  lifelineBusy.value = true
+  lifelineError.value = ''
+  try {
+    const result = await props.buyLifeline({ ...lifelineOffer.value })
+    if (stopped) return
+    lifelineResult.value = result
+    await nextTick()
+    if (!demoMode.value) void reloadBalance()
+  } catch (error: any) {
+    if (!stopped)
+      lifelineError.value =
+        error?.data?.statusMessage || error?.message || 'Livlinjen kunne ikke købes.'
+  } finally {
+    lifelineBusy.value = false
+  }
+}
+function chooseFifty(letter: string) {
+  const offer = lifelineOffer.value
+  if (
+    offer?.kind !== 'fifty' ||
+    lockedCell(offer.cell) ||
+    !lifelineResult.value?.options?.includes(letter)
+  )
+    return
+  letters.value[offer.cell] = letter
+  clearIncorrect(offer.cell)
+  lifelinesOpen.value = false
+}
 const count = computed(() => Object.keys(answerCells).filter((cell) => letters.value[cell]).length)
+const showCorrectCount = computed(
+  () =>
+    !!dailyHelp.value?.available ||
+    !!props.correctLetters ||
+    !!props.completed ||
+    completedVisual.value,
+)
+const correctCount = computed(
+  () => Object.keys(answerCells).filter((cell) => correctCell(cell)).length,
+)
 const total = Object.keys(answerCells).length
 const result = ref('')
 const checking = ref(false)
@@ -452,16 +664,154 @@ const storageKey =
   ':' +
   props.owner +
   (props.preview ? ':preview' : '')
+const celebration = useCrosswordCelebration()
+const completing = ref(false)
+const completionWon = ref(false)
+let celebrationId = 0
+function finishCompletion() {
+  celebration.finished(celebrationId, () => {})
+}
+function prepareCompletion() {
+  prepareExplosion()
+  completionGreen.value = Object.fromEntries(
+    Object.keys(answerCells)
+      .filter(correctCell)
+      .map((cell) => [cell, true]),
+  )
+  completionLit.value = {}
+  completionEnded.clear()
+  completionPlan.value = crosswordCompletionTiles(props.puzzle, completionGreen.value)
+  completionPending.value = true
+}
+function cancelCompletion() {
+  celebration.cancel(celebrationId)
+  completionPending.value = false
+  completionSweep.value = false
+  completionStage.value = 'idle'
+}
+async function smoothCompletionZoom() {
+  const viewport = boardViewport.value
+  if (zoom.value <= 1 || !viewport) return
+  pinch = undefined
+  zoomRevision++
+  const initial = zoom.value,
+    left = viewport.scrollLeft,
+    top = viewport.scrollTop
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    zoom.value = 1
+    viewport.scrollTo({ left: 0, top: 0 })
+    return
+  }
+  await new Promise<void>((resolve) => {
+    const start = performance.now()
+    const frame = async (now: number) => {
+      if (stopped) {
+        resolve()
+        return
+      }
+      const progress = Math.min(1, (now - start) / 850)
+      const remaining = (1 - progress) ** 3
+      zoom.value = 1 + (initial - 1) * remaining
+      await nextTick()
+      viewport.scrollTo({ left: left * remaining, top: top * remaining })
+      if (progress < 1) completionFrame = requestAnimationFrame(frame)
+      else {
+        zoom.value = 1
+        resolve()
+      }
+    }
+    completionFrame = requestAnimationFrame(frame)
+  })
+}
+function finishSweep() {
+  if (!completionPending.value || stopped) return
+  completedVisual.value = true
+  completionSweep.value = false
+  completionPending.value = false
+  completionStage.value = 'idle'
+  completing.value = true
+}
+function maybeFinishRebuild() {
+  if (completionStage.value !== 'rebuild' || !completionBuilt.value) return
+  if (completionEnded.size < completionPlan.value.length) return
+  completionLit.value = Object.fromEntries(
+    completionPlan.value.map((tile) => [`${tile.row}:${tile.col}`, true]),
+  )
+  completionSweep.value = false
+  completionStage.value = 'flash'
+}
+function completionBoardAnimation(event: AnimationEvent) {
+  const animation = event.animationName
+  if (
+    completionStage.value === 'explode' &&
+    animation.startsWith('completed-explode') &&
+    (event.target as HTMLElement).dataset.explosionLast === '1'
+  ) {
+    completionBuilt.value = false
+    completionStage.value = 'rebuild'
+    completionSweep.value = true
+  } else if (event.target === event.currentTarget) {
+    if (completionStage.value === 'flash' && animation.startsWith('completed-flash')) finishSweep()
+  } else if (
+    animation.startsWith('completed-form') &&
+    (event.target as HTMLElement).dataset.completionLast === '1'
+  ) {
+    completionBuilt.value = true
+    maybeFinishRebuild()
+  }
+}
+function completionCellFinished(cell: string, event: AnimationEvent) {
+  if (
+    event.target !== event.currentTarget ||
+    !event.animationName.startsWith('completed-cell') ||
+    !completionSweep.value
+  )
+    return
+  completionEnded.add(cell)
+  maybeFinishRebuild()
+}
+async function startBoardCompletion() {
+  celebration.playing(
+    celebrationId,
+    completionTiming.total + 3200,
+    () => {
+      completing.value = false
+      completionPending.value = false
+      completionSweep.value = false
+      completionStage.value = 'idle'
+    },
+    () => stopped,
+  )
+  completionStage.value = 'zoom'
+  await smoothCompletionZoom()
+  if (stopped) return
+  completionStage.value = 'explode'
+}
+function previewCompletion(won: boolean) {
+  if (!showIntroPreview.value || completing.value || completionPending.value) return
+  completedVisual.value = false
+  prepareCompletion()
+  celebrationId = celebration.begin()
+  completionWon.value = won
+  void startBoardCompletion()
+}
 let celebratedCompletion = false
 async function checkWholePuzzle() {
   if (props.readOnly || !props.checkAnswers || count.value !== total || checking.value) return
   const canCelebrate = !props.preview && !props.completed && !celebratedCompletion
+  if (canCelebrate) {
+    prepareCompletion()
+    celebrationId = celebration.begin()
+  }
   const revision = ++checkRevision
   checking.value = true
   retryable.value = false
   try {
     const response = await props.checkAnswers({ ...letters.value })
-    if (revision !== checkRevision) return
+    if (revision !== checkRevision) {
+      if (canCelebrate) cancelCompletion()
+      return
+    }
     result.value = response.correct
       ? props.preview
         ? 'Hele krydsordet er korrekt. Preview giver ingen præmie.'
@@ -469,10 +819,11 @@ async function checkWholePuzzle() {
       : 'Der er stadig fejl i løsningen. Du kan rette videre.'
     if (response.correct && canCelebrate) {
       celebratedCompletion = true
-      await nextTick()
-      if (revision === checkRevision) void shootConfetti().catch(() => {})
-    }
+      completionWon.value = !!response.won
+      void startBoardCompletion()
+    } else if (canCelebrate) cancelCompletion()
   } catch (error: any) {
+    if (canCelebrate) cancelCompletion()
     if (revision !== checkRevision) return
     result.value =
       error?.data?.statusMessage || error?.message || 'Kunne ikke tjekke løsningen. Prøv igen.'
@@ -487,12 +838,15 @@ watch(
     clearTimeout(checkTimer)
     checkRevision++
     result.value = ''
-    if (!props.readOnly && loaded.value && count.value === total)
+    if (!props.readOnly && !props.completed && loaded.value && count.value === total)
       checkTimer = setTimeout(() => void checkWholePuzzle(), 350)
   },
   { deep: true },
 )
 onBeforeUnmount(() => {
+  if (completionFrame !== undefined) cancelAnimationFrame(completionFrame)
+  if (!celebratedCompletion && celebrationId) celebration.cancel(celebrationId)
+  clearTimeout(openingRevealTimer)
   stopped = true
   clearTimeout(progressTimer)
   clearInterval(progressClock)
@@ -501,11 +855,27 @@ onBeforeUnmount(() => {
   checkRevision++
 })
 watch(checking, (value) => {
-  if (!props.readOnly && !value && !result.value && loaded.value && count.value === total) {
+  if (
+    !props.readOnly &&
+    !props.completed &&
+    !value &&
+    !result.value &&
+    loaded.value &&
+    count.value === total
+  ) {
     clearTimeout(checkTimer)
     checkTimer = setTimeout(() => void checkWholePuzzle(), 350)
   }
 })
+watch(
+  [() => props.completedLetters, loaded, completionPending],
+  () => {
+    if (!loaded.value || !props.completed || completionPending.value || !props.completedLetters)
+      return
+    Object.assign(letters.value, props.completedLetters)
+  },
+  { immediate: true },
+)
 onMounted(() => {
   if (props.readOnly) {
     letters.value = Object.fromEntries(
@@ -529,6 +899,22 @@ onMounted(() => {
   } catch {
     saveError.value = true
   }
+  let seen = false
+  try {
+    seen = localStorage.getItem(crosswordOpeningKey(props.puzzleId, props.owner)) === '1'
+  } catch {}
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const hasProgress = Object.keys(letters.value).length > 0 || !!props.letterShop?.bought
+  opening.value = shouldPlayCrosswordOpening({
+    enabled: !!props.openingIntro && !props.localDemo,
+    preview: props.preview,
+    readOnly: props.readOnly,
+    completed: props.completed,
+    hasProgress,
+    seen,
+    reducedMotion,
+  })
+  if (hasProgress || props.completed || reducedMotion) rememberOpening()
   loaded.value = true
   if (!props.preview) {
     document.addEventListener('visibilitychange', resumeProgress)
@@ -601,11 +987,31 @@ function onKey(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div class="crossword-page">
+  <div
+    class="crossword-page"
+    :class="{ 'completion-running': completionPending, 'doomsday-board': puzzleId === 'marvel' }"
+  >
+    <CrosswordAnimationLock v-if="completionPending" />
+    <CrosswordCompletion
+      v-if="completing"
+      :title="title || 'På Tværs'"
+      :won="completionWon"
+      :puzzle-id="puzzleId"
+      :bananas="completionWon ? winnerPrize : completionPrize"
+      @finished="finishCompletion"
+      @close="completing = false"
+    />
+    <CrosswordOpening
+      v-if="opening"
+      :puzzle="puzzle"
+      :title="title || 'På Tværs'"
+      @close="finishOpening"
+    />
     <PageHeader
       :title="title || 'På Tværs'"
       :back-to="backTo || '/spil/oevrige'"
       compact
+      inline-back
     >
       <template #actions
         ><slot name="actions" />
@@ -642,16 +1048,59 @@ function onKey(event: KeyboardEvent) {
             />
           </svg>
         </button>
-        <span class="preview-label">{{
-          readOnly ? readOnlyLabel || 'Facit' : preview ? 'Preview' : '#' + puzzleId
-        }}</span></template
+        <span
+          v-if="readOnly || preview"
+          class="preview-label"
+          >{{ readOnly ? readOnlyLabel || 'Facit' : 'Preview' }}</span
+        ></template
       >
     </PageHeader>
+    <button
+      v-if="showIntroPreview"
+      type="button"
+      class="preview-intro"
+      @click="opening = true"
+    >
+      Se intro
+    </button>
+    <div
+      v-if="showIntroPreview"
+      class="completion-preview-actions"
+    >
+      <button
+        type="button"
+        @click="previewCompletion(false)"
+      >
+        Se afslutning
+      </button>
+      <button
+        type="button"
+        @click="previewCompletion(true)"
+      >
+        Se vinderanimation
+      </button>
+    </div>
     <div class="puzzle-toolbar">
-      <span
-        >{{ puzzleId === 'marvel' ? 'Doomsday Special' : 'Krydsord nr. ' + puzzleId }} ·
-        {{ entries.length }} ord</span
-      ><span>{{ count }} / {{ total }} felter</span>
+      <div class="puzzle-progress">
+        <span
+          ><strong>{{ count }}</strong> / {{ total }} udfyldt<span
+            v-if="showCorrectCount"
+            class="correct-count"
+          >
+            · {{ correctCount }} rigtige</span
+          ></span
+        >
+        <div
+          class="puzzle-progress-track"
+          role="progressbar"
+          aria-label="Udfyldte bogstavfelter"
+          :aria-valuenow="count"
+          :aria-valuemax="total"
+          :aria-valuemin="0"
+        >
+          <span :style="{ width: `${total ? (count / total) * 100 : 0}%` }" />
+        </div>
+      </div>
       <div
         class="zoom-controls"
         aria-label="Zoom på krydsord"
@@ -659,7 +1108,7 @@ function onKey(event: KeyboardEvent) {
         <button
           type="button"
           aria-label="Zoom ud"
-          :disabled="zoom === 1"
+          :disabled="zoom === 1 || completionPending"
           @click="setZoom(Math.floor(zoom - 0.001))"
         >
           −
@@ -668,7 +1117,7 @@ function onKey(event: KeyboardEvent) {
         <button
           type="button"
           aria-label="Zoom ind"
-          :disabled="zoom >= MAX_ZOOM"
+          :disabled="zoom >= MAX_ZOOM || completionPending"
           @click="setZoom(Math.ceil(zoom + 0.001))"
         >
           +
@@ -677,7 +1126,7 @@ function onKey(event: KeyboardEvent) {
     </div>
     <div
       class="board-frame"
-      :class="{ zoomed }"
+      :class="{ zoomed, ['completion-' + completionStage]: completionPending }"
       :style="{ '--crossword-zoom': zoom, '--columns': columns, '--rows': rows }"
     >
       <div
@@ -698,30 +1147,49 @@ function onKey(event: KeyboardEvent) {
         <div
           ref="board"
           class="crossword-board"
+          :class="{ 'opening-obscured': opening, 'board-revealing': revealingBoard }"
           tabindex="0"
           role="group"
           :aria-label="`Krydsord, ${columns} kolonner og ${rows} rækker. ${readOnly ? (readOnlyLabel || 'Facit') + '. Vælg et felt for at se ledetråden.' : 'Vælg et felt og skriv med tastaturet.'}`"
           @keydown="onKey"
+          @animationend="completionBoardAnimation"
         >
           <img
             v-for="decoration in decorations"
             :key="decoration.src"
             class="board-decoration"
+            :data-explosion-last="
+              explosionLast === `decoration:${decoration.src}` ? '1' : undefined
+            "
             :src="decoration.src"
             :alt="decoration.alt"
             :style="{
+              ...explosionStyles[`decoration:${decoration.src}`],
               gridRow: decoration.row + 1 + ' / span ' + decoration.height,
               gridColumn: decoration.col + 1 + ' / span ' + decoration.width,
+              '--completion-build-delay': completionBuildDelay(
+                decoration.row + (decoration.height - 1) / 2,
+                decoration.col + (decoration.width - 1) / 2,
+              ),
+              '--completion-duration': `${completionTiming.tile}ms`,
             }"
           />
           <div
             v-for="image in imageEntries"
             :key="image.index"
             class="image-clue"
+            :data-explosion-last="explosionLast === `image:${image.index}` ? '1' : undefined"
             :class="{ 'selected-image': selected === image.index, 'icon-clue': image.width === 1 }"
             :style="{
+              ...explosionStyles[`image:${image.index}`],
               gridRow: image.row + 1 + ' / span ' + image.height,
               gridColumn: image.col + 1 + ' / span ' + image.width,
+              '--build-delay': buildDelay(image.row, image.col),
+              '--completion-build-delay': completionBuildDelay(
+                image.row + (image.height - 1) / 2,
+                image.col + (image.width - 1) / 2,
+              ),
+              '--completion-duration': `${completionTiming.tile}ms`,
             }"
           >
             <button
@@ -742,7 +1210,13 @@ function onKey(event: KeyboardEvent) {
               <span
                 v-if="image.width > 1 && !image.hideCaption"
                 class="image-caption"
-                >{{ entries[image.index]!.clue }} <span aria-hidden="true">⤢</span></span
+                >{{ entries[image.index]!.clue }}</span
+              >
+              <span
+                v-if="image.width > 1"
+                class="image-zoom"
+                aria-hidden="true"
+                >⤢</span
               >
             </button>
             <button
@@ -759,7 +1233,12 @@ function onKey(event: KeyboardEvent) {
               :aria-pressed="selected === image.index"
               @click="chooseWord(image.index)"
             >
-              <span aria-hidden="true">{{ entries[image.index]!.down ? '↓' : '→' }}</span>
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path :d="directions[image.index]!.path" />
+              </svg>
             </button>
           </div>
           <template
@@ -769,7 +1248,18 @@ function onKey(event: KeyboardEvent) {
             <div
               v-if="cell.clue !== undefined"
               class="clue-group"
-              :style="{ gridRow: cell.row + 1, gridColumn: cell.col + 1 }"
+              :data-explosion-last="explosionLast === `clue:${cell.key}` ? '1' : undefined"
+              :data-completion-last="
+                openingOrder.get(cell.key) === openingTiles.length - 1 ? '1' : undefined
+              "
+              :style="{
+                gridRow: cell.row + 1,
+                gridColumn: cell.col + 1,
+                ...explosionStyles[`${cell.clue !== undefined ? 'clue' : 'letter'}:${cell.key}`],
+                '--build-delay': buildDelay(cell.row, cell.col),
+                '--completion-build-delay': completionBuildDelay(cell.row, cell.col),
+                '--completion-duration': `${completionTiming.tile}ms`,
+              }"
             >
               <button
                 v-for="index in cell.clues"
@@ -781,7 +1271,12 @@ function onKey(event: KeyboardEvent) {
                   'split-clue': cell.clues.length > 1,
                 }"
                 :aria-label="
-                  entries[index]!.clue + ', ' + (entries[index]!.down ? 'lodret' : 'vandret')
+                  entries[index]!.clue +
+                  ', ' +
+                  (entries[index]!.down ? 'lodret' : 'vandret') +
+                  (directions[index]!.displaced
+                    ? ', forskudt ledetråd — pilen viser første felt'
+                    : '')
                 "
                 @click="chooseWord(index)"
               >
@@ -790,6 +1285,14 @@ function onKey(event: KeyboardEvent) {
                   class="denmark-icon"
                   aria-hidden="true"
                 />
+                <span
+                  v-else-if="entries[index]!.iconKind === 'norway'"
+                  class="norway-icon"
+                  aria-hidden="true"
+                  ><img
+                    src="/games/crossword-3/norway.svg"
+                    alt=""
+                /></span>
                 <span
                   v-else-if="entries[index]!.icon"
                   class="clue-emoji"
@@ -815,31 +1318,44 @@ function onKey(event: KeyboardEvent) {
                   >A♠</span
                 >
                 <span v-else>{{ entries[index]!.clue }}</span
-                ><b aria-hidden="true">{{
-                  entries[index]!.clueRow !== undefined
-                    ? entries[index]!.down
-                      ? '↘↓'
-                      : '↘→'
-                    : entries[index]!.down
-                      ? '↓'
-                      : '→'
-                }}</b>
+                ><svg
+                  class="clue-direction"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path :d="directions[index]!.path" />
+                </svg>
               </button>
             </div>
             <button
               v-else-if="cell.key in answerCells"
               type="button"
               class="letter-cell"
-              :style="{ gridRow: cell.row + 1, gridColumn: cell.col + 1 }"
+              :data-explosion-last="explosionLast === `letter:${cell.key}` ? '1' : undefined"
+              :data-completion-last="
+                openingOrder.get(cell.key) === openingTiles.length - 1 ? '1' : undefined
+              "
+              :style="{
+                gridRow: cell.row + 1,
+                gridColumn: cell.col + 1,
+                ...explosionStyles[`${cell.clue !== undefined ? 'clue' : 'letter'}:${cell.key}`],
+                '--build-delay': buildDelay(cell.row, cell.col),
+                '--completion-delay': completionDelays[cell.key],
+                '--completion-duration': `${completionTiming.tile}ms`,
+                '--completion-build-delay': completionBuildDelay(cell.row, cell.col),
+              }"
               :class="{
                 'in-word': activeCells.some((item) => item.key === cell.key),
                 current: cursor === cell.key,
                 'correct-letter': correctCell(cell.key),
                 'incorrect-letter': incorrectCell(cell.key),
+                'completion-light':
+                  completionSweep && cell.key in completionDelays && !completionLit[cell.key],
               }"
               :aria-label="`Række ${cell.row + 1}, felt ${cell.col + 1}: ${letters[cell.key] || 'tomt'}${correctCell(cell.key) ? ', korrekt og låst' : incorrectCell(cell.key) ? ', forkert ved seneste tjek' : ''}`"
               :aria-pressed="cursor === cell.key"
               @click="chooseCell(cell.key)"
+              @animationend="completionCellFinished(cell.key, $event)"
             >
               {{ letters[cell.key] }}
             </button>
@@ -850,6 +1366,18 @@ function onKey(event: KeyboardEvent) {
               aria-hidden="true"
             />
           </template>
+          <svg
+            v-if="directions[selected]?.connector"
+            class="clue-connector"
+            :viewBox="`0 0 ${columns} ${rows}`"
+            aria-hidden="true"
+          >
+            <path
+              class="connector-halo"
+              :d="directions[selected]!.connector!"
+            />
+            <path :d="directions[selected]!.connector!" />
+          </svg>
         </div>
       </div>
     </div>
@@ -864,34 +1392,37 @@ function onKey(event: KeyboardEvent) {
       }}
     </p>
     <div class="active-clue">
-      <button
-        type="button"
-        aria-label="Forrige ord"
-        @click="chooseWord((selected + entries.length - 1) % entries.length)"
-      >
-        ‹
-      </button>
-      <div>
+      <div class="active-clue-text">
         <small
           >{{ activeEntry.down ? 'LODRET' : 'VANDRET' }} · {{ activeEntry.length }} BOGSTAVER</small
-        ><strong>{{ activeEntry.clue }}</strong>
+        >
+        <strong>{{ activeEntry.clue }}</strong>
+      </div>
+      <div class="clue-navigation">
+        <button
+          type="button"
+          aria-label="Forrige ord"
+          @click="chooseWord((selected + entries.length - 1) % entries.length)"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          aria-label="Næste ord"
+          @click="chooseWord((selected + 1) % entries.length)"
+        >
+          ›
+        </button>
       </div>
       <button
+        v-if="canBuy || canSteal || canPaidLifeline"
+        class="lifelines-trigger"
         type="button"
-        aria-label="Næste ord"
-        @click="chooseWord((selected + 1) % entries.length)"
+        @click="openLifelines"
       >
-        ›
+        Livlinier
       </button>
     </div>
-    <button
-      v-if="canBuy || canSteal"
-      class="buy-letter"
-      type="button"
-      @click="lifelinesOpen = true"
-    >
-      Livlinier <span aria-hidden="true">›</span>
-    </button>
     <p
       v-if="stealMessage"
       class="result"
@@ -952,13 +1483,14 @@ function onKey(event: KeyboardEvent) {
       v-if="lifelinesOpen"
       label="Livlinier"
       centered
-      @close="lifelinesOpen = false"
+      @close="!lifelineBusy && (lifelinesOpen = false)"
     >
       <section class="lifelines-dialog">
         <header>
           <h2>Livlinier</h2>
           <AppCloseButton
             label="Luk livlinier"
+            :disabled="lifelineBusy"
             @click="lifelinesOpen = false"
           />
         </header>
@@ -1012,7 +1544,109 @@ function onKey(event: KeyboardEvent) {
           </div>
         </div>
         <p v-if="lockedCell(cursor)">Feltet er allerede bekræftet korrekt og låst.</p>
-        <div class="lifeline-choices">
+        <div
+          v-if="lifelineOffer"
+          class="lifeline-detail"
+        >
+          <h3>{{ lifelineOffer.kind === 'fifty' ? '50/50' : 'Er ordet rigtigt?' }}</h3>
+          <p v-if="lifelineOffer.kind === 'word'">
+            <strong>{{ lifelineOffer.answer }}</strong> ·
+            {{ lifelineOffer.answer.length }} bogstaver × {{ CROSSWORD_WORD_CHECK_PRICE }} 🍌
+          </p>
+          <p v-else>
+            Få to bogstaver at vælge mellem. Ét af dem er rigtigt. Valgmulighederne gemmes på
+            feltet.
+          </p>
+          <template v-if="lifelineResult">
+            <div
+              v-if="lifelineResult.kind === 'fifty'"
+              class="fifty-options"
+            >
+              <button
+                v-for="letter in lifelineResult.options"
+                :key="letter"
+                type="button"
+                @click="chooseFifty(letter)"
+              >
+                {{ letter }}
+              </button>
+            </div>
+            <p
+              v-else
+              class="word-check-result"
+              :class="{ 'word-check-wrong': !lifelineResult.correct }"
+              role="status"
+            >
+              {{
+                lifelineResult.correct ? 'Ja — ordet er rigtigt!' : 'Nej — ordet er ikke rigtigt.'
+              }}
+            </p>
+          </template>
+          <template v-else>
+            <p>
+              <strong>{{ lifelineOffer.price }} bananer</strong
+              >{{ lifelineOffer.kind === 'word' ? ' · Du får kun ja eller nej.' : '' }}
+            </p>
+            <p
+              v-if="lifelineError"
+              role="alert"
+            >
+              {{ lifelineError }}
+            </p>
+            <button
+              type="button"
+              class="purchase-confirm"
+              :disabled="lifelineBusy"
+              @click="confirmLifeline"
+            >
+              {{ lifelineBusy ? 'Henter hjælp…' : `Bekræft · ${lifelineOffer.price} bananer` }}
+            </button>
+          </template>
+          <button
+            type="button"
+            class="lifeline-back"
+            :disabled="lifelineBusy"
+            @click="lifelineOffer = null"
+          >
+            Tilbage til livlinier
+          </button>
+        </div>
+        <div
+          v-else
+          class="lifeline-choices"
+        >
+          <button
+            v-if="canPaidLifeline"
+            class="buy-letter"
+            type="button"
+            :disabled="lockedCell(cursor) || !fiftyAvailable"
+            @click="offerFifty"
+          >
+            <b>50/50</b
+            ><span>{{
+              lifelines?.fifty[cursor]
+                ? 'Se dine to bogstaver igen · Gratis'
+                : !fiftyAvailable
+                  ? 'Alle tre 50/50-livlinier er brugt'
+                  : `${CROSSWORD_FIFTY_PRICE} 🍌 · To bogstaver — ét er rigtigt`
+            }}</span>
+            <small>{{ fiftyUsed }}/{{ CROSSWORD_FIFTY_LIMIT }} brugt</small>
+          </button>
+          <button
+            v-if="canPaidLifeline"
+            class="buy-letter"
+            type="button"
+            :disabled="!wordFilled"
+            @click="offerWordCheck"
+          >
+            <b>Er ordet rigtigt?</b
+            ><span>{{
+              cachedWordCheck
+                ? 'Se dit tidligere tjek · Gratis'
+                : `${wordCheckPrice} 🍌 · ${CROSSWORD_WORD_CHECK_PRICE} pr. bogstav`
+            }}</span
+            ><small v-if="!wordFilled">Udfyld hele ordet først</small>
+          </button>
           <button
             v-if="canBuy"
             class="buy-letter"
@@ -1120,7 +1754,7 @@ function onKey(event: KeyboardEvent) {
         <p v-if="letterShop">
           Vælg et felt og tryk på »Køb valgt bogstav« for at få det rigtige bogstav. Du kan købe
           højst {{ letterShop.limit }} pr. krydsord. Prisen starter på
-          {{ CROSSWORD_LETTER_PRICES[0] }} bananer og stiger med 50 for hvert køb, op til
+          {{ CROSSWORD_LETTER_PRICES[0] }} bananer og stiger med 25 for hvert køb, op til
           {{ CROSSWORD_LETTER_PRICES.at(-1) }} bananer. Købsgrænsen og prisen nulstilles for hvert
           krydsord. Købte bogstaver gemmes på din bruger og markeres grønt.
         </p>
@@ -1129,13 +1763,13 @@ function onKey(event: KeyboardEvent) {
             dailyHelp?.available
               ? 'Grønne felter er korrekte og låst. Røde felter var forkerte ved det seneste daglige tjek. Den røde markering forsvinder, når du retter eller sletter bogstavet.'
               : firstHelpTime
-                ? 'Hjælp starter ' + firstHelpTime + ' (dansk tid).'
-                : 'Hjælp starter kl. 04.00 efter åbningsdagen og én hel ekstra dag.'
+                ? 'Hjælp starter ' + firstHelpTime + '.'
+                : 'Hjælp starter kl. 04.00 to kalenderdage efter startdagen.'
           }}
         </p>
         <p>
-          Derefter tjekkes dine gemte bogstaver igen hver dag kl. 04.00 dansk tid, indtil du har
-          løst krydsordet.
+          Derefter tjekkes dine gemte bogstaver igen hver dag kl. 04.00, indtil du har løst
+          krydsordet.
         </p>
         <p v-if="stealHelp">
           Stjæl fra en ven kan bruges på tre forskellige felter pr. krydsord. Du får vennens gemte
@@ -1189,6 +1823,50 @@ function onKey(event: KeyboardEvent) {
 </template>
 
 <style scoped>
+.opening-obscured {
+  opacity: 0;
+}
+.board-revealing .letter-cell,
+.board-revealing .clue-group,
+.board-revealing .image-clue {
+  animation: crossword-arrive 0.4s cubic-bezier(0.16, 1, 0.3, 1) var(--build-delay, 0ms) both;
+}
+.norway-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.norway-icon img {
+  display: block;
+  width: 80%;
+  height: auto;
+}
+.preview-intro {
+  border: 1px solid var(--hairline);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+@keyframes crossword-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-revealing .letter-cell,
+  .board-revealing .clue-group,
+  .board-revealing .image-clue {
+    animation: none;
+  }
+}
 .denmark-icon {
   display: block;
   width: 80%;
@@ -1314,6 +1992,7 @@ function onKey(event: KeyboardEvent) {
   background: var(--surface);
 }
 .lifeline-preview-grid {
+  background: var(--puzzle-backdrop);
   position: absolute;
   width: 300%;
   height: 300%;
@@ -1329,13 +2008,14 @@ function onKey(event: KeyboardEvent) {
   object-fit: cover;
 }
 .lifeline-preview-cell {
+  position: relative;
   display: grid;
   place-content: center;
   text-align: center;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border: 1px solid var(--puzzle-edge);
   font-size: 24px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1;
 }
 .lifeline-preview-cell.preview-clue {
@@ -1343,10 +2023,13 @@ function onKey(event: KeyboardEvent) {
   line-height: 1.15;
   overflow-wrap: anywhere;
   padding: 2px;
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  background: var(--puzzle-clue);
+}
+.lifeline-preview-cell.preview-letter {
+  background: var(--puzzle-field);
 }
 .lifeline-preview-cell.current {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--puzzle-selection);
   outline-offset: -3px;
   z-index: 1;
 }
@@ -1354,6 +2037,51 @@ function onKey(event: KeyboardEvent) {
   display: grid;
   gap: 8px;
   margin-top: 18px;
+}
+.lifeline-detail h3 {
+  margin: 16px 0 8px;
+  font-size: 19px;
+}
+.fifty-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+.fifty-options button {
+  min-height: 64px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 30px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lifeline-back {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.lifelines-dialog p.word-check-result {
+  padding: 14px;
+  border-radius: 14px;
+  background: light-dark(#d7efdf, #244e38);
+  color: light-dark(#1d5934, #b8f0ca);
+  font-weight: 750;
+}
+.lifelines-dialog p.word-check-wrong {
+  background: light-dark(#fbe0df, #672e35);
+  color: light-dark(#872e2b, #ffe0e1);
 }
 .lifeline-choices > button {
   width: 100%;
@@ -1478,6 +2206,25 @@ function onKey(event: KeyboardEvent) {
   padding: 4px 7px;
   background: var(--surface);
 }
+.crossword-page,
+.lifelines-dialog {
+  --puzzle-selection: light-dark(#2864bf, #3878d6);
+  --puzzle-on-selection: #fff;
+  --puzzle-word: color-mix(in srgb, var(--puzzle-selection) 15%, var(--surface));
+  --puzzle-backdrop: light-dark(
+    color-mix(in srgb, var(--surface) 92%, var(--text)),
+    color-mix(in srgb, var(--surface) 72%, #000)
+  );
+  --puzzle-field: light-dark(var(--surface), color-mix(in srgb, var(--surface) 89%, var(--text)));
+  --puzzle-clue: light-dark(
+    color-mix(in srgb, var(--surface) 89%, var(--text)),
+    color-mix(in srgb, var(--surface) 81%, var(--text))
+  );
+  --puzzle-edge: light-dark(
+    color-mix(in srgb, var(--text) 23%, var(--surface)),
+    color-mix(in srgb, var(--text) 31%, var(--surface))
+  );
+}
 .crossword-page {
   display: flex;
   flex-direction: column;
@@ -1489,8 +2236,30 @@ function onKey(event: KeyboardEvent) {
   padding: calc(10px + var(--safe-t)) 12px 10px;
   overflow: hidden;
 }
+:global([data-theme='jul'] .crossword-page),
+:global([data-theme='halloween'] .crossword-page),
+:global([data-theme='paaske'] .crossword-page),
+:global([data-theme='jul'] .lifelines-dialog),
+:global([data-theme='halloween'] .lifelines-dialog),
+:global([data-theme='paaske'] .lifelines-dialog) {
+  --puzzle-selection: var(--accent);
+  --puzzle-on-selection: var(--on-accent);
+}
 .crossword-page :deep(.page-heading) {
   margin-bottom: 0;
+}
+.completion-preview-actions {
+  display: flex;
+  gap: 8px;
+}
+.completion-preview-actions button {
+  padding: 6px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
 }
 .preview-label {
   border: 1px solid var(--hairline);
@@ -1501,19 +2270,44 @@ function onKey(event: KeyboardEvent) {
 }
 .puzzle-toolbar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 14px;
   flex: none;
   font-size: 11px;
   color: var(--muted);
+}
+.puzzle-progress {
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.puzzle-progress strong {
+  color: var(--text);
+}
+.correct-count {
+  color: var(--success, #4ade80);
+}
+.puzzle-progress-track {
+  height: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.puzzle-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
 }
 .board-frame {
   position: relative;
   flex: 1;
   min-height: 0;
   container-type: size;
-  border-radius: 16px;
-  background: var(--surface-2);
+  border-radius: 20px;
+  background: var(--puzzle-backdrop);
   border: 1px solid var(--hairline);
   overflow: hidden;
 }
@@ -1566,6 +2360,7 @@ function onKey(event: KeyboardEvent) {
   font-size: 10px;
 }
 .crossword-board {
+  position: relative;
   container-type: inline-size;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
@@ -1590,8 +2385,8 @@ function onKey(event: KeyboardEvent) {
 }
 .image-clue {
   position: relative;
-  border: 1px solid var(--hairline);
-  border-radius: 5px;
+  border: 1px solid var(--puzzle-edge);
+  border-radius: 2px;
   overflow: hidden;
   background: var(--surface);
   cursor: pointer;
@@ -1628,6 +2423,20 @@ function onKey(event: KeyboardEvent) {
   line-height: 1.1;
   font-weight: 800;
 }
+.image-zoom {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  display: grid;
+  place-items: center;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--text);
+  font-size: calc(100cqi / var(--columns) * 0.4);
+  pointer-events: none;
+}
 .image-arrow {
   border: 0;
   padding: 0;
@@ -1640,11 +2449,43 @@ function onKey(event: KeyboardEvent) {
   place-items: center;
   width: 24%;
   height: 24%;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--puzzle-selection);
+  color: var(--puzzle-on-selection);
   font-size: calc(100cqi / var(--columns) * 0.6);
   line-height: 1;
   border-radius: 0 0 0 5px;
+}
+.image-arrow svg,
+.clue-direction {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.image-arrow svg {
+  width: 68%;
+  height: 68%;
+}
+.clue-connector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+.clue-connector path {
+  fill: none;
+  stroke: var(--puzzle-selection);
+  stroke-width: 0.07;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clue-connector .connector-halo {
+  stroke: var(--surface);
+  stroke-width: 0.14;
 }
 .image-arrow.down {
   top: auto;
@@ -1654,8 +2495,8 @@ function onKey(event: KeyboardEvent) {
   border-radius: 0 5px 0 0;
 }
 .selected-image {
-  box-shadow: inset 0 0 0 2px var(--accent);
-  outline: 2px solid var(--accent);
+  box-shadow: inset 0 0 0 2px var(--puzzle-selection);
+  outline: 2px solid var(--puzzle-selection);
   outline-offset: -2px;
 }
 .icon-clue {
@@ -1710,16 +2551,16 @@ function onKey(event: KeyboardEvent) {
 .clue-cell,
 .letter-cell {
   position: relative;
-  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border: 1px solid var(--puzzle-edge);
   border-radius: 2px;
-  background: color-mix(in srgb, var(--surface) 90%, var(--text));
+  background: var(--puzzle-field);
 }
 .clue-cell {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  background: var(--puzzle-clue);
   cursor: pointer;
   line-height: 1.05;
   overflow-wrap: anywhere;
@@ -1727,35 +2568,45 @@ function onKey(event: KeyboardEvent) {
 }
 .clue-cell span {
   font-size: calc(100cqi / var(--columns) * 0.15);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   padding: calc(100cqi / var(--columns) * 0.025);
   max-width: 100%;
   box-sizing: border-box;
 }
-.clue-cell b {
-  font-size: calc(100cqi / var(--columns) * 0.2);
-  line-height: 0.9;
+.clue-cell .clue-direction {
+  width: 34%;
+  height: calc(100cqi / var(--columns) * 0.27);
+  min-height: 0;
+  flex: none;
+  align-self: flex-end;
+  margin: 0 3% 2% 0;
+  color: var(--text);
+}
+.clue-cell.selected-clue .clue-direction {
+  color: var(--puzzle-selection);
 }
 .letter-cell {
   display: grid;
   place-items: center;
   font-size: calc(100cqi / var(--columns) * 0.62);
   line-height: 1;
-  font-weight: 750;
+  font-weight: 600;
   cursor: pointer;
   overflow: hidden;
 }
 .in-word {
-  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  background: var(--puzzle-word);
+  border-color: color-mix(in srgb, var(--puzzle-selection) 45%, var(--puzzle-edge));
 }
 .current {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: inset 0 0 0 2px var(--on-accent);
+  background: var(--puzzle-selection);
+  color: var(--puzzle-on-selection);
+  border-color: var(--puzzle-selection);
+  box-shadow: inset 0 0 0 2px var(--puzzle-on-selection);
 }
 .selected-clue {
-  border-color: var(--accent);
+  border-color: var(--puzzle-selection);
 }
 .letter-cell.correct-letter,
 .preview-letter.correct-letter {
@@ -1763,8 +2614,21 @@ function onKey(event: KeyboardEvent) {
   border-color: light-dark(#529b69, #609c75);
   color: light-dark(#1d5934, #b8f0ca);
 }
-.letter-cell.correct-letter.current {
-  box-shadow: inset 0 0 0 2px light-dark(#287343, #95d7ac);
+.letter-cell.correct-letter::after,
+.preview-letter.correct-letter::after {
+  content: '✓';
+  position: absolute;
+  right: 4%;
+  bottom: 3%;
+  font-size: 0.36em;
+  line-height: 1;
+  font-weight: 700;
+  pointer-events: none;
+}
+.letter-cell.correct-letter.current,
+.preview-letter.correct-letter.current {
+  border-color: var(--puzzle-selection);
+  box-shadow: inset 0 0 0 2px var(--puzzle-selection);
 }
 .letter-cell.incorrect-letter,
 .preview-letter.incorrect-letter {
@@ -1772,8 +2636,202 @@ function onKey(event: KeyboardEvent) {
   border-color: light-dark(#ca7774, #d7868b);
   color: light-dark(#872e2b, #ffe0e1);
 }
-.letter-cell.incorrect-letter.current {
-  box-shadow: inset 0 0 0 2px light-dark(#aa3935, #f4b6bb);
+.letter-cell.incorrect-letter.current,
+.preview-letter.incorrect-letter.current {
+  border-color: var(--puzzle-selection);
+  box-shadow: inset 0 0 0 2px var(--puzzle-selection);
+}
+.completion-running .board-scroll {
+  pointer-events: none;
+}
+.completion-running .clue-connector {
+  visibility: hidden;
+}
+.completion-explode :is(.clue-group, .image-clue, .letter-cell, .board-decoration) {
+  animation: completed-explode var(--explosion-duration) ease-in var(--explosion-delay) both;
+}
+
+.completion-rebuild :is(.clue-group, .image-clue, .letter-cell, .board-decoration) {
+  animation: completed-form var(--completion-duration, 460ms) ease-out
+    var(--completion-build-delay, 0ms) both;
+}
+.completion-rebuild .letter-cell.completion-light {
+  animation:
+    completed-form var(--completion-duration) ease-out var(--completion-build-delay) both,
+    completed-cell var(--completion-duration) ease-out var(--completion-delay) both;
+}
+.completion-flash .crossword-board {
+  animation: completed-flash 0.65s ease-out both;
+}
+.doomsday-board :is(.completion-rebuild, .completion-flash) .letter-cell {
+  overflow: visible;
+}
+.doomsday-board .completion-flash .crossword-board {
+  animation-duration: 1.2s;
+}
+.doomsday-board :is(.completion-rebuild, .completion-flash) .letter-cell::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(
+    from 30deg,
+    #baff8c,
+    #22ee55,
+    #087b33,
+    #71ff43,
+    #d5ff9b,
+    #16cf4e,
+    #087b33,
+    #baff8c
+  );
+  /* The hollow centre keeps the letter and its existing green fill visible. */
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  clip-path: polygon(
+    0% 17%,
+    9% 22%,
+    12% 2%,
+    23% 17%,
+    34% 0%,
+    42% 15%,
+    54% 3%,
+    64% 18%,
+    78% 0%,
+    81% 18%,
+    100% 11%,
+    88% 30%,
+    100% 42%,
+    88% 53%,
+    100% 69%,
+    86% 74%,
+    96% 95%,
+    75% 86%,
+    66% 100%,
+    53% 87%,
+    40% 100%,
+    32% 85%,
+    15% 99%,
+    18% 80%,
+    0% 85%,
+    12% 64%,
+    0% 54%,
+    12% 42%,
+    0% 30%
+  );
+  animation:
+    completed-doom-ignite 160ms ease-out var(--completion-build-delay) both,
+    completed-doom-fire 620ms ease-in-out var(--completion-build-delay) infinite;
+}
+@keyframes completed-doom-ignite {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes completed-doom-fire {
+  0%,
+  100% {
+    transform: scale(1) rotate(-4deg);
+  }
+  35% {
+    transform: scale(1.15, 1.25) rotate(4deg);
+  }
+  70% {
+    transform: scale(1.05, 0.95) rotate(-2deg);
+  }
+}
+@keyframes completed-explode {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--explosion-x), var(--explosion-y)) rotate(var(--explosion-rotation))
+      scale(0.05);
+  }
+}
+
+@keyframes completed-form {
+  0% {
+    opacity: 0;
+    transform: translate(var(--explosion-x), var(--explosion-y)) rotate(var(--explosion-rotation))
+      scale(0.05);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes completed-flash {
+  0%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 transparent);
+  }
+  35% {
+    filter: brightness(1.7) drop-shadow(0 0 12px #63d68e88);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doomsday-board :is(.completion-rebuild, .completion-flash) .letter-cell::before {
+    animation: none;
+    opacity: 0;
+  }
+  .completion-flash .crossword-board {
+    animation-duration: 1ms;
+  }
+  @keyframes completed-explode {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes completed-form {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes completed-flash {
+    from {
+      filter: brightness(1);
+    }
+    to {
+      filter: brightness(1);
+    }
+  }
+}
+@keyframes completed-cell {
+  from {
+    background: var(--puzzle-field);
+    color: var(--text);
+    border-color: var(--puzzle-edge);
+  }
+  to {
+    background: light-dark(#d7efdf, #244e38);
+    color: light-dark(#1d5934, #b8f0ca);
+    border-color: light-dark(#529b69, #609c75);
+  }
 }
 .help-error {
   margin: 0;
@@ -1806,13 +2864,20 @@ function onKey(event: KeyboardEvent) {
   border-radius: 15px;
   padding: 3px;
 }
-.active-clue div {
-  text-align: center;
+.active-clue .active-clue-text {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 7px;
+  text-align: left;
+}
+.clue-navigation {
+  display: flex;
+  gap: 3px;
 }
 .active-clue small {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.05em;
 }
 .active-clue strong {
@@ -1825,9 +2890,22 @@ function onKey(event: KeyboardEvent) {
   border: 0;
   background: transparent;
   border-radius: 10px;
-  width: 44px;
-  height: 44px;
+  width: 30px;
+  height: 40px;
   font-size: 28px;
+}
+.active-clue .lifelines-trigger {
+  width: auto;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 10px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.active-clue strong {
+  overflow-wrap: anywhere;
 }
 .keyboard {
   flex: none;

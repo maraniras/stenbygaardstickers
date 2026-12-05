@@ -57,8 +57,7 @@ onMounted(async () => {
       class="messages"
     >
       <p>
-        Alle tidspunkter er dansk tid. Tobias Frost er undtaget fra alle disse beskeder. Brugernes
-        notifikationsvalg respekteres.
+        Tobias Frost er undtaget fra alle disse beskeder. Brugernes notifikationsvalg respekteres.
       </p>
       <p v-if="view.status === 'development'">
         Lokal test og dev sender eller planlægger ingen beskeder. De planlægges automatisk, når

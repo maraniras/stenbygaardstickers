@@ -47,7 +47,7 @@ export function openAdventDoor(
   if (Number(day) > adventAvailableDay(ADVENT_YEAR, now))
     throw createError({
       statusCode: 403,
-      statusMessage: 'Lågen åbner først på datoen kl. 04.00 dansk tid.',
+      statusMessage: 'Lågen åbner først på datoen kl. 04.00.',
     })
   const config = configs.find((item) => item.day === day)
   if (!config?.published || !config.prize)

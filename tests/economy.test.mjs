@@ -8,6 +8,59 @@ import { setup } from './helpers/economy-harness.mjs'
 const empty = { stickers: [], ratings: {}, comments: {} }
 const at = (day) => new Date(`${day}T12:00:00Z`)
 
+for (const remote of [false, true])
+  test(`holiday bonus spin is idempotent and only counts one streak day (${remote ? 'Redis' : 'local'})`, async () => {
+    const { api: a } = setup(remote)
+    const name = 'Holiday'
+    for (const day of ['2026-12-24', '2026-12-31']) {
+      const previous = a.previousGameDay(day)
+      await a.mutateEconomy(name, (r) =>
+        a.applyWheelSpin(r, previous, name, empty, at(previous), () => 0),
+      )
+      const before = (await a.readEconomy(name)).stats.wheelSpins
+      for (const index of [0, 1]) {
+        await Promise.all(
+          Array.from({ length: 8 }, () =>
+            a.mutateEconomy(name, (r) =>
+              a.applyWheelSpin(r, day, name, empty, at(day), () => 3500, 500, index),
+            ),
+          ),
+        )
+        const r = await a.readEconomy(name)
+        assert.equal(r.stats.wheelStreak, 2)
+        assert.equal(r.stats.wheelSpins, before + index + 1)
+        assert.equal(r.days[day].wheelRuns.length, index + 1)
+      }
+      const r = await a.readEconomy(name)
+      const balance = r.balance
+      a.applyWheelSpin(r, day, name, empty, at(day), () => 9999, 500, 2)
+      assert.equal(r.balance, balance)
+      assert.equal(r.days[day].wheelRuns.length, 2)
+      assert.equal(r.history.filter((t) => t.id.startsWith(`wheel:${day}`)).length, 2)
+    }
+  })
+
+test('ordinary days retain one spin and legacy holiday results leave exactly one bonus spin', () => {
+  const { api: a } = setup()
+  const r = a.freshEconomy()
+  const day = '2026-12-25'
+  a.applyWheelSpin(r, day, 'Test', empty, at(day), () => 3500)
+  a.applyWheelSpin(r, day, 'Test', empty, at(day), () => 9999, 500, 1)
+  assert.equal(r.stats.wheelSpins, 1)
+  const holiday = '2027-12-24'
+  r.days[holiday] = { wheel: { prize: 1 } }
+  r.stats.lastWheelDay = holiday
+  r.stats.wheelStreak = 4
+  a.applyWheelSpin(r, holiday, 'Test', empty, at(holiday), () => 3500, 500, 1)
+  assert.equal(r.days[holiday].wheelRuns.length, 2)
+  assert.equal(r.days[holiday].wheelRuns[0].prize, 1)
+  assert.equal(r.stats.wheelStreak, 4)
+  assert.throws(
+    () => a.applyWheelSpin(r, '2027-12-31', 'Test', empty, at('2027-12-31'), () => 0, 500, 1),
+    (e) => e.statusCode === 409,
+  )
+})
+
 test('Danish 04:00 boundary includes 23/25-hour DST days', () => {
   const { api: a } = setup()
   for (const [time, day, reset] of [

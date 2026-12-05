@@ -1,0 +1,16 @@
+{
+  "obs": {
+    "issues": [],
+    "crossings": 205,
+    "blocks2": 11,
+    "blocks23": 6,
+    "blocks3": 0,
+    "blocks24": 1,
+    "cells": 622,
+    "totalLetters": 827,
+    "minX": -12,
+    "minY": -27,
+    "width": 36,
+    "height": 42
+  }
+}

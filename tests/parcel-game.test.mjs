@@ -24,6 +24,38 @@ function board() {
 const now = new Date('2026-12-01T12:00:00Z')
 const day = '2026-12-01'
 
+for (const redis of [false, true]) {
+  test(`parcel endings use daytime December 25–27 and stay fixed (${redis ? 'Redis' : 'local'})`, async () => {
+    const { api: a } = harness(redis)
+    for (let year = 2026; year < 2056; year++) {
+      const { game } = await a.mutateParcels(year, ['Nicole'], () => {})
+      const end = new Date(game.endsAt)
+      assert.equal(end.getUTCFullYear(), year)
+      assert.equal(end.getUTCMonth(), 11)
+      assert.ok([25, 26, 27].includes(end.getUTCDate()))
+      assert.ok(end.getUTCHours() >= 11 && end.getUTCHours() < 21)
+      assert.equal((await a.mutateParcels(year, ['Nicole'], () => {})).game.endsAt, game.endsAt)
+    }
+  })
+
+  test(`ongoing old campaigns migrate without losing progress (${redis ? 'Redis' : 'local'})`, async () => {
+    const { api: a } = harness(redis),
+      b = board()
+    b.prizesAssigned = true
+    await a.mutateParcels(2026, [], (game) => Object.assign(game, structuredClone(b)))
+    const { game } = await a.mutateParcels(2026, [], () => {})
+    assert.notEqual(game.endsAt, b.endsAt)
+    const expected = structuredClone(b)
+    expected.endsAt = game.endsAt
+    assert.deepEqual(JSON.parse(JSON.stringify(game)), expected)
+    assert.equal((await a.mutateParcels(2026, [], () => {})).game.endsAt, game.endsAt)
+    await a.mutateParcels(2026, [], (game) =>
+      Object.assign(game, structuredClone(b), { ended: true }),
+    )
+    assert.equal((await a.mutateParcels(2026, [], () => {})).game.endsAt, b.endsAt)
+  })
+}
+
 test('three collection rolls, replay safety and 04 reset are enforced by the engine', () => {
   const { api: a } = harness(),
     b = board()

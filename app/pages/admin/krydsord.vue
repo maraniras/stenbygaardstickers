@@ -1,13 +1,15 @@
 <script setup lang="ts">
 definePageMeta({ key: (route) => route.fullPath })
-import { CROSSWORDS, isCrosswordId } from '../../../shared/utils/crosswords'
+import { CROSSWORDS, isCrosswordId, crosswordPuzzleReady } from '../../../shared/utils/crosswords'
 const requestedId = useRoute().query.id
 const puzzleId = isCrosswordId(requestedId) ? requestedId : '1'
 const definition = CROSSWORDS[puzzleId]
+const puzzleReady = crosswordPuzzleReady(puzzleId)
 const puzzleQuery = { id: puzzleId }
 
 import type { CrosswordView, CrosswordPushStatus } from '../../../shared/types/crossword'
 import { CROSSWORD_PHYSICAL_PRIZE } from '../../../shared/utils/crossword'
+import { profileFrame } from '../../../shared/utils/profile-frames'
 type AdminCrosswordView = CrosswordView & {
   pushStatus: CrosswordPushStatus
   prizeDeliveredAt: string | null
@@ -115,59 +117,16 @@ async function save() {
       v-else-if="view"
       class="panel"
     >
-      <h2>Åbningstidspunkt</h2>
-      <p
-        :class="{ error: ['not-configured', 'failed', 'pending'].includes(view.pushStatus) }"
-        role="status"
-      >
-        {{ pushMessage }}
-      </p>
-      <p>
-        Spillet ses i menuen, men indholdet er skjult indtil åbningen. Alle tidspunkter er dansk tid
-        (Europe/Copenhagen).
-      </p>
-      <form @submit.prevent="save">
-        <label
-          >Dato og klokkeslæt<input
-            v-model="time"
-            type="datetime-local"
-            :disabled="view.open || busy"
-        /></label>
-        <p class="help">
-          Lad feltet være tomt for at vente med at planlægge åbningen. Et åbnet spil kan ikke lukkes
-          eller nulstilles her.
-        </p>
-        <p class="help">
-          {{
-            helpTime
-              ? 'Første hjælp: ' + helpTime + '.'
-              : 'Hjælpen starter kl. 04.00, når åbningsdagen og én hel ekstra kalenderdag er gået.'
-          }}
-          Derefter bliver rigtige bogstaver markeret grønt hver dag kl. 04.00, indtil krydsordet er
-          løst.
-        </p>
-        <button
-          class="btn"
-          type="submit"
-          :disabled="view.open || busy"
-        >
-          {{ busy ? 'Gemmer…' : 'Gem tidspunkt' }}
-        </button>
-      </form>
-      <p
-        v-if="saved"
-        role="status"
-      >
-        Tidspunktet er gemt.
-      </p>
       <div class="reward">
         <img
-          v-if="definition.physicalPrize || definition.badge"
+          v-if="definition.physicalPrize || definition.badge || definition.profileFrame"
           class="mug-prize"
           :src="
             definition.physicalPrize
               ? CROSSWORD_PHYSICAL_PRIZE.image
-              : '/badges/custom/crossword-marvel-winner.webp'
+              : definition.badge
+                ? '/badges/custom/crossword-marvel-winner.webp'
+                : profileFrame(definition.profileFrame)?.image
           "
           alt="Vinderpræmie"
         />
@@ -220,20 +179,74 @@ async function save() {
         </button>
       </div>
       <NuxtLink
+        v-if="puzzleReady"
         class="answer-link"
         :to="'/admin/krydsord-deltagere?id=' + puzzleId"
         >Se deltagernes nuværende løsninger →</NuxtLink
       >
       <NuxtLink
+        v-if="puzzleReady"
         class="answer-link"
         :to="'/admin/krydsord-facit?id=' + puzzleId"
         >Vis facit →</NuxtLink
       >
       <NuxtLink
+        v-if="puzzleReady"
         class="preview-link"
         :to="'/spil/krydsord?preview=1&id=' + puzzleId"
         >Forhåndsvis krydsordet uden præmier →</NuxtLink
       >
+      <section class="opening-time">
+        <h2>Åbningstidspunkt</h2>
+        <p
+          v-if="!puzzleReady"
+          role="status"
+        >
+          Præmierne er klar. Ordene og opsætningen skal tilføjes, før du kan vælge et
+          åbningstidspunkt.
+        </p>
+        <p
+          :class="{ error: ['not-configured', 'failed', 'pending'].includes(view.pushStatus) }"
+          role="status"
+        >
+          {{ pushMessage }}
+        </p>
+        <p>Spillet ses i menuen, men indholdet er skjult indtil åbningen.</p>
+        <form @submit.prevent="save">
+          <label
+            >Dato og klokkeslæt<input
+              v-model="time"
+              type="datetime-local"
+              :disabled="!puzzleReady || view.open || busy"
+          /></label>
+          <p class="help">
+            Lad feltet være tomt for at vente med at planlægge åbningen. Et åbnet spil kan ikke
+            lukkes eller nulstilles her.
+          </p>
+          <p class="help">
+            {{
+              helpTime
+                ? 'Første hjælp: ' + helpTime + '.'
+                : 'Hjælpen starter kl. 04.00 to kalenderdage efter startdagen.'
+            }}
+            Derefter bliver rigtige bogstaver markeret grønt hver dag kl. 04.00, indtil krydsordet
+            er løst.
+          </p>
+          <button
+            class="btn"
+            type="submit"
+            :disabled="!puzzleReady || view.open || busy"
+          >
+            {{ busy ? 'Gemmer…' : 'Gem tidspunkt' }}
+          </button>
+        </form>
+        <p
+          v-if="saved"
+          role="status"
+        >
+          Tidspunktet er gemt.
+        </p>
+      </section>
     </section>
     <p
       v-if="error"
@@ -249,6 +262,11 @@ async function save() {
   max-width: 560px;
   margin: 0 auto;
   padding: calc(20px + var(--safe-t)) 16px 30px;
+}
+.opening-time {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
 }
 .panel {
   padding: 22px;

@@ -98,7 +98,10 @@ test('positive opening jumps respect the price cap and legacy engines migrate de
   const state = a.createMarketEngine([company], start, seed)
   a.advanceMarketEngine(state, 1)
   state.companies[0].logPrice = Math.log(2499)
-  assert.ok(Math.abs(a.advanceMarketEngine(state, 721)[0].prices.example - 2500) < 1e-9)
+  const price = a.advanceMarketEngine(state, 721)[0].prices.example
+  assert.ok(Math.abs(Math.exp(state.companies[0].logPrice) - 2500) < 1e-9)
+  assert.ok(Math.abs(price - a.marketPublishedPrice(company.initialPrice, 2500)) < 1e-9)
+  assert.ok(price < 2500)
   const old = a.createMarketEngine([company], start, 'legacy')
   a.advanceMarketEngine(old, 1)
   delete old.openingSeed

@@ -16,6 +16,8 @@ function setup(prize, jackpot = false, reduced = false, interrupted = false) {
       day: '2026-10-30',
       wallet: { balance: 100 },
       wheel: null,
+      wheelSpinsUsed: 0,
+      wheelSpinLimit: 1,
       wheelJackpot: jackpot ? prize : 500,
     }),
     shots = [],
@@ -45,7 +47,8 @@ function setup(prize, jackpot = false, reduced = false, interrupted = false) {
       spin: async () => {
         state.value = {
           ...state.value,
-          wallet: { balance: 100 + prize },
+          wallet: { balance: state.value.wallet.balance + prize },
+          wheelSpinsUsed: (state.value.wheelSpinsUsed ?? 0) + 1,
           wheel: { prize, jackpot, jackpotAmount: jackpot ? prize : 500 },
         }
         if (interrupted) throw new Error('Response lost after the spin was saved')
@@ -68,7 +71,10 @@ function setup(prize, jackpot = false, reduced = false, interrupted = false) {
   ).outputText
   vm.runInContext(balanceCode, context)
   scope.run(() =>
-    vm.runInContext(code + '\nglobalThis.api={play,spinning,reacted,shownBalance};', context),
+    vm.runInContext(
+      code + '\nglobalThis.api={play,spinning,reacted,shownBalance,spinsLeft};',
+      context,
+    ),
   )
   return {
     ...context.api,
@@ -80,6 +86,25 @@ function setup(prize, jackpot = false, reduced = false, interrupted = false) {
     stop: () => scope.stop(),
   }
 }
+test('both holiday spins wait for their own animation before revealing the new balance', async () => {
+  const a = setup(25)
+  a.state.value = { ...a.state.value, day: '2026-12-24', wheelSpinLimit: 2 }
+  for (let index = 0; index < 2; index++) {
+    const finished = a.play()
+    await new Promise(setImmediate)
+    assert.equal(a.shownBalance.value, 100 + index * 25)
+    assert.equal(a.reacted.value, false)
+    assert.equal(a.spinsLeft.value, 1 - index)
+    a.timers[index].fn()
+    await finished
+    assert.equal(a.shownBalance.value, 125 + index * 25)
+    assert.equal(a.reacted.value, true)
+  }
+  await a.play()
+  assert.equal(a.timers.length, 2)
+  assert.equal(a.shownBalance.value, 150)
+  a.stop()
+})
 for (const [prize, jackpot, reduced] of [
   [0, false, false],
   [1, false, false],

@@ -14,8 +14,8 @@ const portfolioLabel = computed(
       v-if="features.state('market').visible && !onMarket"
       class="market-link"
       to="/marked"
-      aria-label="Åbn aktiemarkedet"
-      title="Aktiemarked"
+      aria-label="Åbn Bananbørsen"
+      title="Bananbørsen"
     >
       <svg
         viewBox="0 0 24 24"

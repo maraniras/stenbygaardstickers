@@ -7,6 +7,7 @@ const GAME_FIELDS = [
   'marketProgress',
   'crosswordCompletions',
   'crosswordLetterPurchases',
+  'crosswordLifelines',
   'adventPlans',
   'adventGifts',
   'advent',

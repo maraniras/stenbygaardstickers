@@ -8,6 +8,42 @@ export interface ProfileBanner {
 }
 export const SHOP_PROFILE_BANNERS: ProfileBanner[] = [
   {
+    id: 'bananboersen',
+    name: 'Bananbørsen',
+    image: '/shop/banners/bananboersen-v1.webp',
+    description: 'En gylden tyr, bananmønter og grønne kurslys på Bananbørsen.',
+  },
+  {
+    id: 'dybhav',
+    name: 'Dybhav',
+    image: '/shop/banners/dybhav-v1.webp',
+    description: 'Selvlysende havliv og en rokke i det mørkeblå dyb.',
+  },
+  {
+    id: 'casino-aften',
+    name: 'Casinoaften',
+    image: '/shop/banners/casino-aften-v1.webp',
+    description: 'Roulette, gyldne jetoner og dybgrøn casinostemning.',
+  },
+  {
+    id: 'bananjack-bord',
+    name: 'Bananjack',
+    image: '/shop/banners/bananjack-bord-v1.webp',
+    description: 'Et es, en konge og bananer på det grønne bord.',
+  },
+  {
+    id: 'hvor-er-emil',
+    name: 'Hvor er Emil?',
+    image: '/shop/banners/hvor-er-emil-v1.webp',
+    description: 'På jagt efter Emil med globus, kort og forstørrelsesglas.',
+  },
+  {
+    id: 'sticker-samling',
+    name: 'Stickerbande',
+    image: '/shop/banners/sticker-samling-v1.webp',
+    description: 'Emil-stickers med hvide kanter og en sticker, der er klar til at blive sat op.',
+  },
+  {
     id: 'bananparadis',
     name: 'Bananparadis',
     image: '/shop/banners/bananparadis-v1.webp',
@@ -22,6 +58,16 @@ export const SHOP_PROFILE_BANNERS: ProfileBanner[] = [
 ]
 export const PROFILE_BANNERS = [
   ...SHOP_PROFILE_BANNERS,
+  {
+    id: 'crossword-3-winner',
+    name: 'På Tværs #3 · Vinder',
+    image: '/games/crossword-3/winner-banner.webp',
+  },
+  {
+    id: 'crossword-christmas-winner',
+    name: 'På Tværs: Jule Special · Vinder',
+    image: '/games/crossword-christmas/winner-banner.webp',
+  },
   {
     id: 'crossword-2-winner',
     name: 'På Tværs #2 · Vinder',

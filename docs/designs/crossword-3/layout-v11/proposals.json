@@ -1,0 +1,42 @@
+[
+  {
+    "word": "SKUM",
+    "clue": "På øllen",
+    "issues": [],
+    "imagesValid": true,
+    "crossings": 215,
+    "cells": 631
+  },
+  {
+    "word": "SKUMFIDUS",
+    "clue": "Til bålet",
+    "issues": [],
+    "imagesValid": true,
+    "crossings": 215,
+    "cells": 636
+  },
+  {
+    "word": "STEMME",
+    "clue": "Det du taler med",
+    "issues": [],
+    "imagesValid": true,
+    "crossings": 215,
+    "cells": 633
+  },
+  {
+    "word": "STEMNING",
+    "clue": "Atmosfære",
+    "issues": [],
+    "imagesValid": true,
+    "crossings": 215,
+    "cells": 635
+  },
+  {
+    "word": "SLIMET",
+    "clue": "Klistret",
+    "issues": [],
+    "imagesValid": true,
+    "crossings": 215,
+    "cells": 633
+  }
+]

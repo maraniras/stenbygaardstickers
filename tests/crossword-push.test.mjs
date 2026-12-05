@@ -47,9 +47,11 @@ function setup({ env = 'production', token = 'fixture-token', id = '1' } = {}) {
   const context = {
     process: { env: { VERCEL_ENV: env, QSTASH_TOKEN: token } },
     require: (id) =>
-      id.includes('platform/jobs')
-        ? { expectJob: async () => {}, trackJob: async (_id, _label, run) => run() }
-        : createRequire(import.meta.url)(id),
+      id.endsWith('/crosswords')
+        ? load('shared/utils/crosswords.ts', context)
+        : id.includes('platform/jobs')
+          ? { expectJob: async () => {}, trackJob: async (_id, _label, run) => run() }
+          : createRequire(import.meta.url)(id),
     Buffer,
     Date,
     Map,
@@ -476,6 +478,41 @@ test('failed winner lookup is retryable and cannot fail a successful solution re
   await Promise.all(jobs)
   assert.equal(h.pushes.length, 1)
   assert.ok(h.state.winnerPushSentAt)
+})
+
+test('Christmas announces its start, sends all reminders and opening, and announces the winner once', async () => {
+  const h = setup({ id: 'christmas' })
+  h.publicSubs.push(sub('reader'))
+  await h.api.scheduleCrosswordPushes(h.state, new Date(time - 48 * hour))
+  assert.equal(h.jobs.length, 3)
+  assert.ok(h.jobs.every((job) => job.body.id === 'christmas'))
+  assert.match(h.pushes[0].message.title, /På Tværs: Jule Special/)
+  assert.match(h.pushes[0].message.body, /500 bananer/)
+  assert.ok(!h.pushes[0].message.body.includes('badge'))
+  for (const [kind, offset] of [
+    ['day-before', 24 * hour],
+    ['reminder', hour],
+    ['opened', 0],
+  ]) {
+    await h.api.deliverCrosswordPush(
+      { id: 'christmas', opensAt: opening, kind },
+      new Date(time - offset),
+    )
+  }
+  assert.equal(h.pushes.length, 4)
+  assert.equal(h.pushes.at(-1).message.url, '/spil/krydsord?id=christmas')
+  await h.api.deliverCrosswordPush(
+    { id: 'christmas', opensAt: opening, kind: 'opened' },
+    new Date(time),
+  )
+  assert.equal(h.pushes.length, 4)
+  h.state.winner = { name: 'Anna', at: opening }
+  await h.api.announceCrosswordWinner(h.state, new Date(time))
+  await h.api.announceCrosswordWinner(h.state, new Date(time))
+  assert.equal(h.pushes.length, 5)
+  assert.match(h.pushes.at(-1).message.body, /Anna.*500 bananer/)
+  assert.equal(h.pushes.at(-1).message.url, '/spil/krydsord?id=christmas')
+  assert.ok(h.mutateIds.every((id) => id === 'christmas'))
 })
 
 test('crossword two schedules independent reminders, opening and winner notifications', async () => {

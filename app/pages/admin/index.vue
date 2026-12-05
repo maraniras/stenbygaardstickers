@@ -1,23 +1,45 @@
 <script setup lang="ts">
-import { CROSSWORDS, CROSSWORD_IDS } from '../../../shared/utils/crosswords'
+import { CROSSWORDS } from '../../../shared/utils/crosswords'
+import type { AdminCrosswordSummary } from '../../../shared/utils/admin-crossword-order'
 import { adminChristmasVisible } from '../../../shared/utils/admin-navigation'
 const { admin, all, check, login, logout, load } = useAdmin()
+const { name: personName } = useUser()
 const route = useRoute()
 const sections = [
   { id: 'jul', title: 'Jul', icon: '🎄', description: 'Kalender, pakkeleg og beskeder' },
   { id: 'stickers', title: 'Stickers', icon: '📍', description: 'Godkendelser og kommentarer' },
   { id: 'casino', title: 'Casino', icon: '🎲', description: 'Spil og indstillinger' },
-  { id: 'marked', title: 'Aktiemarked', icon: '📈', description: 'Firmaer, logoer og åbningstid' },
+  { id: 'shop', title: 'Shop', icon: '🛍️', description: 'Åbning, tilbud og udsalg' },
+  { id: 'marked', title: 'Bananbørsen', icon: '📈', description: 'Firmaer, logoer og åbningstid' },
   { id: 'krydsord', title: 'Krydsord', icon: '🧩', description: 'Starttider, facit og deltagere' },
   { id: 'brugere', title: 'Brugere', icon: '👥', description: 'Profiler og enheder' },
   { id: 'system', title: 'System', icon: '⚙️', description: 'Version, backup og drift' },
 ]
 const section = computed(() => sections.find((item) => item.id === route.query.section))
 const christmasAdminVisible = ref(false)
+const crosswords = ref<AdminCrosswordSummary[] | null>(null)
+const crosswordError = ref('')
+async function loadCrosswords() {
+  crosswords.value = null
+  crosswordError.value = ''
+  const token = userToken()
+  try {
+    const result = await $fetch<AdminCrosswordSummary[]>('/api/admin/crosswords', {
+      headers: { 'x-user-token': token },
+    })
+    if (token === userToken()) crosswords.value = result
+  } catch {
+    if (token === userToken()) crosswordError.value = 'Kunne ikke hente krydsordene.'
+  }
+}
 async function loadSection() {
   if (admin.value && section.value?.id === 'stickers') await load()
+  if (admin.value && section.value?.id === 'krydsord') await loadCrosswords()
 }
 watch(() => route.query.section, loadSection)
+watch(personName, () => {
+  if (admin.value && section.value?.id === 'krydsord') void loadCrosswords()
+})
 const tab = ref<'pending' | 'approved'>('pending')
 const password = ref('')
 const error = ref('')
@@ -233,17 +255,38 @@ function submitted(s: StoredSticker) {
         >
       </template>
       <template v-else-if="section.id === 'krydsord'">
+        <p
+          v-if="crosswordError"
+          role="alert"
+        >
+          {{ crosswordError }}
+        </p>
+        <button
+          v-if="crosswordError"
+          type="button"
+          class="btn"
+          @click="loadCrosswords"
+        >
+          Prøv igen
+        </button>
+        <p
+          v-else-if="!crosswords"
+          role="status"
+        >
+          Henter krydsord…
+        </p>
         <NuxtLink
-          v-for="id in CROSSWORD_IDS"
-          :key="id"
+          v-for="puzzle in crosswords"
+          :key="puzzle.id"
           class="puzzle-link"
-          :to="{ path: '/admin/krydsord', query: { id } }"
-          ><strong>{{ CROSSWORDS[id].title }}</strong
+          :to="{ path: '/admin/krydsord', query: { id: puzzle.id } }"
+          ><strong>{{ CROSSWORDS[puzzle.id].title }}</strong
           ><span>Åbningstid, facit, deltagere og præmier →</span></NuxtLink
         >
       </template>
+      <AdminShop v-else-if="section.id === 'shop'" />
       <template v-else-if="section.id === 'system'"
-        ><AdminSystem /><AdminFeatures /><AdminOperations /><AdminUploads /><AdminBackups
+        ><AdminThemeSettings /><AdminScheduledPush /><AdminSystem /><AdminFeatures /><AdminOperations /><AdminUploads /><AdminBackups
       /></template>
     </template>
 

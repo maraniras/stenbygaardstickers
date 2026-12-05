@@ -42,7 +42,7 @@ export interface CrosswordState {
   winner: { name: string; at: string } | null
   /** The unique physical winner prize; entitlement follows winner, not later completions. */
   prizeDeliveredAt?: string
-  finished: Record<string, { name: string; at: string }>
+  finished: Record<string, { name: string; at: string; lifelineBadgeEligible?: true }>
   attempts: Record<string, number>
   steals?: Record<string, { id: string; cell: string; from: string; value: string; at: string }[]>
   progress?: Record<
@@ -57,6 +57,7 @@ export interface CrosswordState {
   >
 }
 export interface CrosswordView {
+  lifelines?: import('../utils/crossword-lifelines').CrosswordLifelineView
   stealHelp?: import('../utils/crossword-steals').CrosswordStealHelp
   letterShop?: import('../utils/crossword-letters').CrosswordLetterShop
   id: import('../utils/crosswords').CrosswordId
@@ -68,6 +69,7 @@ export interface CrosswordView {
   preview: boolean
   winner: CrosswordState['winner']
   completed: boolean
+  completedLetters?: Record<string, string>
   helpAt: string | null
   helpAvailable: boolean
   puzzle?: {

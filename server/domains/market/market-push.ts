@@ -2,7 +2,8 @@ import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto
 import type { MarketConfig } from '../../../shared/types/market'
 import { readMarketNotifications, mutateMarketNotifications } from './market-notification-state'
 import { expectJob } from '../platform/jobs'
-type Kind = 'announced' | 'day-before' | 'hour-before' | 'opened'
+import { MARKET_PREVIEW_WINDOW } from '../../../shared/utils/market'
+type Kind = 'announced' | 'preview' | 'day-before' | 'hour-before' | 'opened'
 interface Job {
   opensAt: string
   kind: Kind
@@ -13,11 +14,19 @@ const token = () =>
   createHmac('sha256', process.env.QSTASH_TOKEN || '')
     .update('market-launch-push-v1')
     .digest('hex')
-const planKey = () => token().slice(0, 24)
+// Reconcile old plans without invalidating existing callback credentials.
+const planKey = () =>
+  createHash('sha256').update(`${token()}:preview-48h-v1`).digest('hex').slice(0, 24)
 const key = (job: Job) => `${job.opensAt}:${job.kind}`
 const target = (job: Job) =>
   Date.parse(job.opensAt) -
-  (job.kind === 'day-before' ? 24 * HOUR : job.kind === 'hour-before' ? HOUR : 0)
+  (job.kind === 'preview'
+    ? MARKET_PREVIEW_WINDOW
+    : job.kind === 'day-before'
+      ? 24 * HOUR
+      : job.kind === 'hour-before'
+        ? HOUR
+        : 0)
 export function marketPushAuthorized(authorization?: string) {
   if (!active() || !process.env.QSTASH_TOKEN || !authorization) return false
   const a = Buffer.from(authorization),
@@ -44,7 +53,7 @@ async function queue(job: Job, now: number) {
     throw Error('Ugyldig QStash URL')
   await expectJob(
     `market-launch-${job.kind}`,
-    'Aktiemarked · åbningsbesked',
+    'Bananbørsen · åbningsbesked',
     new Date(due).toISOString(),
   ).catch(() => {})
   await $fetch(`${base}/v2/publish/https://stenbygaardstickers.vercel.app/api/cron/market-push`, {
@@ -96,16 +105,20 @@ async function broadcast(job: Job, now: number) {
     const message = {
       title:
         job.kind === 'announced'
-          ? '📈 Aktiemarkedet har fået en startdato'
-          : job.kind === 'day-before'
-            ? '📈 Aktiemarkedet åbner i morgen'
-            : job.kind === 'hour-before'
-              ? '📈 Aktiemarkedet åbner om én time'
-              : '📈 Aktiemarkedet er åbent!',
+          ? '📈 Bananbørsen har fået en startdato'
+          : job.kind === 'preview'
+            ? '👀 Få et smugkig på Bananbørsen'
+            : job.kind === 'day-before'
+              ? '📈 Bananbørsen åbner i morgen'
+              : job.kind === 'hour-before'
+                ? '📈 Bananbørsen åbner om én time'
+                : '📈 Bananbørsen er åben!',
       body:
         job.kind === 'opened'
-          ? 'Nu kan du købe dine første aktier. Markedet er åbent hver dag kl. 08–20.'
-          : `Vi åbner ${when} kl. 08.00. Find dine favoritter og gør dig klar til at investere bananer.`,
+          ? 'Nu kan du købe dine første aktier. Bananbørsen er åben hver dag kl. 08–20.'
+          : job.kind === 'preview'
+            ? `Nu kan du se firmaerne og finde dine favoritter. Handel åbner ${when} kl. 08.00.`
+            : `Vi åbner ${when} kl. 08.00. Find dine favoritter og gør dig klar til at investere bananer.`,
       url: '/marked',
       tag: `market-launch-${key(job)}`,
     }
@@ -136,9 +149,9 @@ export async function scheduleMarketPushes(config: MarketConfig, now = Date.now(
   await broadcast({ opensAt: config.opensAt, kind: 'announced' }, now)
   if (!process.env.QSTASH_TOKEN) return 'not-configured'
   const state = await readMarketNotifications()
-  for (const kind of ['day-before', 'hour-before', 'opened'] as const) {
+  for (const kind of ['preview', 'day-before', 'hour-before', 'opened'] as const) {
     const job = { opensAt: config.opensAt, kind }
-    if (target(job) >= now && !state.sent[key(job)]) await queue(job, now)
+    if ((target(job) >= now || kind === 'preview') && !state.sent[key(job)]) await queue(job, now)
   }
   await mutateMarketNotifications((s) => {
     s.plan = { opensAt: config.opensAt!, tokenKey: planKey() }
@@ -152,7 +165,7 @@ export async function deliverMarketPush(body: unknown, now = Date.now()) {
     !job ||
     typeof job.opensAt !== 'string' ||
     !Number.isFinite(Date.parse(job.opensAt)) ||
-    !['day-before', 'hour-before', 'opened'].includes(job.kind)
+    !['preview', 'day-before', 'hour-before', 'opened'].includes(job.kind)
   )
     throw createError({ statusCode: 400, statusMessage: 'Ugyldig markedsbesked' })
   if ((await readMarketConfig()).opensAt !== job.opensAt) return { skipped: true }
@@ -160,7 +173,10 @@ export async function deliverMarketPush(body: unknown, now = Date.now()) {
     await queue(job, now)
     return { relayed: true }
   }
-  if (now > target(job) + HOUR || (job.kind !== 'opened' && now >= Date.parse(job.opensAt)))
+  if (
+    (job.kind !== 'preview' && now > target(job) + HOUR) ||
+    (job.kind !== 'opened' && now >= Date.parse(job.opensAt))
+  )
     return { skipped: true }
   return broadcast(job, now)
 }
@@ -178,7 +194,7 @@ export async function checkMarketPushSchedule() {
       await scheduleMarketPushes(config)
   } catch {
     nextCheck = Date.now() + 60000
-    await recordOperation('Aktiemarked', 'error', 'Åbningsbeskeder afventer planlægning').catch(
+    await recordOperation('Bananbørsen', 'error', 'Åbningsbeskeder afventer planlægning').catch(
       () => {},
     )
   }

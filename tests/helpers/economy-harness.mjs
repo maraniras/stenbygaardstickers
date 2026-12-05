@@ -48,6 +48,13 @@ export function setup(redisEnabled = false, extra = [], Clock = Date) {
         throw Error(cmd)
       }),
     redisEval: async (_script, keys, args) => {
+      if (_script.includes('-- Refuse delayed jobs')) {
+        const cutoff = hashes.get(keys[6])?.get(args[8])
+        if (cutoff) {
+          const user = JSON.parse(hashes.get(keys[7])?.get(args[0]) || 'null')
+          if (!user || user.deletion || user.createdAt <= cutoff) return -3
+        }
+      }
       if (_script.includes('-- economy-slice')) {
         const raw = hashes.get(keys[0])?.get(args[0])
         if (!raw) return []

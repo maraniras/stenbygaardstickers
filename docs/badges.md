@@ -265,4 +265,14 @@ Permanent, begrænset optælling gemmes sammen med spillets ejerskab, også ved 
 Ved opgradering tæller bevarede hændelser med én gang; slettede hændelser gættes ikke.
 Alle tidligere gemte slag tæller til sekserbadges. Comeback-badgen kræver nul gaver efter bordet er tømt og mindst fem ved spillets afslutning.
 
-Næste ledige nummer: **x141**
+## Shop, profil og På Tværs — 3.0
+
+| Nr. | Badge (id) | Krav | Bananer | Point |
+| --- | --- | --- | --- | --- |
+| x141 | Ny garderobe (`shop-first-purchase`) | Første køb af en profilramme eller et banner i shoppen | 25 | 1 |
+| x142 | Dresscode (`profile-dresscode`) | Udstyr både ramme og banner; standardvalg ved én ejet ting og vinderpræmier tæller | 25 | 1 |
+| x143 | Uden støttehjul (`crossword-no-lifelines`) | Gennemfør uden købte bogstaver, tyverier, 50/50 eller ordtjek. Automatisk morgenhjælp er tilladt | 100 | 3 |
+
+Alle tre gives én gang. Tidligere gennemførelser af På Tværs #1 tæller ikke til Uden støttehjul; nye serverregistrerede gennemførelser kan tælle. At genindsende en gammel løsning ændrer ikke dens historiske status.
+
+Næste ledige nummer: **x144**

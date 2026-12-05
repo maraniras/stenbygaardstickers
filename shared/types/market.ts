@@ -1,4 +1,5 @@
 export interface MarketCompany {
+  opensAt?: string | null
   id: string
   name: string
   ticker: string
@@ -19,6 +20,8 @@ export interface MarketPriceAlert {
   lease?: { token: string; until: number }
 }
 export interface MarketConfig {
+  pausedAt?: string | null
+  pauses?: { from: string; to: string }[]
   revision: number
   opensAt: string | null
   companies: MarketCompany[]

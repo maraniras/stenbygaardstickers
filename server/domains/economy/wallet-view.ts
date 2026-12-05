@@ -2,6 +2,7 @@ import type { EconomyRecord } from '../../../shared/types/economy'
 import type { WalletResponse } from '../../../shared/types/wallet'
 import { boxesSeason } from '../../../shared/utils/boxes'
 import { casinoDailyLimit } from '../../utils/casino-limit'
+import { dailyWheelSpinLimit, usedWheelSpins } from '../../../shared/utils/wheel-spins'
 export function walletResponse(record: EconomyRecord): WalletResponse {
   const day = gameDay(),
     games = record.days[day],
@@ -15,7 +16,7 @@ export function walletResponse(record: EconomyRecord): WalletResponse {
     casinoLimit: casinoDailyLimit(record),
     availability: {
       city: !games?.city?.finished,
-      wheel: !games?.wheel,
+      wheel: usedWheelSpins(games) < dailyWheelSpinLimit(day),
       boxes: season.active && !games?.boxes,
       wordle: !games?.wordle?.finished,
     },

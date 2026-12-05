@@ -269,6 +269,14 @@ test('ordinary navigation loads only wallet data; daily pages opt in and release
   assert.equal(calls.includes('/api/economy/me'), false)
   assert.equal(plain.walletState.value.wallet.balance, 500)
   assert.equal(plain.state.value, null)
+  states.get('crossword-animation').value = true
+  wallet.wallet = { balance: 750 }
+  await plain.reload()
+  await plain.reloadPeople()
+  assert.equal(plain.walletState.value.wallet.balance, 500)
+  assert.equal(plain.people.value.test.balance, 500)
+  states.get('crossword-animation').value = false
+  assert.equal(plain.walletState.value.wallet.balance, 750)
   exports.useEconomy({ daily: true })
   await mounts[0]()
   assert.ok(calls.includes('/api/economy/me'))

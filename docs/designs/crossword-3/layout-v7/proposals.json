@@ -1,0 +1,159 @@
+{
+  "jul": {
+    "words": [
+      [
+        "JUL",
+        "24. december",
+        -1,
+        10,
+        1
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 196,
+      "blocks2": 11,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 607,
+      "totalLetters": 803,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 41
+    }
+  },
+  "bogstav": {
+    "words": [
+      [
+        "BOGSTAV",
+        "A, f.eks.",
+        16,
+        -14,
+        1
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 196,
+      "blocks2": 11,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 611,
+      "totalLetters": 807,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 41
+    }
+  },
+  "protein": {
+    "words": [
+      [
+        "PROTEIN",
+        "Til musklerne",
+        -8,
+        13,
+        0
+      ],
+      [
+        "KNÆ",
+        "Led",
+        -2,
+        12,
+        1
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 197,
+      "blocks2": 11,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 613,
+      "totalLetters": 810,
+      "minX": -12,
+      "minY": -27,
+      "width": 36,
+      "height": 42
+    }
+  },
+  "cykelpumpe": {
+    "words": [
+      [
+        "CYKELPUMPE",
+        "Luft til dækkene",
+        -13,
+        13,
+        0
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 195,
+      "blocks2": 11,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 615,
+      "totalLetters": 810,
+      "minX": -14,
+      "minY": -27,
+      "width": 38,
+      "height": 41
+    }
+  },
+  "traeningspas": {
+    "words": [
+      [
+        "TRÆNINGSPAS",
+        "En tur med formål",
+        -16,
+        13,
+        0
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 195,
+      "blocks2": 11,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 616,
+      "totalLetters": 811,
+      "minX": -17,
+      "minY": -27,
+      "width": 41,
+      "height": 41
+    }
+  },
+  "loebepas": {
+    "words": [
+      [
+        "LØBEPAS",
+        "En tur i skoene",
+        -12,
+        13,
+        0
+      ]
+    ],
+    "audit": {
+      "issues": [],
+      "crossings": 195,
+      "blocks2": 11,
+      "blocks23": 6,
+      "blocks3": 0,
+      "blocks24": 1,
+      "cells": 612,
+      "totalLetters": 807,
+      "minX": -13,
+      "minY": -27,
+      "width": 37,
+      "height": 41
+    }
+  }
+}

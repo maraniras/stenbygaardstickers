@@ -197,7 +197,7 @@ onBeforeUnmount(() => {
         <p class="hint">
           Viser {{ data.history.length }} af {{ data.total ?? data.history.length }} gemte
           transaktioner · nyeste først. Journalen bevarer nye transaktioner fremover samt den
-          tidligere gemte historik. Tidspunkter er dansk tid.
+          tidligere gemte historik.
         </p>
         <button
           class="chip"

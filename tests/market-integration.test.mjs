@@ -234,13 +234,16 @@ test('complete 24-company launch, trading, portfolio, badge, alert, overnight an
   })
   assert.equal(config.companies.length, 24)
   assert.equal(config.pushStatus, 'scheduled')
-  assert.equal(h.requests.filter((r) => r.url.includes('/v2/publish/')).length, 3)
+  assert.equal(h.requests.filter((r) => r.url.includes('/v2/publish/')).length, 4)
   assert.equal(h.pushes.length, 1)
   assert.deepEqual(h.pushes[0].endpoints.sort(), ['test:anna', 'test:mathias'])
   step(
-    'Admin schedules 24 firms at 08:00 Copenhagen; announcement and three delayed jobs respect push preferences',
+    'Admin schedules 24 firms at 08:00 Copenhagen; announcement and four delayed jobs respect push preferences',
   )
 
+  h.time(OPEN - 48 * HOUR)
+  await h.launch('preview')
+  assert.match(h.pushes.at(-1).message.title, /smugkig/)
   h.time(OPEN - 24 * HOUR)
   await h.launch('day-before')
   h.time(OPEN - HOUR)
@@ -538,7 +541,7 @@ test('complete 24-company launch, trading, portfolio, badge, alert, overnight an
   const sameOpening = JSON.stringify(await h.engine.readMarketEngine())
   await h.cron()
   assert.equal(JSON.stringify(await h.engine.readMarketEngine()), sameOpening)
-  assert.equal(h.pushes.filter((push) => push.message.tag.includes('market-launch-')).length, 4)
+  assert.equal(h.pushes.filter((push) => push.message.tag.includes('market-launch-')).length, 5)
   step('Next 08:00 reopening applies the real opening algorithm once; no repeat of launch pushes')
 
   const backup = await h.engine.marketBackupSnapshot()

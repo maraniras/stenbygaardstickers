@@ -1,0 +1,62 @@
+[
+  {
+    "word": "SNEMAND",
+    "x": 9,
+    "y": -3,
+    "width": 3,
+    "height": 4,
+    "extension": 0,
+    "clue": {
+      "x": 10,
+      "y": 0
+    }
+  },
+  {
+    "word": "JULEKUGLE",
+    "x": 12,
+    "y": -4,
+    "width": 4,
+    "height": 5,
+    "extension": 0,
+    "clue": {
+      "x": 12,
+      "y": 0
+    }
+  },
+  {
+    "word": "FLÆSKESTEG",
+    "x": -23,
+    "y": -14,
+    "width": 5,
+    "height": 4,
+    "extension": 0,
+    "clue": {
+      "x": -21,
+      "y": -11
+    }
+  },
+  {
+    "word": "BERTRAMSEN",
+    "x": -31,
+    "y": 16,
+    "width": 5,
+    "height": 5,
+    "extension": 0,
+    "clue": {
+      "x": -27,
+      "y": 16
+    }
+  },
+  {
+    "word": "KRYKKER",
+    "x": -29,
+    "y": -6,
+    "width": 5,
+    "height": 5,
+    "extension": 0,
+    "clue": {
+      "x": -25,
+      "y": -6
+    }
+  }
+]

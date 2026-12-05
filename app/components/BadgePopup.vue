@@ -13,6 +13,8 @@ const gameAnimation = useState('daily-game-animation', () => false)
 const jackAnimation = useState('bananjack-animation', () => false)
 const slotAnimation = useState('slot-animation', () => false)
 const rouletteAnimation = useState('roulette-animation', () => false)
+const crosswordAnimation = useState('crossword-animation', () => false)
+const crosswordCompletionOpen = useState('crossword-completion-open', () => false)
 const releaseNews = useState('release-news-pending', () => false)
 const giftPending = useState('advent-gift-pending', () => false)
 const prizesOpen = useState('advent-prizes-open', () => false)
@@ -67,6 +69,8 @@ const blocked = computed(
     jackAnimation.value ||
     slotAnimation.value ||
     rouletteAnimation.value ||
+    crosswordAnimation.value ||
+    crosswordCompletionOpen.value ||
     releaseNews.value ||
     giftPending.value ||
     prizesOpen.value ||

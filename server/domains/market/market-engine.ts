@@ -4,6 +4,7 @@ import {
   createMarketEngine,
   advanceMarketEngine,
   marketEnginePrices,
+  syncMarketCompanies,
   type MarketEngine,
 } from './market-model'
 import { readMarketConfig } from './market-config'
@@ -39,7 +40,7 @@ export async function marketBackupSnapshot() {
     )
       return { config, history, engine: before }
   }
-  throw Error('Markedet ændrede sig under backup. Prøv igen.')
+  throw Error('Bananbørsen ændrede sig under backup. Prøv igen.')
 }
 async function save(before: MarketEngine | null, next: MarketEngine, config: MarketConfig) {
   if (redisEnabled)
@@ -60,13 +61,14 @@ export function marketHasOpened(config: MarketConfig, now = Date.now()) {
   return !!config.opensAt && Date.parse(config.opensAt) <= now && config.companies.length > 0
 }
 export function marketIsOpen(config: MarketConfig, now = Date.now()) {
-  return marketHasOpened(config, now) && marketHours(now).open
+  return marketHasOpened(config, now) && !config.pausedAt && marketHours(now).open
 }
 export async function ensureMarketEngine(
   config: MarketConfig,
   now = Date.now(),
 ): Promise<MarketEngine | null> {
   if (!marketHasOpened(config, now)) return null
+  const quoteNow = config.pausedAt ? Math.min(now, Date.parse(config.pausedAt)) : now
   const key = JSON.stringify(config)
   if (cached && cached.config === key && cached.until > now) return structuredClone(cached.state)
   const previous = tail
@@ -89,19 +91,21 @@ export async function ensureMarketEngine(
         before = initial
       }
       if (before.opensAt !== config.opensAt)
-        throw Error('Markedets åbning matcher ikke kursmotoren')
+        throw Error('Bananbørsens åbning matcher ikke kursmotoren')
       const target = Math.max(
         0,
-        Math.floor((marketHours(now).lastQuoteAt - Date.parse(config.opensAt!)) / 60000),
+        Math.floor((marketHours(quoteNow).lastQuoteAt - Date.parse(config.opensAt!)) / 60000),
       )
       if (target - before.minute > 1440) {
         // Bounded recovery: commit one day and continue through subsequent scheduled requests.
         const next = structuredClone(before)
-        const ticks = advanceMarketEngine(next, before.minute + 1440)
+        syncMarketCompanies(next, config.companies)
+        const ticks = advanceMarketEngine(next, before.minute + 1440, config.pauses)
         if (before.minute === 0)
           ticks.unshift({ at: Date.parse(before.opensAt), prices: marketEnginePrices(before) })
-        for (let i = 0; i < ticks.length; i += 1440)
-          await appendMarketPrices(ticks.slice(i, i + 1440), now)
+        const published = ticks.filter((t) => Object.keys(t.prices).length)
+        for (let i = 0; i < published.length; i += 1440)
+          await appendMarketPrices(published.slice(i, i + 1440), now)
         if (!(await save(before, next, config))) continue
         throw createError({
           statusCode: 503,
@@ -109,13 +113,16 @@ export async function ensureMarketEngine(
         })
       }
       const next = structuredClone(before)
-      const ticks = advanceMarketEngine(next, Math.max(before.minute, target))
+      const enrolled = syncMarketCompanies(next, config.companies)
+      const ticks = advanceMarketEngine(next, Math.max(before.minute, target), config.pauses)
       if (before.minute === 0)
         ticks.unshift({ at: Date.parse(config.opensAt!), prices: marketEnginePrices(before) })
       // History writes are deterministic and retryable. Publish the quote only after history succeeds.
-      for (let i = 0; i < ticks.length; i += 1440)
-        await appendMarketPrices(ticks.slice(i, i + 1440), now)
-      if (next.minute !== before.minute && !(await save(before, next, config))) continue
+      const published = ticks.filter((t) => Object.keys(t.prices).length)
+      for (let i = 0; i < published.length; i += 1440)
+        await appendMarketPrices(published.slice(i, i + 1440), now)
+      if ((enrolled || next.minute !== before.minute) && !(await save(before, next, config)))
+        continue
       cached = {
         config: key,
         until: marketHours(now).open
@@ -127,7 +134,7 @@ export async function ensureMarketEngine(
     }
     throw createError({
       statusCode: 409,
-      statusMessage: 'Markedet blev ændret samtidig. Prøv igen.',
+      statusMessage: 'Bananbørsen blev ændret samtidig. Prøv igen.',
     })
   } finally {
     release()

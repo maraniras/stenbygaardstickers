@@ -1,0 +1,60 @@
+[
+  {
+    "name": "GRAN + ALTER + SNEDRIVE",
+    "words": [
+      {
+        "word": "GRAN",
+        "clue": "Til juletræet",
+        "x": -10,
+        "y": 19,
+        "d": 1
+      },
+      {
+        "word": "ALTER",
+        "clue": "I kirken",
+        "x": -10,
+        "y": 21,
+        "d": 0
+      },
+      {
+        "word": "SNEDRIVE",
+        "clue": "Bunke af sne",
+        "x": -7,
+        "y": 26,
+        "d": 0
+      }
+    ],
+    "newCrossings": 5,
+    "blocks2x2": 2,
+    "walls": 0
+  },
+  {
+    "name": "GRAN + ALTER + SNEKUGLE",
+    "words": [
+      {
+        "word": "GRAN",
+        "clue": "Til juletræet",
+        "x": -10,
+        "y": 19,
+        "d": 1
+      },
+      {
+        "word": "ALTER",
+        "clue": "I kirken",
+        "x": -10,
+        "y": 21,
+        "d": 0
+      },
+      {
+        "word": "SNEKUGLE",
+        "clue": "Ryst den",
+        "x": -7,
+        "y": 26,
+        "d": 0
+      }
+    ],
+    "newCrossings": 5,
+    "blocks2x2": 2,
+    "walls": 0
+  }
+]

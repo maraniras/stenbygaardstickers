@@ -25,6 +25,15 @@ export interface UserRecord {
   >
   /** Admin deactivation is reversible; the reserved name and all profile data remain. */
   deactivatedAt?: string
+  deletion?: {
+    startedAt: string
+    stage: 'init' | 'data' | 'backups' | 'assets' | 'finish'
+    cursor: number
+    keys: string[]
+    backups: { name: string; url?: string }[]
+    archives: { id: string; url?: string; owner: string }[]
+    lease?: { token: string; until: number }
+  }
   activity?: ActivityItem[]
   frame?: string
   frameHidden?: boolean
@@ -174,9 +183,15 @@ async function mutateUser(
     statusMessage: 'Profilen blev ændret fra en anden enhed. Prøv igen.',
   })
 }
-export async function updateUser(key: string, change: (user: UserRecord) => void) {
+export async function updateUser(
+  key: string,
+  change: (user: UserRecord) => void,
+  options: { allowDeleting?: boolean } = {},
+) {
   return (
     await mutateUser(key, (user) => {
+      if (user?.deletion && !options.allowDeleting)
+        throw createError({ statusCode: 403, statusMessage: 'Brugeren er ved at blive slettet.' })
       if (user) change(user)
       return user
     })
@@ -185,6 +200,8 @@ export async function updateUser(key: string, change: (user: UserRecord) => void
 export async function setUserActive(key: string, active: boolean) {
   const now = new Date().toISOString()
   return updateUser(key, (user) => {
+    if (user.deletion)
+      throw createError({ statusCode: 409, statusMessage: 'Brugeren er ved at blive slettet.' })
     if (active) delete user.deactivatedAt
     else user.deactivatedAt ??= now
   })
@@ -255,8 +272,65 @@ export async function removeDevice(key: string, hash: string) {
   })
 }
 /** Admin deletion participates in the same CAS as every profile update. */
-export async function deleteUser(key: string) {
-  return (await mutateUser(key, () => undefined)).before
+export async function deleteUser(key: string, deletionToken?: string) {
+  return (
+    await mutateUser(key, (user) => {
+      if (deletionToken && user?.deletion?.lease?.token !== deletionToken)
+        throw createError({
+          statusCode: 409,
+          statusMessage: 'Sletningen blev overtaget. Genoptag den.',
+        })
+      return undefined
+    })
+  ).before
+}
+/** Reserve the profile until all cleanup stages have completed; retries resume the same job. */
+export async function beginUserDeletion(key: string, token: string, now = Date.now()) {
+  return updateUser(
+    key,
+    (user) => {
+      const since = Date.parse(user.deactivatedAt || '')
+      if (!Number.isFinite(since) || now - since < 30 * 86400000)
+        throw createError({
+          statusCode: 409,
+          statusMessage: 'Brugeren skal have været deaktiveret i mindst 30 dage.',
+        })
+      if (user.deletion?.lease && user.deletion.lease.until > now)
+        throw createError({
+          statusCode: 409,
+          statusMessage: 'Sletningen behandles allerede. Prøv igen om lidt.',
+        })
+      user.deletion ??= {
+        startedAt: new Date(now).toISOString(),
+        stage: 'init',
+        cursor: 0,
+        keys: [],
+        backups: [],
+        archives: [],
+      }
+      user.deletion.lease = { token, until: now + 120000 }
+    },
+    { allowDeleting: true },
+  )
+}
+export async function eraseLocalUserAuth(key: string) {
+  if (redisEnabled) return
+  await mutateLocal((data) => {
+    for (const [code, entry] of Object.entries(data.codes))
+      if (entry.key === key) delete data.codes[code]
+    for (const [hash, owner] of Object.entries(data.tokens))
+      if (owner === key) delete data.tokens[hash]
+  })
+}
+export async function scrubLocalUserReferences(key: string, scrub: (value: unknown) => unknown) {
+  await mutateLocal((data) => {
+    for (const [owner, user] of Object.entries(data.users))
+      if (owner !== key) data.users[owner] = scrub(user) as UserRecord
+    for (const [code, entry] of Object.entries(data.codes))
+      if (entry.key === key) delete data.codes[code]
+    for (const [hash, owner] of Object.entries(data.tokens))
+      if (owner === key) delete data.tokens[hash]
+  })
 }
 
 export async function listUsers(): Promise<UserRecord[]> {
@@ -268,11 +342,15 @@ export async function listUsers(): Promise<UserRecord[]> {
 }
 
 export async function createPairCode(key: string) {
+  if ((await getUser(key))?.deletion)
+    throw createError({ statusCode: 403, statusMessage: 'Brugeren er ved at blive slettet.' })
   const expiresAt = new Date(Date.now() + CODE_TTL * 1000).toISOString()
   for (let i = 0; i < 5; i++) {
     const code = String(randomInt(0, 1_000_000)).padStart(6, '0')
     if (!redisEnabled) {
       const created = await mutateLocal((data) => {
+        if (data.users[key]?.deletion)
+          throw createError({ statusCode: 403, statusMessage: 'Brugeren er ved at blive slettet.' })
         const now = Date.now()
         for (const [c, v] of Object.entries(data.codes)) if (v.exp < now) delete data.codes[c]
         if (data.codes[code]) return false

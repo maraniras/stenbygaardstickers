@@ -33,8 +33,10 @@ function route(file, overrides = {}) {
   let writes = 0
   const ctx = {
     exports: {},
+    require: () => ({ syncShopPurchases: async () => undefined }),
     defineEventHandler: (f) => f,
     setHeader: () => {},
+    syncBadgesLater: async () => {},
     createError: (v) => Object.assign(new Error(v.statusMessage), v),
     readToken: () => 'token',
     userForToken: async () => ({ key: 'test', hash: 'device', user }),

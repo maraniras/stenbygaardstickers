@@ -61,6 +61,11 @@ useNuxtApp().hook('page:finish', () => {
     class="shell"
     :class="{ 'map-view': mapView }"
   >
+    <NuxtLoadingIndicator
+      color="var(--accent)"
+      :height="2"
+      :throttle="200"
+    />
     <main
       ref="content"
       class="content"
@@ -72,12 +77,12 @@ useNuxtApp().hook('page:finish', () => {
           class="loading"
           role="status"
         >
-          <img
-            src="/marker.png"
-            alt=""
-            :class="{ pulse: !failed }"
+          <AppLoading
+            v-if="!failed"
+            variant="emil"
+            label="Henter stickers…"
           />
-          <p>{{ failed ? 'Kunne ikke hente stickers' : 'Henter stickers…' }}</p>
+          <p v-else>Kunne ikke hente stickers</p>
           <button
             v-if="failed"
             class="btn"
@@ -139,19 +144,7 @@ useNuxtApp().hook('page:finish', () => {
   color: var(--muted);
   font-weight: 600;
 }
-.loading img {
-  width: 72px;
-}
 .loading p {
   margin: 0;
-}
-.pulse {
-  animation: pulse 1s ease-in-out infinite alternate;
-}
-@keyframes pulse {
-  to {
-    transform: scale(0.88);
-    opacity: 0.6;
-  }
 }
 </style>

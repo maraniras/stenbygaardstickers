@@ -1,0 +1,21 @@
+{
+  "createdAt": "2026-12-05",
+  "generator": "image_gen (built-in)",
+  "assets": [
+    {
+      "id": "shop-first-purchase",
+      "prompt": "ONE production achievement icon for the Danish Stenbygaard Stickers mobile game, badge Ny garderobe, first cosmetic shop purchase. Premium playful glossy sculpted 3D, jewel purple enamel, polished warm gold, emerald green accents and rich yellow bananas, soft upper-left studio lighting. Main subject: two elegant substantial purple shopping bags with thick golden handles; one bag has an emerald circular clasp with a raised banana emblem. A miniature emerald picture frame peeks naturally from one bag, and a neatly rolled purple-and-gold decorative banner from the other. Compact cohesive silhouette readable at 64px. Complete subject centred with 10 percent transparent padding. Truly transparent alpha background. No floor or backdrop, no medal border, no enclosing circle or wreath, the app provides its own ring. No words, letters, digits or watermarks. ONE icon only."
+    },
+    {
+      "id": "profile-dresscode",
+      "prompt": "ONE production achievement icon, Dresscode, for Danish Stenbygaard Stickers mobile game. Supporting reference image is Emil's face: preserve recognisable brown short messy hair, side profile, prominent nose and open shouting mouth, translate into a friendly playful sculpted 3D caricature. Subject: Emil's bust dressed in a jewel-purple tuxedo jacket and rich gold bow tie, wearing a small polished golden top hat with emerald band. The head and clothing form one compact coherent icon; a subtle emerald draped fabric behind one shoulder hints at a profile banner, without rectangular backdrop. Match premium glossy mobile-game 3D badges: warm polished gold, purple enamel, emerald accents, soft upper-left studio light, readable silhouette at 64px. Center entire subject with 10 percent transparent padding, truly transparent alpha background. No enclosing medal ring, no wreath, no floor, no text, digits or watermark. One icon only.",
+      "referenced_image_paths": [
+        "C:/Git/StenbygaardStickers/.data/v3.0-aktiemarked/branding/logo.png"
+      ]
+    },
+    {
+      "id": "crossword-no-lifelines",
+      "prompt": "ONE production achievement icon for Danish Stenbygaard Stickers mobile game, Uden støttehjul, completing a crossword without lifelines. A confident anthropomorphic thick emerald-green crossword puzzle book riding a small purple bicycle with TWO regular gold-rimmed wheels and clearly NO training wheels, no stabilisers. Book pages have a recognisable ivory crossword grid and a few green solved squares, without any letters. A sharpened golden-yellow pencil is held aloft in triumph. Cute compact expressive sculpted 3D, glossy purple enamel, emerald book, polished warm gold mechanical details, restrained banana-yellow accents, soft upper-left studio light. All parts form one clean complete silhouette readable at 64px; bicycle should be simple and substantial, not delicate spokes. Center square with 10 percent transparent padding. Truly transparent alpha background. No medal border, enclosing circular frame, wreath, floor, words, numerals, branding or watermark. One icon only."
+    }
+  ]
+}

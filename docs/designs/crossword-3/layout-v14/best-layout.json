@@ -1,0 +1,1687 @@
+{
+  "placed": [
+    {
+      "id": 4,
+      "x": 5,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 46,
+      "x": -5,
+      "y": 7,
+      "d": 0
+    },
+    {
+      "id": 80,
+      "x": 3,
+      "y": -3,
+      "d": 0
+    },
+    {
+      "id": 14,
+      "x": -5,
+      "y": -7,
+      "d": 0
+    },
+    {
+      "id": 31,
+      "x": 11,
+      "y": -3,
+      "d": 1
+    },
+    {
+      "id": 55,
+      "x": 9,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 75,
+      "x": 4,
+      "y": -15,
+      "d": 0
+    },
+    {
+      "id": 78,
+      "x": 9,
+      "y": 5,
+      "d": 0
+    },
+    {
+      "id": 56,
+      "x": 12,
+      "y": -18,
+      "d": 1
+    },
+    {
+      "id": 81,
+      "x": 18,
+      "y": 3,
+      "d": 1
+    },
+    {
+      "id": 39,
+      "x": 6,
+      "y": -23,
+      "d": 1
+    },
+    {
+      "id": 40,
+      "x": 9,
+      "y": -17,
+      "d": 0
+    },
+    {
+      "id": 62,
+      "x": 18,
+      "y": -23,
+      "d": 1
+    },
+    {
+      "id": 41,
+      "x": 14,
+      "y": -4,
+      "d": 1
+    },
+    {
+      "id": 69,
+      "x": -5,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 73,
+      "x": 13,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "id": 42,
+      "x": -10,
+      "y": 6,
+      "d": 0
+    },
+    {
+      "id": 36,
+      "x": 18,
+      "y": 3,
+      "d": 0
+    },
+    {
+      "id": 27,
+      "x": -8,
+      "y": 6,
+      "d": 1
+    },
+    {
+      "id": 60,
+      "x": 16,
+      "y": -22,
+      "d": 1
+    },
+    {
+      "id": 82,
+      "x": 6,
+      "y": -13,
+      "d": 0
+    },
+    {
+      "id": 18,
+      "x": 3,
+      "y": -7,
+      "d": 1,
+      "image": {
+        "x": 2,
+        "y": -11,
+        "width": 3,
+        "height": 4
+      }
+    },
+    {
+      "id": 29,
+      "x": -9,
+      "y": 11,
+      "d": 0
+    },
+    {
+      "id": 65,
+      "x": 4,
+      "y": -18,
+      "d": 1
+    },
+    {
+      "id": 52,
+      "x": -8,
+      "y": 9,
+      "d": 0
+    },
+    {
+      "id": 30,
+      "x": 12,
+      "y": -14,
+      "d": 0
+    },
+    {
+      "id": 84,
+      "x": 1,
+      "y": -9,
+      "d": 1
+    },
+    {
+      "id": 57,
+      "x": 11,
+      "y": -2,
+      "d": 0
+    },
+    {
+      "id": 64,
+      "x": -2,
+      "y": -14,
+      "d": 0
+    },
+    {
+      "id": 28,
+      "x": 0,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 13,
+      "x": -1,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 66,
+      "x": -5,
+      "y": -19,
+      "d": 0
+    },
+    {
+      "id": 71,
+      "x": -10,
+      "y": 6,
+      "d": 1
+    },
+    {
+      "id": 32,
+      "x": -2,
+      "y": -21,
+      "d": 1,
+      "image": {
+        "x": -3,
+        "y": -24,
+        "width": 3,
+        "height": 3
+      }
+    },
+    {
+      "id": 25,
+      "x": -5,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 77,
+      "x": -9,
+      "y": -17,
+      "d": 0
+    },
+    {
+      "id": 44,
+      "x": -7,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 1,
+      "x": 2,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 47,
+      "x": 6,
+      "y": -9,
+      "d": 0
+    },
+    {
+      "id": 19,
+      "x": 2,
+      "y": -21,
+      "d": 1
+    },
+    {
+      "id": 35,
+      "x": 9,
+      "y": -3,
+      "d": 1
+    },
+    {
+      "id": 38,
+      "x": 5,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "id": 53,
+      "x": 5,
+      "y": 10,
+      "d": 0
+    },
+    {
+      "id": 2,
+      "x": 18,
+      "y": -10,
+      "d": 1
+    },
+    {
+      "id": 12,
+      "x": 0,
+      "y": -2,
+      "d": 1
+    },
+    {
+      "id": 68,
+      "x": 14,
+      "y": -6,
+      "d": 0
+    },
+    {
+      "id": 61,
+      "x": 22,
+      "y": -4,
+      "d": 1
+    },
+    {
+      "id": 16,
+      "x": 6,
+      "y": -21,
+      "d": 0
+    },
+    {
+      "id": 70,
+      "x": 7,
+      "y": -1,
+      "d": 1
+    },
+    {
+      "id": 67,
+      "x": -3,
+      "y": -11,
+      "d": 1
+    },
+    {
+      "id": 63,
+      "x": 14,
+      "y": -19,
+      "d": 0
+    },
+    {
+      "id": 59,
+      "x": -11,
+      "y": -14,
+      "d": 0
+    },
+    {
+      "id": 0,
+      "x": -5,
+      "y": -9,
+      "d": 0
+    },
+    {
+      "id": 24,
+      "x": -8,
+      "y": 3,
+      "d": 0
+    },
+    {
+      "id": 85,
+      "x": -7,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 3,
+      "x": 14,
+      "y": 7,
+      "d": 0
+    },
+    {
+      "id": 11,
+      "x": 17,
+      "y": -23,
+      "d": 0
+    },
+    {
+      "id": 48,
+      "x": 0,
+      "y": -5,
+      "d": 0
+    },
+    {
+      "id": 76,
+      "x": 14,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "id": 26,
+      "x": -9,
+      "y": -2,
+      "d": 0
+    },
+    {
+      "id": 72,
+      "x": 11,
+      "y": -12,
+      "d": 0
+    },
+    {
+      "id": 74,
+      "x": 15,
+      "y": -8,
+      "d": 0
+    },
+    {
+      "id": 7,
+      "x": 20,
+      "y": 2,
+      "d": 1
+    },
+    {
+      "id": 21,
+      "x": -7,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "id": 17,
+      "x": 18,
+      "y": -10,
+      "d": 0
+    },
+    {
+      "id": 54,
+      "x": -9,
+      "y": -20,
+      "d": 1
+    },
+    {
+      "id": 23,
+      "x": 10,
+      "y": -23,
+      "d": 1
+    },
+    {
+      "id": 20,
+      "x": -9,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 15,
+      "x": 6,
+      "y": -19,
+      "d": 0
+    },
+    {
+      "id": 83,
+      "x": -9,
+      "y": -6,
+      "d": 1,
+      "image": {
+        "x": -10,
+        "y": -8,
+        "width": 3,
+        "height": 2
+      }
+    },
+    {
+      "id": 9,
+      "x": 3,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 33,
+      "x": 22,
+      "y": 6,
+      "d": 1
+    },
+    {
+      "id": 34,
+      "x": -11,
+      "y": -11,
+      "d": 0
+    },
+    {
+      "id": 50,
+      "x": 11,
+      "y": 2,
+      "d": 0
+    },
+    {
+      "id": 58,
+      "x": 14,
+      "y": -21,
+      "d": 0
+    },
+    {
+      "id": 43,
+      "x": -11,
+      "y": -19,
+      "d": 0
+    },
+    {
+      "id": 51,
+      "x": 10,
+      "y": 8,
+      "d": 0
+    },
+    {
+      "id": 49,
+      "x": -5,
+      "y": -21,
+      "d": 0
+    },
+    {
+      "id": 79,
+      "x": 20,
+      "y": -11,
+      "d": 1
+    },
+    {
+      "id": 6,
+      "x": 1,
+      "y": 7,
+      "d": 1
+    },
+    {
+      "id": 8,
+      "x": -1,
+      "y": 10,
+      "d": 0
+    },
+    {
+      "id": 10,
+      "x": 16,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 45,
+      "x": 20,
+      "y": -26,
+      "d": 1
+    },
+    {
+      "id": 5,
+      "x": 3,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 37,
+      "x": -10,
+      "y": -15,
+      "d": 1
+    },
+    {
+      "id": 22,
+      "x": 15,
+      "y": 12,
+      "d": 0
+    },
+    {
+      "id": 86,
+      "x": 3,
+      "y": -23,
+      "d": 0
+    },
+    {
+      "id": 87,
+      "x": 14,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 88,
+      "x": 18,
+      "y": -3,
+      "d": 0
+    },
+    {
+      "id": 89,
+      "x": 10,
+      "y": 8,
+      "d": 1
+    },
+    {
+      "id": 90,
+      "x": 5,
+      "y": 8,
+      "d": 0
+    },
+    {
+      "id": 91,
+      "x": -3,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 92,
+      "x": -4,
+      "y": -24,
+      "d": 1
+    },
+    {
+      "id": 93,
+      "x": 8,
+      "y": -21,
+      "d": 1
+    },
+    {
+      "id": 94,
+      "x": -7,
+      "y": -7,
+      "d": 1
+    },
+    {
+      "id": 95,
+      "x": 3,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 96,
+      "x": 16,
+      "y": -6,
+      "d": 1
+    },
+    {
+      "id": 97,
+      "x": 7,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 98,
+      "x": 12,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 99,
+      "x": 10,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 100,
+      "x": 9,
+      "y": 6,
+      "d": 0
+    },
+    {
+      "id": 101,
+      "x": 3,
+      "y": 2,
+      "d": 0
+    },
+    {
+      "id": 102,
+      "x": 4,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 103,
+      "x": -8,
+      "y": -2,
+      "d": 1
+    },
+    {
+      "id": 104,
+      "x": 22,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 105,
+      "x": 20,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 106,
+      "x": 20,
+      "y": -16,
+      "d": 0
+    },
+    {
+      "id": 107,
+      "x": 17,
+      "y": 10,
+      "d": 1
+    },
+    {
+      "id": 108,
+      "x": 16,
+      "y": 10,
+      "d": 0
+    },
+    {
+      "id": 109,
+      "x": 16,
+      "y": 11,
+      "d": 0
+    },
+    {
+      "id": 110,
+      "x": 20,
+      "y": 11,
+      "d": 1
+    },
+    {
+      "id": 111,
+      "x": 19,
+      "y": 9,
+      "d": 0
+    },
+    {
+      "id": 112,
+      "x": 20,
+      "y": -1,
+      "d": 0
+    },
+    {
+      "id": 113,
+      "x": 20,
+      "y": -4,
+      "d": 1,
+      "image": {
+        "x": 19,
+        "y": -7,
+        "width": 3,
+        "height": 3
+      }
+    },
+    {
+      "id": 114,
+      "x": 8,
+      "y": -7,
+      "d": 1
+    },
+    {
+      "id": 115,
+      "x": -3,
+      "y": -11,
+      "d": 0
+    },
+    {
+      "id": 116,
+      "x": 7,
+      "y": -5,
+      "d": 1
+    },
+    {
+      "id": 117,
+      "x": 20,
+      "y": -25,
+      "d": 0
+    },
+    {
+      "id": 118,
+      "x": 22,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 119,
+      "x": 20,
+      "y": -22,
+      "d": 0
+    },
+    {
+      "id": 120,
+      "x": -5,
+      "y": -5,
+      "d": 1
+    },
+    {
+      "id": 121,
+      "x": -2,
+      "y": 12,
+      "d": 0
+    },
+    {
+      "id": 122,
+      "x": 0,
+      "y": 13,
+      "d": 0
+    },
+    {
+      "id": 123,
+      "x": 0,
+      "y": 12,
+      "d": 1
+    },
+    {
+      "id": 124,
+      "x": 20,
+      "y": -15,
+      "d": 0
+    },
+    {
+      "id": 125,
+      "x": 21,
+      "y": -16,
+      "d": 1
+    },
+    {
+      "id": 126,
+      "x": -1,
+      "y": 10,
+      "d": 1
+    },
+    {
+      "id": 127,
+      "x": 16,
+      "y": -14,
+      "d": 1
+    },
+    {
+      "id": 128,
+      "x": -8,
+      "y": 13,
+      "d": 0
+    },
+    {
+      "id": 129,
+      "x": -2,
+      "y": 12,
+      "d": 1
+    },
+    {
+      "id": 130,
+      "x": 14,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 131,
+      "x": 14,
+      "y": -11,
+      "d": 0
+    },
+    {
+      "id": 132,
+      "x": -3,
+      "y": 6,
+      "d": 1,
+      "image": {
+        "x": -4,
+        "y": 3,
+        "width": 3,
+        "height": 3
+      }
+    },
+    {
+      "id": 133,
+      "x": -1,
+      "y": 6,
+      "d": 1
+    },
+    {
+      "id": 134,
+      "x": -1,
+      "y": 6,
+      "d": 0
+    },
+    {
+      "id": 135,
+      "x": 0,
+      "y": -14,
+      "d": 1
+    },
+    {
+      "id": 136,
+      "x": -1,
+      "y": -12,
+      "d": 0
+    },
+    {
+      "id": 137,
+      "x": 7,
+      "y": -13,
+      "d": 1
+    },
+    {
+      "id": 138,
+      "x": 15,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 139,
+      "x": 20,
+      "y": -13,
+      "d": 0
+    },
+    {
+      "id": 140,
+      "x": -6,
+      "y": -23,
+      "d": 0
+    },
+    {
+      "id": 141,
+      "x": -6,
+      "y": -23,
+      "d": 1
+    },
+    {
+      "id": 142,
+      "x": 0,
+      "y": -25,
+      "d": 0
+    },
+    {
+      "id": 143,
+      "x": 5,
+      "y": -26,
+      "d": 1
+    },
+    {
+      "id": 144,
+      "x": 6,
+      "y": -11,
+      "d": 0
+    }
+  ],
+  "crossings": 225,
+  "width": 36,
+  "height": 42,
+  "minX": -12,
+  "minY": -27,
+  "walls": 0,
+  "blocks2": 13,
+  "blocks23": 6,
+  "blocks3": 0,
+  "blocks24": 1,
+  "entries": [
+    {
+      "id": 0,
+      "word": "MARKANT",
+      "clue": "Væsentligt"
+    },
+    {
+      "id": 1,
+      "word": "KONA",
+      "clue": "VM"
+    },
+    {
+      "id": 2,
+      "word": "HÆRVEJSLØBET",
+      "clue": "Cykelløb"
+    },
+    {
+      "id": 3,
+      "word": "TREKANTEN",
+      "clue": "Cykelrute"
+    },
+    {
+      "id": 4,
+      "word": "AALBORGHALVMARATHON",
+      "clue": "Hjemmebane"
+    },
+    {
+      "id": 5,
+      "word": "MUSSE",
+      "clue": "Kaldenavn"
+    },
+    {
+      "id": 6,
+      "word": "SOFIEBO",
+      "clue": "Arbejdsplads"
+    },
+    {
+      "id": 7,
+      "word": "POLESTAR",
+      "clue": "Bil"
+    },
+    {
+      "id": 8,
+      "word": "JUICE",
+      "clue": "Bedre med vodka"
+    },
+    {
+      "id": 9,
+      "word": "GUFOGKUGLER",
+      "clue": "Cykel Destination"
+    },
+    {
+      "id": 10,
+      "word": "AGGERSUND",
+      "clue": "Har en bro"
+    },
+    {
+      "id": 11,
+      "word": "WATT",
+      "clue": "Effekt"
+    },
+    {
+      "id": 12,
+      "word": "SYREGRÆNSE",
+      "clue": "FTP"
+    },
+    {
+      "id": 13,
+      "word": "STRAVA",
+      "clue": "Virtuelt samlingspunkt"
+    },
+    {
+      "id": 14,
+      "word": "ONSDAGSOMGANGEN",
+      "clue": "Ugentlig tur"
+    },
+    {
+      "id": 15,
+      "word": "TRÆKKE",
+      "clue": "At være forrest"
+    },
+    {
+      "id": 16,
+      "word": "MODVIND",
+      "clue": "Miv"
+    },
+    {
+      "id": 17,
+      "word": "HARDY",
+      "clue": "🥳",
+      "icon": "🥳"
+    },
+    {
+      "id": 18,
+      "word": "MEGAFON",
+      "clue": "(Se billede)",
+      "image": {
+        "width": 3,
+        "height": 4,
+        "label": "Megafon",
+        "src": "/games/crossword-3/megafon.webp"
+      }
+    },
+    {
+      "id": 19,
+      "word": "CHEERZONE",
+      "clue": "En fest"
+    },
+    {
+      "id": 20,
+      "word": "KRIDTGRAVEN",
+      "clue": "Træningssted"
+    },
+    {
+      "id": 21,
+      "word": "KAPTAJN",
+      "clue": "En leder"
+    },
+    {
+      "id": 22,
+      "word": "UDVALG",
+      "clue": "Nogle bestemte"
+    },
+    {
+      "id": 23,
+      "word": "BRICK",
+      "clue": "to i træk"
+    },
+    {
+      "id": 24,
+      "word": "EASY",
+      "clue": "ikke svært"
+    },
+    {
+      "id": 25,
+      "word": "ARBEJDE",
+      "clue": "orker"
+    },
+    {
+      "id": 26,
+      "word": "TIRAMISU",
+      "clue": "med flødeis?"
+    },
+    {
+      "id": 27,
+      "word": "KAFFEKOP",
+      "clue": "Præmie"
+    },
+    {
+      "id": 28,
+      "word": "SØNDAGSTUR",
+      "clue": "Ugentlig"
+    },
+    {
+      "id": 29,
+      "word": "SKILTE",
+      "clue": "Hælervare"
+    },
+    {
+      "id": 30,
+      "word": "GALIBIER",
+      "clue": "Bjerg"
+    },
+    {
+      "id": 31,
+      "word": "TOURMALET",
+      "clue": "Bjerg"
+    },
+    {
+      "id": 32,
+      "word": "UAE",
+      "clue": "(Se billede)",
+      "image": {
+        "width": 3,
+        "height": 3,
+        "label": "Cykelhold",
+        "src": "/games/crossword-3/uae.webp"
+      }
+    },
+    {
+      "id": 33,
+      "word": "UNOX",
+      "clue": "Hold"
+    },
+    {
+      "id": 34,
+      "word": "VENTOUX",
+      "clue": "Skaldet"
+    },
+    {
+      "id": 35,
+      "word": "NEWBALANCE",
+      "clue": "Mærke"
+    },
+    {
+      "id": 36,
+      "word": "SCOTT",
+      "clue": "Navn"
+    },
+    {
+      "id": 37,
+      "word": "CERVELO",
+      "clue": "Cykel"
+    },
+    {
+      "id": 38,
+      "word": "AEROBARS",
+      "clue": "Opgradering"
+    },
+    {
+      "id": 39,
+      "word": "HOMETRAINER",
+      "clue": "Møbel"
+    },
+    {
+      "id": 40,
+      "word": "SKRALDESPAND",
+      "clue": "Af pap"
+    },
+    {
+      "id": 41,
+      "word": "HINDBÆRSNITTE",
+      "clue": "Efter tri"
+    },
+    {
+      "id": 42,
+      "word": "BAKKER",
+      "clue": "Hvalpsund"
+    },
+    {
+      "id": 43,
+      "word": "FLADT",
+      "clue": "Tri ved Havnen"
+    },
+    {
+      "id": 44,
+      "word": "TRANSITION",
+      "clue": "Skiftezone"
+    },
+    {
+      "id": 45,
+      "word": "MORTEN",
+      "clue": "Carbs"
+    },
+    {
+      "id": 46,
+      "word": "SKILTESPURT",
+      "clue": "Konkurrence"
+    },
+    {
+      "id": 47,
+      "word": "MOLDBJERG",
+      "clue": "Bakke"
+    },
+    {
+      "id": 48,
+      "word": "PENGEBOKS",
+      "clue": "Zara"
+    },
+    {
+      "id": 49,
+      "word": "AMBULANCE",
+      "clue": "Unik lyd"
+    },
+    {
+      "id": 50,
+      "word": "ALFRED",
+      "clue": "Sulten"
+    },
+    {
+      "id": 51,
+      "word": "LÆRKE",
+      "clue": "Yapper"
+    },
+    {
+      "id": 52,
+      "word": "FUSION",
+      "clue": "Mærke"
+    },
+    {
+      "id": 53,
+      "word": "NØRHOLM",
+      "clue": "Vest"
+    },
+    {
+      "id": 54,
+      "word": "HALS",
+      "clue": "Øst"
+    },
+    {
+      "id": 55,
+      "word": "SKOVTROLDEN",
+      "clue": "Mellem træerne"
+    },
+    {
+      "id": 56,
+      "word": "PACEGRUPPER",
+      "clue": "3 af dem"
+    },
+    {
+      "id": 57,
+      "word": "ORANGE",
+      "clue": "Banefarve"
+    },
+    {
+      "id": 58,
+      "word": "CHATTEN",
+      "clue": "En hjælper"
+    },
+    {
+      "id": 59,
+      "word": "MEDVIND",
+      "clue": "Ja tak"
+    },
+    {
+      "id": 60,
+      "word": "KANDIS",
+      "clue": "Musik"
+    },
+    {
+      "id": 61,
+      "word": "PLAYLIST",
+      "clue": "15 sange"
+    },
+    {
+      "id": 62,
+      "word": "AKTIEMARKED",
+      "clue": "Nyhed"
+    },
+    {
+      "id": 63,
+      "word": "BADGE",
+      "clue": "Belønning"
+    },
+    {
+      "id": 64,
+      "word": "FRIENDS",
+      "clue": "TV-serie"
+    },
+    {
+      "id": 65,
+      "word": "REELS",
+      "clue": "Sender mange"
+    },
+    {
+      "id": 66,
+      "word": "ARNESSTED",
+      "clue": "Social"
+    },
+    {
+      "id": 67,
+      "word": "CHRISTIANSBORG",
+      "clue": "Målområde"
+    },
+    {
+      "id": 68,
+      "word": "FÆRGE",
+      "clue": "Startlinje"
+    },
+    {
+      "id": 69,
+      "word": "TAYLORSWIFT",
+      "clue": "Sanger"
+    },
+    {
+      "id": 70,
+      "word": "FREDERIKSBERG",
+      "clue": "Café"
+    },
+    {
+      "id": 71,
+      "word": "BAR",
+      "clue": "Fri ..."
+    },
+    {
+      "id": 72,
+      "word": "DUCK",
+      "clue": "Souvenir"
+    },
+    {
+      "id": 73,
+      "word": "THUMBS",
+      "clue": "...... up"
+    },
+    {
+      "id": 74,
+      "word": "TVÆRS",
+      "clue": "På ....."
+    },
+    {
+      "id": 75,
+      "word": "LANGSOMME",
+      "clue": "Emil og Mikkel er"
+    },
+    {
+      "id": 76,
+      "word": "BLÆSER",
+      "clue": "Til hometraineren"
+    },
+    {
+      "id": 77,
+      "word": "SKALBORG",
+      "clue": "Bydel"
+    },
+    {
+      "id": 78,
+      "word": "CITYRINGEN",
+      "clue": "En grænse"
+    },
+    {
+      "id": 79,
+      "word": "ARC",
+      "clue": "Fjenden"
+    },
+    {
+      "id": 80,
+      "word": "FORBRÆNDT",
+      "clue": "Nicole blev det"
+    },
+    {
+      "id": 81,
+      "word": "SINDAL",
+      "clue": "By"
+    },
+    {
+      "id": 82,
+      "word": "RØDT",
+      "clue": "Lys"
+    },
+    {
+      "id": 83,
+      "word": "TWIST",
+      "clue": "(Se billede)",
+      "image": {
+        "width": 3,
+        "height": 2,
+        "label": "Tuborg",
+        "src": "/games/crossword-3/twist.webp"
+      }
+    },
+    {
+      "id": 84,
+      "word": "TISSE",
+      "clue": ".....mand"
+    },
+    {
+      "id": 85,
+      "word": "IDA",
+      "clue": "Mobber"
+    },
+    {
+      "id": 86,
+      "word": "SUSHI",
+      "clue": "Takeaway"
+    },
+    {
+      "id": 87,
+      "word": "DEAL",
+      "clue": "Aftale"
+    },
+    {
+      "id": 88,
+      "word": "LOKAL",
+      "clue": "Fra området"
+    },
+    {
+      "id": 89,
+      "word": "LILLA",
+      "clue": "Farve"
+    },
+    {
+      "id": 90,
+      "word": "HÅB",
+      "clue": "Ønske"
+    },
+    {
+      "id": 91,
+      "word": "NORGE",
+      "clue": "Land"
+    },
+    {
+      "id": 92,
+      "word": "SOMMER",
+      "clue": "Racesæson"
+    },
+    {
+      "id": 93,
+      "word": "DRÆN",
+      "clue": "Afleder"
+    },
+    {
+      "id": 94,
+      "word": "SUKKER",
+      "clue": "Carbs"
+    },
+    {
+      "id": 95,
+      "word": "GEL",
+      "clue": "Flydende sukker"
+    },
+    {
+      "id": 96,
+      "word": "ROM",
+      "clue": "Hovedstad"
+    },
+    {
+      "id": 97,
+      "word": "RINGER",
+      "clue": "Telefonen ......"
+    },
+    {
+      "id": 98,
+      "word": "RY",
+      "clue": "Omdømme"
+    },
+    {
+      "id": 99,
+      "word": "GIN",
+      "clue": "Alkohol"
+    },
+    {
+      "id": 100,
+      "word": "EN",
+      "clue": "Ikke mange"
+    },
+    {
+      "id": 101,
+      "word": "UDVID",
+      "clue": "Gør større"
+    },
+    {
+      "id": 102,
+      "word": "ED",
+      "clue": "Løfte"
+    },
+    {
+      "id": 103,
+      "word": "IGÅR",
+      "clue": "Ikke idag"
+    },
+    {
+      "id": 104,
+      "word": "RECOVERY",
+      "clue": "Efter race"
+    },
+    {
+      "id": 105,
+      "word": "PEDAL",
+      "clue": "To på cyklen"
+    },
+    {
+      "id": 106,
+      "word": "ABE",
+      "clue": "RT..."
+    },
+    {
+      "id": 107,
+      "word": "LIV",
+      "clue": "Tilværelse"
+    },
+    {
+      "id": 108,
+      "word": "ULV",
+      "clue": "Rovdyr"
+    },
+    {
+      "id": 109,
+      "word": "NI",
+      "clue": "9"
+    },
+    {
+      "id": 110,
+      "word": "OG",
+      "clue": "&"
+    },
+    {
+      "id": 111,
+      "word": "TREX",
+      "clue": "Dino"
+    },
+    {
+      "id": 112,
+      "word": "BLY",
+      "clue": "...ant"
+    },
+    {
+      "id": 113,
+      "word": "SKAB",
+      "clue": "(Se billede)",
+      "image": {
+        "width": 3,
+        "height": 3,
+        "label": "IKEA",
+        "src": "/games/crossword-3/skab.webp"
+      }
+    },
+    {
+      "id": 114,
+      "word": "ENS",
+      "clue": "Identiske"
+    },
+    {
+      "id": 115,
+      "word": "CUTE",
+      "clue": "Mathias er ...."
+    },
+    {
+      "id": 116,
+      "word": "KUR",
+      "clue": "Tabe sig"
+    },
+    {
+      "id": 117,
+      "word": "OND",
+      "clue": "Være led"
+    },
+    {
+      "id": 118,
+      "word": "DEMENT",
+      "clue": "Emil er ....."
+    },
+    {
+      "id": 119,
+      "word": "ENER",
+      "clue": "Den bedste"
+    },
+    {
+      "id": 120,
+      "word": "SPAM",
+      "clue": "Træls mail"
+    },
+    {
+      "id": 121,
+      "word": "KLUB",
+      "clue": "RTA"
+    },
+    {
+      "id": 122,
+      "word": "RO",
+      "clue": "Stilhed"
+    },
+    {
+      "id": 123,
+      "word": "UR",
+      "clue": "Se tiden"
+    },
+    {
+      "id": 124,
+      "word": "LOCO",
+      "clue": "Skør"
+    },
+    {
+      "id": 125,
+      "word": "BO",
+      "clue": "Har .. øl?"
+    },
+    {
+      "id": 126,
+      "word": "JUL",
+      "clue": "Højtid"
+    },
+    {
+      "id": 127,
+      "word": "BOGSTAV",
+      "clue": "Du skal bruge mange"
+    },
+    {
+      "id": 128,
+      "word": "PROTEIN",
+      "clue": "Til musklerne"
+    },
+    {
+      "id": 129,
+      "word": "KNÆ",
+      "clue": "Mikkel har et dårligt"
+    },
+    {
+      "id": 130,
+      "word": "KONG",
+      "clue": "King ...."
+    },
+    {
+      "id": 131,
+      "word": "OBS",
+      "clue": "Bemærk"
+    },
+    {
+      "id": 132,
+      "word": "FINNE",
+      "clue": "(Se billede)",
+      "image": {
+        "width": 3,
+        "height": 3,
+        "label": "Finne",
+        "src": "/games/crossword-3/finne.webp"
+      }
+    },
+    {
+      "id": 133,
+      "word": "ET",
+      "clue": "1"
+    },
+    {
+      "id": 134,
+      "word": "ES",
+      "clue": "(Se ikon)",
+      "iconKind": "ace"
+    },
+    {
+      "id": 135,
+      "word": "ISSE",
+      "clue": "Morten har en flot ...."
+    },
+    {
+      "id": 136,
+      "word": "SS",
+      "clue": "Stenbygaard Stickers"
+    },
+    {
+      "id": 137,
+      "word": "ØKO",
+      "clue": "Grønt valg"
+    },
+    {
+      "id": 138,
+      "word": "TRÆ",
+      "clue": "(Se ikon)",
+      "icon": "🌳"
+    },
+    {
+      "id": 139,
+      "word": "SAV",
+      "clue": "(Se ikon)",
+      "icon": "🪚"
+    },
+    {
+      "id": 140,
+      "word": "GLO",
+      "clue": "Kigge længe"
+    },
+    {
+      "id": 141,
+      "word": "GÅ",
+      "clue": "..-hold"
+    },
+    {
+      "id": 142,
+      "word": "STEMNING",
+      "clue": "Atmosfære"
+    },
+    {
+      "id": 143,
+      "word": "GIPS",
+      "clue": "Knoglebrud"
+    },
+    {
+      "id": 144,
+      "word": "KOKOS",
+      "clue": ".....nød"
+    }
+  ],
+  "search": {
+    "source": "layout-v13",
+    "removed": [
+      "WRONG"
+    ],
+    "manuallyAdded": [
+      "ØKO",
+      "KOKOS"
+    ]
+  },
+  "cells": 648,
+  "totalLetters": 873
+}

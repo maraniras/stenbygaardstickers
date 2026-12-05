@@ -144,7 +144,7 @@ test('winner gets the exclusive frame once, can equip it, and keeps an existing 
   assert.equal(user.ownedFrames.filter((id) => id === 'doomsday-winner').length, 1)
   assert.equal(user.ownedBanners.filter((id) => id === 'doomsday-winner').length, 1)
   assert.equal(user.banner, undefined, 'banner is owned but waits for the user to equip it')
-  assert.equal(a.SHOP_PROFILE_FRAMES.length, 8)
+  assert.equal(a.SHOP_PROFILE_FRAMES.length, 10)
   a.equipProfileFrame(user, 'doomsday-winner')
   assert.equal(a.frameInventory(user).equipped, 'doomsday-winner')
   a.equipProfileFrame(user, null)

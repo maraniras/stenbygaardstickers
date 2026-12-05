@@ -14,7 +14,7 @@ export default defineNitroPlugin((nitro) => {
             : path.includes('crossword')
               ? 'På Tværs'
               : path.includes('market')
-                ? 'Aktiemarked'
+                ? 'Bananbørsen'
                 : path.includes('/games/')
                   ? 'Spil'
                   : 'System'

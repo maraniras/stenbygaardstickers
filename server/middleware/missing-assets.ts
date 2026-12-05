@@ -8,5 +8,8 @@ export default defineEventHandler((event) => {
   const path = event.path.split('?')[0] ?? ''
   if (!path.startsWith('/_app/') && !path.startsWith('/_nuxt/')) return
   setHeader(event, 'Cache-Control', 'no-store')
-  throw createError({ statusCode: 404, statusMessage: 'Filen findes ikke i denne version' })
+  // Return directly: Nuxt's HTML error renderer replaces our cache header with no-cache.
+  setHeader(event, 'Content-Type', 'text/plain; charset=utf-8')
+  setResponseStatus(event, 404, 'Not Found')
+  return 'Filen findes ikke i denne version'
 })

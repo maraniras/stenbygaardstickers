@@ -1,0 +1,6355 @@
+[
+  {
+    "word": "ADVENTSKRANS",
+    "entryId": 56,
+    "placement": {
+      "id": 56,
+      "x": -30,
+      "y": 8,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -33,
+        "y": 6,
+        "width": 3,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 5,
+        "width": 3,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 4,
+        "width": 3,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 7,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 6,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 5,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 8,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 7,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -33,
+        "y": 6,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 6,
+        "width": 4,
+        "height": 5,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 5,
+        "width": 4,
+        "height": 5,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 4,
+        "width": 4,
+        "height": 5,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 7,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 6,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 5,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 8,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 7,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -34,
+        "y": 6,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 6,
+        "width": 5,
+        "height": 5,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 5,
+        "width": 5,
+        "height": 5,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 4,
+        "width": 5,
+        "height": 5,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 7,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 6,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 5,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 8,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 7,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      },
+      {
+        "x": -35,
+        "y": 6,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 8
+        }
+      }
+    ]
+  },
+  {
+    "word": "DECEMBER",
+    "entryId": 41,
+    "placement": {
+      "id": 41,
+      "x": -29,
+      "y": 8,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -31,
+        "y": 3,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -31,
+        "y": 4,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -30,
+        "y": 3,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -31,
+        "y": 3,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -30,
+        "y": 4,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -31,
+        "y": 4,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -31,
+        "y": 5,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -30,
+        "y": 5,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -31,
+        "y": 5,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -32,
+        "y": 3,
+        "width": 5,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -32,
+        "y": 3,
+        "width": 4,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -32,
+        "y": 4,
+        "width": 5,
+        "height": 4,
+        "extension": 41,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -32,
+        "y": 4,
+        "width": 4,
+        "height": 4,
+        "extension": 41,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -32,
+        "y": 5,
+        "width": 5,
+        "height": 3,
+        "extension": 41,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -32,
+        "y": 5,
+        "width": 4,
+        "height": 3,
+        "extension": 41,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -33,
+        "y": 3,
+        "width": 5,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -33,
+        "y": 4,
+        "width": 5,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      },
+      {
+        "x": -33,
+        "y": 5,
+        "width": 5,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -29,
+          "y": 7
+        }
+      }
+    ]
+  },
+  {
+    "word": "SNEMAND",
+    "entryId": 7,
+    "placement": {
+      "id": 7,
+      "x": 10,
+      "y": 1,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": 9,
+        "y": -3,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 10,
+          "y": 0
+        }
+      },
+      {
+        "x": 9,
+        "y": -2,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 10,
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "word": "FLÆSKESTEG",
+    "entryId": 16,
+    "placement": {
+      "id": 16,
+      "x": -21,
+      "y": -10,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -23,
+        "y": -14,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -24,
+        "y": -14,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -25,
+        "y": -14,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -22,
+        "y": -14,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -14,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -24,
+        "y": -14,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -13,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -24,
+        "y": -13,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -25,
+        "y": -13,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -21,
+        "y": -14,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -22,
+        "y": -14,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -14,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -22,
+        "y": -13,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -13,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -24,
+        "y": -13,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -21,
+        "y": -13,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -22,
+        "y": -13,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -13,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -15,
+        "width": 5,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -24,
+        "y": -15,
+        "width": 5,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -25,
+        "y": -15,
+        "width": 5,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -22,
+        "y": -15,
+        "width": 4,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -15,
+        "width": 4,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -24,
+        "y": -15,
+        "width": 4,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -21,
+        "y": -15,
+        "width": 3,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -22,
+        "y": -15,
+        "width": 3,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      },
+      {
+        "x": -23,
+        "y": -15,
+        "width": 3,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -21,
+          "y": -11
+        }
+      }
+    ]
+  },
+  {
+    "word": "BENNY",
+    "entryId": 79,
+    "placement": {
+      "id": 79,
+      "x": -30,
+      "y": 11,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -33,
+        "y": 9,
+        "width": 3,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -33,
+        "y": 10,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -33,
+        "y": 9,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -33,
+        "y": 11,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -33,
+        "y": 10,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -33,
+        "y": 9,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -34,
+        "y": 9,
+        "width": 4,
+        "height": 5,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -34,
+        "y": 10,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -34,
+        "y": 9,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -34,
+        "y": 11,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -34,
+        "y": 10,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -34,
+        "y": 9,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -35,
+        "y": 9,
+        "width": 5,
+        "height": 5,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -35,
+        "y": 10,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -35,
+        "y": 9,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -35,
+        "y": 11,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -35,
+        "y": 10,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      },
+      {
+        "x": -35,
+        "y": 9,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 11
+        }
+      }
+    ]
+  },
+  {
+    "word": "KRAVLENISSE",
+    "entryId": 57,
+    "placement": {
+      "id": 57,
+      "x": -1,
+      "y": -12,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -2,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -1,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -1,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -1,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -1,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -1,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -1,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      },
+      {
+        "x": -2,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -1,
+          "y": -13
+        }
+      }
+    ]
+  },
+  {
+    "word": "STJERNE",
+    "entryId": 9,
+    "placement": {
+      "id": 9,
+      "x": -14,
+      "y": -11,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -17,
+        "y": -14,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -16,
+        "y": -14,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -17,
+        "y": -14,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -15,
+        "y": -14,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -16,
+        "y": -14,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -17,
+        "y": -15,
+        "width": 5,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -16,
+        "y": -15,
+        "width": 4,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -17,
+        "y": -15,
+        "width": 4,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -15,
+        "y": -15,
+        "width": 3,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -16,
+        "y": -15,
+        "width": 3,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -17,
+        "y": -16,
+        "width": 5,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -16,
+        "y": -16,
+        "width": 4,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -17,
+        "y": -16,
+        "width": 4,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -15,
+        "y": -16,
+        "width": 3,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      },
+      {
+        "x": -16,
+        "y": -16,
+        "width": 3,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -14,
+          "y": -12
+        }
+      }
+    ]
+  },
+  {
+    "word": "GETRUD",
+    "entryId": 78,
+    "placement": {
+      "id": 78,
+      "x": -30,
+      "y": 14,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -33,
+        "y": 14,
+        "width": 3,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 13,
+        "width": 3,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 12,
+        "width": 3,
+        "height": 5,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 14,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 13,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 12,
+        "width": 3,
+        "height": 4,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 14,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 13,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -33,
+        "y": 12,
+        "width": 3,
+        "height": 3,
+        "extension": 82,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 14,
+        "width": 4,
+        "height": 5,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 13,
+        "width": 4,
+        "height": 5,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 12,
+        "width": 4,
+        "height": 5,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 14,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 13,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 12,
+        "width": 4,
+        "height": 4,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 14,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 13,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -34,
+        "y": 12,
+        "width": 4,
+        "height": 3,
+        "extension": 123,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 14,
+        "width": 5,
+        "height": 5,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 13,
+        "width": 5,
+        "height": 5,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 12,
+        "width": 5,
+        "height": 5,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 14,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 13,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 12,
+        "width": 5,
+        "height": 4,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 14,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 13,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      },
+      {
+        "x": -35,
+        "y": 12,
+        "width": 5,
+        "height": 3,
+        "extension": 164,
+        "clue": {
+          "x": -31,
+          "y": 14
+        }
+      }
+    ]
+  },
+  {
+    "word": "KANE",
+    "entryId": 4,
+    "placement": {
+      "id": 4,
+      "x": -26,
+      "y": 4,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -31,
+        "y": 2,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -30,
+        "y": 2,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -31,
+        "y": 3,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -31,
+        "y": 2,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -29,
+        "y": 2,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -30,
+        "y": 3,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -30,
+        "y": 2,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -29,
+        "y": 3,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      },
+      {
+        "x": -29,
+        "y": 2,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 4
+        }
+      }
+    ]
+  },
+  {
+    "word": "PANIK",
+    "entryId": 53,
+    "placement": {
+      "id": 53,
+      "x": -26,
+      "y": 0,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -29,
+        "y": -5,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -30,
+        "y": -5,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -28,
+        "y": -5,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -29,
+        "y": -5,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -29,
+        "y": -4,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -30,
+        "y": -4,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -28,
+        "y": -4,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -29,
+        "y": -4,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -27,
+        "y": -5,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -28,
+        "y": -5,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -28,
+        "y": -3,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -29,
+        "y": -3,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -30,
+        "y": -3,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -27,
+        "y": -4,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -28,
+        "y": -4,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -27,
+        "y": -3,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -28,
+        "y": -3,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -29,
+        "y": -3,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -26,
+        "y": -3,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -27,
+        "y": -3,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      },
+      {
+        "x": -28,
+        "y": -3,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -26,
+          "y": -1
+        }
+      }
+    ]
+  },
+  {
+    "word": "SNYD",
+    "entryId": 0,
+    "placement": {
+      "id": 0,
+      "x": -14,
+      "y": -11,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -17,
+        "y": -14,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -15,
+          "y": -11
+        }
+      },
+      {
+        "x": -17,
+        "y": -13,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -15,
+          "y": -11
+        }
+      },
+      {
+        "x": -17,
+        "y": -15,
+        "width": 3,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -15,
+          "y": -11
+        }
+      }
+    ]
+  },
+  {
+    "word": "BJÆLDEKLANG",
+    "entryId": 66,
+    "placement": {
+      "id": 66,
+      "x": -7,
+      "y": -12,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -11,
+        "y": -14,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": -12
+        }
+      },
+      {
+        "x": -10,
+        "y": -14,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": -12
+        }
+      },
+      {
+        "x": -11,
+        "y": -15,
+        "width": 4,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": -12
+        }
+      },
+      {
+        "x": -10,
+        "y": -15,
+        "width": 3,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": -12
+        }
+      },
+      {
+        "x": -11,
+        "y": -16,
+        "width": 4,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": -12
+        }
+      },
+      {
+        "x": -10,
+        "y": -16,
+        "width": 3,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": -12
+        }
+      }
+    ]
+  },
+  {
+    "word": "JULEKUGLE",
+    "entryId": 5,
+    "placement": {
+      "id": 5,
+      "x": 12,
+      "y": 1,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": 12,
+        "y": -4,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 11,
+        "y": -3,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -3,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 11,
+        "y": -3,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -4,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 11,
+        "y": -2,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -3,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 11,
+        "y": -3,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -2,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 11,
+        "y": -2,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -2,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 11,
+        "y": -2,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -4,
+        "width": 5,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -3,
+        "width": 5,
+        "height": 4,
+        "extension": 41,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "x": 12,
+        "y": -2,
+        "width": 5,
+        "height": 3,
+        "extension": 41,
+        "clue": {
+          "x": 12,
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "word": "GLØGG",
+    "entryId": 61,
+    "placement": {
+      "id": 61,
+      "x": 3,
+      "y": -12,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": 0,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 1,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 0,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 2,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 1,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 0,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 1,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 0,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 2,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 1,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 0,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 1,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 0,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 2,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      },
+      {
+        "x": 1,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": 3,
+          "y": -13
+        }
+      }
+    ]
+  },
+  {
+    "word": "BERTRAMSEN",
+    "entryId": 83,
+    "placement": {
+      "id": 83,
+      "x": -26,
+      "y": 16,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -31,
+        "y": 16,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -30,
+        "y": 16,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -31,
+        "y": 16,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -30,
+        "y": 16,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -29,
+        "y": 16,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -31,
+        "y": 16,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -29,
+        "y": 16,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -30,
+        "y": 16,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      },
+      {
+        "x": -29,
+        "y": 16,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -27,
+          "y": 16
+        }
+      }
+    ]
+  },
+  {
+    "word": "MAGASIN",
+    "entryId": 93,
+    "placement": {
+      "id": 93,
+      "x": -6,
+      "y": 19,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -9,
+        "y": 18,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -7,
+          "y": 19
+        }
+      }
+    ]
+  },
+  {
+    "word": "GYLDENGRÅD",
+    "entryId": 82,
+    "placement": {
+      "id": 82,
+      "x": -12,
+      "y": -12,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -12,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -15,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -16,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -15,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -15,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -16,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -15,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -15,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -16,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -15,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -12,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -13,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      },
+      {
+        "x": -14,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -12,
+          "y": -13
+        }
+      }
+    ]
+  },
+  {
+    "word": "HARRY",
+    "entryId": 72,
+    "placement": {
+      "id": 72,
+      "x": -27,
+      "y": 1,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -31,
+        "y": 1,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": 0,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": -1,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": -2,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": -3,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": 1,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": 0,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": -1,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": -2,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": 1,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": 0,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": -1,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": -2,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": -3,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": 1,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": 0,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": -1,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": -2,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": 1,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": 0,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -31,
+        "y": -1,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": 1,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": 0,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -30,
+        "y": -1,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": 1,
+        "width": 5,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": 0,
+        "width": 5,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": -1,
+        "width": 5,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": -2,
+        "width": 5,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": -3,
+        "width": 5,
+        "height": 5,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": 1,
+        "width": 5,
+        "height": 4,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": 0,
+        "width": 5,
+        "height": 4,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": -1,
+        "width": 5,
+        "height": 4,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": -2,
+        "width": 5,
+        "height": 4,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": 1,
+        "width": 5,
+        "height": 3,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": 0,
+        "width": 5,
+        "height": 3,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      },
+      {
+        "x": -32,
+        "y": -1,
+        "width": 5,
+        "height": 3,
+        "extension": 41,
+        "clue": {
+          "x": -28,
+          "y": 1
+        }
+      }
+    ]
+  },
+  {
+    "word": "DYR",
+    "entryId": 52,
+    "placement": {
+      "id": 52,
+      "x": -3,
+      "y": -12,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -6,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -7,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -5,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -6,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -4,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -5,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -6,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -7,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -5,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -6,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -4,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -5,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -6,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -7,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -5,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -6,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -4,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      },
+      {
+        "x": -5,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -3,
+          "y": -13
+        }
+      }
+    ]
+  },
+  {
+    "word": "VESTERBRO",
+    "entryId": 70,
+    "placement": {
+      "id": 70,
+      "x": 8,
+      "y": -6,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": 8,
+        "y": -11,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -11,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -10,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 7,
+        "y": -10,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 6,
+        "y": -10,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -10,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 7,
+        "y": -10,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 6,
+        "y": -10,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -11,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -9,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 7,
+        "y": -9,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 6,
+        "y": -9,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -10,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 7,
+        "y": -10,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 6,
+        "y": -10,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -9,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 7,
+        "y": -9,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 6,
+        "y": -9,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 8,
+        "y": -9,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 7,
+        "y": -9,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      },
+      {
+        "x": 6,
+        "y": -9,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": 8,
+          "y": -7
+        }
+      }
+    ]
+  },
+  {
+    "word": "SKIPPER",
+    "entryId": 86,
+    "placement": {
+      "id": 86,
+      "x": -18,
+      "y": -12,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -18,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -21,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -22,
+        "y": -15,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -21,
+        "y": -15,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -15,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -21,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -22,
+        "y": -16,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -21,
+        "y": -16,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -16,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -21,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -22,
+        "y": -17,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -21,
+        "y": -17,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -18,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -19,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      },
+      {
+        "x": -20,
+        "y": -17,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -18,
+          "y": -13
+        }
+      }
+    ]
+  },
+  {
+    "word": "KRYKKER",
+    "entryId": 50,
+    "placement": {
+      "id": 50,
+      "x": -24,
+      "y": -6,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -29,
+        "y": -6,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -7,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -8,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -9,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -10,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -6,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -7,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -8,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -9,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -10,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -6,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -7,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -8,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -9,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -6,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -7,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -8,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -9,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -6,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -7,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -8,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -9,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -10,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -6,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -7,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -29,
+        "y": -8,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -6,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -7,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -8,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -9,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -6,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -7,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -28,
+        "y": -8,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -6,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -7,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      },
+      {
+        "x": -27,
+        "y": -8,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -25,
+          "y": -6
+        }
+      }
+    ]
+  },
+  {
+    "word": "FERIE",
+    "entryId": 27,
+    "placement": {
+      "id": 27,
+      "x": -21,
+      "y": -10,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -26,
+        "y": -12,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -13,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -14,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -12,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -13,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -14,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -11,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -12,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -13,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -11,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -12,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -13,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -12,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -13,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -14,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -10,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -11,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -26,
+        "y": -12,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -11,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -12,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -13,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -10,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -11,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -25,
+        "y": -12,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -10,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -11,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      },
+      {
+        "x": -24,
+        "y": -12,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -22,
+          "y": -10
+        }
+      }
+    ]
+  },
+  {
+    "word": "VANTER",
+    "entryId": 98,
+    "placement": {
+      "id": 98,
+      "x": 5,
+      "y": -13,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": 5,
+        "y": -16,
+        "width": 5,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -16,
+        "width": 5,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -16,
+        "width": 5,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 2,
+        "y": -16,
+        "width": 5,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 1,
+        "y": -16,
+        "width": 5,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -16,
+        "width": 4,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -16,
+        "width": 4,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -16,
+        "width": 4,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 2,
+        "y": -16,
+        "width": 4,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -16,
+        "width": 3,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -16,
+        "width": 3,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -16,
+        "width": 3,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -17,
+        "width": 5,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -17,
+        "width": 5,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -17,
+        "width": 5,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 2,
+        "y": -17,
+        "width": 5,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 1,
+        "y": -17,
+        "width": 5,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -17,
+        "width": 4,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -17,
+        "width": 4,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -17,
+        "width": 4,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 2,
+        "y": -17,
+        "width": 4,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -17,
+        "width": 3,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -17,
+        "width": 3,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -17,
+        "width": 3,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -18,
+        "width": 5,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -18,
+        "width": 5,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -18,
+        "width": 5,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 2,
+        "y": -18,
+        "width": 5,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 1,
+        "y": -18,
+        "width": 5,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -18,
+        "width": 4,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -18,
+        "width": 4,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -18,
+        "width": 4,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 2,
+        "y": -18,
+        "width": 4,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 5,
+        "y": -18,
+        "width": 3,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 4,
+        "y": -18,
+        "width": 3,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      },
+      {
+        "x": 3,
+        "y": -18,
+        "width": 3,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": 5,
+          "y": -14
+        }
+      }
+    ]
+  },
+  {
+    "word": "MARCIPAN",
+    "entryId": 118,
+    "placement": {
+      "id": 118,
+      "x": -6,
+      "y": 19,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -8,
+        "y": 16,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -6,
+          "y": 18
+        }
+      }
+    ]
+  },
+  {
+    "word": "ALTER",
+    "entryId": 123,
+    "placement": {
+      "id": 123,
+      "x": -10,
+      "y": 21,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -15,
+        "y": 21,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -15,
+        "y": 20,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -14,
+        "y": 21,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -14,
+        "y": 20,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -15,
+        "y": 21,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -15,
+        "y": 20,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -14,
+        "y": 21,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -14,
+        "y": 20,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -13,
+        "y": 21,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -13,
+        "y": 20,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -15,
+        "y": 21,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -15,
+        "y": 20,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -13,
+        "y": 21,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -13,
+        "y": 20,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -14,
+        "y": 21,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -14,
+        "y": 20,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -13,
+        "y": 21,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      },
+      {
+        "x": -13,
+        "y": 20,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -11,
+          "y": 21
+        }
+      }
+    ]
+  },
+  {
+    "word": "SNEDRIVE",
+    "entryId": 124,
+    "placement": {
+      "id": 124,
+      "x": -7,
+      "y": 26,
+      "d": 0
+    },
+    "options": [
+      {
+        "x": -12,
+        "y": 23,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 23,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 24,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 23,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 24,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 24,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 23,
+        "width": 5,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 23,
+        "width": 4,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 24,
+        "width": 5,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 24,
+        "width": 4,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 23,
+        "width": 3,
+        "height": 5,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 25,
+        "width": 5,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 24,
+        "width": 3,
+        "height": 4,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 25,
+        "width": 4,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 25,
+        "width": 3,
+        "height": 3,
+        "extension": 47,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 24,
+        "width": 5,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 24,
+        "width": 4,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 25,
+        "width": 5,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 25,
+        "width": 4,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 24,
+        "width": 3,
+        "height": 5,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 26,
+        "width": 5,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 25,
+        "width": 3,
+        "height": 4,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 26,
+        "width": 4,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 26,
+        "width": 3,
+        "height": 3,
+        "extension": 94,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 25,
+        "width": 5,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 25,
+        "width": 4,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 26,
+        "width": 5,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 26,
+        "width": 4,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 25,
+        "width": 3,
+        "height": 5,
+        "extension": 141,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 26,
+        "width": 3,
+        "height": 4,
+        "extension": 141,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -12,
+        "y": 26,
+        "width": 5,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -11,
+        "y": 26,
+        "width": 4,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      },
+      {
+        "x": -10,
+        "y": 26,
+        "width": 3,
+        "height": 5,
+        "extension": 188,
+        "clue": {
+          "x": -8,
+          "y": 26
+        }
+      }
+    ]
+  },
+  {
+    "word": "KOR",
+    "entryId": 133,
+    "placement": {
+      "id": 133,
+      "x": -24,
+      "y": -6,
+      "d": 1
+    },
+    "options": [
+      {
+        "x": -27,
+        "y": -11,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -28,
+        "y": -11,
+        "width": 5,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -26,
+        "y": -11,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -27,
+        "y": -11,
+        "width": 4,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -27,
+        "y": -10,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -28,
+        "y": -10,
+        "width": 5,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -26,
+        "y": -10,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -27,
+        "y": -10,
+        "width": 4,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -25,
+        "y": -11,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -26,
+        "y": -11,
+        "width": 3,
+        "height": 5,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -26,
+        "y": -9,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -27,
+        "y": -9,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -28,
+        "y": -9,
+        "width": 5,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -25,
+        "y": -10,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -26,
+        "y": -10,
+        "width": 3,
+        "height": 4,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -25,
+        "y": -9,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -26,
+        "y": -9,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -27,
+        "y": -9,
+        "width": 4,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -24,
+        "y": -9,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -25,
+        "y": -9,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      },
+      {
+        "x": -26,
+        "y": -9,
+        "width": 3,
+        "height": 3,
+        "extension": 0,
+        "clue": {
+          "x": -24,
+          "y": -7
+        }
+      }
+    ]
+  }
+]

@@ -59,14 +59,14 @@ for (const remote of [false, true])
         w.balance = 5000
         w.crosswordLetterPurchases = priorPurchases(threshold - 1)
       })
-      await assert.rejects(a.buyCrosswordLetter(state, name, 'invalid', 50, now), {
+      await assert.rejects(a.buyCrosswordLetter(state, name, 'invalid', 25, now), {
         statusCode: 400,
       })
       await Promise.all(
-        Array.from({ length: 8 }, () => a.buyCrosswordLetter(state, name, cells[0], 50, now)),
+        Array.from({ length: 8 }, () => a.buyCrosswordLetter(state, name, cells[0], 25, now)),
       )
       const wallet = await a.readEconomy(name)
-      assert.equal(wallet.balance, 4950)
+      assert.equal(wallet.balance, 4975)
       assert.equal(a.publicEconomy(wallet).crosswordHelpPurchases, threshold)
       assert.equal(
         wallet.milestones[`crossword-help:${[1, 5, 10, 25, 50].indexOf(threshold) + 1}`],

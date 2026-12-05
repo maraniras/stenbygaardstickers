@@ -1,0 +1,108 @@
+<div
+  id="startup-screen"
+  role="status"
+  aria-live="polite"
+>
+  <div
+    class="startup-mark"
+    aria-hidden="true"
+  >
+    <span></span
+    ><img
+      src="/marker.png"
+      alt=""
+      width="64"
+      height="64"
+    />
+  </div>
+  <p>Åbner Stenbygaard…</p>
+  <div
+    id="startup-retry"
+    hidden
+  >
+    <p>Opstarten tager længere tid end normalt.</p>
+    <button
+      type="button"
+      id="startup-reload"
+    >
+      Åbn appen igen
+    </button>
+  </div>
+</div>
+<style>
+  html {
+    background: #f4f4f6;
+  }
+  html[data-appearance='dark'] {
+    background: #141418;
+  }
+  #startup-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: #f4f4f6;
+    color: #555560;
+    font:
+      500 14px/1.5 system-ui,
+      sans-serif;
+    text-align: center;
+  }
+  [data-appearance='dark'] #startup-screen {
+    background: #141418;
+    color: #c4c4cf;
+  }
+  #startup-screen p {
+    margin: 0;
+  }
+  #startup-screen .startup-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 94px;
+    height: 94px;
+  }
+  #startup-screen .startup-mark span {
+    position: absolute;
+    inset: 0;
+    border: 3px solid #dfe8f7;
+    border-top-color: #2864bf;
+    border-radius: 50%;
+    animation: startup-turn 1.8s linear infinite;
+  }
+  [data-appearance='dark'] #startup-screen .startup-mark span {
+    border-color: #1f3350;
+    border-top-color: #8bb8f4;
+  }
+  #startup-screen img {
+    object-fit: contain;
+  }
+  #startup-retry {
+    padding: 0 24px;
+  }
+  #startup-reload {
+    margin-top: 16px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: #2864bf;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+  @keyframes startup-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #startup-screen .startup-mark span {
+      animation: none;
+    }
+  }
+</style>

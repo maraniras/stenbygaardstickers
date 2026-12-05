@@ -55,12 +55,22 @@ export async function parcelBackup() {
   for (let i = 0; i < flat.length; i += 2) out[flat[i]!] = JSON.parse(flat[i + 1]!)
   return out
 }
+function randomParcelEnd(year: number) {
+  // Choose the day and then a time from 12:00 to 22:00 Copenhagen winter time.
+  return new Date(
+    Date.parse(`${year}-12-${25 + randomInt(3)}T11:00:00Z`) + randomInt(10 * 3600) * 1000,
+  ).toISOString()
+}
+function validParcelEnd(year: number, endsAt: string) {
+  const end = Date.parse(endsAt)
+  return [25, 26, 27].some((day) => {
+    const noon = Date.parse(`${year}-12-${day}T11:00:00Z`)
+    return end >= noon && end < noon + 10 * 3600000
+  })
+}
 function freshParcels(year: number, names: string[]): ParcelGame {
   const { startsAt } = parcelSchedule(year)
-  // 25 December 00:00 through 31 December 23:59:59, Copenhagen winter time.
-  const endsAt = new Date(
-    Date.parse(`${year}-12-24T23:00:00Z`) + randomInt(7 * 86400) * 1000,
-  ).toISOString()
+  const endsAt = randomParcelEnd(year)
   const players = [...new Set(names)]
   return {
     year,
@@ -121,6 +131,9 @@ export async function mutateParcels<T>(
           ? JSON.stringify(local[year])
           : ''
       const game: ParcelGame = raw ? JSON.parse(raw) : freshParcels(year, names)
+      // Move ongoing campaigns into the new window once; preserve all game progress.
+      if (!game.ended && !game.cancelled && !validParcelEnd(year, game.endsAt))
+        game.endsAt = randomParcelEnd(year)
       // Update already-created, unstarted calendars without changing their secret end or parcels.
       if (!game.ended && !game.prizesAssigned && game.startsAt === `${year}-12-01T03:00:00.000Z`)
         game.startsAt = parcelSchedule(year).startsAt

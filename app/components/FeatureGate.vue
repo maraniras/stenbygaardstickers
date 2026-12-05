@@ -9,7 +9,13 @@ const title = computed(() => FEATURES.find((f) => f.id === id.value)?.label ?? '
 </script>
 <template>
   <section
-    v-if="blocked"
+    v-if="blocked && !features.config.value && !features.error.value"
+    class="feature-gate"
+  >
+    <AppLoading label="Henter indhold…" />
+  </section>
+  <section
+    v-else-if="blocked"
     class="feature-gate"
     role="status"
   >

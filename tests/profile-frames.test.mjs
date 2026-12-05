@@ -8,10 +8,10 @@ import { setup } from './helpers/economy-harness.mjs'
 const api = () =>
   setup(false, ['shared/utils/profile-frames.ts', 'server/utils/profile-frames.ts']).api
 
-test('eight distinct shop frames have real assets, and prize frame is not sold', () => {
+test('ten distinct shop frames have real assets, and prize frame is not sold', () => {
   const a = api()
-  assert.equal(a.SHOP_PROFILE_FRAMES.length, 8)
-  assert.equal(new Set(a.SHOP_PROFILE_FRAMES.map((f) => f.id)).size, 8)
+  assert.equal(a.SHOP_PROFILE_FRAMES.length, 10)
+  assert.equal(new Set(a.SHOP_PROFILE_FRAMES.map((f) => f.id)).size, 10)
   for (const f of a.SHOP_PROFILE_FRAMES) assert.ok(existsSync('public' + f.image))
   assert.ok(a.profileFrame('parcel-2026'))
   assert.equal(a.profileFrame('../../private'), undefined)
@@ -50,8 +50,10 @@ function route(file, overrides = {}) {
   let writes = 0
   const ctx = {
     exports: {},
+    require: () => ({ syncShopPurchases: async () => undefined }),
     defineEventHandler: (f) => f,
     setHeader: () => {},
+    syncBadgesLater: async () => {},
     createError: (v) => Object.assign(new Error(v.statusMessage), v),
     readToken: () => 'token',
     userForToken: async () => ({ key: 'test', hash: 'device', user }),

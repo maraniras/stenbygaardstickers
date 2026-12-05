@@ -1,0 +1,439 @@
+[
+  {
+    "word": "TØR",
+    "clue": "Ikke våd",
+    "x": 1,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "JULESWEATER",
+        "wordIndex": 9
+      },
+      {
+        "letter": "R",
+        "index": 3,
+        "word": "HOVEDKONTORET",
+        "wordIndex": 11
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TRE",
+    "clue": "Vismændenes antal",
+    "x": -4,
+    "y": -4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "TIDSMASKINE",
+        "wordIndex": 1
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "JULESWEATER",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TRE",
+    "clue": "Vismændenes antal",
+    "x": 4,
+    "y": 20,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "KÆLKETUR",
+        "wordIndex": 6
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "SKUFFELSE",
+        "wordIndex": 9
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "HUL",
+    "clue": "I sokken",
+    "x": -9,
+    "y": -4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "H",
+        "index": 1,
+        "word": "HOHOHO",
+        "wordIndex": 1
+      },
+      {
+        "letter": "L",
+        "index": 3,
+        "word": "VALHAL",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TÅR",
+    "clue": "En lille slurk gløgg",
+    "x": 1,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "JULESWEATER",
+        "wordIndex": 9
+      },
+      {
+        "letter": "R",
+        "index": 3,
+        "word": "HOVEDKONTORET",
+        "wordIndex": 11
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TUR",
+    "clue": "På kælken",
+    "x": 1,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "JULESWEATER",
+        "wordIndex": 9
+      },
+      {
+        "letter": "R",
+        "index": 3,
+        "word": "HOVEDKONTORET",
+        "wordIndex": 11
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TUE",
+    "clue": "Myrehjem",
+    "x": -4,
+    "y": -4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "TIDSMASKINE",
+        "wordIndex": 1
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "JULESWEATER",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TUE",
+    "clue": "Myrehjem",
+    "x": 4,
+    "y": 20,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "KÆLKETUR",
+        "wordIndex": 6
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "SKUFFELSE",
+        "wordIndex": 9
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TIE",
+    "clue": "Være stille",
+    "x": -4,
+    "y": -4,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "TIDSMASKINE",
+        "wordIndex": 1
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "JULESWEATER",
+        "wordIndex": 4
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "TIE",
+    "clue": "Være stille",
+    "x": 4,
+    "y": 20,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "T",
+        "index": 1,
+        "word": "KÆLKETUR",
+        "wordIndex": 6
+      },
+      {
+        "letter": "E",
+        "index": 3,
+        "word": "SKUFFELSE",
+        "wordIndex": 9
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "HEL",
+    "clue": "Ikke halv",
+    "x": -9,
+    "y": -4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "H",
+        "index": 1,
+        "word": "HOHOHO",
+        "wordIndex": 1
+      },
+      {
+        "letter": "L",
+        "index": 3,
+        "word": "VALHAL",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "HAL",
+    "clue": "Indendørs idræt",
+    "x": -9,
+    "y": -4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "H",
+        "index": 1,
+        "word": "HOHOHO",
+        "wordIndex": 1
+      },
+      {
+        "letter": "L",
+        "index": 3,
+        "word": "VALHAL",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "HYL",
+    "clue": "Når gaven skuffer",
+    "x": -9,
+    "y": -4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "H",
+        "index": 1,
+        "word": "HOHOHO",
+        "wordIndex": 1
+      },
+      {
+        "letter": "L",
+        "index": 3,
+        "word": "VALHAL",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "HÆL",
+    "clue": "Bagerst på foden",
+    "x": -9,
+    "y": -4,
+    "d": 0,
+    "cross": [
+      {
+        "letter": "H",
+        "index": 1,
+        "word": "HOHOHO",
+        "wordIndex": 1
+      },
+      {
+        "letter": "L",
+        "index": 3,
+        "word": "VALHAL",
+        "wordIndex": 6
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "LØJPE",
+    "clue": "Skispor",
+    "x": 6,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "L",
+        "index": 1,
+        "word": "ALPE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "P",
+        "index": 4,
+        "word": "PYRUS",
+        "wordIndex": 1
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "LAMPE",
+    "clue": "Lyser op",
+    "x": 6,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "L",
+        "index": 1,
+        "word": "ALPE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "P",
+        "index": 4,
+        "word": "PYRUS",
+        "wordIndex": 1
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "LAPPE",
+    "clue": "Ordne hullet",
+    "x": 6,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "L",
+        "index": 1,
+        "word": "ALPE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "P",
+        "index": 4,
+        "word": "PYRUS",
+        "wordIndex": 1
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "LAPPER",
+    "clue": "Til hullede sokker",
+    "x": 6,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "L",
+        "index": 1,
+        "word": "ALPE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "P",
+        "index": 4,
+        "word": "PYRUS",
+        "wordIndex": 1
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  },
+  {
+    "word": "LAMPER",
+    "clue": "Lys i mørket",
+    "x": 6,
+    "y": -2,
+    "d": 1,
+    "cross": [
+      {
+        "letter": "L",
+        "index": 1,
+        "word": "ALPE",
+        "wordIndex": 2
+      },
+      {
+        "letter": "P",
+        "index": 4,
+        "word": "PYRUS",
+        "wordIndex": 1
+      }
+    ],
+    "area": 1840,
+    "clueShared": false
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "audits": {
+    "best": {
+      "words": 81,
+      "crossings": 116,
+      "cells": 510,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    },
+    "ratio": {
+      "words": 76,
+      "crossings": 111,
+      "cells": 483,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    },
+    "dense": {
+      "words": 79,
+      "crossings": 114,
+      "cells": 495,
+      "walls": 0,
+      "blocks2": 1,
+      "width": 44,
+      "height": 35
+    },
+    "original": {
+      "words": 86,
+      "crossings": 121,
+      "cells": 528,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    }
+  },
+  "allAudits": {
+    "5": {
+      "words": 81,
+      "crossings": 116,
+      "cells": 510,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    },
+    "6": {
+      "words": 80,
+      "crossings": 115,
+      "cells": 501,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    },
+    "7": {
+      "words": 79,
+      "crossings": 114,
+      "cells": 495,
+      "walls": 0,
+      "blocks2": 1,
+      "width": 44,
+      "height": 35
+    },
+    "8": {
+      "words": 78,
+      "crossings": 113,
+      "cells": 497,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    },
+    "9": {
+      "words": 77,
+      "crossings": 112,
+      "cells": 493,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    },
+    "10": {
+      "words": 76,
+      "crossings": 111,
+      "cells": 483,
+      "walls": 0,
+      "blocks2": 0,
+      "width": 35,
+      "height": 41
+    }
+  }
+}

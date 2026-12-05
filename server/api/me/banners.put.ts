@@ -14,5 +14,6 @@ export default defineEventHandler(async (event) => {
     equipProfileBanner(current, body.banner)
   })
   if (!user) throw createError({ statusCode: 401, statusMessage: 'Brugeren findes ikke længere' })
+  await syncBadgesLater(event, [user.name])
   return bannerInventory(user)
 })

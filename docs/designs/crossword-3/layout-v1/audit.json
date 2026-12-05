@@ -1,0 +1,20 @@
+{
+  "best": {
+    "words": 86,
+    "crossings": 121,
+    "cells": 528,
+    "walls": 0,
+    "blocks2": 0,
+    "width": 35,
+    "height": 41
+  },
+  "dense": {
+    "words": 86,
+    "crossings": 109,
+    "cells": 540,
+    "walls": 0,
+    "blocks2": 1,
+    "width": 38,
+    "height": 40
+  }
+}

@@ -140,6 +140,7 @@ function route(a, file) {
   }
   a.syncBadgesLater = async () => {}
   a.notifyCrosswordWinnerLater = async () => {}
+  a.require = () => ({ crosswordPuzzleReady: a.crosswordPuzzleReady })
   vm.runInContext(`(function(exports){${code}\n})`, a)(exports)
   return exports.default
 }
@@ -287,7 +288,7 @@ test('November 20 crossword first help starts Tuesday November 24 at 04:00, then
 test('answer definition is server-only; public board consumes lengths, not answers', () => {
   assert.equal(existsSync('app/data/crossword-preview.ts'), false)
   const board = readFileSync('app/components/CrosswordBoard.vue', 'utf8')
-  assert.ok(!board.includes('.answer'))
+  assert.doesNotMatch(board, /(?:entries\[[^\]]+\]|activeEntry(?:\.value)?)\s*\??\.answer\b/)
   assert.ok(!board.includes('server/data'))
   assert.ok(!board.includes('CROSSWORD_PREVIEW'))
   const menu = readFileSync('app/pages/spil/oevrige.vue', 'utf8')

@@ -1,5 +1,9 @@
 import type { CrosswordHelp, CrosswordView } from '../../shared/types/crossword'
 import type { CrosswordLetterShop } from '../../shared/utils/crossword-letters'
+import type {
+  CrosswordLifelineRequest,
+  CrosswordLifelineResult,
+} from '../../shared/utils/crossword-lifelines'
 import type { CrosswordStealResult } from '../../shared/utils/crossword-steals'
 
 export function useCrossword(
@@ -39,14 +43,17 @@ export function useCrossword(
     return request
   }
   async function submit(answers: Record<string, string>) {
+    const owner = name.value
     viewRevision++
     const result = await $fetch<{ correct: boolean; view: CrosswordView }>('/api/games/crossword', {
       ...options(),
       method: 'POST',
       body: { answers },
+      timeout: 25000,
+      retry: 0,
     })
     if (alive) view.value = result.view
-    return result
+    return { ...result, won: !!owner && result.correct && result.view.winner?.name === owner }
   }
   function checkHelp(answers: Record<string, string>) {
     return $fetch<CrosswordHelp>('/api/games/crossword/help', {
@@ -85,6 +92,21 @@ export function useCrossword(
     if (view.value) view.value = { ...view.value, stealHelp: result.help }
     return result
   }
+  async function buyLifeline(input: CrosswordLifelineRequest) {
+    const owner = name.value,
+      token = userToken()
+    viewRevision++
+    const result = await $fetch<CrosswordLifelineResult>('/api/games/crossword/lifeline', {
+      ...options(),
+      method: 'POST',
+      body: input,
+      retry: 0,
+    })
+    if (!alive || name.value !== owner || userToken() !== token)
+      throw new Error('Brugeren er skiftet. Åbn krydsordet igen.')
+    if (view.value) view.value = { ...view.value, lifelines: result.help }
+    return result
+  }
   watch(name, () => {
     viewRevision++
     view.value = null
@@ -109,5 +131,16 @@ export function useCrossword(
     alive = false
     clearInterval(timer)
   })
-  return { view, error, pending, now, reload, submit, checkHelp, buyLetter, stealLetter }
+  return {
+    view,
+    error,
+    pending,
+    now,
+    reload,
+    submit,
+    checkHelp,
+    buyLetter,
+    stealLetter,
+    buyLifeline,
+  }
 }

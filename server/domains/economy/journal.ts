@@ -49,7 +49,7 @@ export function unpackJournalArchive(
     }).toString('utf8'),
   )
 }
-async function manifest(name: string): Promise<JournalArchive[]> {
+export async function journalArchives(name: string): Promise<JournalArchive[]> {
   if (redisEnabled)
     return JSON.parse(String((await redis([['HGET', manifestKey, nameKey(name)]]))[0] ?? '[]'))
   return (
@@ -58,6 +58,7 @@ async function manifest(name: string): Promise<JournalArchive[]> {
     )) ?? []
   )
 }
+const manifest = journalArchives
 export async function hydrateJournal(
   name: string,
   values: Record<string, BananaTransaction | string>,

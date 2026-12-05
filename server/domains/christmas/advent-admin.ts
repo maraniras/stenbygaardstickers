@@ -1,8 +1,11 @@
-import type { AdventAdminUser, AdventAdminCalendar } from '../../../shared/types/advent'
-import { buildAdventPlan } from './advent-draw'
-import type { AdventPhysicalWinner } from '../../../shared/types/advent'
+import { ADVENT_YEAR } from '../../data/advent'
+import type {
+  AdventAdminUser,
+  AdventAdminCalendar,
+  AdventPhysicalWinner,
+} from '../../../shared/types/advent'
+import { buildAdventPlan, type AdventDraw } from './advent-draw'
 import type { EconomyRecord } from '../../../shared/types/economy'
-import type { AdventDraw } from './advent-draw'
 import { adventPrizeAmount } from '../../../shared/utils/advent-rewards'
 
 /** Admin-only summary; reading it never creates a draw or opens a door. */

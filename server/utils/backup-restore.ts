@@ -1,5 +1,6 @@
 import type { Backup } from './backup'
 import { splitEconomy, transactionKey } from '../domains/economy/storage-layout'
+import { isCrosswordId } from '../../shared/utils/crosswords'
 /** Local unstorage layout; the supplied destination must be empty. No production restore route. */
 export function backupRestoreEntries(
   backup: Backup,
@@ -68,7 +69,7 @@ export function backupRestoreEntries(
   if (backup.parcelGames) entries['parcel-games-v2'] = backup.parcelGames
   if (backup.crossword) entries['crossword-games:1'] = backup.crossword
   for (const [id, state] of Object.entries(backup.crosswords ?? {})) {
-    if (!['1', 'marvel', '2'].includes(id)) throw Error('Ukendt krydsord i backup')
+    if (!isCrosswordId(id)) throw Error('Ukendt krydsord i backup')
     entries[`crossword-games:${id}`] = state
   }
   if (backup.market) {
@@ -84,6 +85,11 @@ export function backupRestoreEntries(
   }
   if (backup.casino) entries['bananjack:shuffle-mode'] = backup.casino.shuffleMode
   if (backup.features) entries['features:v1'] = backup.features
+  if (backup.shop) entries['shop:config:v1'] = backup.shop
+  if (backup.scheduledPushes)
+    entries['push:scheduled'] = Object.fromEntries(
+      backup.scheduledPushes.map((job) => [job.id, { ...job, lease: undefined }]),
+    )
   return entries
 }
 export async function restoreBackupToEmptyStore(

@@ -61,7 +61,7 @@ onBeforeUnmount(() => dialog.value?.close())
               r="9"
             />
             <path d="M12 7v5l3 2" /></svg
-          >Nyt spil hver dag kl. 04.00 dansk tid
+          >Nyt spil hver dag kl. 04.00
         </div>
         <p class="preview-note">
           Det her er et smugkig. Du kan spille og optjene bananer, når spillene åbner.

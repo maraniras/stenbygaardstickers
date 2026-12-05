@@ -28,6 +28,14 @@ const {
   clear,
   retry,
 } = useRoulette()
+const pause = useCasinoPause(() => ({
+  owner: name.value,
+  round: last.value ? String(last.value.round) : null,
+  resultReady:
+    !landing.value && result.value !== undefined && last.value?.round === view.value?.round.id,
+  net: last.value?.net ?? 0,
+  limit: view.value?.me?.limit,
+}))
 const chip = ref<number>(5)
 const outside = ['low', 'even', 'odd', 'high']
 const numbers = Array.from({ length: 36 }, (_, i) => String(i + 1) as RouletteNumber)
@@ -107,6 +115,10 @@ function label(spot: string) {
     @pointerdown.capture="unlockSound"
     @keydown.capture="unlockSound"
   >
+    <CasinoPauseDialog
+      v-if="pause.open.value"
+      @close="pause.close"
+    />
     <PageHeader
       title="Roulette"
       back-to="/spil/casino"
@@ -868,7 +880,7 @@ summary:focus-visible {
   height: 34px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--accent-light);
+  background: var(--accent-soft);
   color: var(--text);
 }
 .public-bets {

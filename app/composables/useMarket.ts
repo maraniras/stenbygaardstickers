@@ -9,7 +9,7 @@ import {
   marketPreviewSeries,
   previewCompanies,
 } from '../utils/marketPreview'
-import { marketRanges } from '../../shared/utils/market'
+import { marketRanges, marketPreopeningPreview } from '../../shared/utils/market'
 import { marketHours, marketSessionMovement } from '../../shared/utils/market-hours'
 export function useMarket(
   options: { includePortfolios?: boolean; performanceOwner?: () => string } = {},
@@ -65,6 +65,10 @@ export function useMarket(
     () => !demo.value && !!config.value?.tradingEnabled && marketHours(tradingClock.value).open,
   )
   const hasOpened = computed(() => !!config.value?.quoteAt)
+  const preopeningPreview = computed(() =>
+    marketPreopeningPreview(config.value?.opensAt, tradingClock.value),
+  )
+  const canExplore = computed(() => demo.value || hasOpened.value || preopeningPreview.value)
   const holdings = computed(() =>
     demo.value
       ? companies.value.slice(0, 3).map((c, i) => ({
@@ -165,7 +169,7 @@ export function useMarket(
       if (p) portfolios.value = p
       await loadHistory()
     } catch (err: any) {
-      error.value = err?.data?.statusMessage || 'Kunne ikke hente aktiemarkedet. Prøv igen.'
+      error.value = err?.data?.statusMessage || 'Kunne ikke hente Bananbørsen. Prøv igen.'
     } finally {
       busy.value = false
       if (owner !== name.value) queueMicrotask(refresh)
@@ -219,7 +223,7 @@ export function useMarket(
   let poll: ReturnType<typeof setInterval> | undefined
   let clockTimer: ReturnType<typeof setInterval> | undefined
   watch(
-    () => marketHours(tradingClock.value).open,
+    () => `${marketHours(tradingClock.value).open}:${preopeningPreview.value}`,
     () => {
       void refresh()
     },
@@ -231,7 +235,7 @@ export function useMarket(
   onMounted(() => {
     poll = setInterval(visibleRefresh, 60000)
     clockTimer = setInterval(() => {
-      tradingClock.value = Math.floor(Date.now() / 60000) * 60000
+      tradingClock.value = Date.now()
     }, 1000)
     document.addEventListener('visibilitychange', visibleRefresh)
   })
@@ -270,5 +274,7 @@ export function useMarket(
     ),
     tradingEnabled,
     hasOpened,
+    preopeningPreview,
+    canExplore,
   }
 }
