@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, writeFile, readFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, writeFile, readFile } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { setup } from './helpers/economy-harness.mjs'
@@ -54,6 +54,7 @@ test('release rehearsal upgrades real pre-v3 storage, rolls back for the archive
   )
   assert.equal((await current.api.readEconomy('Anna')).balance, 650)
   assert.equal((await current.api.economyJournal('Anna')).length, 3)
+  await mkdir(resolve('.data'), { recursive: true })
   const folder = await mkdtemp(resolve('.data/release-rehearsal-')),
     input = join(folder, 'backup.json'),
     output = join(folder, 'rollback.json')
