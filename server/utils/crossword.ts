@@ -2,6 +2,7 @@
 export {
   freshCrossword,
   readCrossword,
+  readCrosswordMenu,
   mutateCrossword,
   crosswordView,
   crosswordLetterShop,

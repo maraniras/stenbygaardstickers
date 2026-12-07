@@ -13,76 +13,17 @@ useHead(() => ({
 const { season } = useChristmasGames()
 const { walletState: state } = useEconomy()
 const livePreview = import.meta.dev && useRoute().query.livePreview === '1'
-const {
-  view: firstState,
-  now,
-  pending: firstPending,
-  error: firstError,
-  reload: reloadFirst,
-} = useCrossword()
+const { items, now, pending, error, reload: retryGames } = useCrosswordMenu()
+const firstState = computed(() => items.value?.find((item) => item.id === '1') ?? null)
 // Local display only; the server's opening time, winner and rewards stay untouched.
 const view = computed(() =>
   livePreview && firstState.value
     ? { ...firstState.value, open: true, winner: null, opensAt: null, completed: false }
     : firstState.value,
 )
-const {
-  view: marvelView,
-  pending: marvelPending,
-  error: marvelError,
-  reload: reloadMarvel,
-} = useCrossword(false, 'marvel')
-const {
-  view: secondView,
-  pending: secondPending,
-  error: secondError,
-  reload: reloadSecond,
-} = useCrossword(false, '2')
-const {
-  view: christmasView,
-  pending: christmasPending,
-  error: christmasError,
-  reload: reloadChristmas,
-} = useCrossword(false, 'christmas')
-const {
-  view: thirdView,
-  pending: thirdPending,
-  error: thirdError,
-  reload: reloadThird,
-} = useCrossword(false, '3')
-const menuReady = computed(
-  () =>
-    !!firstState.value &&
-    !!marvelView.value &&
-    !!secondView.value &&
-    !!christmasView.value &&
-    !!thirdView.value,
-)
-const menuError = computed(
-  () =>
-    !menuReady.value &&
-    !firstPending.value &&
-    !marvelPending.value &&
-    !secondPending.value &&
-    !christmasPending.value &&
-    !thirdPending.value &&
-    !!(
-      firstError.value ||
-      marvelError.value ||
-      secondError.value ||
-      christmasError.value ||
-      thirdError.value
-    ),
-)
-async function retryGames() {
-  await Promise.allSettled([
-    reloadFirst(),
-    reloadMarvel(),
-    reloadSecond(),
-    reloadChristmas(),
-    reloadThird(),
-  ])
-}
+const status = (id: string) => items.value?.find((item) => item.id === id) ?? null
+const menuReady = computed(() => !!items.value)
+const menuError = computed(() => !menuReady.value && !pending.value && !!error.value)
 function openingLabel(opensAt: string | null | undefined) {
   return opensAt
     ? new Date(opensAt).toLocaleString('da-DK', {
@@ -110,7 +51,7 @@ const cards = computed(() =>
       title: CROSSWORDS.marvel.title,
       description: 'Helte, skurke og referencer. Hvem løser Marvel-krydsordet først?',
       to: '/spil/krydsord?id=marvel',
-      state: marvelView.value,
+      state: status('marvel'),
     },
     {
       id: '2',
@@ -118,7 +59,7 @@ const cards = computed(() =>
       title: CROSSWORDS['2'].title,
       description: 'Flere ord. Flere krydsninger. Flere referencer.',
       to: '/spil/krydsord?id=2',
-      state: secondView.value,
+      state: status('2'),
     },
     {
       id: 'christmas',
@@ -126,7 +67,7 @@ const cards = computed(() =>
       title: CROSSWORDS.christmas.title,
       description: '141 juleord, vinterreferencer og en eksklusiv julepræmie.',
       to: '/spil/krydsord?id=christmas',
-      state: christmasView.value,
+      state: status('christmas'),
     },
     {
       id: '3',
@@ -134,7 +75,7 @@ const cards = computed(() =>
       title: CROSSWORDS['3'].title,
       description: 'Nye ord og nye udfordringer. Hvem tager den næste sejr?',
       to: '/spil/krydsord?id=3',
-      state: thirdView.value,
+      state: status('3'),
     },
   ].map((card) => ({ ...card, opening: openingLabel(card.state?.opensAt) })),
 )

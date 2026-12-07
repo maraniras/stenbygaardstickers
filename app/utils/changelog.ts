@@ -18,6 +18,23 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.0.0.1',
+    notes: [],
+    sections: [
+      {
+        title: 'På Tværs',
+        items: [
+          'Ledetrådsfelterne har fået tydeligere kontrast og kanter, så de er lettere at skelne fra bogstavfelterne.',
+          'Menuen henter kun den nødvendige spilstatus, så listen indlæses hurtigere og stadig vises i korrekt rækkefølge fra start.',
+        ],
+      },
+      {
+        title: 'Bananditten',
+        items: ['Spin-knappen ligger nu over indsatsvalget, så det er nemmere at spille igen.'],
+      },
+    ],
+  },
+  {
     version: '3.0.0.0',
     date: '2026-12-05',
     push: {

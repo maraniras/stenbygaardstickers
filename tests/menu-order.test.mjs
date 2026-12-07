@@ -21,14 +21,11 @@ const now = Date.parse('2026-11-25T12:00:00Z')
 const date = (hours) => new Date(now + hours * 3600_000).toISOString()
 
 test('Other games reveal no cards until all statuses arrive, then show the final sorted order; errors remain retryable', async () => {
-  const slots = Array.from({ length: 5 }, () => ({
-    view: ref(null),
-    pending: ref(true),
-    error: ref(''),
-    reloads: 0,
-  }))
+  const items = ref(null),
+    pending = ref(true),
+    error = ref('')
+  let reloads = 0
   const exports = {}
-  let index = 0
   const page = readFileSync('app/components/CrosswordMenu.vue', 'utf8')
   const script = page
     .match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1]
@@ -62,44 +59,39 @@ test('Other games reveal no cards until all statuses arrive, then show the final
       useChristmasGames: () => ({ season: { visible: false } }),
       useEconomy: () => ({ walletState: ref(null) }),
       resolveComponent: () => 'a',
-      useCrossword: () => {
-        const slot = slots[index++]
-        return {
-          ...slot,
-          now: ref(now),
-          reload: async () => {
-            slot.reloads++
-          },
-        }
-      },
+      useCrosswordMenu: () => ({
+        items,
+        now: ref(now),
+        pending,
+        error,
+        reload: async () => {
+          reloads++
+        },
+      }),
     },
   )
   assert.equal(exports.menuReady.value, false)
   assert.equal(exports.games.value.length, 0)
-  slots[0].view.value = { open: true, winner: { name: 'Anna' }, completed: true }
-  slots[0].pending.value = false
-  assert.equal(exports.games.value.length, 0)
-  slots[1].view.value = { open: false }
-  slots[1].pending.value = false
-  assert.equal(exports.games.value.length, 0)
-  slots[2].pending.value = false
-  slots[3].pending.value = false
-  slots[3].view.value = { open: false }
-  slots[4].view.value = { open: false }
-  slots[4].pending.value = false
-  slots[2].error.value = 'Offline'
+  pending.value = false
+  error.value = 'Offline'
   assert.equal(exports.menuError.value, true)
   assert.equal(exports.games.value.length, 0)
   await exports.retryGames()
-  assert.ok(slots.every((s) => s.reloads === 1))
-  slots[2].error.value = ''
-  slots[2].view.value = { open: true, winner: null }
+  assert.equal(reloads, 1)
+  error.value = ''
+  items.value = [
+    { id: '1', open: true, winner: { name: 'Anna' }, completed: true },
+    { id: 'marvel', open: false },
+    { id: '2', open: true, winner: null },
+    { id: 'christmas', open: false },
+    { id: '3', open: false },
+  ]
   assert.equal(exports.menuReady.value, true)
   assert.deepEqual(
     Array.from(exports.games.value, (g) => g.id),
     ['2', '1', 'marvel', 'christmas', '3'],
   )
-  slots[2].view.value = null
+  items.value = null
   assert.equal(exports.games.value.length, 0, 'switching user must hide the previous user’s order')
 })
 

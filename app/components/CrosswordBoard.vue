@@ -2217,8 +2217,8 @@ function onKey(event: KeyboardEvent) {
   );
   --puzzle-field: light-dark(var(--surface), color-mix(in srgb, var(--surface) 89%, var(--text)));
   --puzzle-clue: light-dark(
-    color-mix(in srgb, var(--surface) 89%, var(--text)),
-    color-mix(in srgb, var(--surface) 81%, var(--text))
+    color-mix(in srgb, var(--surface) 76%, var(--text)),
+    color-mix(in srgb, var(--surface) 65%, var(--text))
   );
   --puzzle-edge: light-dark(
     color-mix(in srgb, var(--text) 23%, var(--surface)),
@@ -2561,6 +2561,8 @@ function onKey(event: KeyboardEvent) {
   justify-content: center;
   align-items: center;
   background: var(--puzzle-clue);
+  border-color: color-mix(in srgb, var(--text) 48%, var(--surface));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--text) 16%, transparent);
   cursor: pointer;
   line-height: 1.05;
   overflow-wrap: anywhere;
@@ -2607,6 +2609,7 @@ function onKey(event: KeyboardEvent) {
 }
 .selected-clue {
   border-color: var(--puzzle-selection);
+  box-shadow: inset 0 0 0 1px var(--puzzle-selection);
 }
 .letter-cell.correct-letter,
 .preview-letter.correct-letter {

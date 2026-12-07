@@ -143,6 +143,14 @@ const resetLabel = computed(() =>
       v-if="name"
       class="controls"
     >
+      <button
+        class="spin"
+        :disabled="!canSpin"
+        @click="spin"
+      >
+        <span>{{ rolling ? 'Hjulene drejer…' : busy ? 'Henter…' : `Spin · ${bet} 🍌` }}</span
+        ><span aria-hidden="true">↻</span>
+      </button>
       <div class="bet-label">
         <span>Din indsats</span
         ><span v-if="budget">{{ budget.remaining.toLocaleString('da-DK') }} 🍌 til rådighed</span>
@@ -162,14 +170,6 @@ const resetLabel = computed(() =>
           {{ amount }}<span aria-hidden="true"> 🍌</span>
         </button>
       </div>
-      <button
-        class="spin"
-        :disabled="!canSpin"
-        @click="spin"
-      >
-        <span>{{ rolling ? 'Hjulene drejer…' : busy ? 'Henter…' : `Spin · ${bet} 🍌` }}</span
-        ><span aria-hidden="true">↻</span>
-      </button>
       <p
         v-if="budget && budget.remaining < SLOT_BETS[0]"
         class="hint"

@@ -1,5 +1,6 @@
 import { CROSSWORD_STEAL_LIMIT } from '../../../shared/utils/crossword-steals'
 import {
+  CROSSWORD_IDS,
   crosswordDefinition,
   crosswordPuzzleReady,
   type CrosswordId,
@@ -25,6 +26,7 @@ import {
   MARVEL_DECORATIONS,
 } from '../../data/crossword-marvel'
 import type {
+  CrosswordMenuItem,
   CrosswordHelp,
   CrosswordAdminProgress,
   CrosswordLeaderboard,
@@ -129,6 +131,24 @@ async function rawCrossword(id: CrosswordId = ID) {
 export async function readCrossword(id: CrosswordId = ID): Promise<CrosswordState> {
   const raw = await rawCrossword(id)
   return raw ? JSON.parse(raw) : freshCrossword(id)
+}
+/** One Redis round trip for the menu; opening a menu never needs a wallet or answer key. */
+export async function readCrosswordMenu(
+  name?: string,
+  now = new Date(),
+): Promise<CrosswordMenuItem[]> {
+  const states: CrosswordState[] = redisEnabled
+    ? (await redis(CROSSWORD_IDS.map((id) => ['HGET', STORE, id]))).map((raw, index) =>
+        raw ? JSON.parse(raw as string) : freshCrossword(CROSSWORD_IDS[index]!),
+      )
+    : await Promise.all(CROSSWORD_IDS.map((id) => readCrossword(id)))
+  return states.map((state, index) => ({
+    id: CROSSWORD_IDS[index]!,
+    open: crosswordOpen({ ...state, id: CROSSWORD_IDS[index]! }, now),
+    opensAt: state.opensAt,
+    winner: state.winner,
+    completed: !!(name && state.finished['u:' + nameKey(name)]),
+  }))
 }
 export async function mutateCrossword<T>(
   change: (state: CrosswordState) => T,

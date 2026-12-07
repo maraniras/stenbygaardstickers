@@ -81,6 +81,12 @@ export interface CrosswordView {
   }
 }
 
+/** Menu status only: no board, solutions, lifelines or wallet data. */
+export type CrosswordMenuItem = Pick<
+  CrosswordView,
+  'id' | 'open' | 'opensAt' | 'winner' | 'completed'
+>
+
 export interface CrosswordAnswerKey {
   puzzle: NonNullable<CrosswordView['puzzle']>
   solution: Record<string, string>

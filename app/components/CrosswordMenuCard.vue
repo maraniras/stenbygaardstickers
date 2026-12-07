@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CrosswordView } from '../../shared/types/crossword'
+import type { CrosswordMenuItem } from '../../shared/types/crossword'
 import { crosswordCountdown } from '../utils/crosswordCountdown'
 defineProps<{
   game: {
@@ -9,7 +9,7 @@ defineProps<{
     description: string
     to: string
     opening: string
-    state: CrosswordView | null
+    state: CrosswordMenuItem | null
   }
   now: number
 }>()
