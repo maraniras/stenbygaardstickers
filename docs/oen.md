@@ -208,3 +208,22 @@ Mål: pænere grafik, men samme ydelse på telefoner. Det meste beregnes én gan
 end før (overblik 299 mod 309, Byen 211 mod 220), og trekantantallet er næsten uændret. Målt
 frametid på udviklings-pc'en svinger inden for samme niveau. Det skal stadig testes på en ældre
 telefon, og der bør komme automatisk kvalitetsnedskalering.
+
+## Bygninger i opgraderingstrin: Café Bananier (prøvet i skitsen)
+
+Caféen på Col du Bananier er første eksempel på en bygning, der opgraderes i tre trin. Panelet "Café Bananier" vises, når man er zoomet ind på Col'en. Hvert trin flyver kameraet tæt på.
+
+1. **Kaffevognen**: afrundet vogn med luge, espressomaskine, stribet klap, hjul og trækstang, "KAFFE & KAGE"-skilt, kridttavle, to borde og cykelstativ.
+2. **Caféen**: træhus i bananfarvede klinkbrædder på stensokkel med tegltag, rygning og skorsten. Har sprossevinduer med skodder og blomsterkasser, glasdør med lampe, markise, "CAFÉ BANANIER"-skilt i gavlen og terrasse med parasoller og lyskæder.
+3. **Bananier-lodgen**: stenstue med glasveranda og bræddeetage ovenpå, tagterrasse med vimpler, panoramadæk på stolper ud over kanten med kikkert og bananflag. Har også cykelværksted, lygtepæle og flere gæster.
+
+### Teknik
+
+- Alt er bygget i kode uden modelfiler.
+- Brædder, sten og tegl er tegnede canvas-teksturer med normal maps (Sobel), så de får relief i lyset.
+- UV'er følger verdensmål, så teksturtætheden er ens på alle størrelser.
+- Bygningen er modulær med genbrugelige dele: `win`, `door`, `gableRoof`, `table`, `lights`, `signBoard` og `bikesAt`. Nye bygninger kan samles af de samme dele.
+- Hvert trin flettes per materiale, og kun det aktive trin er synligt. Det giver 49–78 draw calls i Col-zonen.
+- Opgraderingen squasher det gamle trin væk, laver en støvsky og lader det nye trin hoppe op med elastisk fjedring. Derudover er der røg fra skorstenen og et flag, der vajer. Reduceret bevægelse skifter trinnet med det samme.
+- Småting følger terrænet, så intet svæver ud over plateaukanten.
+- Opgraderingerne skal senere koste ø-valuta og måske kræve, at man har bygget andet først. Det er ikke afklaret.
