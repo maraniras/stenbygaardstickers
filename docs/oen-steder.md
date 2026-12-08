@@ -6,6 +6,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - Ved lanceringen er der indhold til niveau 20.
 - "Trin" betyder synlige trin.
 - Ø-valutaen kaldes foreløbig **ø-mønter**. Navnet er ikke besluttet.
+- **Revision 8:** Citronlunden ligger ved Appelsinlunden. Forgreningen mod byen og fyret er et rigtigt T-kryds. Skovhuggeren og Savværket ligger i det sydlige Hårskoven ved en ny skovvej, der går fra havnen op til Sneskoven med **Langrendscentret** og en **langrendsløjpe**. Risteriet ligger på den anden side af kaffeterrasserne for enden af en smal vej forbi Møllen. Vejen op ad bjerget og de små veje har ingen midterstriber.
 - **Revision 7:** lyskryds ved alle vejforgreninger (i slutbilledet ved gården og ved Tåreåen), mindre café på toppen, større Sneskov mod nord, Vinmarken og Vineriet flyttet ned mellem Appelsinlunden og Bananplantagen, og Bananplantagen gjort 75 % af den forrige størrelse og flyttet lidt væk fra stranden. Når noget bygges, ryddes træer, buske, palmer og sten på grunden.
 - **Revision 6:** kun ét lykkehjul (på pieren; Tivoliet har frit fald-tårn og karrusel i stedet for pariserhjul), de to skyskrabere tættest på bjerget er fjernet, broen til fyret er en flad vejbro fra brink til brink, vejen ved Øjesøen går uden om stenene, og der er en **Sneskov** bag bjerget, gemt til senere. Et tryk på et område zoomer mindre ind, så hele området, fx hele Byen med Velodromen, kan ses på én skærm.
 - **Revision 5** (efter første slutbillede):
@@ -126,7 +127,7 @@ Et samlet gårdsområde. Hvede og møllen hører sammen her.
 | **Låste marker** | Sorte, uopdyrkede marker med skilt "Låst". Åbnes én ad gangen ved bestemte ø-niveauer og kan så bruges til en valgfri afgrøde | – | fx 8, 15, 24, 33, 42 |
 | Bygmarker | Byg til Bryghuset | 0 | 19 |
 | Bryghuset | Eget sted ved gården: byg → øl. Kobberkedler synlige gennem store vinduer | 3 (gårdbryggeri → bryghus → bryggeri med skorsten) | 20 |
-| Citronlunden | Citroner | 2 | 23 |
+| Citronlunden | Citroner; ligger ved Appelsinlunden | 2 | 23 |
 | Vinmarken | Vindruer i lange rækker | 2 | 29 |
 | Vineriet | Vindruer → vin | 3 (vinkælder → vingård → château) | 30 |
 | Hønsehuset | Æg; flere høns pr. trin | 3 | 3 |
@@ -167,8 +168,11 @@ Møllen bliver på bakken. Der er vind deroppe, og møllen giver bakken en flot 
 | Skovhuggeren | Træ | 3 | 11 |
 | Savværket | Træ → planker | 3 | 11 |
 | Bærsankeren | Bær til maling | 2 | 13 |
+| **Skovvejen** | Fra havnen op gennem Hårskoven til Sneskoven; i starten kun skov | sti → grusvej → smal asfaltvej uden striber | 11 |
 
-**Sneskoven:** et snedækket skovområde nord for Col du Bananier, bag bjerget. Det er sat af til en senere udvidelse (fx vinterevents, skihytte eller sneboldkamp); indholdet er ikke besluttet.
+Skovhuggeren og Savværket ligger i den **sydlige del af Hårskoven** ved Skovvejen, tæt på havnen, så planker kan skibes ud. Ved spillets start er der bare træer.
+
+**Sneskoven:** et snedækket skovområde nord for Col du Bananier, bag bjerget, for enden af Skovvejen. Første bygning er **Langrendscentret** (rød træhytte med skistativ) med en **langrendsløjpe** rundt i sneen. Resten er sat af til senere (fx vinterevents eller sneboldkamp).
 
 ### 5. Col du Bananier og foden af bjerget
 
@@ -177,7 +181,7 @@ Der er ikke plads til plantager på selve bjerget. Plateauet har kun plads til C
 - **Bananplantagen** ligger **mellem Stranden og gården** og har sin egen tabel nedenfor.
 - **Caféen** er så stor i slutbilledet, at den kan ses fra overblikket.
 - **Kaffeplantagen** på **terrasser** skåret ind i den nederste del af én af bananryggene, ligesom rigtige kaffeplantager på bjergskråninger. Det ser godt ud fra 2.5D-kameraet og bruger skråningen i stedet for flad jord.
-- **Risteriet** ved foden ved siden af kaffeterrasserne. Duften er en del af stemningen på vejen op.
+- **Risteriet** ved foden på den anden side af kaffeterrasserne (mod Hårskoven), for enden af en smal vej, der går fra gården forbi Møllen og derop. Vejen ender som smal asfaltvej uden striber.
 
 | Bygning | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
@@ -289,7 +293,7 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 
 ## Ud over stederne
 
-- **Veje:** 3 trin, **sti → grusvej → asfaltvej** med midterstriber. Asfaltvejene får **lyskryds** ved alle forgreninger. Vejene opgraderes strækning for strækning med ø-niveauet og går altid uden om marker.
+- **Veje:** 3 trin, **sti → grusvej → asfaltvej** med midterstriber. Hovedvejene får **lyskryds** ved alle forgreninger; forgreningen mod Byen og Fyret er et T-kryds. Vejen op ad Col du Bananier, Skovvejen og vejen forbi Møllen er smallere og har ingen midterstriber. Vejene opgraderes strækning for strækning med ø-niveauet og går altid uden om marker.
 - **Kysten:** skovkysten, især nord for bjerget, er klippekyst med sten og skær. Sandstrand findes kun ved Stranden og Skrigebugten.
 - **Byggegrunde ryddes:** når noget bygges, fjernes eksisterende træer, buske, palmer og sten på grunden.
 - **Pynt og souvenirs:** frit placeret alle steder. Ingen opgraderinger.

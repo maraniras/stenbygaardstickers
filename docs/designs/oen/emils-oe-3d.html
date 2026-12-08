@@ -91,7 +91,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EAR=[80,118],EYE=[165,147],NOSE=[178,170],MOUTH=[118,206],HARBOR=[15,150],PLAZA=[180,110];
 // City centre on the forehead; dashed lots show where it can grow until it fills the whole forehead
 const LOTS=[[160,96],[198,96],[203,112],[195,124],[163,121],[180,90],[151,109],[170,126]];
-const PATHS=[[[17,150],[29,156],[42,164],[55,170],[75,167],[92,164],[112,170],[132,169],[152,165],[168,169],[178,170]],[[75,167],[70,150],[74,136]],[[132,169],[146,158],[150,142],[157,127],[170,114],[180,109]]];
+const PATHS=[[[17,150],[29,156],[42,164],[55,170],[75,167],[92,164],[112,170],[132,169],[152,165],[168,169],[178,170]],[[75,167],[70,150],[74,136]],[[132,169],[132.8,164.5],[137,161.4],[146,158],[150,142],[157,127],[170,114],[180,109]]];
 const FLAT=[[180,108,36,22,.8],[116,166,38,15,.78],[101,151,11,9,.78]];
 const LAKES=[[EYE[0],EYE[1],11,6.5,.25]];
 // One mountain ("Col du Bananier") in the forest, surrounded by larger tree-covered hills
@@ -916,6 +916,7 @@ let endTick=()=>{};
   // ground under a footprint: highest point, so nothing sinks into a slope (the deep plinth fills the low side)
   const ground=(px,py,r=0)=>{let h=heightAt(px,py);if(r)for(let a=0;a<6.28;a+=.785)for(const f of[.5,1])h=Math.max(h,heightAt(px+Math.cos(a)*r*f,py+Math.sin(a)*r*f));return Math.max(h,0)};
   const Wp=(px,py,lift=0)=>new THREE.Vector3(wx(px),Math.max(heightAt(px,py),0)+lift,wz(py));
+  const NEWROADS=[[[28,95],[33,85],[40,75],[48,63],[58,51],[70,41],[83,31],[94,24],[101,20]],[[74,136],[75,123],[76.5,111],[80,99],[83.5,88],[86,77],[86.5,71]]];
   const CLRC=[],CLRR=[];const clrRect=(x0,y0,x1,y1)=>CLRR.push([x0,y0,x1,y1]);
   const eg=(P,px,py,rot=0,r=2.5)=>{CLRC.push([px,py,r+1]);const o=new THREE.Group();o.position.set(wx(px),ground(px,py,r),wz(py));o.rotation.y=rot;P.add(o);return o};
   const og=(P,x,y,z,rot=0)=>{const o=new THREE.Group();o.position.set(x,y,z);o.rotation.y=rot;P.add(o);return o};
@@ -1078,7 +1079,7 @@ let endTick=()=>{};
   {const orchard=(cx,cy,nx,ny,fruit,leaf,lbl)=>{const tr2=[],cr=[],fr=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const px=cx+(i-(nx-1)/2)*2.4,py=cy+(j-(ny-1)/2)*2.4;if(heightAt(px,py)<.4||pathD(px,py)<2)continue;
         const p=Wp(px,py);tr2.push([p.x,p.y,p.z,0,1]);cr.push([p.x,p.y+.42,p.z,r3()*6,.95+r3()*.2]);for(let k=0;k<6;k++){const a=k*1.05+r3(),e=r3()*1.2-.2;fr.push([p.x+Math.cos(a)*.2*Math.cos(e),p.y+.42+Math.sin(e)*.18,p.z+Math.sin(a)*.2*Math.cos(e),0,1])}}
       IM(GA,new THREE.CylinderGeometry(.03,.04,.32,6).translate(0,.16,0),Mc('#6b4a2e'),tr2);IM(GA,new THREE.IcosahedronGeometry(.24,1),Mc(leaf),cr);IM(GA,new THREE.SphereGeometry(.045,6,5),Mc(fruit),fr);clrRect(cx-nx*1.2-1,cy-ny*1.2-1,cx+nx*1.2+1,cy+ny*1.2+1);lab(cx,cy,1.4,lbl)};
-    orchard(40,126,7,4,'#d8352a','#4f8a3a','Æbleplantagen');orchard(48,141,6,3,'#f08a1c','#2f6a2e','Appelsinlunden');orchard(135,110,6,4,'#f4d93a','#3f7a34','Citronlunden')}
+    orchard(40,126,7,4,'#d8352a','#4f8a3a','Æbleplantagen');orchard(48,141,6,3,'#f08a1c','#2f6a2e','Appelsinlunden');orchard(61,138.5,4,4,'#f4d93a','#3f7a34','Citronlunden')}
   // vineyard + Vineriet, barley fields + Bryghuset (the farm grows towards the city where the banana plantation used to be)
   {const posts=[],vines=[];for(let j=0;j<7;j++){const py=146.2+j*1.35;for(let px=31;px<=59;px+=1.2){if(pathD(px,py)<2||heightAt(px,py)<.4)continue;const p=Wp(px,py);vines.push([p.x,p.y,p.z,0,1]);if(Math.round((px-31)/1.2)%4===0)posts.push([p.x,p.y,p.z,0,1])}}
     IM(GA,new THREE.BoxGeometry(.32,.2,.09).translate(0,.2,0),Mc('#4e7a2c'),vines);IM(GA,new THREE.BoxGeometry(.025,.34,.025).translate(0,.17,0),Mc('#7a5a3a'),posts);
@@ -1112,21 +1113,27 @@ let endTick=()=>{};
 
   // ===================== HÅRSKOVEN: skovhugger + savværk =====================
   const HS=Ar();
-  {const o=eg(HS,129,92,.3,4);for(const [x,z] of[[-1,-.45],[1,-.45],[-1,.45],[1,.45]])part(o,new THREE.BoxGeometry(.06,.6,.06),Mc('#6b4a2a'),x,.3,z);
+  {const o=eg(HS,45,94,-.5,4);for(const [x,z] of[[-1,-.45],[1,-.45],[-1,.45],[1,.45]])part(o,new THREE.BoxGeometry(.06,.6,.06),Mc('#6b4a2a'),x,.3,z);
     part(o,prismG(2.3,.36,1.1),Mc('#5b5148'),0,.6,0);part(o,new THREE.BoxGeometry(1.4,.12,.3),Mc('#8d959b',{metalness:.5}),0,.2,0);part(o,new THREE.CylinderGeometry(.16,.16,.02,20),Mc('#c9cdd2',{metalness:.8,roughness:.2}),.2,.3,0).rotation.x=Math.PI/2;
-    const logs=[],planks=[];for(let i=0;i<14;i++){const p=Wp(125+(i%5)*.4,95.5);logs.push([p.x,p.y+.08+Math.floor(i/5)*.13,p.z,0,1])}
+    const logs=[],planks=[];for(let i=0;i<14;i++){const p=Wp(42+(i%5)*.4,98.5);logs.push([p.x,p.y+.08+Math.floor(i/5)*.13,p.z,0,1])}
     IM(HS,new THREE.CylinderGeometry(.065,.065,.9,8).rotateZ(Math.PI/2).rotateY(Math.PI/2),Mc('#8a6440'),logs);
-    for(let i=0;i<10;i++){const p=Wp(133,95);planks.push([p.x,p.y+.03+i*.035,p.z,.3,1])}IM(HS,new THREE.BoxGeometry(.8,.03,.4),Mc('#c9a06a'),planks);
-    const wh=eg(HS,123,90,.6);bld(wh,0,0,{w:.9,d:.7,fl:1,fh:.42,tex:TM('plank','#7a5a3a'),roof:'#3f4d3a',gable:.34});lab(129,92,1.4,'Savværket');lab(123,90,1.2,'Skovhuggeren')}
+    for(let i=0;i<10;i++){const p=Wp(49.5,97);planks.push([p.x,p.y+.03+i*.035,p.z,.3,1])}IM(HS,new THREE.BoxGeometry(.8,.03,.4),Mc('#c9a06a'),planks);
+    const wh=eg(HS,39,84,.9);bld(wh,0,0,{w:.9,d:.7,fl:1,fh:.42,tex:TM('plank','#7a5a3a'),roof:'#3f4d3a',gable:.34});lab(45,94,1.4,'Savværket');lab(39,84,1.2,'Skovhuggeren')}
+  // ===================== SNESKOVEN: langrendscenter + langrendsløjpe at the end of the forest road =====================
+  const LG=Ar();const TRK=[116,15,10,5];
+  {const o=eg(LG,100,19,.5,3.5);bld(o,0,0,{w:1.5,d:.9,fl:2,fh:.3,tex:TM('plank','#8a3a2e'),roof:'#f4f8fb',gable:.42});
+    sign(o,0,.72,.47,1.1,.15,signMat('LANGREND','#1f3a5a','#f4f8fb'));const rack=og(o,-1.05,0,.2);for(let i=0;i<6;i++)part(rack,new THREE.BoxGeometry(.02,.5,.035),Mc(['#e4573f','#f2c230','#3d6fb6'][i%3]),-.15+i*.06,.25,0);
+    part(rack,new THREE.BoxGeometry(.42,.03,.06),Mc('#6b4a2a'),0,.4,0);const ft=og(o,1.2,0,.5);cyl(ft,.02,.7,Mc('#ddd'),0,.35,0,6);part(ft,new THREE.BoxGeometry(.3,.18,.01),Mc('#3d6fb6'),.15,.6,0);
+    anim.skiers=[0,2.1,4.2].map((a,i)=>{const p=person(['#e4573f','#3d6fb6','#f2c230'][i]);LG.add(p);keep(p);p.userData.a=a;const px=TRK[0]+Math.cos(a)*TRK[2],py=TRK[1]+Math.sin(a)*TRK[3];p.position.set(wx(px),Math.max(heightAt(px,py),0)+.02,wz(py));return p});lab(100,19,1.6,'Langrendscentret');lab(TRK[0],TRK[1],.8,'Langrendsløjpen')}
 
   // ===================== COL DU BANANIER: kaffeterrasser + risteri =====================
   const CO=Ar();
   {const HC=[100,80],bush=[];for(let r=3;r<=11;r+=1.6)for(let a=0;a<Math.PI*2;a+=1.25/r){const px=HC[0]+Math.cos(a)*r*1.05,py=HC[1]+Math.sin(a)*r*.9;if(mtAt(px,py)>.05)continue;const p=Wp(px,py);bush.push([p.x,p.y,p.z,r3()*6,.75+r3()*.3])}
     IM(CO,new THREE.IcosahedronGeometry(.13,1).scale(1,.8,1).translate(0,.1,0),Mc('#2f5a2a'),bush);
     IM(CO,new THREE.SphereGeometry(.025,5,4),Mc('#b8322a'),bush.filter((_,i)=>i%2).map(([x,y,z])=>[x+.06,y+.14,z+.05,0,1]));lab(100,80,2.2,'Kaffeterrasserne');
-    const rs=eg(CO,110,98,-.2,3);bld(rs,0,0,{w:1.4,d:.9,fl:2,fh:.32,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.36});cyl(rs,.09,.9,TM('brick','#9a4a34'),.45,1.1,-.2,10);
-    sign(rs,0,.7,.47,.9,.15,signMat('RISTERIET','#3b2a20','#f3d7a6'));const sacks=[];for(let i=0;i<6;i++){const p=Wp(112.5+(i%3)*.3,99.5);sacks.push([p.x,p.y+Math.floor(i/3)*.1,p.z,r3(),1])}IM(CO,new THREE.CapsuleGeometry(.07,.08,3,6).rotateZ(Math.PI/2),Mc('#b49a6a'),sacks);
-    lab(110,98,1.8,'Risteriet')}
+    const rs=eg(CO,86.5,67.5,.4,3);bld(rs,0,0,{w:1.4,d:.9,fl:2,fh:.32,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.36});cyl(rs,.09,.9,TM('brick','#9a4a34'),.45,1.1,-.2,10);
+    sign(rs,0,.7,.47,.9,.15,signMat('RISTERIET','#3b2a20','#f3d7a6'));const sacks=[];for(let i=0;i<6;i++){const p=Wp(89+(i%3)*.3,69.5);sacks.push([p.x,p.y+Math.floor(i/3)*.1,p.z,r3(),1])}IM(CO,new THREE.CapsuleGeometry(.07,.08,3,6).rotateZ(Math.PI/2),Mc('#b49a6a'),sacks);
+    lab(86.5,67.5,1.8,'Risteriet')}
 
   // ===================== ØJESØEN + TÅREÅEN =====================
   const OS=Ar();
@@ -1266,6 +1273,7 @@ let endTick=()=>{};
     for(const e of J)lab(e[0],e[1],1.2,'Lyskryds');anim.tl=TLM}
   mergeStatic(endD);
 
+  const SNOWCAPS=[];
   // ---- Sneskoven: snowy forest behind (north of) Col du Bananier, reserved for later; visible both now and in the end state ----
   {const SN=[112,13,28,15],sd=(px,py)=>Math.hypot((px-SN[0])/SN[2],(py-SN[1])/SN[3]);
     const m4=new THREE.Matrix4(),v=new THREE.Vector3(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),c2=new THREE.Color(),white=new THREE.Color('#f2f6fa');
@@ -1274,7 +1282,7 @@ let endTick=()=>{};
       if(d<.95)caps[kind].push(m4.clone());if(m.instanceColor){m.getColorAt(i,c2);c2.lerp(white,d<.8?.45:.25);m.setColorAt(i,c2)}}
     for(const m of[cones,crowns])if(m.instanceColor)m.instanceColor.needsUpdate=true;
     const snowM=new THREE.MeshStandardMaterial({color:'#f7fafc',roughness:.8});
-    const mk=(geo,list)=>{const im=new THREE.InstancedMesh(geo,snowM,Math.max(1,list.length));im.count=list.length;list.forEach((mm,i)=>im.setMatrixAt(i,mm));im.instanceMatrix.needsUpdate=true;im.receiveShadow=true;scene.add(im)};
+    const mk=(geo,list)=>{const im=new THREE.InstancedMesh(geo,snowM,Math.max(1,list.length));SNOWCAPS.push(im);im.count=list.length;list.forEach((mm,i)=>im.setMatrixAt(i,mm));im.instanceMatrix.needsUpdate=true;im.receiveShadow=true;scene.add(im)};
     mk(new THREE.ConeGeometry(.24,.42,9).translate(0,.86,0),caps.cone);
     mk(new THREE.SphereGeometry(.4,12,6,0,Math.PI*2,0,Math.PI/2).scale(1,.42,1).translate(0,.2,0),caps.crown);
     snowDraw=()=>{const Q=w=>(w+PAD)/(G-1)*TS,S=w=>w/(G-1)*TS;let s=7;const rr=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};g.save();
@@ -1286,12 +1294,12 @@ let endTick=()=>{};
 
   // ---- things the end state replaces, and forest cleared where the city, harbour, velodrome, sawmill, Tivoli and coffee hill grow ----
   const NOWHIDE=nowHide.filter(Boolean);
-  const CLEAR=[[20,98,18,16],[180,75,40,15],[140,91,13,10],[204,92,11,9],[128,92,9,6],[100,80,13,12],[42,133,16,14]];
-  for(const [x,y,w,h] of EF)clrRect(x-w/2-1,y-h/2-1,x+w/2+1,y+h/2+1);for(const [x,y,r] of occ)CLRC.push([x,y,r]);CLEAR.push([180,94,39,34]);
-  const inClear=(px,py)=>CLEAR.some(([x,y,rx,ry])=>((px-x)/rx)**2+((py-y)/ry)**2<1)||CLRC.some(([x,y,r])=>Math.hypot(px-x,py-y)<r)||CLRR.some(([a,b,c,d])=>px>a&&px<c&&py>b&&py<d);
-  const SAVE=new Map();for(const m of[crowns,cones,trunks,bushes,rocks])SAVE.set(m,m.instanceMatrix.array.slice());
+  const CLEAR=[[20,98,18,16],[180,75,40,15],[140,91,13,10],[204,92,11,9],[100,80,13,12],[42,133,16,14]];
+  for(const [x,y,w,h] of EF)clrRect(x-w/2-1,y-h/2-1,x+w/2+1,y+h/2+1);for(const [x,y,r] of occ)CLRC.push([x,y,r]);CLEAR.push([180,94,39,34],[TRK[0],TRK[1],TRK[2]+2,TRK[3]+2]);
+  const inClear=(px,py)=>CLEAR.some(([x,y,rx,ry])=>((px-x)/rx)**2+((py-y)/ry)**2<1)||CLRC.some(([x,y,r])=>Math.hypot(px-x,py-y)<r)||CLRR.some(([a,b,c,d])=>px>a&&px<c&&py>b&&py<d)||NEWROADS.some(p=>p.some((q,i)=>i&&segD(px,py,p[i-1],q)<2.2));
+  const SAVE=new Map();for(const m of[crowns,cones,trunks,bushes,rocks,...SNOWCAPS])SAVE.set(m,m.instanceMatrix.array.slice());
   const PALMS=scene.children.filter(o=>{if(!o.isGroup)return false;let f=false;o.traverse(m=>{if(m.material===frondM)f=true});return f&&inClear(o.position.x/K+C,o.position.z/K+C)});
-  function clearTrees(on){for(const p of PALMS)p.visible=!on;for(const m of[crowns,cones,trunks,bushes,rocks]){const a=m.instanceMatrix.array,s=SAVE.get(m);a.set(s);
+  function clearTrees(on){for(const p of PALMS)p.visible=!on;for(const m of[crowns,cones,trunks,bushes,rocks,...SNOWCAPS]){const a=m.instanceMatrix.array,s=SAVE.get(m);a.set(s);
     if(on)for(let i=0;i<m.count;i++){const px=s[i*16+12]/K+C,py=s[i*16+14]/K+C;if(inClear(px,py))for(let k=0;k<16;k++)a[i*16+k]=0}m.instanceMatrix.needsUpdate=true}}
   // ground: paved city with streets, asphalt roads (top road level), fields, vineyard and plantation soil, coffee terraces, harbour road
   endDraw=()=>{if(!endD.visible)return;const Q=v=>(v+PAD)/(G-1)*TS,S=v=>v/(G-1)*TS;g.save();
@@ -1300,9 +1308,11 @@ let endTick=()=>{};
     for(let y=66;y<=126;y+=8){g.beginPath();g.moveTo(Q(140),Q(y));g.lineTo(Q(220),Q(y));g.stroke()}for(let x=146;x<=216;x+=10){g.beginPath();g.moveTo(Q(x),Q(60));g.lineTo(Q(x),Q(128));g.stroke()}g.restore();
     g.fillStyle='#bdb5a6';g.beginPath();g.ellipse(Q(180),Q(111),S(6.5),S(5),0,0,7);g.fill();
     for(const [x,y,r] of[[160,118,2.6],[200,108,2.4]]){g.fillStyle='#6f9a45';g.beginPath();g.arc(Q(x),Q(y),S(r),0,7);g.fill()}
-    const road=(p,w)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Q(x),Q(y)):g.moveTo(Q(x),Q(y)));g.lineCap=g.lineJoin='round';g.strokeStyle='#4b4e51';g.lineWidth=S(w);g.stroke();
-      g.setLineDash([S(.9),S(.9)]);g.strokeStyle='rgba(245,240,225,.85)';g.lineWidth=S(.18);g.stroke();g.setLineDash([])};
-    for(const p of PATHS)road(p,2.2);road([[17,150],[22,132],[24,112],[28,95]],2.4);
+    const road=(p,w,stripes=true)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Q(x),Q(y)):g.moveTo(Q(x),Q(y)));g.lineCap=g.lineJoin='round';g.strokeStyle='#4b4e51';g.lineWidth=S(w);g.stroke();
+      if(stripes){g.setLineDash([S(.9),S(.9)]);g.strokeStyle='rgba(245,240,225,.85)';g.lineWidth=S(.18);g.stroke();g.setLineDash([])}};
+    PATHS.forEach((p,i)=>road(p,2.2,i<PATHS.length-1));road(NEWROADS[0],1.7,false);road(NEWROADS[1],1.4,false);
+    g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=S(1.7);g.beginPath();g.ellipse(Q(TRK[0]),Q(TRK[1]),S(TRK[2]),S(TRK[3]),0,0,7);g.stroke();
+    for(const dr of[-.35,.35]){g.strokeStyle='rgba(90,120,155,.9)';g.lineWidth=S(.2);g.beginPath();g.ellipse(Q(TRK[0]),Q(TRK[1]),S(TRK[2]+dr),S(TRK[3]+dr),0,0,7);g.stroke()}road([[17,150],[22,132],[24,112],[28,95]],2.4);
     for(const f of EF)field(...f);
     field(112,180,12,6,.05,'#6b8a3a','#3f6a2a',8);g.fillStyle='#d8352a';for(let i=0;i<140;i++){const x=106.5+(i%28)*.4,y=177.5+Math.floor(i/28)*1.1;g.fillRect(Q(x),Q(y),3,3)}
     field(145,178,8,8,0,'#c9a548','#a8862f',10);g.fillStyle='rgba(120,170,80,.55)';g.fillRect(Q(124),Q(153),S(12),S(7));
@@ -1321,7 +1331,7 @@ let endTick=()=>{};
   endTick=(dt,t)=>{if(!endD.visible)return;
     if(zone&&zone.name==='Byen'&&grassCache.has(zone))grassCache.get(zone).visible=false;if(!zone&&hp.textContent===hudP0)hp.textContent=END_TXT;
     if(!reduce){anim.wheel.rotation.y+=dt*.8;anim.wwheel.rotation.x-=dt*.9;anim.lykke.rotation.z-=dt*.6;anim.pump.rotation.z+=dt*2;
-      blink+=dt;{const c=t%8;[[c<3,c>=3&&c<4,c>=4],[c>=4&&c<7,c>=7,c<4]].forEach(([G2,Y2,R2],s)=>{const S=anim.tl[s];S.g.emissiveIntensity=G2?2:0;S.y.emissiveIntensity=Y2?2:0;S.r.emissiveIntensity=R2?2:0})}anim.red.emissiveIntensity=(blink%1.6)<.8?2.2:.2;anim.bulb.emissiveIntensity=1.2+Math.sin(t*6)*.6}
+      blink+=dt;for(const p of anim.skiers){p.userData.a+=dt*.25;const a=p.userData.a,px=TRK[0]+Math.cos(a)*TRK[2],py=TRK[1]+Math.sin(a)*TRK[3];p.position.set(wx(px),Math.max(heightAt(px,py),0)+.02,wz(py));p.rotation.y=Math.atan2(-Math.sin(a)*TRK[2],Math.cos(a)*TRK[3])+Math.PI}{const c=t%8;[[c<3,c>=3&&c<4,c>=4],[c>=4&&c<7,c>=7,c<4]].forEach(([G2,Y2,R2],s)=>{const S=anim.tl[s];S.g.emissiveIntensity=G2?2:0;S.y.emissiveIntensity=Y2?2:0;S.r.emissiveIntensity=R2?2:0})}anim.red.emissiveIntensity=(blink%1.6)<.8?2.2:.2;anim.bulb.emissiveIntensity=1.2+Math.sin(t*6)*.6}
     const show=!!zone,W2=innerWidth,H2=innerHeight;lw2.style.display=show?'':'none';if(!show)return;
     for(const l of eL){v3.copy(l.v).project(camera);const vis=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;l.d.style.display=vis?'':'none';
       if(vis)l.d.style.transform=`translate(${(v3.x*.5+.5)*W2}px,${(-v3.y*.5+.5)*H2}px) translate(-50%,-100%)`}};
