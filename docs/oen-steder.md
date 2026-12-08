@@ -14,6 +14,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - **Revision 14:** Øen er delt i **sektioner**, man zoomer ind på (se Sektioner nedenfor). Saltværket ligger et stykke længere væk fra Bananplantagen, og Havnevejen svinger nu blødt fra hovedvejen op langs havnen uden hak.
 - **Revision 15:** Gården starter samme sted, som den ender: laden står, hvor Kostalden kommer til at ligge, med høballer ved siden af, og de første marker ligger, hvor Hvedemarken, Kartoffelmarken og Bygmarken ligger i slutbilledet (nord for hovedvejen). Gården vokser derfra i stedet for at flytte.
 - **Revision 16 (starttilstand = niveau 0):** Gården har ingen marker, kun et lille gårdhus (niveau 1) på Gårdhusets plads og en trampesti op til det, der hvor indkørslen kommer senere. Havnen er i stykker: en halvt sammenfalden træbro med manglende planker, skæve pæle og et sunket skib. Stranden er tom med en forladt træ-robåd på sandet (parasoller og livredder kommer senere). Fyret er en slukket ruin uden lys (forslag til niveau 0: det gamle fyr, der skal genopbygges). Der er ingen vej op på Col du Bananier og ingen cykelryttere; Kaffevognen på toppen er uændret.
+- **Revision 18:** Gården får **Laden** med 10 trin, fra et skævt træskur til Storladen. Laden er lageret til varer og står samme sted i start og slut, mellem Siloerne og Kostalden. Inde i Gården kan man vælge trin 1–10 i et panel. Den sorte låste mark er fjernet helt, og gårdspladsen ryddes for træer fra start.
 - **Revision 17:** Visningen drejer ikke længere rundt af sig selv (knappen Drej slår det til). I starten står Møllen stille med en revet vinge, og grusvejen går op til den fra start. Stranden er fyldt med affald (flasker, dåser, plastikposer, bøjer, dæk, net, kasser og tønder), som ryddes, når Stranden bygges op. De stiplede byggefelter i Byen og på toppen af Col du Bananier er fjernet.
 - **Revision 8:** Citronlunden ligger ved Appelsinlunden. Forgreningen mod byen og fyret er et rigtigt T-kryds. Skovhuggeren og Savværket ligger i det sydlige Hårskoven ved en ny skovvej, der går fra havnen op til Sneskoven med **Langrendscentret** og en **langrendsløjpe**. Risteriet ligger på den anden side af kaffeterrasserne for enden af en smal vej forbi Møllen. Vejen op ad bjerget og de små veje har ingen midterstriber.
 - **Revision 7:** lyskryds ved alle vejforgreninger (i slutbilledet ved gården og ved Tåreåen), mindre café på toppen, større Sneskov mod nord, Vinmarken og Vineriet flyttet ned mellem Appelsinlunden og Bananplantagen, og Bananplantagen gjort 75 % af den forrige størrelse og flyttet lidt væk fra stranden. Når noget bygges, ryddes træer, buske, palmer og sten på grunden.
@@ -107,7 +108,6 @@ Byen har to slags bygninger:
 | Bygning | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
 | Boliger (mange grunde) | Giver husleje og indbyggere. Indbyggere kræves for at åbne fabrikker | 5 (hytte → højhus) | 1, nye grunde løbende |
-| Lageret | Plads til varer | 3 | 1 |
 | Bageriet | Brød, vafler og kager (banan-, æble- og jordbærlagkage med smør og fløde) | 3 | 4 |
 | Mejeriet | Mælk → smør, fløde og ost | 3 | 7 |
 | Postkontoret | Send gaver til venner og modtag pakker | 2 | 17 |
@@ -134,7 +134,7 @@ Et samlet gårdsområde. Hvede og møllen hører sammen her.
 | **Indkørslen og p-pladsen** | Vej fra hovedvejen op til gården. Bliver til en lille asfaltvej med en lastbil-p-plads foran Kostalden, hvor mælkebilen henter mælk (mælkeordrer) | 3 (grusvej → lille asfaltvej → asfalt med p-plads til lastbiler) | 1 / 10 / 20 |
 | Hvedemarker | Hvede | 0 (man bygger flere) | 1 |
 | **Siloen** | Plads til råvarer. Hvert trin giver mere plads og et synligt ekstra siloelement, så siloen bliver til et helt siloanlæg | **10** | 2, derefter løbende |
-| **Låste marker** | Sorte, uopdyrkede marker med skilt "Låst". Åbnes én ad gangen ved bestemte ø-niveauer og kan så bruges til en valgfri afgrøde | – | fx 8, 15, 24, 33, 42 |
+| **Laden** | Lager til varer (mel, æg, brød, materialer osv.). Hvert trin giver mere plads (25 → 600 varer) og synligt mere lade: skur, skur med halvtag, lille lade, høloft, lade på stensokkel, sidelade, knæktag med kuppel og vejrhane, to sidelader, gaffeltruck og til sidst Storladen. Står mellem Siloerne og Kostalden | **10** | 1, derefter løbende |
 | Bygmarker | Byg til Bryghuset | 0 | 19 |
 | Bryghuset | Ligger helt op ad vejen ned mod Saltværket, over for Bananplantagen: byg → øl. Kobberkedler synlige gennem store vinduer | 3 (gårdbryggeri → bryghus → bryggeri med skorsten) | 20 |
 | Citronlunden | Citroner; ligger ved Appelsinlunden | 2 | 23 |
@@ -154,7 +154,7 @@ Hønsehuset, kostalden, Juicepresseriet og bistaderne har 3 trin ligesom gårdsh
 **Slutbillede:**
 - Gården ligger op mod skoven: gårdshuset med siloanlægget bagved, hønsehuset og Kostalden med fold. Indkørslen fra hovedvejen ender ved lastbil-p-pladsen foran Kostalden; Juicepresseriet ligger på den anden side af indkørslen.
 - Hvede-, kartoffel-, byg- og jordbærmarker ligger rundt om gården (ingen mark på bakken) og helt ud til møllevejen og hovedvejen, **alle på gårdens side af hovedvejen**. Vejene går langs markerne, aldrig igennem dem.
-- Én sort, låst mark med skilt venter på næste ø-niveau.
+- Laden (trin 10) står mellem Siloerne og Kostalden.
 - Æble-, appelsin- og citrontræer i rækker; vinmarken med Vineriet og Bryghuset mod byen.
 - Gården vokser mod byen; Bananplantagen ligger ved vejen til Saltværket med egen lille sidevej til Bananpakkeriet.
 - Møllen drejer på Øre-bakken over det hele.
@@ -331,7 +331,7 @@ Knappen **Slutbillede** i `docs/designs/oen/emils-oe-3d.html` viser hele øen, s
 - **Hvad skifter:** dagens fem huse, højhuset, havnebroen med sejlbåden og byggepladsen ved Tåreåen skjules. Skoven ryddes til byen (helt ind mod bjerget), containerhavnen, savværket, kaffebakken, plantagerne og frugtlundene. Jorden males med brosten, gader, asfaltveje med midterstriber, plantagejord, vinmark, kaffeterrasser, jordbær, kartofler, byg, eng og havneplads. Caféen springer til trin 3 og vises større, så den kan ses fra overblikket. Skovkysten er altid klippekyst med sten.
 - **Med i billedet** (revision 5):
   - **Byen:** Rådhus med urtårn, Bananbanken med guldkuppel og kursbånd, Casinoet med neon og pærer, Biblioteket, Tivoliet med pariserhjul og karrusel, Stickermuseet, Velodromen og Stenbygaard Tower. Desuden Butiksgaden med bageri, post og mejeri, Ølbaren, Stickertrykkeriet, Farveriet, Lageret og ordretavlen på Torvet. Hver bygning har sin egen grund, og boligerne går fra villaer mod søen til skyskrabere inde i skoven mod bjerget. **Pieren** går ud i havet med det drejende Dagens lykkehjul yderst.
-  - **Gården:** Tæt samlet gårdshus, hønsehus med høns, kostald med køer på fold, siloanlæg (trin 10), Juicepresseriet og bistader. Én sort låst mark med skilt. Æble-, appelsin- og citronlund, bygmarker, Bryghuset med kobberkedler, Vinmarken og Vineriet.
+  - **Gården:** Tæt samlet gårdshus, hønsehus med høns, kostald med køer på fold, siloanlæg (trin 10), Laden (trin 10), Juicepresseriet og bistader. Æble-, appelsin- og citronlund, bygmarker, Bryghuset med kobberkedler, Vinmarken og Vineriet.
   - **Resten af øen:**
     - Halv så stor bananplantage med pakkeri mellem Stranden og gården.
     - Radio Stenbygaard med mast og radiohus på fundament.

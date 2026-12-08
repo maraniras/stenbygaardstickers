@@ -45,6 +45,18 @@ body[data-zone="Col du Bananier"] #cafeUi{display:block}
 #cafeUi button:active{transform:translateY(2px)}
 #cafeUi .cd{margin:8px 0 0;font-size:13px;line-height:1.35;font-weight:600;opacity:.92}
 @media (max-width:640px){#cafeUi{top:auto;right:16px;left:16px;width:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px)}body[data-zone="Col du Bananier"] .hud p{display:none}}
+#ladeUi{display:none;position:fixed;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:min(330px,calc(100vw - 32px));background:rgba(15,35,45,.74);color:#fff;border-radius:18px;padding:10px 12px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+body[data-zone="Gården"] #ladeUi{display:block}
+#ladeUi .ct{margin:0 0 6px;font-weight:800;font-size:17px}
+#ladeUi .cb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#ladeUi button{min-height:44px;border:0;border-radius:12px;font:800 14px "Baloo 2",system-ui,sans-serif;color:#fff;background:#4f6f80;box-shadow:0 3px 0 #34505e;cursor:pointer;padding:0 4px}
+#ladeUi button[aria-pressed=true]{background:#e08a1e;box-shadow:0 3px 0 #a5600c}
+#ladeUi button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ladeUi button:active{transform:translateY(2px)}
+#ladeUi .cd{margin:8px 0 0;font-size:13px;line-height:1.35;font-weight:600;opacity:.92}
+@media (max-width:640px){#ladeUi{top:auto;right:16px;left:16px;width:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px)}body[data-zone="Gården"] .hud p{display:none}}
+#ladeUi .cb{grid-template-columns:repeat(5,1fr)}
+#ladeUi .ct span{font-weight:700;font-size:13px;opacity:.85}
 </style></head><body>
 <div id="load">Bygger øen …</div>
 <canvas id="c" aria-label="3D-model af en ø formet som Emil-stickeren"></canvas>
@@ -56,6 +68,7 @@ body[data-zone="Col du Bananier"] #cafeUi{display:block}
 <div class="cb"><button type="button" data-s="0" aria-pressed="true">1 · Kaffevogn</button><button type="button" data-s="1" aria-pressed="false">2 · Café</button><button type="button" data-s="2" aria-pressed="false">3 · Lodge</button></div>
 <p class="cd" id="cafeDesc"></p></div>
 <div class="bar">
+<div id="ladeUi" role="group" aria-label="Laden – opgraderingstrin"><p class="ct">Laden <span id="ladeCap"></span></p><div class="cb"><button type="button" data-l="0" aria-pressed="true" aria-label="Trin 1">1</button><button type="button" data-l="1" aria-pressed="false" aria-label="Trin 2">2</button><button type="button" data-l="2" aria-pressed="false" aria-label="Trin 3">3</button><button type="button" data-l="3" aria-pressed="false" aria-label="Trin 4">4</button><button type="button" data-l="4" aria-pressed="false" aria-label="Trin 5">5</button><button type="button" data-l="5" aria-pressed="false" aria-label="Trin 6">6</button><button type="button" data-l="6" aria-pressed="false" aria-label="Trin 7">7</button><button type="button" data-l="7" aria-pressed="false" aria-label="Trin 8">8</button><button type="button" data-l="8" aria-pressed="false" aria-label="Trin 9">9</button><button type="button" data-l="9" aria-pressed="false" aria-label="Trin 10">10</button></div><p class="cd" id="ladeDesc"></p></div>
 <button id="bBack" type="button">← Overblik</button>
 <button id="bEmil" type="button" aria-pressed="false">Vis Emil</button>
 <button id="bNames" type="button" aria-pressed="true">Navne</button>
@@ -326,7 +339,7 @@ for(let tries=0;tries<30000&&bushes.count<520;tries++){const px=rnd()*260-5,py=r
   if(fbm(px*.06,py*.06)<.52)continue;const b=at(px,py);
   if(rnd()<.12){const s=.7+rnd()*.5;put(trunks,b.clone().setY(b.y+.3*s),s);put(crowns,b.clone().setY(b.y+.85*s),s,.9+rnd()*.3,rnd()*6,BUSH[Math.floor(rnd()*4)])}
   else put(bushes,b.clone().setY(b.y+.1),.6+rnd()*.7,.8,rnd()*6,BUSH[Math.floor(rnd()*4)])}
-{const mx=new THREE.Matrix4(),v=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);for(const m of[crowns,cones,trunks,bushes])for(let i=0;i<m.count;i++){m.getMatrixAt(i,mx);v.setFromMatrixPosition(mx);const px=v.x/K+C,py=v.z/K+C;if(Math.hypot((px-106)/5,(py-131)/4)<1||(Math.abs(px-106)<2.2&&py>133&&py<169))m.setMatrixAt(i,z0)}}for(const m of[crowns,cones,trunks,bushes]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+{const mx=new THREE.Matrix4(),v=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);for(const m of[crowns,cones,trunks,bushes])for(let i=0;i<m.count;i++){m.getMatrixAt(i,mx);v.setFromMatrixPosition(mx);const px=v.x/K+C,py=v.z/K+C;if(Math.hypot((px-106)/5,(py-131)/4)<1||Math.hypot((px-116)/12,(py-127.5)/9)<1||(Math.abs(px-106)<2.2&&py>133&&py<169))m.setMatrixAt(i,z0)}}for(const m of[crowns,cones,trunks,bushes]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
 
 // palms
 const frondG=(()=>{const f=new THREE.PlaneGeometry(1.5,.36,10,2);const p=f.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+.75,y=p.getY(i);p.setXYZ(i,x,-x*x*.3,y*(1-x/1.65))}f.computeVertexNormals();return f})();
@@ -487,7 +500,7 @@ const SECTIONS=[
     end:[[132,72],[150,58],[180,55],[210,58],[228,75],[262,96],[262,114],[226,118],[212,128],[190,134],[175,130],[160,126],[145,128],[136,112],[130,90]]},
   {name:'Næsehalvøen',lbl:[171,156,2],
     end:[[145,128],[160,126],[175,130],[190,135],[202,150],[208,172],[200,192],[186,204],[170,210],[165,205],[160,192],[156,178],[150,168],[142,160],[140,140]]},
-  {name:'Gården',lbl:[112,141,1.4],now:[[78,140],[95,124],[110,121],[130,123],[136,138],[134,161],[110,166],[78,163]],
+  {name:'Gården',lbl:[112,141,1.4],now:[[78,140],[95,124],[110,119],[116,115.5],[127,116],[131,124],[136,138],[134,161],[110,166],[78,163]],
     end:[[72,118],[90,120],[100,117],[115,116],[118,100],[118,86],[130,90],[136,112],[145,128],[140,140],[142,160],[150,168],[132,170],[112,170],[92,165],[75,166],[74,163],[74,140]]},
   {name:'Skrigebugten',lbl:[MOUTH[0],MOUTH[1],.9],now:[[100,190],[140,188],[158,195],[164,206],[162,226],[130,232],[98,226],[96,206]],
     end:[[112,170],[132,170],[150,168],[156,178],[160,192],[165,205],[162,226],[130,232],[98,226],[98,212],[103,196],[108,188]]},
@@ -991,7 +1004,7 @@ let cafeTick=()=>{},cafeShow=null,cafeRoot=null;
 // ---------- Slutbillede: the island after ~1 year, every place built and upgraded to its last stage ----------
 // Toggle with the "Slutbillede" button. Everything is code-built (facade tile textures + simple parts),
 // merged per material, hidden until switched on, so the normal sketch costs nothing extra.
-let endTick=()=>{};
+let endTick=()=>{};let ladeSet=()=>{};
 {const endD=new THREE.Group();endD.visible=false;scene.add(endD);
   const Ar=()=>{const o=new THREE.Group();endD.add(o);return o};
   // ground under a footprint: highest point, so nothing sinks into a slope (the deep plinth fills the low side)
@@ -1163,7 +1176,8 @@ let endTick=()=>{};
     // locked field: black until it is unlocked with levels
     efield(86,148,16,7,0,'#d9bb5c','#c4a446',9);efield(89,157,22,7,0,'#6f8f3a','#6b4f33',12);lab(86,148,.8,'Hvedemarken');lab(89,157,.8,'Kartoffelmarken');
     efield(122,151,16,7,0,'#d4b65a','#bf9e42',10);clrRect(113,156,131,164);lab(122,151,.8,'Bygmarken');lab(122,160,.8,'Jordbærmarken');
-    efield(139,150,8,6,0,'#1f1d1b','#141312',6);const lk=eg(GA,139,150);sign(lk,0,.3,0,.9,.3,signMat('LÅST','#1f1d1b','#f2c94a',{sub:'åbner på level 42'}));for(const s of[-1,1])cyl(lk,.02,.3,Mc('#5a4632'),s*.35,.15,-.02,6);lab(139,150,.9,'Låst mark')}
+    // (rev 18: the black locked field is removed)
+    }
   // orchards: apples, oranges and the new lemon grove
   {const orchard=(cx,cy,nx,ny,fruit,leaf,lbl)=>{const tr2=[],cr=[],fr=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const px=cx+(i-(nx-1)/2)*2.4,py=cy+(j-(ny-1)/2)*2.4;if(heightAt(px,py)<.4||pathD(px,py)<2)continue;
         const p=Wp(px,py);tr2.push([p.x,p.y,p.z,0,1]);cr.push([p.x,p.y+.42,p.z,r3()*6,.95+r3()*.2]);for(let k=0;k<6;k++){const a=k*1.05+r3(),e=r3()*1.2-.2;fr.push([p.x+Math.cos(a)*.2*Math.cos(e),p.y+.42+Math.sin(e)*.18,p.z+Math.sin(a)*.2*Math.cos(e),0,1])}}
@@ -1189,6 +1203,74 @@ let endTick=()=>{};
     clrRect(82,172.8,104,185.2);clrRect(71.5,194,96,208);const pk=eg(BP,87.5,189.6,Math.PI);bld(pk,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('plank','#f2c230'),roof:'#4a6b3a',gable:.32});sign(pk,0,.36,.41,1,.14,signMat('BANANPAKKERIET','#2f5d3a','#f6d24a'));
     const crates=[];for(let i=0;i<8;i++){const p=Wp(91.2+(i%4)*.35,188.6+Math.floor(i/4)*.4);crates.push([p.x,p.y,p.z,0,1])}IM(BP,new THREE.BoxGeometry(.16,.12,.12).translate(0,.06,0),Mc('#a8773e'),crates);
     lab(93,179,1.4,'Bananplantagen')}
+
+  // ===================== GÅRDEN: Laden (lager til varer), 10 trin, står samme sted i start og slut =====================
+  {const LX=119.5,LY=122.5,ld=new THREE.Group();ld.position.set(wx(LX),ground(LX,LY,4),wz(LY));scene.add(ld);CLRC.push([LX,LY,6]);
+    const stoneM=Mc('#8f887c',{roughness:1}),whiteM=Mc('#f4efe6'),crateM=Mc('#b08458'),sackM=Mc('#d9c9a3'),hayM=Mc('#d8b85a'),darkM=Mc('#5b3a26');
+    const shapeFill=(pts,d,m,o)=>{const s=new THREE.Shape();pts.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();const g2=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});g2.translate(0,0,-d/2);return part(o,g2,m,0,0,0)};
+    function roofPlanes(o,line,d,m,ov=.07,th=.04){for(let i=1;i<line.length;i++){let [ax,ay]=line[i-1],[bx,by]=line[i];const L=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/L,uy=(by-ay)/L;
+      if(i===1){ax-=ux*ov;ay-=uy*ov}if(i===line.length-1){bx+=ux*ov;by+=uy*ov}
+      const r=part(o,new THREE.BoxGeometry(Math.hypot(bx-ax,by-ay),th,d+.12),m,(ax+bx)/2-uy*th/2,(ay+by)/2+ux*th/2,0);r.rotation.z=Math.atan2(by-ay,bx-ax)}}
+    // one barn body: plinth, plank walls, gable/gambrel/shed roof with filled gable ends and white corner boards
+    function barn(P,x,z,{w,d,h,roof='gable',rh=.3,wall='#a8352a',roofC='#3b3d40',dir=1,pl=.8}){const o=og(P,x,0,z),y0=.06+h,wm=TM('plank',wall);
+      part(o,new THREE.BoxGeometry(w+.06,pl+.06,d+.06),stoneM,0,(.06-pl)/2,0);part(o,bxT(w,h,d,.26,.3),wm,0,.06+h/2,0);
+      let line;if(roof==='shed')line=dir>0?[[-w/2,y0],[w/2,y0+rh]]:[[-w/2,y0+rh],[w/2,y0]];
+      else if(roof==='gambrel')line=[[-w/2,y0],[-w*.36,y0+rh*.62],[0,y0+rh],[w*.36,y0+rh*.62],[w/2,y0]];else line=[[-w/2,y0],[0,y0+rh],[w/2,y0]];
+      shapeFill(roof==='shed'?(dir>0?[[-w/2,y0],[w/2,y0+rh],[w/2,y0]]:[[-w/2,y0],[-w/2,y0+rh],[w/2,y0]]):line,d,Mc(wall,{roughness:.85}),o);
+      roofPlanes(o,line,d,Mc(roofC,{roughness:.7}));
+      for(const sx of[-1,1])for(const sz of[-1,1])part(o,new THREE.BoxGeometry(.035,h,.035),whiteM,sx*w/2,.06+h/2,sz*d/2);
+      o.userData={y0,top:y0+rh,w,d,h};return o}
+    function door(o,x,dw,dh,cross=true,col='#7e2a22'){const z=o.userData.d/2+.012,y=.06+dh/2;part(o,new THREE.BoxGeometry(dw,dh,.02),Mc(col),x,y,z);
+      const fr=.03;part(o,new THREE.BoxGeometry(dw+fr,fr,.03),whiteM,x,.06+dh,z);for(const s of[-1,1])part(o,new THREE.BoxGeometry(fr,dh,.03),whiteM,x+s*dw/2,y,z);
+      if(cross){const L=Math.hypot(dw,dh),a=Math.atan2(dh,dw);for(const s of[-1,1])part(o,new THREE.BoxGeometry(L*.94,.022,.028),whiteM,x,y,z+.004).rotation.z=s*a;part(o,new THREE.BoxGeometry(.012,dh,.026),whiteM,x,y,z+.002)}}
+    function loft(o){const u=o.userData,s=Math.min(.26,u.w*.2),y=u.y0+(u.top-u.y0)*.3,z=u.d/2+.012;part(o,new THREE.BoxGeometry(s,s*.9,.02),darkM,0,y,z);
+      part(o,new THREE.BoxGeometry(s+.04,.03,.03),whiteM,0,y+s*.45,z);part(o,new THREE.BoxGeometry(s+.04,.03,.03),whiteM,0,y-s*.45,z);for(const k of[-1,1])part(o,new THREE.BoxGeometry(.03,s*.9,.03),whiteM,k*s/2,y,z)}
+    // goods outside: crates stacked two high on both sides of the door, sacks and hay bales
+    function goods(o,n,dw,{sacks=0,hay=0}={}){const u=o.userData,C2=[],S2=[],H2=[];
+      for(let i=0;i<n;i++){const s=i%2?1:-1,k=i>>1,col=k%3,lay=Math.floor(k/3)%2,row=Math.floor(k/6);C2.push([s*(dw/2+.13+col*.15),lay*.13,u.d/2+.13+row*.16,(i*1.7)%.4-.2])}
+      for(let i=0;i<sacks;i++)S2.push([-u.w/2-.1-(i%2)*.13,0,u.d/2-.05-Math.floor(i/2)*.14,i]);for(let i=0;i<hay;i++)H2.push([u.w/2+.14,0,u.d/2-.1-i*.2,0]);
+      if(C2.length)IM(o,new THREE.BoxGeometry(.13,.13,.13).translate(0,.065,0),crateM,C2);
+      if(S2.length)IM(o,new THREE.SphereGeometry(.07,10,8).scale(1,.75,.85).translate(0,.05,0),sackM,S2);
+      if(H2.length)IM(o,new THREE.CylinderGeometry(.09,.09,.16,12).rotateX(Math.PI/2).translate(0,.09,0),hayM,H2)}
+    function cupola(o,vane){const t=o.userData.top;part(o,new THREE.BoxGeometry(.2,.17,.2),whiteM,0,t+.06,0);part(o,new THREE.ConeGeometry(.17,.16,4).rotateY(Math.PI/4),Mc('#3b3d40'),0,t+.22,0);
+      if(vane){cyl(o,.008,.2,Mc('#2b2724'),0,t+.38,0,6);part(o,new THREE.BoxGeometry(.18,.015,.015),Mc('#2b2724'),0,t+.44,0);part(o,new THREE.ConeGeometry(.03,.06,6).rotateZ(-Math.PI/2),Mc('#c9a54a',{metalness:.6}),.1,t+.44,0)}}
+    function forklift(o,x,z){const f=og(o,x,0,z,-.4);part(f,new THREE.BoxGeometry(.2,.1,.13),Mc('#f2b81e'),0,.09,0);part(f,new THREE.BoxGeometry(.09,.1,.11),Mc('#2b2724'),-.04,.19,0);
+      for(const s of[-1,1])part(f,new THREE.BoxGeometry(.02,.28,.02),Mc('#3a3d40'),.11,.16,s*.04);part(f,new THREE.BoxGeometry(.14,.012,.1),Mc('#3a3d40'),.18,.04,0);
+      for(const [a,b]of[[-.06,1],[-.06,-1],[.07,1],[.07,-1]])cyl(f,.035,.03,Mc('#1d1d1f'),a,.035,b*.07,10).rotation.x=Math.PI/2}
+    const RED='#a8352a',ROOF='#3b3d40';
+    const SPEC=[
+      o=>{const b=barn(o,0,0,{w:.62,d:.46,h:.34,roof:'shed',rh:.14,wall:'#8b6b4c',roofC:'#8d9296',pl:.5});door(b,-.08,.2,.26,false,'#5e4632');goods(b,1,.2,{sacks:2})},
+      o=>{const b=barn(o,0,0,{w:.72,d:.5,h:.38,roof:'shed',rh:.16,wall:'#8b6b4c',roofC:'#8d9296',pl:.5});door(b,-.1,.22,.3,false,'#5e4632');
+        for(const z of[-.2,.2])cyl(o,.02,.34,Mc('#6b4f33'),.72,.17,z,6);const lt=og(o,.55,0,0);roofPlanes(lt,[[-.17,.48],[.22,.33]],.5,Mc('#8d9296'));goods(b,3,.22,{sacks:3})},
+      o=>{const b=barn(o,0,0,{w:.9,d:.62,h:.42,rh:.32,wall:RED,roofC:ROOF});door(b,0,.32,.34);goods(b,4,.32,{sacks:2})},
+      o=>{const b=barn(o,0,0,{w:1,d:.66,h:.44,rh:.36,wall:RED,roofC:ROOF});door(b,0,.36,.36);loft(b);goods(b,6,.36,{sacks:2,hay:2})},
+      o=>{const b=barn(o,0,0,{w:1.2,d:.78,h:.52,rh:.44,wall:RED,roofC:ROOF,pl:1});door(b,0,.42,.44);loft(b);goods(b,8,.42,{sacks:3,hay:2})},
+      o=>{const b=barn(o,0,0,{w:1.2,d:.78,h:.52,rh:.44,wall:RED,roofC:ROOF,pl:1});door(b,0,.42,.44);loft(b);const wl=barn(o,-.85,.03,{w:.5,d:.66,h:.36,roof:'shed',rh:.14,wall:RED,roofC:ROOF});door(wl,0,.2,.28,false);goods(b,10,.42,{hay:3})},
+      o=>{const b=barn(o,0,0,{w:1.4,d:.86,h:.5,roof:'gambrel',rh:.62,wall:RED,roofC:ROOF,pl:1});door(b,0,.48,.43);loft(b);const wl=barn(o,-.95,.04,{w:.5,d:.7,h:.36,roof:'shed',rh:.14,wall:RED,roofC:ROOF});door(wl,0,.2,.28,false);
+        cupola(b,true);goods(b,12,.48,{hay:3})},
+      o=>{const b=barn(o,0,0,{w:1.4,d:.86,h:.5,roof:'gambrel',rh:.62,wall:RED,roofC:ROOF,pl:1});door(b,0,.48,.43);loft(b);for(const s of[-1,1]){const wg=barn(o,s*.95,.04,{w:.5,d:.7,h:.36,roof:'shed',dir:-s,rh:.14,wall:RED,roofC:ROOF});door(wg,0,.2,.28,false)}
+        cupola(b,true);goods(b,14,.48,{sacks:2})},
+      o=>{const b=barn(o,0,0,{w:1.6,d:.92,h:.54,roof:'gambrel',rh:.68,wall:RED,roofC:ROOF,pl:1});door(b,0,.52,.46);loft(b);for(const s of[-1,1]){const wg=barn(o,s*1.05,.04,{w:.5,d:.76,h:.38,roof:'shed',dir:-s,rh:.15,wall:RED,roofC:ROOF});door(wg,0,.22,.3,false)}
+        cupola(b,true);goods(b,18,.52,{sacks:2});forklift(o,.95,.85)},
+      o=>{const b=barn(o,0,0,{w:1.8,d:1,h:.56,roof:'gambrel',rh:.74,wall:RED,roofC:ROOF,pl:1.1});door(b,0,.56,.48);loft(b);for(const s of[-1,1]){const wg=barn(o,s*1.15,.05,{w:.5,d:.82,h:.4,roof:'shed',dir:-s,rh:.16,wall:RED,roofC:ROOF});door(wg,0,.24,.32,false)}
+        cupola(b,true);sign(b,0,.06+.56+.05,.52,.5,.11,signMat('LADEN','#f4efe6','#8e2f25'));goods(b,24,.56,{sacks:2});forklift(o,1.15,.95)}];
+    const STG=SPEC.map(f=>{const o=new THREE.Group();ld.add(o);f(o);o.visible=false;return o});
+    const NAMES=['Skuret','Skur med halvtag','Den lille lade','Lade med høloft','Laden','Laden med sidelade','Den store lade','Lade med to sidelader','Lade med kuppel','Storladen'],
+      CAP=[25,50,75,100,150,200,275,350,450,600],
+      DESC=['Et skævt træskur med bølgeblikstag. Der er kun plads til det allermest nødvendige.','Et halvtag på stolper giver plads til sække og kasser ved siden af skuret.',
+        'Den første rigtige røde lade med saddeltag og hvide krydsdøre.','Høloft i gavlen og de første høballer ved siden af.','En større lade på stensokkel med plads til mange flere kasser.',
+        'En sidelade med halvtag kommer til på venstre side.','Ny bygning med knæktag (gambreltag), kuppel og vejrhane på kippen.','Sidelader på begge sider og stakke af kasser foran.',
+        'Endnu større lade og en gaffeltruck, der kører kasser ind og ud.','Den store røde lade med skilt, to sidelader, kuppel og vejrhane – fuld af varer.'];
+    const ui=document.getElementById('ladeUi'),btns=[...ui.querySelectorAll('button[data-l]')],desc=document.getElementById('ladeDesc'),cap=document.getElementById('ladeCap');
+    let cur=0,popT=-1;
+    function render(){btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));cap.textContent='· trin '+(cur+1)+' · plads til '+CAP[cur]+' varer';desc.textContent=NAMES[cur]+': '+DESC[cur]}
+    function show(i,pop){STG.forEach((s,k)=>{s.visible=k===i;s.scale.set(1,1,1)});cur=i;render();if(pop&&!reduce){popT=0;requestAnimationFrame(step)}}
+    let last=0;function step(ts){if(popT<0)return;if(!last)last=ts;popT+=Math.min(.05,(ts-last)/1000);last=ts;const u=Math.min(1,popT/.8),sy=u>=1?1:1-Math.exp(-5*u)*Math.cos(11*u),sxz=1+(1-sy)*.22;
+      STG[cur].scale.set(sxz,Math.max(.02,sy),sxz);if(u<1)requestAnimationFrame(step);else{popT=-1;last=0;STG[cur].scale.set(1,1,1)}}
+    function closeUp(){if(!zone||zone.name!=='Gården'||fly)return;const c=ld.position.clone().add(new THREE.Vector3(0,.3,.2)),PO=THREE.MathUtils.degToRad(zone.p||50),d=2.6+cur*.22;
+      startFly(c.clone().add(new THREE.Vector3(0,Math.cos(PO)*d,Math.sin(PO)*d)),c)}
+    btns.forEach((b,k)=>b.onclick=()=>{const same=k===cur;if(!same)show(k,true);closeUp()});
+    show(0,false);ladeSet=i=>show(i,false);lab(LX,LY,2.6,'Laden (trin 10)')}
 
   // ===================== ØRE-BAKKEN: Radio Stenbygaard (trin 3) next to Møllen =====================
   const OB=Ar();
@@ -1423,7 +1505,7 @@ let endTick=()=>{};
   const eL=ELBL.map(l=>{const d=document.createElement('div');d.className='elbl';d.textContent=l.t;lw2.appendChild(d);return{...l,d}});
   const END_TXT='Slutbillede · sådan kan øen se ud efter cirka et år';
   function setEnd(on){endD.visible=on;endOn=on;if(!on&&zone&&grassCache.has(zone))grassCache.get(zone).visible=true;for(const o of NOWHIDE)o.visible=!on;for(const o of endOnly)o.visible=on;tornSail.visible=on;if(tornScrap)tornScrap.visible=!on;for(const o of colD.children)if(o!==cafeRoot)o.visible=on;clearTrees(on);paint();
-    if(cafeRoot){(on?endD:colD).add(cafeRoot);cafeRoot.scale.setScalar(on?1.35:1);}cafeShow?.(on?2:0);bEnd.setAttribute('aria-pressed',on);document.body.classList.toggle('endmode',on);
+    if(cafeRoot){(on?endD:colD).add(cafeRoot);cafeRoot.scale.setScalar(on?1.35:1);}cafeShow?.(on?2:0);ladeSet(on?9:0);bEnd.setAttribute('aria-pressed',on);document.body.classList.toggle('endmode',on);
     if(!zone)hp.textContent=on?END_TXT:hudP0}
   bEnd.onclick=()=>setEnd(bEnd.getAttribute('aria-pressed')!=='true');
   const v3=new THREE.Vector3();let blink=0;

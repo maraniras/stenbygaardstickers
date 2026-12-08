@@ -239,7 +239,7 @@ Caféen på Col du Bananier er første eksempel på en bygning, der opgraderes i
 | Seværdigheder | 3 | 3 | Caféen, Næsefyret, Havnen, Rådhuset |
 | Produktion | 3 | 6 (synligt skifte ved 1, 3 og 6) | Bageri, mølle, bananplantage, fiskerbåd |
 | Byens huse | 5 | 5 | Hytte → rækkehus → byhus → etageejendom → højhus |
-| Lager og silo | 2–3 | 10–15 | Lageret og siloen |
+| Lade og silo | 10 | 10–15 | Laden og Siloen på gården |
 | Infrastruktur | 1–2 | 1–2 | Broen til fyret, veje, kaj |
 | Marker, dyr og pynt | 0 | 0 | Man bygger flere i stedet for at opgradere |
 
