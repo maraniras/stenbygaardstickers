@@ -5,12 +5,13 @@ import type { AdventDraw } from '../christmas/advent-draw'
 import { adventPhysicalWinners } from '../christmas/advent-admin'
 import { adventPrizeIcon } from '../../../shared/utils/advent-rewards'
 import { isParcelPhysical, parcelRewardIcon } from '../../../shared/utils/parcel-rewards'
-import { CROSSWORD_PHYSICAL_PRIZE } from '../../../shared/utils/crossword'
+import { crosswordPhysicalPrize } from '../../../shared/utils/crossword'
+import { CROSSWORDS } from '../../../shared/utils/crosswords'
 export function personalPrizes(
   name: string,
   wallet: Pick<EconomyRecord, 'advent' | 'parcelRewards'> | undefined,
   draw: AdventDraw | undefined,
-  crossword: CrosswordState,
+  crossword: CrosswordState | CrosswordState[],
 ): PersonalPrize[] {
   const prizes: PersonalPrize[] = []
   if (wallet) {
@@ -39,15 +40,19 @@ export function personalPrizes(
       })
     }
   }
-  if (crossword.winner && sameName(crossword.winner.name, name))
+  for (const state of Array.isArray(crossword) ? crossword : [crossword]) {
+    const id = state.id || '1'
+    const prize = crosswordPhysicalPrize(id)
+    if (!prize || !state.winner || !sameName(state.winner.name, name)) continue
     prizes.push({
-      id: 'crossword:1',
-      title: 'RTA-kop',
-      image: CROSSWORD_PHYSICAL_PRIZE.image,
-      source: 'På Tværs #1',
-      earnedAt: crossword.winner.at,
-      deliveredAt: crossword.prizeDeliveredAt ?? null,
-      url: '/spil/krydsord',
+      id: 'crossword:' + id,
+      title: prize.title,
+      image: prize.image,
+      source: CROSSWORDS[id].title,
+      earnedAt: state.winner.at,
+      deliveredAt: state.prizeDeliveredAt ?? null,
+      url: id === '1' ? '/spil/krydsord' : '/spil/krydsord?id=' + id,
     })
+  }
   return prizes.sort((a, b) => b.earnedAt.localeCompare(a.earnedAt) || a.id.localeCompare(b.id))
 }

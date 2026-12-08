@@ -40,7 +40,7 @@ export const CROSSWORDS = {
     winnerPrize: 1000,
     completionPrize: 50,
     badge: '',
-    physicalPrize: false,
+    physicalPrize: true,
     profileFrame: 'crossword-3-winner',
     profileBanner: 'crossword-3-winner',
   },

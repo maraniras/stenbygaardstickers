@@ -4,11 +4,12 @@ import { CROSSWORDS, isCrosswordId, crosswordPuzzleReady } from '../../../shared
 const requestedId = useRoute().query.id
 const puzzleId = isCrosswordId(requestedId) ? requestedId : '1'
 const definition = CROSSWORDS[puzzleId]
+const physicalPrize = crosswordPhysicalPrize(puzzleId)
 const puzzleReady = crosswordPuzzleReady(puzzleId)
 const puzzleQuery = { id: puzzleId }
 
 import type { CrosswordView, CrosswordPushStatus } from '../../../shared/types/crossword'
-import { CROSSWORD_PHYSICAL_PRIZE } from '../../../shared/utils/crossword'
+import { crosswordPhysicalPrize } from '../../../shared/utils/crossword'
 import { profileFrame } from '../../../shared/utils/profile-frames'
 type AdminCrosswordView = CrosswordView & {
   pushStatus: CrosswordPushStatus
@@ -123,7 +124,7 @@ async function save() {
           class="mug-prize"
           :src="
             definition.physicalPrize
-              ? CROSSWORD_PHYSICAL_PRIZE.image
+              ? physicalPrize?.image
               : definition.badge
                 ? '/badges/custom/crossword-marvel-winner.webp'
                 : profileFrame(definition.profileFrame)?.image
@@ -131,7 +132,7 @@ async function save() {
           alt="Vinderpræmie"
         />
         <strong
-          >Én vinder · {{ definition.physicalPrize ? 'RTA-kop + ' : ''
+          >Én vinder · {{ physicalPrize ? physicalPrize.title + ' + ' : ''
           }}{{ definition.winnerPrize }} bananer{{
             definition.badge ? ' + vinderbadge' : ''
           }}</strong
@@ -160,8 +161,8 @@ async function save() {
         <p>
           {{
             view.prizeDeliveredAt
-              ? 'RTA-koppen er udleveret.'
-              : 'RTA-koppen afventer udlevering til ' + view.winner.name + '.'
+              ? physicalPrize?.title + ' er udleveret.'
+              : physicalPrize?.title + ' afventer udlevering til ' + view.winner.name + '.'
           }}
         </p>
         <button
@@ -174,7 +175,7 @@ async function save() {
               ? 'Gemmer…'
               : view.prizeDeliveredAt
                 ? 'Fortryd udlevering'
-                : 'Markér kop som udleveret'
+                : 'Markér præmie som udleveret'
           }}
         </button>
       </div>

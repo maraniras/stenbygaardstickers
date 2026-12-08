@@ -1,5 +1,5 @@
 import type { CrosswordState } from '../types/crossword'
-import { crosswordPuzzleReady } from './crosswords'
+import { crosswordPuzzleReady, type CrosswordId } from './crosswords'
 
 export const CROSSWORD_PRIZE = 1000
 export const CROSSWORD_PHYSICAL_PRIZE = {
@@ -7,6 +7,19 @@ export const CROSSWORD_PHYSICAL_PRIZE = {
   title: 'RTA-kop',
   image: '/games/prizes/rta-mug-laurel-v2.webp',
 } as const
+const PHYSICAL_PRIZES: Partial<
+  Record<CrosswordId, { kind: string; title: string; image: string }>
+> = {
+  '1': CROSSWORD_PHYSICAL_PRIZE,
+  '3': {
+    kind: 'haribo-vampyrer',
+    title: 'En pose Haribo Vampyrer',
+    image: '/games/advent/vampiri-christmas-v1.webp',
+  },
+}
+export function crosswordPhysicalPrize(id: CrosswordId = '1') {
+  return PHYSICAL_PRIZES[id]
+}
 export const CROSSWORD_WINNER_BADGE = 'crossword-1-winner'
 export function crosswordOpen(state: CrosswordState, now = new Date()) {
   return (

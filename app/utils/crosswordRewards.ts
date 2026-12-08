@@ -1,11 +1,13 @@
 import { CROSSWORDS, isCrosswordId } from '../../shared/utils/crosswords'
 import { profileFrame } from '../../shared/utils/profile-frames'
 import { profileBanner } from '../../shared/utils/profile-banners'
-import { CROSSWORD_PHYSICAL_PRIZE } from '../../shared/utils/crossword'
+import { crosswordPhysicalPrize } from '../../shared/utils/crossword'
 import { badgeIcon } from './badgeIcons'
 
 export function crosswordCompletionRewards(id: string, won: boolean, amount?: number) {
-  const definition = CROSSWORDS[isCrosswordId(id) ? id : '1']
+  const puzzleId = isCrosswordId(id) ? id : '1'
+  const definition = CROSSWORDS[puzzleId]
+  const physicalPrize = crosswordPhysicalPrize(puzzleId)
   const bananas =
     amount !== undefined && Number.isFinite(amount) && amount >= 0
       ? amount
@@ -27,12 +29,12 @@ export function crosswordCompletionRewards(id: string, won: boolean, amount?: nu
     const banner = profileBanner(definition.profileBanner)
     if (banner)
       items.push({ kind: 'banner', label: 'Profilbanner', name: banner.name, image: banner.image })
-    if (definition.physicalPrize)
+    if (physicalPrize)
       items.push({
         kind: 'physical',
-        label: CROSSWORD_PHYSICAL_PRIZE.title,
-        name: CROSSWORD_PHYSICAL_PRIZE.title,
-        image: CROSSWORD_PHYSICAL_PRIZE.image,
+        label: physicalPrize.title,
+        name: physicalPrize.title,
+        image: physicalPrize.image,
       })
   }
   return { bananas, items }

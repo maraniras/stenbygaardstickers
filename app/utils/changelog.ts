@@ -19,6 +19,7 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     version: '3.0.0.2',
+    date: '2026-12-08',
     notes: [],
     sections: [
       {
@@ -26,6 +27,7 @@ export const CHANGELOG: Release[] = [
         items: [
           'Ledetrådsfelterne er mørkere og har mere diskrete kanter i mørk visning.',
           'Pilene til forrige og næste ord er centreret lodret i ledetrådsbjælken.',
+          'Første løsning af På Tværs #3 vinder nu også en pose Haribo Vampyrer oven i de 1.000 bananer, profilrammen og banneret.',
         ],
       },
     ],

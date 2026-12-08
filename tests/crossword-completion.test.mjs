@@ -66,7 +66,7 @@ test('winner rewards match the actual competition, with only bananas for other s
     ['1', 1000, true, true],
     ['marvel', 500, true, false],
     ['2', 1000, false, false],
-    ['3', 1000, false, false],
+    ['3', 1000, false, true],
     ['christmas', 500, false, false],
   ]) {
     const winner = a.crosswordCompletionRewards(id, true)

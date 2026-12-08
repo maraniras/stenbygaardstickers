@@ -61,3 +61,65 @@ for (const remote of [false, true])
     assert.equal(undone.deliveredAt, null)
     assert.equal((await a.readCrossword()).winner.name, 'Nicole')
   })
+
+test('#3 adds Haribo only for the winner, alongside the existing bananas and cosmetics', () => {
+  const h = crosswordSetup()
+  const a = h.api
+  h.load('app/utils/crosswordRewards.ts')
+  h.load('server/domains/economy/prizes.ts')
+  const prize = a.crosswordPhysicalPrize('3')
+  assert.equal(prize.title, 'En pose Haribo Vampyrer')
+  assert.ok(existsSync('public' + prize.image))
+  assert.equal(a.crosswordPhysicalPrize('1').title, 'RTA-kop')
+  assert.equal(a.crosswordPhysicalPrize('2'), undefined)
+  const won = a.crosswordCompletionRewards('3', true)
+  assert.equal(won.bananas, 1000)
+  assert.deepEqual(
+    Array.from(won.items, (row) => row.kind),
+    ['frame', 'banner', 'physical'],
+  )
+  assert.equal(won.items.at(-1).name, prize.title)
+  const completed = a.crosswordCompletionRewards('3', false)
+  assert.equal(completed.bananas, 50)
+  assert.equal(completed.items.length, 0)
+  const state = a.freshCrossword('3')
+  state.winner = { name: 'Nicole', at: '2026-12-08T12:00:00Z' }
+  const rows = a.personalPrizes('Nicole', undefined, undefined, [a.freshCrossword(), state])
+  assert.equal(rows.length, 1)
+  assert.equal(rows[0].id, 'crossword:3')
+  assert.equal(rows[0].title, prize.title)
+  assert.equal(rows[0].url, '/spil/krydsord?id=3')
+  assert.equal(rows[0].deliveredAt, null)
+  assert.equal(a.personalPrizes('Mathias', undefined, undefined, [state]).length, 0)
+})
+
+for (const remote of [false, true])
+  test(`admin delivery of Haribo belongs only to #3's winner (${remote ? 'Redis' : 'local'})`, async () => {
+    const h = crosswordSetup(remote)
+    const a = h.api
+    const post = route(a)
+    const query = { id: '3' }
+    await assert.rejects(post({ query, body: { delivered: true } }), { statusCode: 401 })
+    await assert.rejects(post({ query, admin: true, body: { delivered: true } }), {
+      statusCode: 409,
+    })
+    await a.mutateCrossword((state) => {
+      state.winner = { name: 'Anna', at: '2026-12-08T12:00:00Z' }
+    }, '3')
+    const delivered = await post({
+      query,
+      admin: true,
+      body: { delivered: true, winner: 'Mathias' },
+    })
+    assert.ok(delivered.deliveredAt)
+    assert.equal(
+      (await post({ query, admin: true, body: { delivered: true } })).deliveredAt,
+      delivered.deliveredAt,
+    )
+    assert.equal((await a.readCrossword('3')).winner.name, 'Anna')
+    assert.equal((await a.readCrossword('1')).prizeDeliveredAt, undefined)
+    assert.equal((await post({ query, admin: true, body: { delivered: false } })).deliveredAt, null)
+    await assert.rejects(post({ query: { id: '2' }, admin: true, body: { delivered: true } }), {
+      statusCode: 400,
+    })
+  })

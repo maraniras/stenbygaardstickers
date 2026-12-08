@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   const body = await readBody<{ delivered?: unknown }>(event)
   if (typeof body?.delivered !== 'boolean')
     throw createError({ statusCode: 400, statusMessage: 'Vælg om præmien er udleveret.' })
-  if (id !== '1')
+  if (!crosswordPhysicalPrize(id))
     throw createError({ statusCode: 400, statusMessage: 'Dette krydsord har ingen fysisk præmie.' })
   const now = new Date().toISOString()
   const { state } = await mutateCrossword((current) => {

@@ -31,11 +31,13 @@ defineProps<{ puzzleId?: string }>()
     /><span>{{
       puzzleId === 'christmas'
         ? '500 bananer + juleprofilramme og banner · Øvrige løsninger: 50 bananer'
-        : puzzleId === '2' || puzzleId === '3'
-          ? '1.000 bananer + profilramme og banner · Øvrige løsninger: 50 bananer'
-          : puzzleId === 'marvel'
-            ? '500 bananer + vinderbadge + profilramme og banner · Øvrige løsninger: 50 bananer'
-            : 'RTA-kop + 1.000 bananer + vinderbadge + profilramme og banner'
+        : puzzleId === '3'
+          ? 'En pose Haribo Vampyrer + 1.000 bananer + profilramme og banner · Øvrige løsninger: 50 bananer'
+          : puzzleId === '2'
+            ? '1.000 bananer + profilramme og banner · Øvrige løsninger: 50 bananer'
+            : puzzleId === 'marvel'
+              ? '500 bananer + vinderbadge + profilramme og banner · Øvrige løsninger: 50 bananer'
+              : 'RTA-kop + 1.000 bananer + vinderbadge + profilramme og banner'
     }}</span>
   </div>
 </template>

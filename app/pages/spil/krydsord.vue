@@ -67,8 +67,8 @@ const opening = computed(() =>
       <span>{{
         puzzleId === '2' || puzzleId === '3' || puzzleId === 'christmas'
           ? view.winner.name === name
-            ? `Du har vundet ${view.winnerPrize.toLocaleString('da-DK')} bananer samt den eksklusive profilramme og profilbanneret! Find dem under dine indstillinger.`
-            : `Vinderen har fået ${view.winnerPrize.toLocaleString('da-DK')} bananer, profilrammen og profilbanneret. Du får ${view.completionPrize} bananer, når du løser krydsordet.`
+            ? `Du har vundet ${puzzleId === '3' ? 'en pose Haribo Vampyrer, ' : ''}${view.winnerPrize.toLocaleString('da-DK')} bananer samt den eksklusive profilramme og profilbanneret! Find dem under dine indstillinger.`
+            : `Vinderen har fået ${puzzleId === '3' ? 'en pose Haribo Vampyrer, ' : ''}${view.winnerPrize.toLocaleString('da-DK')} bananer, profilrammen og profilbanneret. Du får ${view.completionPrize} bananer, når du løser krydsordet.`
           : view.winner.name === name
             ? marvel
               ? 'Du har vundet 500 bananer, vinderbadgen samt den eksklusive profilramme og profilbanneret! Vælg ramme og banner under dine indstillinger.'
