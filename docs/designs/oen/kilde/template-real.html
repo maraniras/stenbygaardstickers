@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bcd6e4;font:16px/1.4 
 #labels.hide{display:none}
 .lbl{pointer-events:auto;cursor:pointer;border:0;font-family:inherit}
 .lbl:hover,.lbl:focus-visible{background:rgba(224,138,30,.92);outline:none}
-body.zoned #labels,body.zoned #bEmil,body.zoned #bNames,body.zoned #bSpin{display:none}
+body.zoned #labels,body.zoned #bEmil,body.zoned #bNames,body.zoned #bSpin,body.zoned #bPan{display:none}
 #bBack{display:none}body.zoned #bBack{display:inline-block}
 #elabels{position:fixed;inset:0;pointer-events:none}
 .elbl{position:absolute;left:0;top:0;font-weight:700;font-size:12px;color:#13324a;background:rgba(255,248,230,.9);padding:0 8px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
@@ -51,7 +51,7 @@ body[data-zone="Col du Bananier"] #cafeUi{display:block}
 <div id="vignette"></div>
 <div id="labels"></div>
 <div id="elabels"></div>
-<div class="hud"><h1>Emils ø</h1><p>Konceptskitse · tryk på et sted for at zoome ind · træk for at dreje</p></div>
+<div class="hud"><h1>Emils ø</h1><p>Konceptskitse · tryk på et sted for at zoome ind · træk for at dreje · Flyt, højreklik eller to fingre for at flytte</p></div>
 <div id="cafeUi" role="group" aria-label="Café Bananier – opgraderingstrin"><p class="ct">Café Bananier</p>
 <div class="cb"><button type="button" data-s="0" aria-pressed="true">1 · Kaffevogn</button><button type="button" data-s="1" aria-pressed="false">2 · Café</button><button type="button" data-s="2" aria-pressed="false">3 · Lodge</button></div>
 <p class="cd" id="cafeDesc"></p></div>
@@ -60,6 +60,7 @@ body[data-zone="Col du Bananier"] #cafeUi{display:block}
 <button id="bEmil" type="button" aria-pressed="false">Vis Emil</button>
 <button id="bNames" type="button" aria-pressed="true">Navne</button>
 <button id="bSpin" type="button" aria-pressed="true">Drej</button>
+<button id="bPan" type="button" aria-pressed="false">Flyt</button>
 <button id="bEnd" type="button" aria-pressed="false">Slutbillede</button>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -180,7 +181,10 @@ const scene=new THREE.Scene();scene.fog=new THREE.Fog('#cadbe3',120,340);
 const camera=new THREE.PerspectiveCamera(36,1,.1,2000);
 const controls=new OrbitControls(camera,canvas);
 controls.target.set(0,0,3.75);controls.enableDamping=true;controls.minDistance=6;controls.maxDistance=190;controls.maxPolarAngle=1.38;
-controls.autoRotate=!reduce;controls.autoRotateSpeed=.35;
+controls.autoRotate=!reduce;controls.autoRotateSpeed=.35;controls.screenSpacePanning=false;controls.listenToKeyEvents(window);controls.keyPanSpeed=12;
+let panMode=false;function setPanMode(on){panMode=on;const L=on?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE,R=on?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;controls.mouseButtons={LEFT:L,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:R};controls.touches={ONE:on?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN}}
+function clampFree(){const t=controls.target,R=33,l=Math.hypot(t.x,t.z);if(l>R){const s=(l-R)/l,ox=t.x*s,oz=t.z*s;t.x-=ox;t.z-=oz;camera.position.x-=ox;camera.position.z-=oz}
+  const gy=Math.max(0,heightAt(t.x/K+C,t.z/K+C)),dy=(gy-t.y)*.08;t.y+=dy;camera.position.y+=dy}
 const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(52),THREE.MathUtils.degToRad(-35));
 function makeSky(){const s=new Sky();s.scale.setScalar(1500);const u=s.material.uniforms;u.turbidity.value=4.5;u.rayleigh.value=1.1;u.mieCoefficient.value=.004;u.mieDirectionalG.value=.82;u.sunPosition.value.copy(sunDir);return s}
 scene.add(makeSky());
@@ -492,15 +496,15 @@ function enterZone(z){if(fly||zone===z)return;
     Object.assign(controls,{enableRotate:false,screenSpacePanning:false,minDistance:z.minD||z.d*.6,maxDistance:z.d*1.4,minPolarAngle:PO,maxPolarAngle:PO});
     controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN}})}
 function leaveZone(){if(!zone||fly)return;const z=zone;setShadow(null);
-  Object.assign(controls,{enableRotate:true,screenSpacePanning:true,minDistance:6,maxDistance:190,minPolarAngle:0,maxPolarAngle:1.38});
-  controls.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+  Object.assign(controls,{enableRotate:true,screenSpacePanning:false,minDistance:6,maxDistance:190,minPolarAngle:0,maxPolarAngle:1.38});
+  setPanMode(panMode);
   document.body.classList.remove('zoned');delete document.body.dataset.zone;hudT.textContent='Emils ø';hudP.textContent=hudP0;
   startFly(saved.pos,saved.tgt,()=>{if(z.detail)z.detail.visible=false;zone=null;controls.autoRotate=saved.spin&&!reduce;bS.setAttribute('aria-pressed',controls.autoRotate)})}
 function stepFly(dt){if(!fly)return false;fly.t+=dt;const k=fly.dur?ease(Math.min(1,fly.t/fly.dur)):1;
   camera.position.lerpVectors(fly.fp,fly.tp,k);controls.target.lerpVectors(fly.ft,fly.tt,k);
   camera.position.y+=Math.sin(k*Math.PI)*fly.fp.distanceTo(fly.tp)*.12;camera.lookAt(controls.target);
   if(k>=1){const d=fly.done;fly=null;controls.enabled=true;controls.update();d&&d()}return true}
-function clampZone(){if(!zone||fly)return;const c=at(...zone.c),dx=controls.target.x-c.x,dz=controls.target.z-c.z,R=zone.r*K,l=Math.hypot(dx,dz);
+function clampZone(){if(fly)return;if(!zone)return clampFree();const c=at(...zone.c),dx=controls.target.x-c.x,dz=controls.target.z-c.z,R=zone.r*K,l=Math.hypot(dx,dz);
   if(l>R){const s=(l-R)/l,ox=dx*s,oz=dz*s;controls.target.x-=ox;controls.target.z-=oz;camera.position.x-=ox;camera.position.z-=oz}
   const gy=Math.max(0,heightAt(controls.target.x/K+C,controls.target.z/K+C)),dy=(gy-controls.target.y)*.15;controls.target.y+=dy;camera.position.y+=dy}
 {const ray=new THREE.Raycaster(),nd=new THREE.Vector2();let down=null;
@@ -1367,6 +1371,7 @@ bE.onclick=()=>{emilOn=!emilOn;bE.setAttribute('aria-pressed',emilOn);paint()};
 bN.onclick=()=>{const on=bN.getAttribute('aria-pressed')!=='true';bN.setAttribute('aria-pressed',on);lw.classList.toggle('hide',!on)};
 bS.setAttribute('aria-pressed',controls.autoRotate);
 document.getElementById('bBack').onclick=leaveZone;addEventListener('keydown',e=>{if(e.key==='Escape')leaveZone()});
+const bP=document.getElementById('bPan');bP.onclick=()=>{setPanMode(!panMode);bP.setAttribute('aria-pressed',panMode)};
 bS.onclick=()=>{controls.autoRotate=!controls.autoRotate;bS.setAttribute('aria-pressed',controls.autoRotate)};
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
