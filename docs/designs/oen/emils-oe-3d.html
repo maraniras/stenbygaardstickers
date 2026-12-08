@@ -201,10 +201,13 @@ const P=v=>(v+PAD)/(G-1)*TS;
 const col=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const lerpC=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
 const C_SEA0=col('#d6c592'),C_SEA1=col('#2d6a70'),C_WET=col('#c4b184'),C_SAND=col('#e0d1a3'),C_G1=col('#5f8a3a'),C_G2=col('#83a24f'),C_DRY=col('#97a25a'),C_FOR=col('#55642e'),C_BAN=col('#cfae45'),C_BAN2=col('#e0c25a'),C_TIP=col('#4c3825'),C_TOP=col('#7c8a45'),C_LUSH=col('#467a30'),C_MEAD=col('#a9ad5e'),C_CLOV=col('#3e6c2d');
+const C_ROCK0=col('#6f6a62'),C_ROCK1=col('#9a948a'),C_ROCKW=col('#5d6a62');
+// rocky shore wherever the forest meets the sea (mostly the north behind Col)
+const rockAt=(px,py)=>inHair(px,py+4)?ss(2,9,hairline(px)-py)*(px<45&&py>84?.5:1):0;
 const base=document.createElement('canvas');base.width=base.height=G;const bgc=base.getContext('2d');const id=bgc.createImageData(G,G);
 for(let y=0;y<G;y++)for(let x=0;x<G;x++){const i=y*G+x,px=x-PAD,py=y-PAD,h=H[i],n=fbm(px*.09,py*.09);let c;
-  if(h<-.02)c=lerpC(C_SEA0,C_SEA1,mask[i]?ss(-.02,-.32,h):ss(-.02,-1.4,h));
-  else{const sand=lerpC(C_WET,C_SAND,ss(0,.22,h));const n2=fbm(px*.022+11,py*.022-4),n3=fbm(px*.16+5,py*.16);let gr=lerpC(C_G1,C_G2,n);
+  const rk=rockAt(px,py);if(h<-.02)c=lerpC(lerpC(C_SEA0,C_ROCKW,rk),C_SEA1,mask[i]?ss(-.02,-.32,h):ss(-.02,-1.4,h));
+  else{const sand=lerpC(lerpC(C_WET,C_SAND,ss(0,.22,h)),lerpC(C_ROCK0,C_ROCK1,n),rk);const n2=fbm(px*.022+11,py*.022-4),n3=fbm(px*.16+5,py*.16);let gr=lerpC(C_G1,C_G2,n);
     gr=lerpC(gr,C_LUSH,ss(.56,.74,n2)*.75);gr=lerpC(gr,C_MEAD,ss(.44,.27,n2)*.6);gr=lerpC(gr,C_CLOV,ss(.6,.78,n3)*.35);gr=lerpC(gr,C_DRY,ss(.95,1.8,h)*.6);
     if(inHair(px,py))gr=lerpC(gr,C_FOR,ss(0,6,hairline(px)-py));const mt=MTN[i];gr=lerpC(gr,lerpC(C_BAN,C_BAN2,ss(1.5,3.2,mt)),ss(.6,1.3,mt));gr=lerpC(gr,C_TIP,MTIP[i]*ss(.25,.8,mt));gr=lerpC(gr,C_TOP,MTOP[i]);c=lerpC(sand,gr,ss(.26,.4,h))}
   const f=mask[i]?0:Math.max(0,1-Math.abs(DOUT[i]-1.2)/1.4)*.55;c=lerpC(c,[245,245,238],f);
@@ -232,7 +235,7 @@ function paint(){
   for(const[x,y,s,r]of WORN){g.save();g.translate(P(x),P(y));g.rotate(r);g.fillStyle='rgba(150,135,90,.22)';g.beginPath();g.ellipse(0,0,s/(G-1)*TS,s*.6/(G-1)*TS,0,0,7);g.fill();g.restore()}
   g.lineWidth=1.6;for(const[x,y,c]of TUFTS){g.strokeStyle=c>.55?'rgba(30,70,20,.35)':'rgba(190,210,120,.3)';const X=P(x),Y=P(y);g.beginPath();g.moveTo(X-2,Y+2);g.lineTo(X-1,Y-3);g.moveTo(X,Y+2);g.lineTo(X+.5,Y-4);g.moveTo(X+2,Y+2);g.lineTo(X+3,Y-2.5);g.stroke()}
   g.globalAlpha=.8;for(const[x,y,c]of FLOWERS){g.fillStyle=c;g.beginPath();g.arc(P(x),P(y),1.4,0,7);g.fill()}g.globalAlpha=1;
-  field(116,161,14,8,-.12,'#b39a52','#9c8443',9);field(100,166,12,7,-.08,'#6f7f37','#5a6a2c',8);
+  field(116,161,14,8,-.12,'#b39a52','#9c8443',9);field(97,176,11,6,-.08,'#6f7f37','#5a6a2c',8);
   field(132,181,10,6,.08,'#7a5b3c','#5f452c',7);field(84,178,9,6,-.06,'#86964a','#6c7b38',6);
   g.lineCap=g.lineJoin='round';
   const stroke=(p,w,c)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(P(x),P(y)):g.moveTo(P(x),P(y)));g.lineWidth=w;g.strokeStyle=c;g.stroke()};
@@ -580,6 +583,11 @@ const splT=new THREE.CanvasTexture(splC);
        float f=(1.-smoothstep(16.,58.,distance(cameraPosition,vWp)))*.75;diffuseColor.rgb*=mix(vec3(1.),det,f);}`)};
   m.customProgramCacheKey=()=>'ground-detail';m.needsUpdate=true}
 
+// rocks and cliffs along the forest coast instead of sand
+{let s=991;const rr=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};const L=[];for(let i=0;i<80000&&L.length<750;i++){const px=rr()*290-20,py=rr()*150-20,h=heightAt(px,py);if(h<-.45||h>.55||rockAt(px,py)<.5||(px<45&&py>84))continue;L.push([px,py,h])}
+  const im=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),M('#7d776e',{roughness:.95,flatShading:true}),L.length),d=new THREE.Object3D(),cc=new THREE.Color();
+  L.forEach(([px,py,h],i)=>{const sz=.25+rr()*.6;d.position.set(wx(px),Math.max(h,-.25)+sz*.25,wz(py));d.rotation.set(rr()*3,rr()*3,rr()*3);d.scale.set(sz*(1+rr()*.6),sz*(.7+rr()*.8),sz*(1+rr()*.5));d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,cc.set(rr()<.5?'#8a847a':'#6e6860'))});
+  im.castShadow=im.receiveShadow=true;scene.add(im)}
 // (perf) merge static parts: every small building/prop becomes one mesh per material instead of dozens of meshes
 let mergeStatic;
 {const mkey=m=>[m.type,m.color?.getHexString(),m.emissive?.getHexString(),m.roughness,m.metalness,m.map?.uuid,m.opacity,m.transparent,m.side,m.flatShading,m.envMapIntensity].join('|');
@@ -642,7 +650,7 @@ const tuftG=(()=>{const parts=[];for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3,h
   b.translate(Math.cos(a)*.018,0,Math.sin(a)*.018);b.rotateY(a);parts.push(b)}const g2=mergeGeometries(parts);const nn=new Float32Array(g2.attributes.position.count*3);for(let i=1;i<nn.length;i+=3)nn[i]=1;g2.setAttribute('normal',new THREE.BufferAttribute(nn,3));return g2})();
 const tuftM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,envMapIntensity:.5,side:THREE.DoubleSide});windify(tuftM,.09,'tuft');
 const pebM=M('#ffffff',{roughness:.95,flatShading:true}),pebG=new THREE.IcosahedronGeometry(.03,0);
-const FIELDS=[[116,161,14,8],[100,166,12,7],[132,181,10,6],[84,178,9,6]];
+const FIELDS=[[116,161,14,8],[97,176,11,6],[132,181,10,6],[84,178,9,6]];
 const grassCache=new Map();let grassZone=null;
 function buildGrass(z){const grp2=new THREE.Group(),R=z.r+6,N=2600,tufts=new THREE.InstancedMesh(tuftG,tuftM,N),pebs=new THREE.InstancedMesh(pebG,pebM,400);
   tufts.receiveShadow=true;pebs.receiveShadow=true;tufts.count=pebs.count=0;let s=z.c[0]*31+z.c[1];const rr=()=>{s=(s*16807+7)%2147483647;return (s-1)/2147483646};
@@ -664,9 +672,9 @@ function gfxTick(t){windU.value=reduce?0:t;
 // ---------- Café Bananier: one modular building in three upgrade stages (Kaffevogn → Café → Lodge) ----------
 // Everything is code-built: procedural canvas textures with Sobel normal maps give planks, stones and roof tiles real relief,
 // each stage is merged per material on its own, and only the active stage is visible.
-let cafeTick=()=>{},cafeShow=null;
+let cafeTick=()=>{},cafeShow=null,cafeRoot=null;
 {const [ax,ay]=STEM,top=heightAt(ax,ay);
-  const root=new THREE.Group();placeAt(root,ax,ay,-.08,-.3);root.position.y=top;root.rotation.y=.25;colD.add(root);
+  const root=new THREE.Group();placeAt(root,ax,ay,-.08,-.3);root.position.y=top;root.rotation.y=.25;colD.add(root);cafeRoot=root;
   const hs=(a,b)=>{const n=Math.sin(a*127.1+b*311.7)*43758.5453;return n-Math.floor(n)};
   function hTex(S,fn,str=3){const C2=document.createElement('canvas'),N=document.createElement('canvas');C2.width=C2.height=N.width=N.height=S;
     const gc=C2.getContext('2d'),gn=N.getContext('2d'),ci=gc.createImageData(S,S),ni=gn.createImageData(S,S),H=new Float32Array(S*S);
@@ -899,13 +907,15 @@ let cafeTick=()=>{},cafeShow=null;
 
 
 // ---------- Slutbillede: the island after ~1 year, every place built and upgraded to its last stage ----------
-// Toggle with the "Slutbillede" button. Everything is code-built (shared kit from Café Bananier + facade tile textures),
-// merged per material per area, hidden until switched on, so the normal sketch costs nothing extra.
+// Toggle with the "Slutbillede" button. Everything is code-built (facade tile textures + simple parts),
+// merged per material, hidden until switched on, so the normal sketch costs nothing extra.
 let endTick=()=>{};
 {const endD=new THREE.Group();endD.visible=false;scene.add(endD);
   const Ar=()=>{const o=new THREE.Group();endD.add(o);return o};
+  // ground under a footprint: highest point, so nothing sinks into a slope (the deep plinth fills the low side)
+  const ground=(px,py,r=0)=>{let h=heightAt(px,py);if(r)for(let a=0;a<6.28;a+=.785)for(const f of[.5,1])h=Math.max(h,heightAt(px+Math.cos(a)*r*f,py+Math.sin(a)*r*f));return Math.max(h,0)};
   const Wp=(px,py,lift=0)=>new THREE.Vector3(wx(px),Math.max(heightAt(px,py),0)+lift,wz(py));
-  const eg=(P,px,py,rot=0,lift=0)=>{const o=new THREE.Group();o.position.copy(Wp(px,py,lift));o.rotation.y=rot;P.add(o);return o};
+  const eg=(P,px,py,rot=0,r=2.5)=>{const o=new THREE.Group();o.position.set(wx(px),ground(px,py,r),wz(py));o.rotation.y=rot;P.add(o);return o};
   const og=(P,x,y,z,rot=0)=>{const o=new THREE.Group();o.position.set(x,y,z);o.rotation.y=rot;P.add(o);return o};
   const MC=new Map(),mat=(k,f)=>{if(!MC.has(k))MC.set(k,f());return MC.get(k)};
   const Mc=(c,o={})=>mat('c'+c+JSON.stringify(o),()=>M(c,o));
@@ -919,7 +929,6 @@ let endTick=()=>{};
     if(kind==='shop'){g2.fillStyle=frame;g2.fillRect(3,8,58,56);g2.fillStyle=glass;g2.fillRect(6,11,52,50);g2.fillStyle='rgba(255,236,190,.35)';g2.fillRect(6,40,52,21);return}
     g2.fillStyle=frame;g2.fillRect(16,11,32,40);g2.fillStyle=glass;g2.fillRect(19,14,26,34);g2.fillStyle=frame;g2.fillRect(31,14,2,34);g2.fillRect(19,28,26,2);g2.fillStyle='rgba(0,0,0,.16)';g2.fillRect(14,51,36,3)}))}
   const TM=(kind,wall,glass='#3e5664',frame='#f4efe6',o={})=>mat(['t',kind,wall,glass,frame].join('|'),()=>new THREE.MeshStandardMaterial({map:tileTex(kind,wall,glass,frame),roughness:.82,...o}));
-  // box whose every face repeats the tile a whole number of times
   function bxT(w,h,d,su=.26,sv=.3){const g2=new THREE.BoxGeometry(w,h,d),uv=g2.attributes.uv,D=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
     for(let f=0;f<6;f++){const nu=Math.max(1,Math.round(D[f][0]/su)),nv=Math.max(1,Math.round(D[f][1]/sv));for(let i=0;i<4;i++){const j=f*4+i;uv.setXY(j,uv.getX(j)*nu,uv.getY(j)*nv)}}return g2}
   const signMat=(text,bg,fg,{w=512,h=128,font=900,emit=0,sub=''}={})=>mat('s'+text+bg+fg+emit+sub,()=>{const t=canvasTex(w,h,(g2,W,H)=>{g2.fillStyle=bg;g2.fillRect(0,0,W,H);g2.fillStyle=fg;g2.textAlign='center';g2.textBaseline='middle';
@@ -927,9 +936,9 @@ let endTick=()=>{};
     return new THREE.MeshStandardMaterial({map:t,roughness:.6,...(emit?{emissive:'#ffffff',emissiveMap:t,emissiveIntensity:emit}:{})})});
   const sign=(P,x,y,z,w,h,m,rot=0)=>{const s=new THREE.Group();s.position.set(x,y,z);s.rotation.y=rot;P.add(s);part(s,new THREE.BoxGeometry(w,h,.03),Mc('#2b2724'),0,0,0);part(s,new THREE.PlaneGeometry(w*.96,h*.9),m,0,0,.016).castShadow=false;return s};
   const foundM=Mc('#8f887c',{roughness:1});
-  // generic building: plinth, textured walls, flat roof with parapet or a gable roof
-  function bld(P,x,z,{w=1,d=.8,fl=2,fh=.3,tex,roof='#5f6468',gable=0,rot=0,base=.06,cap=true}={}){const o=og(P,x,0,z,rot),H2=fl*fh;
-    part(o,new THREE.BoxGeometry(w+.06,.4+base,d+.06),foundM,0,base/2-.2,0);
+  // generic building: deep plinth (fills slopes), textured walls, flat roof with parapet or a gable roof
+  function bld(P,x,z,{w=1,d=.8,fl=2,fh=.3,tex,roof='#5f6468',gable=0,rot=0,base=.06,cap=true,pl=1.2}={}){const o=og(P,x,0,z,rot),H2=fl*fh;
+    if(pl)part(o,new THREE.BoxGeometry(w+.06,pl+base,d+.06),foundM,0,(base-pl)/2,0);
     part(o,bxT(w,H2,d,.26,fh),tex,0,base+H2/2,0);
     if(gable){part(o,prismG(w+.14,gable,d+.14),Mc(roof,{roughness:.72}),0,base+H2,0)}
     else if(cap){part(o,new THREE.BoxGeometry(w+.04,.05,d+.04),Mc(roof),0,base+H2+.025,0);for(const s of[-1,1]){part(o,new THREE.BoxGeometry(w+.04,.06,.03),Mc('#e9e4da'),0,base+H2+.08,s*(d/2+.005));part(o,new THREE.BoxGeometry(.03,.06,d+.04),Mc('#e9e4da'),s*(w/2+.005),base+H2+.08,0)}}
@@ -938,7 +947,6 @@ let endTick=()=>{};
   const cyl=(P,r,h,m,x,y,z,seg=16)=>part(P,new THREE.CylinderGeometry(r,r,h,seg),m,x,y,z);
   const dome=(P,r,m,x,y,z)=>part(P,new THREE.SphereGeometry(r,20,10,0,Math.PI*2,0,Math.PI/2),m,x,y,z);
   const columns=(o,w,z,h,n,y0,m=Mc('#f1ece2'))=>{for(let i=0;i<n;i++)cyl(o,.045,h,m,-w/2+w*i/(n-1),y0+h/2,z,10)};
-  // instanced helpers (world coordinates)
   function IM(P,geo,m,list,colors){const im=new THREE.InstancedMesh(geo,m,list.length),d=new THREE.Object3D();im.castShadow=im.receiveShadow=true;
     list.forEach(([x,y,z,ry=0,s=1,sy=s],i)=>{d.position.set(x,y,z);d.rotation.set(0,ry,0);d.scale.set(s,sy,s);d.updateMatrix();im.setMatrixAt(i,d.matrix);if(colors)im.setColorAt(i,new THREE.Color(colors[i%colors.length]))});
     P.add(im);return im}
@@ -947,136 +955,166 @@ let endTick=()=>{};
     const g2=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g2.rotateX(-Math.PI/2);return g2};
   const ELBL=[];const lab=(px,py,h,t)=>ELBL.push({t,v:Wp(px,py,h)});
   const keep=o=>{o.traverse(m=>{if(m.isMesh)m.userData.keep=true});return o};
-  const anim={};
+  const anim={};const redM=mat('redLight',()=>new THREE.MeshStandardMaterial({color:'#ff5040',emissive:'#ff2a1a',emissiveIntensity:2}));anim.red=redM;
+  const bulbM=mat('bulb',()=>new THREE.MeshStandardMaterial({color:'#fff3c4',emissive:'#ffd36a',emissiveIntensity:1.6}));anim.bulb=bulbM;
+  const EF=[];const efield=(...f)=>EF.push(f);// end-state fields, painted on the ground
+  // footprint registry (px circles) so buildings never stand inside each other
+  const occ=[];const fits=(x,y,r)=>!occ.some(([a,b,t])=>Math.hypot(x-a,y-b)<t+r);
+  const spot=(px,py,r,ok=()=>true)=>{for(let k=0;k<90;k++){const a=k*2.4,d=k?Math.sqrt(k)*1.3:0,x=px+Math.cos(a)*d,y=py+Math.sin(a)*d;if(fits(x,y,r)&&ok(x,y,r)){occ.push([x,y,r]);return[x,y]}}occ.push([px,py,r]);return[px,py]};
+  const okLand=(x,y,r)=>heightAt(x,y)>.35&&dinAt(x,y)>2.5&&pathD(x,y)>r*.8&&riverD(x,y)>r+1;
 
-  // ===================== BYEN (panden) =====================
+  // ===================== BYEN: grows north into the forest towards Col, keeps its distance to Øjesøen =====================
   const BY=Ar();
-  {// Rådhuset: brick, white columns, clock tower with copper spire
-    const o=eg(BY,190,100),b=bld(o,0,0,{w:2.2,d:1.2,fl:3,tex:TM('win','#b8553f','#3e5664','#f6f1e6'),roof:'#4d6b62',gable:.5});
+  occ.push([180,111,7.5],[160,118,2.6],[200,108,2.4]);// torvet + two small parks
+  {const [x,y]=spot(180,98,6,okLand),o=eg(BY,x,y,0,4),b=bld(o,0,0,{w:2.2,d:1.2,fl:3,tex:TM('win','#b8553f','#3e5664','#f6f1e6'),roof:'#4d6b62',gable:.5});
     columns(b,1.2,.66,.78,6,.06);part(b,prismG(1.4,.32,.2),Mc('#f1ece2'),0,.96,.6);
     const t=og(o,0,0,-.1);part(t,bxT(.5,1.1,.5,.26,.3),TM('brick','#b8553f'),0,1.55,0);part(t,new THREE.BoxGeometry(.56,.06,.56),Mc('#f1ece2'),0,2.12,0);
     for(const r of[0,Math.PI/2,Math.PI,-Math.PI/2]){const c=part(t,new THREE.CylinderGeometry(.16,.16,.02,24),Mc('#fbf6e8'),Math.sin(r)*.255,1.85,Math.cos(r)*.255);c.rotation.set(Math.PI/2,0,-r,'YXZ')}
-    part(t,new THREE.ConeGeometry(.36,.8,4),Mc('#4d8f7c',{metalness:.3,roughness:.5}),0,2.55,0).rotation.y=Math.PI/4;sign(o,0,1.12,.62,.9,.16,signMat('RÅDHUS','#f6f1e6','#3a2a20'));lab(190,100,3.3,'Rådhuset')}
-  {// Bananbanken: marble palace with columns, pediment, gilded dome = Bananbørsen
-    const o=eg(BY,168,108,Math.PI/2),b=bld(o,0,0,{w:2,d:1.3,fl:3,fh:.32,tex:TM('win','#e8e1d2','#36505e','#f8f4ea'),roof:'#d8d0c0'});
+    part(t,new THREE.ConeGeometry(.36,.8,4),Mc('#4d8f7c',{metalness:.3,roughness:.5}),0,2.55,0).rotation.y=Math.PI/4;sign(o,0,1.12,.62,.9,.16,signMat('RÅDHUS','#f6f1e6','#3a2a20'));lab(x,y,3.3,'Rådhuset')}
+  {const [x,y]=spot(167,110,6,okLand),o=eg(BY,x,y,Math.PI/2,4),b=bld(o,0,0,{w:2,d:1.3,fl:3,fh:.32,tex:TM('win','#e8e1d2','#36505e','#f8f4ea'),roof:'#d8d0c0'});
     part(b,new THREE.BoxGeometry(2.1,.12,.5),Mc('#f1ece2'),0,.06,.85);columns(b,1.7,.95,.9,8,.12);part(b,new THREE.BoxGeometry(1.86,.08,.36),Mc('#f1ece2'),0,1.06,.9);part(b,prismG(1.9,.36,.34),Mc('#f1ece2'),0,1.1,.9);
     dome(b,.42,Mc('#d9b44a',{metalness:.85,roughness:.25}),0,1.04,-.15);cyl(b,.44,.12,Mc('#f1ece2'),0,1.03,-.15,24);
-    const tick=part(b,new THREE.BoxGeometry(1.9,.06,.02),signMat('▲ BANAN +3,2%  ▲ KOKOS +1,1%  ▼ KAFFE −0,4%','#0f1d16','#5df08a',{emit:1.2,w:1024,h:64}),0,.9,.66);
-    sign(o,0,1.32,1.08,1.1,.18,signMat('BANANBANKEN','#1f3a2c','#f2c94a'));lab(168,108,2.6,'Bananbanken')}
-  {// Stenbygaard Casino: dark tower block with neon marquee, bulbs and a big lit sign
-    const o=eg(BY,192,111,-Math.PI/2),b=bld(o,0,0,{w:2,d:1.3,fl:5,fh:.32,tex:TM('glass','#1d1d2a','#2a2550','#c9a54a'),roof:'#2a2a33'});
-    part(b,new THREE.BoxGeometry(2.2,.08,.7),Mc('#c9a54a',{metalness:.8,roughness:.3}),0,.62,.95);for(const x of[-.95,.95])cyl(b,.04,.56,Mc('#c9a54a',{metalness:.8,roughness:.3}),x,.34,1.25,10);
-    const bulbM=mat('bulb',()=>new THREE.MeshStandardMaterial({color:'#fff3c4',emissive:'#ffd36a',emissiveIntensity:1.6}));anim.bulb=bulbM;
-    for(let i=0;i<22;i++)part(b,new THREE.SphereGeometry(.025,6,5),bulbM,-1.05+i*.1,.67,1.3,false);
-    const neon=sign(o,0,1.15,.68,1.9,.42,signMat('CASINO','#120f22','#ff4fb3',{emit:1.4,sub:'STENBYGAARD'}));
-    part(b,new THREE.BoxGeometry(.5,.6,.5),Mc('#2a2a33'),0,1.92,0);dome(b,.3,Mc('#c9a54a',{metalness:.85,roughness:.25}),0,2.22,0);lab(192,111,2.8,'Stenbygaard Casino')}
-  {// Biblioteket: stone hall, columns, round window, green roof
-    const o=eg(BY,166,119),b=bld(o,0,0,{w:1.7,d:1.1,fl:2,fh:.34,tex:TM('win','#d9cfbd','#36505e','#f8f4ea'),roof:'#557a64',gable:.42});columns(b,1.3,.6,.62,6,.06);
-    sign(o,0,.82,.58,.9,.14,signMat('BIBLIOTEK','#f6f1e6','#2c3a33'));lab(166,119,2,'Biblioteket')}
+    part(b,new THREE.BoxGeometry(1.9,.06,.02),signMat('▲ BANAN +3,2%  ▲ KOKOS +1,1%  ▼ KAFFE −0,4%','#0f1d16','#5df08a',{emit:1.2,w:1024,h:64}),0,.9,.66);
+    sign(o,0,1.32,1.08,1.1,.18,signMat('BANANBANKEN','#1f3a2c','#f2c94a'));lab(x,y,2.6,'Bananbanken')}
+  {const [x,y]=spot(194,111,6.5,okLand),o=eg(BY,x,y,-Math.PI/2,4),b=bld(o,0,0,{w:2,d:1.3,fl:5,fh:.32,tex:TM('glass','#1d1d2a','#2a2550','#c9a54a'),roof:'#2a2a33'});
+    part(b,new THREE.BoxGeometry(2.2,.08,.7),Mc('#c9a54a',{metalness:.8,roughness:.3}),0,.62,.95);for(const x2 of[-.95,.95])cyl(b,.04,.56,Mc('#c9a54a',{metalness:.8,roughness:.3}),x2,.34,1.25,10);
+    for(let i=0;i<22;i++)part(b,new THREE.SphereGeometry(.025,6,5),bulbM,-1.05+i*.1,.67,1.3);
+    sign(o,0,1.15,.68,1.9,.42,signMat('CASINO','#120f22','#ff4fb3',{emit:1.4,sub:'STENBYGAARD'}));
+    part(b,new THREE.BoxGeometry(.5,.6,.5),Mc('#2a2a33'),0,1.92,0);dome(b,.3,Mc('#c9a54a',{metalness:.85,roughness:.25}),0,2.22,0);lab(x,y,2.8,'Stenbygaard Casino')}
+  {const [x,y]=spot(159,116,5,okLand),o=eg(BY,x,y,0,3),b=bld(o,0,0,{w:1.7,d:1.1,fl:2,fh:.34,tex:TM('win','#d9cfbd','#36505e','#f8f4ea'),roof:'#557a64',gable:.42});columns(b,1.3,.6,.62,6,.06);
+    sign(o,0,.82,.58,.9,.14,signMat('BIBLIOTEK','#f6f1e6','#2c3a33'));lab(x,y,2,'Biblioteket')}
+  {const [x,y]=spot(154,105,5,okLand),o=eg(BY,x,y,.15,3);bld(o,0,0,{w:1.6,d:1.2,fl:3,fh:.32,tex:TM('plank','#f4f2ee'),roof:'#d6d3cc'});
+    part(o,new THREE.CylinderGeometry(.42,.42,.02,28),Mc('#f2c230'),.1,.6,.62).rotation.x=Math.PI/2;part(o,new THREE.CylinderGeometry(.3,.3,.021,28),Mc('#f1d0ac'),.1,.62,.625).rotation.x=Math.PI/2;
+    part(o,new THREE.CylinderGeometry(.09,.09,.022,16),Mc('#3a1d1a'),.16,.52,.63).rotation.x=Math.PI/2;sign(o,-.3,.16,.62,.7,.12,signMat('STICKERMUSEET','#f4f2ee','#2c2a28'));lab(x,y,1.8,'Stickermuseet')}
   {// Tivoliet: ferris wheel (turns), carousel, gate
-    const o=eg(BY,203,122),w=og(o,0,1.45,0);anim.wheel=w;keep(w);
-    const ring=part(w,new THREE.TorusGeometry(1.15,.035,8,40),Mc('#e8e8ee',{metalness:.5}),0,0,0);ring.userData.keep=true;
+    const [x,y]=spot(204,92,8,okLand),o=eg(BY,x,y,0,5),w=og(o,0,1.45,0);anim.wheel=w;
+    part(w,new THREE.TorusGeometry(1.15,.035,8,40),Mc('#e8e8ee',{metalness:.5}),0,0,0);
     const cols2=['#e4573f','#f2c230','#3d6fb6','#3f8a4c','#b07ad8','#ef8a3a'];
     for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const s=part(w,new THREE.BoxGeometry(.02,1.15,.02),Mc('#cfd2d8'),Math.cos(a)*.575,Math.sin(a)*.575,0);s.rotation.z=a-Math.PI/2;
-      part(w,new THREE.BoxGeometry(.16,.14,.12),Mc(cols2[i%6]),Math.cos(a)*1.15,Math.sin(a)*1.15-.1,0)}
-    w.traverse(m=>{if(m.isMesh)m.userData.keep=true});
-    for(const s of[-1,1]){const l=part(o,new THREE.BoxGeometry(.05,1.6,.05),Mc('#cfd2d8',{metalness:.5}),s*.35,.75,.12*s);l.rotation.z=s*.22;const l2=part(o,new THREE.BoxGeometry(.05,1.6,.05),Mc('#cfd2d8',{metalness:.5}),s*.35,.75,-.12*s);l2.rotation.z=s*.22}
+      part(w,new THREE.BoxGeometry(.16,.14,.12),Mc(cols2[i%6]),Math.cos(a)*1.15,Math.sin(a)*1.15-.1,0)}keep(w);
+    for(const s of[-1,1])for(const z of[.12,-.12]){const l=part(o,new THREE.BoxGeometry(.05,1.6,.05),Mc('#cfd2d8',{metalness:.5}),s*.35,.75,z*s);l.rotation.z=s*.22}
     const c=og(o,-1.4,0,.6);cyl(c,.5,.08,Mc('#f6efe0'),0,.04,0,20);for(let i=0;i<8;i++){const a=i/8*6.28;cyl(c,.012,.4,Mc('#d9b44a',{metalness:.7}),Math.cos(a)*.4,.28,Math.sin(a)*.4,6)}
     part(c,new THREE.ConeGeometry(.55,.32,16,1,true),new THREE.MeshStandardMaterial({map:stripeTex('#e4573f','#f6efe0'),side:THREE.DoubleSide,roughness:.7}),0,.64,0);
-    const gate=og(o,-.3,0,1.3);for(const s of[-1,1])cyl(gate,.05,.6,Mc('#e4573f'),s*.4,.3,0,10);sign(gate,0,.66,0,.95,.2,signMat('TIVOLI','#e4573f','#fff4d6'));lab(203,122,3,'Tivoliet')}
-  {// Stickermuseet: white modern cube with a giant sticker on the facade
-    const o=eg(BY,157,110,.15),b=bld(o,0,0,{w:1.6,d:1.2,fl:3,fh:.32,tex:TM('plank','#f4f2ee'),roof:'#d6d3cc'});
-    part(o,new THREE.CylinderGeometry(.42,.42,.02,28),Mc('#f2c230'),.1,.6,.62).rotation.x=Math.PI/2;part(o,new THREE.CylinderGeometry(.3,.3,.021,28),Mc('#f1d0ac'),.1,.62,.625).rotation.x=Math.PI/2;
-    part(o,new THREE.CylinderGeometry(.09,.09,.022,16),Mc('#3a1d1a'),.16,.52,.63).rotation.x=Math.PI/2;sign(o,-.3,.16,.62,.7,.12,signMat('STICKERMUSEET','#f4f2ee','#2c2a28'));lab(157,110,1.8,'Stickermuseet')}
-  {// Velodromen at the edge of the forest
-    const o=eg(BY,148,97,.25),sh=new THREE.Shape();sh.absellipse(0,0,2.4,1.5,0,Math.PI*2);const hole=new THREE.Path();hole.absellipse(0,0,2.05,1.15,0,Math.PI*2,true);sh.holes.push(hole);
+    const gate=og(o,-.3,0,1.3);for(const s of[-1,1])cyl(gate,.05,.6,Mc('#e4573f'),s*.4,.3,0,10);sign(gate,0,.66,0,.95,.2,signMat('TIVOLI','#e4573f','#fff4d6'));lab(x,y,3,'Tivoliet')}
+  {// Velodromen in a clearing west of the road up to Col
+    const [x,y]=spot(140,91,10,okLand),o=eg(BY,x,y,.25,6),sh=new THREE.Shape();sh.absellipse(0,0,2.4,1.5,0,Math.PI*2);const hole=new THREE.Path();hole.absellipse(0,0,2.05,1.15,0,Math.PI*2,true);sh.holes.push(hole);
     const wall=new THREE.ExtrudeGeometry(sh,{depth:.42,bevelEnabled:false,curveSegments:40});wall.rotateX(-Math.PI/2);part(o,wall,TM('glass','#e8e8ea','#7f98a8','#f4f4f4'),0,0,0);
+    const base=new THREE.Shape();base.absellipse(0,0,2.45,1.55,0,Math.PI*2);const bg=new THREE.ExtrudeGeometry(base,{depth:1.2,bevelEnabled:false,curveSegments:30});bg.rotateX(-Math.PI/2);part(o,bg,foundM,0,-1.18,0);
     const tr=new THREE.Shape();tr.absellipse(0,0,2.05,1.15,0,Math.PI*2);const h2=new THREE.Path();h2.absellipse(0,0,1.55,.72,0,Math.PI*2,true);tr.holes.push(h2);const tg2=new THREE.ShapeGeometry(tr,40);tg2.rotateX(-Math.PI/2);
-    part(o,tg2,Mc('#b5703f'),0,.03,0,false);const inf=new THREE.Shape();inf.absellipse(0,0,1.55,.72,0,Math.PI*2);const ig=new THREE.ShapeGeometry(inf,30);ig.rotateX(-Math.PI/2);part(o,ig,Mc('#5f9a45'),0,.025,0);
-    part(o,new THREE.TorusGeometry(1,.03,6,40),Mc('#ffffff'),0,.035,0).scale.set(2.25,1.3,1);lab(148,97,1.2,'Velodromen')}
-  {// Stenbygaard Tower: slender, glass, viewing deck and antenna with a red light
-    const o=eg(BY,186,85);part(o,new THREE.BoxGeometry(1.6,.3,1.6),Mc('#d8d3ca'),0,.15,0);
+    part(o,tg2,Mc('#b5703f'),0,.03,0);const inf=new THREE.Shape();inf.absellipse(0,0,1.55,.72,0,Math.PI*2);const ig=new THREE.ShapeGeometry(inf,30);ig.rotateX(-Math.PI/2);part(o,ig,Mc('#5f9a45'),0,.025,0);lab(x,y,1.2,'Velodromen')}
+  {// Stenbygaard Tower in the new northern quarter
+    const [x,y]=spot(188,78,4.5,okLand),o=eg(BY,x,y,0,3);part(o,new THREE.BoxGeometry(1.6,1.3,1.6),foundM,0,-.35,0);
     part(o,new THREE.CylinderGeometry(.32,.5,5.2,20),TM('glass','#cfd6da','#5b7c90','#e9eef0'),0,2.9,0);
     cyl(o,.78,.26,TM('glass','#cfd6da','#2f4c5e','#f4f4f4'),0,5.0,0,28);cyl(o,.62,.2,Mc('#e9eef0'),0,5.24,0,24);cyl(o,.5,.4,TM('glass','#cfd6da','#2f4c5e','#f4f4f4'),0,5.5,0,24);
-    cyl(o,.04,1.4,Mc('#cfd2d8',{metalness:.6}),0,6.4,0,6);const rl=mat('redLight',()=>new THREE.MeshStandardMaterial({color:'#ff5040',emissive:'#ff2a1a',emissiveIntensity:2}));anim.red=rl;part(o,new THREE.SphereGeometry(.06,8,6),rl,0,7.12,0,false);lab(186,85,7.6,'Stenbygaard Tower')}
-  {// Torvet: bigger paved square, fountain, ordretavle, market stalls are in the zoom details
-    const o=eg(BY,180,111);const bd=og(o,-.9,0,.6,.5);for(const s of[-1,1])cyl(bd,.03,.5,Mc('#6b4a2a'),s*.32,.25,0,6);sign(bd,0,.5,0,.8,.36,signMat('ORDRER','#7a5530','#fff4d6',{sub:'3 nye i dag'}));lab(179,113,1.4,'Torvet · ordretavlen')}
-  // Butiksgaden, bageri, postkontor, mejeri and the industrial edge
-  {const shop=(px,py,wall,awn,name,rot=0)=>{const o=eg(BY,px,py,rot),b=bld(o,0,0,{w:1,d:.8,fl:2,tex:TM('win',wall,'#3e5664','#f6f1e6'),roof:'#7a4630',gable:.32});
+    cyl(o,.04,1.4,Mc('#cfd2d8',{metalness:.6}),0,6.4,0,6);part(o,new THREE.SphereGeometry(.06,8,6),redM,0,7.12,0);lab(x,y,7.6,'Stenbygaard Tower')}
+  {const o=eg(BY,180,111);const bd=og(o,-.9,0,.6,.5);for(const s of[-1,1])cyl(bd,.03,.5,Mc('#6b4a2a'),s*.32,.25,0,6);sign(bd,0,.5,0,.8,.36,signMat('ORDRER','#7a5530','#fff4d6',{sub:'3 nye i dag'}));lab(179,113,1.4,'Torvet · ordretavlen')}
+  // Butiksgaden, Ølbaren and the trades
+  {const shop=(px,py,wall,awn,name,lbl,rot=0)=>{const [x,y]=spot(px,py,3.4,okLand),o=eg(BY,x,y,rot,2.5);bld(o,0,0,{w:1,d:.8,fl:2,tex:TM('win',wall,'#3e5664','#f6f1e6'),roof:'#7a4630',gable:.32});
       part(o,bxT(1,.3,.02,.33,.3),TM('shop',wall,'#405866','#2b2724'),0,.21,.41);const a=part(o,new THREE.BoxGeometry(.98,.012,.22),new THREE.MeshStandardMaterial({map:stripeTex(awn,'#f7f3ea'),roughness:.8}),0,.42,.5);a.rotation.x=.35;
-      if(name)sign(o,0,.5,.42,.6,.1,signMat(name,'#2b2724','#f6efe0'));return o};
-    shop(172,126,'#f3d77a','#e4573f','BAGERI');shop(180,127,'#e9c7c0','#3d6fb6','POST');shop(188,127,'#cfe0d6','#3f8a4c','DELI');shop(196,126,'#f1e7d2','#b07ad8','BLOMSTER');shop(163,127,'#dfe6ee','#2f6fa8','MEJERI');
-    lab(172,126,1.4,'Bageriet');lab(180,127,1.4,'Postkontoret');lab(163,127,1.4,'Mejeriet');lab(190,128,1.4,'Butiksgaden');
-    const tr=eg(BY,207,103,-Math.PI/2),b=bld(tr,0,0,{w:2,d:1.2,fl:2,fh:.36,tex:TM('ind','#c9cdd2','#405866'),roof:'#7c8288',cap:false});
-    for(let i=0;i<5;i++){const t=part(tr,prismG(.4,.22,1.24),Mc('#8b9197'),-.8+i*.4,.78,0);t.rotation.y=0}
-    cyl(tr,.1,1.3,TM('brick','#a5503a'),.7,.65,-.4,12);sign(tr,0,.5,.62,1.4,.16,signMat('STICKERTRYKKERIET','#c9cdd2','#d2453b'));lab(207,103,2,'Stickertrykkeriet');
-    const fv=eg(BY,207,93,-Math.PI/2);bld(fv,0,0,{w:1.2,d:.9,fl:2,tex:TM('brick','#8a6d9c'),roof:'#5b5148',gable:.3});for(let i=0;i<3;i++)cyl(fv,.15,.5,Mc(['#e4573f','#f2c230','#3d6fb6'][i],{roughness:.5}),-.4+i*.4,.25,.75,12);lab(207,93,1.6,'Farveriet');
-    const lg=eg(BY,199,94);bld(lg,0,0,{w:2,d:1.2,fl:2,fh:.36,tex:TM('ind','#b98a52','#5c4630'),roof:'#6b5a46',gable:.42});for(const x of[-.5,.1,.7])part(lg,new THREE.BoxGeometry(.4,.48,.02),Mc('#6e7378',{metalness:.4}),x,.3,.61);lab(199,94,1.6,'Lageret')}
-  // homes: villas in front, apartment blocks behind, high-rises and skyscrapers at the very back towards the forest
-  {const taken=[[190,100,5],[168,108,5],[192,111,5],[166,119,4],[203,122,5],[157,110,4],[148,97,9],[186,85,4],[180,111,5],[207,103,4],[207,93,3],[199,94,4]];
-    const free=(px,py,r)=>heightAt(px,py)>.4&&pathD(px,py)>r+1.5&&riverD(px,py)>4&&!taken.some(([x,y,t])=>Math.hypot(px-x,py-y)<t+r)&&!inHair(px,py+1)&&dinAt(px,py)>4;
-    const walls=['#ece3d3','#f3d7a6','#e7c4b4','#d9e2e6','#efe8c9','#dcd2e8'],roofs=['#8b3a2e','#555a60','#7a4630','#45474a'];
-    let n=0;for(let py=131;py>=80;py-=5.2)for(let px=146;px<=216;px+=5.4){const jx=px+(r3()-.5)*1.5,jy=py+(r3()-.5)*1.2,back=131-py;
-      const kind=back<14?'villa':back<28?'apt':back<40?'high':'sky',r=kind==='villa'?2:kind==='apt'?2.4:2.6;if(!free(jx,jy,r))continue;taken.push([jx,jy,r]);n++;
-      const o=eg(BY,jx,jy,(r3()-.5)*.25),wl=walls[n%6];
+      sign(o,0,.5,.42,.6,.1,signMat(name,'#2b2724','#f6efe0'));if(lbl)lab(x,y,1.4,lbl);return o};
+    shop(172,121,'#f3d77a','#e4573f','BAGERI','Bageriet');shop(179,122,'#e9c7c0','#3d6fb6','POST','Postkontoret');shop(186,121,'#cfe0d6','#3f8a4c','DELI','Butiksgaden');shop(166,123,'#dfe6ee','#2f6fa8','MEJERI','Mejeriet');
+    const bar=shop(190,116,'#c9873a','#7a3e1c','ØLBAREN','Ølbaren',-.4);for(let i=0;i<3;i++){const t=og(bar,-.35+i*.35,0,.85);cyl(t,.12,.02,Mc('#6b4a2a'),0,.26,0,12);cyl(t,.02,.26,Mc('#2b2724'),0,.13,0,6);cyl(t,.025,.06,Mc('#f2b632',{roughness:.3}),.04,.3,0,8)}
+    const ind=(px,py,r,build,lbl)=>{const [x,y]=spot(px,py,r,okLand),o=eg(BY,x,y,-Math.PI/2,4);build(o);lab(x,y,2,lbl)};
+    ind(206,108,5.2,o=>{bld(o,0,0,{w:2,d:1.2,fl:2,fh:.36,tex:TM('ind','#c9cdd2','#405866'),roof:'#7c8288',cap:false});for(let i=0;i<5;i++)part(o,prismG(.4,.22,1.24),Mc('#8b9197'),-.8+i*.4,.78,0);
+      cyl(o,.1,1.3,TM('brick','#a5503a'),.7,.65,-.4,12);sign(o,0,.5,.62,1.4,.16,signMat('STICKERTRYKKERIET','#c9cdd2','#d2453b'))},'Stickertrykkeriet');
+    ind(170,70,4,o=>{bld(o,0,0,{w:1.2,d:.9,fl:2,tex:TM('brick','#8a6d9c'),roof:'#5b5148',gable:.3});for(let i=0;i<3;i++)cyl(o,.15,.5,Mc(['#e4573f','#f2c230','#3d6fb6'][i],{roughness:.5}),-.4+i*.4,.25,.75,12)},'Farveriet');
+    ind(161,74,5,o=>{bld(o,0,0,{w:2,d:1.2,fl:2,fh:.36,tex:TM('ind','#b98a52','#5c4630'),roof:'#6b5a46',gable:.42});for(const x of[-.5,.1,.7])part(o,new THREE.BoxGeometry(.4,.48,.02),Mc('#6e7378',{metalness:.4}),x,.3,.61)},'Lageret')}
+  // homes: villas in the south, apartment blocks in the middle, high-rises and skyscrapers in the new forest quarter to the north
+  {const walls=['#ece3d3','#f3d7a6','#e7c4b4','#d9e2e6','#efe8c9','#dcd2e8'],roofs=['#8b3a2e','#555a60','#7a4630','#45474a'];
+    const flat=(x,y,r)=>{let lo=1e9,hi=-1e9;for(let a=0;a<6.28;a+=.785){const h=heightAt(x+Math.cos(a)*r,y+Math.sin(a)*r);lo=Math.min(lo,h);hi=Math.max(hi,h)}return hi-lo<.9};
+    const ok=(x,y,r)=>okLand(x,y,r)&&pathD(x,y)>r+1&&Math.hypot(x-EYE[0],y-EYE[1])>29&&mtAt(x,y)<.02&&dinAt(x,y)>4&&flat(x,y,r);
+    let n=0;for(let i=0;i<3000&&n<58;i++){const px=144+r3()*70,py=62+r3()*62;
+      const kind=py>106?'villa':py>92?'apt':py>78?'high':'sky',r={villa:3.1,apt:3.9,high:3.8,sky:4.1}[kind];if(!fits(px,py,r)||!ok(px,py,r))continue;occ.push([px,py,r]);n++;
+      const o=eg(BY,px,py,(r3()-.5)*.25,r*.8),wl=walls[n%6];
       if(kind==='villa')bld(o,0,0,{w:.9,d:.75,fl:2,fh:.27,tex:TM('win',wl,'#3e5664','#f8f4ea'),roof:roofs[n%4],gable:.38});
       else if(kind==='apt'){const b=bld(o,0,0,{w:1.3,d:.9,fl:3+(n%3),fh:.28,tex:TM('win',wl,'#3e5664','#f8f4ea'),roof:'#6b6f73'});roofBits(b,1.3,.9)}
       else if(kind==='high'){const b=bld(o,0,0,{w:1.2,d:1,fl:8+(n%5),fh:.28,tex:TM('win',['#d9d4ca','#c9d3d8','#e0d6c4'][n%3],'#2f4656','#eef0f0'),roof:'#7a7f85'});roofBits(b,1.2,1,3)}
       else{const fl=13+(n%7),o2=bld(o,0,0,{w:1.2,d:1.1,fl,fh:.28,tex:TM('glass','#c6d2d8',['#3d6176','#4b6a5e','#5a5f7a'][n%3],'#e9eef0'),roof:'#9aa2a8'});
-        const b2=bld(o,0,0,{w:.8,d:.75,fl:4,fh:.28,tex:TM('glass','#c6d2d8','#2f4c5e','#e9eef0'),roof:'#9aa2a8'});b2.position.y=o2.userData.top;cyl(o,.02,.6,Mc('#cfd2d8'),0,o2.userData.top+1.4,0,5)}}}
+        const b2=bld(o,0,0,{w:.8,d:.75,fl:4,fh:.28,tex:TM('glass','#c6d2d8','#2f4c5e','#e9eef0'),roof:'#9aa2a8',pl:0});b2.position.y=o2.userData.top;cyl(o,.02,.6,Mc('#cfd2d8'),0,o2.userData.top+1.4,0,5)}}}
+  // Pieren with Dagens lykkehjul on the far end
+  {const L=7.2,P=og(BY,wx(217),0,wz(105),0),dY=.38;
+    part(P,bxT(L,.08,1.1,.4,.3),TM('plank','#b08458'),L/2,dY,0);part(P,bxT(2.4,.08,2.2,.4,.3),TM('plank','#b08458'),L+.8,dY,0);
+    for(let x=.3;x<L+1.9;x+=.7)for(const z of(x>L-.4?[-1,1]:[-.5,.5]))cyl(P,.05,1.4,Mc('#5b4632'),x,dY-.7,z,8);
+    for(const s of[-1,1]){part(P,new THREE.BoxGeometry(L,.03,.03),Mc('#f4efe6'),L/2,dY+.3,s*.54);for(let x=0;x<=L;x+=.45)part(P,new THREE.BoxGeometry(.03,.26,.03),Mc('#f4efe6'),x,dY+.17,s*.54)}
+    const lampM=mat('lampG',()=>new THREE.MeshStandardMaterial({color:'#fff3c4',emissive:'#ffd36a',emissiveIntensity:1}));
+    for(let x=.6;x<L;x+=1.6){cyl(P,.02,.7,Mc('#2b2724'),x,dY+.39,.48,6);part(P,new THREE.SphereGeometry(.05,8,6),lampM,x,dY+.76,.48)}
+    for(const [x,a,b] of[[2.2,'#e4573f','#f7f3ea'],[3.8,'#3d6fb6','#f7f3ea']]){const k=og(P,x,dY+.04,-.25);part(k,new THREE.BoxGeometry(.42,.32,.32),Mc('#f6efe0'),0,.16,0);part(k,new THREE.BoxGeometry(.5,.02,.4),new THREE.MeshStandardMaterial({map:stripeTex(a,b),roughness:.8}),0,.38,0)}
+    putIn(P,person('#e4573f'),1.4,dY+.04,.25);putIn(P,person('#3f8a4c'),4.6,dY+.04,.2);putIn(P,person('#f2c230'),6.7,dY+.04,.5);
+    // the wheel itself: same 20 pastel slots, Miv and gold jackpot as Dagens lykkehjul
+    const W0=og(P,L+.9,dY+.04,-.3),gold=Mc('#c9a54a',{metalness:.6,roughness:.35});part(W0,new THREE.BoxGeometry(1.4,.12,.6),gold,0,.06,0);
+    for(const s of[-1,1]){const l=part(W0,new THREE.BoxGeometry(.08,1.9,.08),gold,s*.4,.95,-.12);l.rotation.z=-s*.2}
+    const wt=mat('lykkeTex',()=>{const t=canvasTex(512,512,(g2,Wd)=>{const c=Wd/2,n=20,pal=['#f6c9d0','#cfe7f5','#fff1b8','#d7f0d2','#e6d7f5'],vals=['10','Miv','25','1','10','Miv','50','10','Miv','25','★','Miv','10','25','1','Miv','100','10','Miv','25'];
+      for(let i=0;i<n;i++){const a0=i/n*Math.PI*2,a1=(i+1)/n*Math.PI*2;g2.fillStyle=vals[i]==='★'?'#f2c230':pal[i%5];g2.beginPath();g2.moveTo(c,c);g2.arc(c,c,c-4,a0,a1);g2.closePath();g2.fill();g2.strokeStyle='#ffffff';g2.lineWidth=4;g2.stroke();
+        g2.save();g2.translate(c,c);g2.rotate((a0+a1)/2);g2.fillStyle='#3a2a20';g2.font='800 34px system-ui';g2.textAlign='right';g2.textBaseline='middle';g2.fillText(vals[i],c-22,0);g2.restore()}
+      g2.fillStyle='#c9a54a';g2.beginPath();g2.arc(c,c,52,0,7);g2.fill();g2.fillStyle='#fff4d6';g2.beginPath();g2.arc(c,c,40,0,7);g2.fill()});return new THREE.MeshStandardMaterial({map:t,roughness:.5})});
+    const disc=og(W0,0,1.85,.02);anim.lykke=disc;part(disc,new THREE.CircleGeometry(1.3,48),wt,0,0,.06);part(disc,new THREE.CylinderGeometry(1.32,1.32,.1,48).rotateX(Math.PI/2),Mc('#c9a54a',{metalness:.7,roughness:.3}),0,0,0);keep(disc);
+    for(let i=0;i<20;i++){const a=i/20*Math.PI*2;part(W0,new THREE.SphereGeometry(.045,8,6),bulbM,Math.cos(a)*1.42,1.85+Math.sin(a)*1.42,.1)}
+    part(W0,new THREE.ConeGeometry(.12,.3,4).rotateZ(Math.PI),Mc('#c9a54a',{metalness:.8,roughness:.25}),0,3.28,.14);
+    sign(W0,0,3.62,.05,1.9,.38,signMat('DAGENS LYKKEHJUL','#2b1d3a','#f2c94a',{emit:.8}));lab(252,105,4.2,'Pieren · Dagens lykkehjul')}
 
-  // ===================== GÅRDEN OG MARKERNE =====================
+  // ===================== GÅRDEN: tighter yard around the barn; fields beside the roads, never across them =====================
   const GA=Ar();
-  {const fh=eg(GA,110,144,.2);bld(fh,0,0,{w:1.4,d:.8,fl:2,fh:.28,tex:TM('win','#f4f1ea','#3e5664','#f8f4ea'),roof:'#2f2f33',gable:.5});cyl(fh,.07,.5,Mc('#8a6d5c'),.4,.95,0,8);lab(110,144,1.6,'Gårdshuset');
-    const hh=eg(GA,94,143,-.2);bld(hh,0,0,{w:1,d:.6,fl:1,fh:.36,tex:TM('plank','#a8352a'),roof:'#45474a',gable:.3});lab(94,143,1.1,'Hønsehuset');
-    const ks=eg(GA,118,152,.1);bld(ks,0,0,{w:2.4,d:.9,fl:1,fh:.5,tex:TM('plank','#8e2f25'),roof:'#3b3d40',gable:.5});for(const x of[-.7,0,.7])part(ks,new THREE.BoxGeometry(.3,.36,.02),Mc('#f4efe6'),x,.24,.46);lab(118,152,1.4,'Kostalden');
-    for(const [x,c] of[[-.3,'#b9c3c8'],[.3,'#c7cfd3']]){const s=eg(GA,106,156);cyl(s,.32,2.2,TM('ind',c,'#9aa3a8'),x,1.1,0,18);dome(s,.32,Mc('#8c959b',{metalness:.5}),x,2.2,0)}lab(106,156,2.7,'Siloerne');
-    const jp=eg(GA,128,136,-.15);bld(jp,0,0,{w:1.5,d:.9,fl:2,fh:.3,tex:TM('win','#f6c56a','#3e5664','#fff8ea'),roof:'#d06a2a',gable:.36});
-    for(let i=0;i<3;i++)cyl(jp,.17,.7,Mc('#d9dde0',{metalness:.6,roughness:.3}),-.5+i*.4,.35,-.75,14);sign(jp,0,.72,.47,1.1,.16,signMat('JUICEPRESSERIET','#fff4dc','#d0601e'));lab(128,136,1.7,'Juicepresseriet');
-    // bee hives in a flower meadow
-    const bees=[];for(let i=0;i<10;i++)bees.push([...Wp(138+(i%5)*1.5,148+Math.floor(i/5)*2).toArray(),0,1]);IM(GA,new THREE.BoxGeometry(.14,.16,.14).translate(0,.08,0),Mc('#f2ead8'),bees);
-    IM(GA,new THREE.BoxGeometry(.17,.03,.17).translate(0,.17,0),Mc('#c99a3a'),bees);lab(141,149,.8,'Bistaderne');
-    // pasture: fence + cows
-    const fence=[];for(let t=0;t<1;t+=.025){for(const [x,y]of[[122+t*14,158],[122+t*14,166],[122,158+t*8],[136,158+t*8]])fence.push([...Wp(x,y).toArray(),0,1])}
+  {const fh=eg(GA,109,145,.15);bld(fh,0,0,{w:1.4,d:.8,fl:2,fh:.28,tex:TM('win','#f4f1ea','#3e5664','#f8f4ea'),roof:'#2f2f33',gable:.5});cyl(fh,.07,.5,Mc('#8a6d5c'),.4,.95,0,8);
+    part(fh,new THREE.BoxGeometry(.9,.04,.4),TM('plank','#b08458'),0,.1,.6);lab(109,145,1.6,'Gårdhuset');
+    const hh=eg(GA,94,144,-.2);bld(hh,0,0,{w:1,d:.6,fl:1,fh:.36,tex:TM('plank','#a8352a'),roof:'#45474a',gable:.3});lab(94,144,1.1,'Hønsehuset');
+    const ks=eg(GA,117,151,.05);bld(ks,0,0,{w:2.4,d:.9,fl:1,fh:.5,tex:TM('plank','#8e2f25'),roof:'#3b3d40',gable:.5});for(const x of[-.7,0,.7])part(ks,new THREE.BoxGeometry(.3,.36,.02),Mc('#f4efe6'),x,.24,.46);lab(117,151,1.4,'Kostalden');
+    // silo battery = silo level 10: four tall silos, elevator tower and conveyor
+    const sl=eg(GA,104,156,-.2,3);for(let i=0;i<4;i++){const x=-.9+i*.6;cyl(sl,.28,2.4,TM('ind',i%2?'#c7cfd3':'#b9c3c8','#9aa3a8'),x,1.2,0,18);dome(sl,.28,Mc('#8c959b',{metalness:.5}),x,2.4,0)}
+    part(sl,new THREE.BoxGeometry(.3,3,.3),Mc('#d8a93a'),1.35,1.5,0);part(sl,new THREE.BoxGeometry(2.4,.06,.08),Mc('#9aa3a8',{metalness:.5}),.15,2.75,0);lab(104,156,3.1,'Siloerne (trin 10)');
+    const jp=eg(GA,101,141,0);bld(jp,0,0,{w:1.5,d:.9,fl:2,fh:.3,tex:TM('win','#f6c56a','#3e5664','#fff8ea'),roof:'#d06a2a',gable:.36});
+    for(let i=0;i<3;i++)cyl(jp,.17,.7,Mc('#d9dde0',{metalness:.6,roughness:.3}),-.5+i*.4,.35,-.75,14);sign(jp,0,.72,.47,1.1,.16,signMat('JUICEPRESSERIET','#fff4dc','#d0601e'));lab(101,141,1.7,'Juicepresseriet');
+    const bees=[];for(let i=0;i<8;i++)bees.push([...Wp(122+(i%4)*1.4,146+Math.floor(i/4)*2).toArray(),0,1]);IM(GA,new THREE.BoxGeometry(.14,.16,.14).translate(0,.08,0),Mc('#f2ead8'),bees);
+    IM(GA,new THREE.BoxGeometry(.17,.03,.17).translate(0,.17,0),Mc('#c99a3a'),bees);lab(124,147,.8,'Bistaderne');
+    const fence=[];for(let t=0;t<1;t+=.025){for(const [x,y]of[[124+t*12,153],[124+t*12,160],[124,153+t*7],[136,153+t*7]])fence.push([...Wp(x,y).toArray(),0,1])}
     IM(GA,new THREE.BoxGeometry(.03,.14,.03).translate(0,.07,0),Mc('#8a6a45'),fence);
     const cowB=mergeGeometries([new THREE.BoxGeometry(.3,.14,.13).translate(0,.17,0),new THREE.BoxGeometry(.1,.1,.09).translate(.19,.2,0),...[[-.1,-.04],[-.1,.04],[.1,-.04],[.1,.04]].map(([x,z])=>new THREE.BoxGeometry(.03,.11,.03).translate(x,.055,z))]);
-    const cows=[];for(let i=0;i<9;i++)cows.push([...Wp(124+r3()*10,159.5+r3()*5).toArray(),r3()*6.3,1]);IM(GA,cowB,Mc('#f4f2ee'),cows);
-    IM(GA,new THREE.BoxGeometry(.12,.08,.135).translate(-.04,.21,0),Mc('#1d1d1f'),cows);lab(129,162,.8,'Køerne');
-    // chickens around the hen house
-    const ch=[];for(let i=0;i<16;i++)ch.push([...Wp(90+r3()*6,145+r3()*4).toArray(),r3()*6,1]);IM(GA,new THREE.SphereGeometry(.05,8,6).scale(1.2,1,1).translate(0,.05,0),Mc('#fbf8f0'),ch);
-    // orchards: apples (north-west) and oranges
-    const orchard=(cx,cy,nx,ny,fruit,lbl)=>{const tr2=[],cr=[],fr=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const px=cx+(i-(nx-1)/2)*2.4,py=cy+(j-(ny-1)/2)*2.4;if(heightAt(px,py)<.4||pathD(px,py)<2)continue;
+    const cows=[];for(let i=0;i<9;i++)cows.push([...Wp(125.5+r3()*9,154.5+r3()*4.5).toArray(),r3()*6.3,1]);IM(GA,cowB,Mc('#f4f2ee'),cows);
+    IM(GA,new THREE.BoxGeometry(.12,.08,.135).translate(-.04,.21,0),Mc('#1d1d1f'),cows);lab(130,157,.8,'Køerne');
+    const ch=[];for(let i=0;i<16;i++)ch.push([...Wp(89+r3()*6,145+r3()*3).toArray(),r3()*6,1]);IM(GA,new THREE.SphereGeometry(.05,8,6).scale(1.2,1,1).translate(0,.05,0),Mc('#fbf8f0'),ch);
+    // locked field: black until it is unlocked with levels
+    efield(133,141,10,6,0,'#1f1d1b','#141312',6);const lk=eg(GA,133,141);sign(lk,0,.3,0,.9,.3,signMat('LÅST','#1f1d1b','#f2c94a',{sub:'åbner på level 42'}));for(const s of[-1,1])cyl(lk,.02,.3,Mc('#5a4632'),s*.35,.15,-.02,6);lab(133,141,.9,'Låst mark')}
+  // orchards: apples, oranges and the new lemon grove
+  {const orchard=(cx,cy,nx,ny,fruit,leaf,lbl)=>{const tr2=[],cr=[],fr=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const px=cx+(i-(nx-1)/2)*2.4,py=cy+(j-(ny-1)/2)*2.4;if(heightAt(px,py)<.4||pathD(px,py)<2)continue;
         const p=Wp(px,py);tr2.push([p.x,p.y,p.z,0,1]);cr.push([p.x,p.y+.42,p.z,r3()*6,.95+r3()*.2]);for(let k=0;k<6;k++){const a=k*1.05+r3(),e=r3()*1.2-.2;fr.push([p.x+Math.cos(a)*.2*Math.cos(e),p.y+.42+Math.sin(e)*.18,p.z+Math.sin(a)*.2*Math.cos(e),0,1])}}
-      IM(GA,new THREE.CylinderGeometry(.03,.04,.32,6).translate(0,.16,0),Mc('#6b4a2e'),tr2);IM(GA,new THREE.IcosahedronGeometry(.24,1),Mc(fruit==='#f08a1c'?'#2f6a2e':'#4f8a3a'),cr);IM(GA,new THREE.SphereGeometry(.045,6,5),Mc(fruit),fr);lab(cx,cy,1.4,lbl)};
-    orchard(40,126,7,4,'#d8352a','Æbleplantagen');orchard(48,141,6,3,'#f08a1c','Appelsinlunden')}
+      IM(GA,new THREE.CylinderGeometry(.03,.04,.32,6).translate(0,.16,0),Mc('#6b4a2e'),tr2);IM(GA,new THREE.IcosahedronGeometry(.24,1),Mc(leaf),cr);IM(GA,new THREE.SphereGeometry(.045,6,5),Mc(fruit),fr);lab(cx,cy,1.4,lbl)};
+    orchard(40,126,7,4,'#d8352a','#4f8a3a','Æbleplantagen');orchard(48,141,6,3,'#f08a1c','#2f6a2e','Appelsinlunden');orchard(135,110,6,4,'#f4d93a','#3f7a34','Citronlunden')}
+  // vineyard + Vineriet, barley fields + Bryghuset (the farm grows towards the city where the banana plantation used to be)
+  {const posts=[],vines=[];for(let j=0;j<8;j++){const py=104.5+j*1.35;for(let px=102;px<=119;px+=1.2){if(pathD(px,py)<2||heightAt(px,py)<.4)continue;const p=Wp(px,py);vines.push([p.x,p.y,p.z,0,1]);if(Math.round((px-102)/1.2)%4===0)posts.push([p.x,p.y,p.z,0,1])}}
+    IM(GA,new THREE.BoxGeometry(.32,.2,.09).translate(0,.2,0),Mc('#4e7a2c'),vines);IM(GA,new THREE.BoxGeometry(.025,.34,.025).translate(0,.17,0),Mc('#7a5a3a'),posts);
+    IM(GA,new THREE.SphereGeometry(.035,6,5),Mc('#5b2a5e'),vines.filter((_,i)=>i%2).map(([x,y,z])=>[x+.05,y+.13,z+.05,0,1]));lab(110,109,1,'Vinmarken');
+    const vn=eg(GA,124,104,0,3);bld(vn,0,0,{w:1.3,d:.8,fl:2,fh:.3,tex:TM('win','#e9dcc0','#3e5664','#7a4630'),roof:'#b4563a',gable:.36});sign(vn,0,.72,.42,.9,.15,signMat('VINERIET','#5b2a3e','#f3e3c2'));
+    IM(GA,new THREE.CylinderGeometry(.09,.09,.22,10).rotateX(Math.PI/2),Mc('#8a5a32'),[0,1,2,3].map(i=>{const p=Wp(125.8+i*.4,106.8);return[p.x,p.y+.09,p.z,0,1]}));lab(124,104,1.6,'Vineriet');
+    efield(110,122,14,8,.05,'#d4b65a','#bf9e42',10);efield(127,123,12,8,-.04,'#d8bd62','#c2a24a',9);lab(118,123,.8,'Bygmarkerne');
+    const bh=eg(GA,141,131,-.3,4);bld(bh,0,0,{w:1.8,d:1.1,fl:2,fh:.34,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.44});cyl(bh,.1,1.6,TM('brick','#8a4030'),.6,1.2,-.3,10);
+    for(let i=0;i<2;i++){const k=og(bh,-1.25,0,-.3+i*.6);cyl(k,.26,.6,Mc('#c47a3e',{metalness:.7,roughness:.3}),0,.3,0,18);dome(k,.26,Mc('#c47a3e',{metalness:.7,roughness:.3}),0,.6,0)}
+    sign(bh,0,.86,.57,1.1,.17,signMat('BRYGHUSET','#2b1d12','#f2b632'));lab(141,131,2,'Bryghuset')}
 
-  // ===================== BANANPLANTAGEN (mellem Byen og Møllen) =====================
+  // ===================== BANANPLANTAGEN: half size, between Stranden and the farm =====================
   const BP=Ar();
   {const leaf=new THREE.PlaneGeometry(.42,.11,6,1);{const p=leaf.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+.21;p.setXYZ(i,x,-x*x*.9,p.getY(i)*(1-x/.5))}}
     const crown=mergeGeometries([0,1,2,3,4,5].map(k=>leaf.clone().rotateZ(.5).rotateY(k*1.05+.2).translate(0,.5,0)));crown.computeVertexNormals();
-    const pl=[],cr2=[];for(let px=102;px<=140;px+=1.6)for(let py=106;py<=130;py+=2.2){if(heightAt(px,py)<.4||pathD(px,py)<2.2||mtAt(px,py)>.05)continue;const p=Wp(px+(r3()-.5)*.6,py+(r3()-.5)*.6);const s=1.25+r3()*.6;pl.push([p.x,p.y,p.z,r3()*6,s]);cr2.push([p.x,p.y,p.z,r3()*6,s])}
-    IM(BP,new THREE.CylinderGeometry(.03,.045,.5,6).translate(0,.25,0),Mc('#7c8a45'),pl);const lm=M('#5d9a3c',{side:THREE.DoubleSide,roughness:.75});windify(lm,.03,'banana-leaf');IM(BP,crown,lm,cr2);
-    const pk=eg(BP,121,133,0);bld(pk,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('plank','#f2c230'),roof:'#4a6b3a',gable:.32});sign(pk,0,.36,.41,1,.14,signMat('BANANPAKKERIET','#2f5d3a','#f6d24a'));
-    const crates=[];for(let i=0;i<8;i++){const p=Wp(123.5+(i%4)*.35,135+Math.floor(i/4)*.4);crates.push([p.x+(i%2)*.02,p.y,p.z,0,1])}IM(BP,new THREE.BoxGeometry(.16,.12,.12).translate(0,.06,0),Mc('#a8773e'),crates);
-    lab(121,118,1.4,'Bananplantagen')}
+    const pl=[];for(let px=46;px<=76;px+=1.6)for(let py=175;py<=190;py+=2.1){if(heightAt(px,py)<.45||pathD(px,py)<2.4||dinAt(px,py)<3)continue;const p=Wp(px+(r3()-.5)*.6,py+(r3()-.5)*.6);pl.push([p.x,p.y,p.z,r3()*6,1.25+r3()*.6])}
+    IM(BP,new THREE.CylinderGeometry(.03,.045,.5,6).translate(0,.25,0),Mc('#7c8a45'),pl);const lm=M('#5d9a3c',{side:THREE.DoubleSide,roughness:.75});windify(lm,.03,'banana-leaf');IM(BP,crown,lm,pl);
+    const pk=eg(BP,61,194,.05);bld(pk,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('plank','#f2c230'),roof:'#4a6b3a',gable:.32});sign(pk,0,.36,.41,1,.14,signMat('BANANPAKKERIET','#2f5d3a','#f6d24a'));
+    const crates=[];for(let i=0;i<8;i++){const p=Wp(64+(i%4)*.35,196.5+Math.floor(i/4)*.4);crates.push([p.x,p.y,p.z,0,1])}IM(BP,new THREE.BoxGeometry(.16,.12,.12).translate(0,.06,0),Mc('#a8773e'),crates);
+    lab(61,182,1.4,'Bananplantagen')}
 
-  // ===================== ØRE-BAKKEN: Møllen + Radio Stenbygaard =====================
+  // ===================== ØRE-BAKKEN: Radio Stenbygaard (trin 3) next to Møllen =====================
   const OB=Ar();
-  {const o=eg(OB,88,110);const segs=8,Hh=3.6;const red=Mc('#d0392b'),wht=Mc('#f4f2ee');
-    for(let i=0;i<segs;i++){const y0=i*Hh/segs,y1=(i+1)*Hh/segs,w0=.34*(1-i/segs*.8),w1=.34*(1-(i+1)/segs*.8),m=i%2?wht:red,L=Math.hypot(Hh/segs,w0-w1);
-      for(const [sx,sz] of[[1,1],[1,-1],[-1,1],[-1,-1]]){const l=part(o,new THREE.BoxGeometry(.03,L,.03),m,sx*(w0+w1)/2,(y0+y1)/2,sz*(w0+w1)/2);l.rotation.set(sz*Math.atan2(w0-w1,Hh/segs)*-1*0,0,0);}
-      for(const s of[-1,1]){const b=part(o,new THREE.BoxGeometry(.015,Math.hypot(w0*2,Hh/segs),.015),m,0,(y0+y1)/2,s*w0);b.rotation.z=Math.atan2(w0*2,Hh/segs);const b2=part(o,new THREE.BoxGeometry(.015,Math.hypot(w0*2,Hh/segs),.015),m,s*w0,(y0+y1)/2,0);b2.rotation.x=Math.atan2(w0*2,Hh/segs)}}
-    cyl(o,.02,.7,Mc('#cfd2d8'),0,Hh+.35,0,5);const rl=mat('redLight',()=>new THREE.MeshStandardMaterial({color:'#ff5040',emissive:'#ff2a1a',emissiveIntensity:2}));anim.red=rl;
-    for(const y of[Hh*.5,Hh,Hh+.7])part(o,new THREE.SphereGeometry(.05,8,6),rl,0,y,0,false);
+  {const o=eg(OB,88,110,0,1.2);part(o,new THREE.BoxGeometry(1,1.2,1),foundM,0,-.5,0);const segs=8,Hh=3.6;const red=Mc('#d0392b'),wht=Mc('#f4f2ee');
+    for(let i=0;i<segs;i++){const y0=i*Hh/segs,y1=(i+1)*Hh/segs,w0=.34*(1-i/segs*.8),w1=.34*(1-(i+1)/segs*.8),m=i%2?wht:red,L=Hh/segs;
+      for(const [sx,sz] of[[1,1],[1,-1],[-1,1],[-1,-1]])part(o,new THREE.BoxGeometry(.03,L,.03),m,sx*(w0+w1)/2,(y0+y1)/2,sz*(w0+w1)/2);
+      for(const s of[-1,1]){const b=part(o,new THREE.BoxGeometry(.015,Math.hypot(w0*2,L),.015),m,0,(y0+y1)/2,s*w0);b.rotation.z=Math.atan2(w0*2,L);const b2=part(o,new THREE.BoxGeometry(.015,Math.hypot(w0*2,L),.015),m,s*w0,(y0+y1)/2,0);b2.rotation.x=Math.atan2(w0*2,L)}}
+    cyl(o,.02,.7,Mc('#cfd2d8'),0,Hh+.35,0,5);for(const y of[Hh*.5,Hh,Hh+.7])part(o,new THREE.SphereGeometry(.05,8,6),redM,0,y,0);
     for(const y of[2.2,2.9]){const d=part(o,new THREE.CylinderGeometry(.16,.16,.05,16),Mc('#eeeeee'),.18,y,0);d.rotation.z=Math.PI/2}
-    const rh=eg(OB,90,113,-.3);bld(rh,0,0,{w:1,d:.7,fl:1,fh:.4,tex:TM('win','#f4f1ea','#3e5664','#2f5d3a'),roof:'#2f5d3a'});sign(rh,0,.34,.37,.8,.13,signMat('RADIO STENBYGAARD','#2f5d3a','#f6d24a'));lab(88,110,4.6,'Radio Stenbygaard')}
+    const rh=eg(OB,91,114,-.3,3);bld(rh,0,0,{w:1,d:.7,fl:1,fh:.4,tex:TM('win','#f4f1ea','#3e5664','#2f5d3a'),roof:'#2f5d3a'});sign(rh,0,.34,.37,.8,.13,signMat('RADIO STENBYGAARD','#2f5d3a','#f6d24a'));lab(88,110,4.6,'Radio Stenbygaard')}
 
   // ===================== HÅRSKOVEN: skovhugger + savværk =====================
   const HS=Ar();
-  {const o=eg(HS,129,92,.3);for(const [x,z] of[[-1,-.45],[1,-.45],[-1,.45],[1,.45]])part(o,new THREE.BoxGeometry(.06,.6,.06),Mc('#6b4a2a'),x,.3,z);
-    part(o,prismG(2.3,.36,1.1),Mc('#5b5148'),0,.6,0).rotation.y=0;part(o,new THREE.BoxGeometry(1.4,.12,.3),Mc('#8d959b',{metalness:.5}),0,.2,0);part(o,new THREE.CylinderGeometry(.16,.16,.02,20),Mc('#c9cdd2',{metalness:.8,roughness:.2}),.2,.3,0).rotation.x=Math.PI/2;
-    const logs=[],planks=[];for(let i=0;i<14;i++){const p=Wp(125+(i%5)*.4,95.5+Math.floor(i/5)*.12);logs.push([p.x,p.y+.08+Math.floor(i/5)*.13,p.z,0,1])}
-    const lg=IM(HS,new THREE.CylinderGeometry(.065,.065,.9,8).rotateZ(Math.PI/2).rotateY(Math.PI/2),Mc('#8a6440'),logs);
+  {const o=eg(HS,129,92,.3,4);for(const [x,z] of[[-1,-.45],[1,-.45],[-1,.45],[1,.45]])part(o,new THREE.BoxGeometry(.06,.6,.06),Mc('#6b4a2a'),x,.3,z);
+    part(o,prismG(2.3,.36,1.1),Mc('#5b5148'),0,.6,0);part(o,new THREE.BoxGeometry(1.4,.12,.3),Mc('#8d959b',{metalness:.5}),0,.2,0);part(o,new THREE.CylinderGeometry(.16,.16,.02,20),Mc('#c9cdd2',{metalness:.8,roughness:.2}),.2,.3,0).rotation.x=Math.PI/2;
+    const logs=[],planks=[];for(let i=0;i<14;i++){const p=Wp(125+(i%5)*.4,95.5);logs.push([p.x,p.y+.08+Math.floor(i/5)*.13,p.z,0,1])}
+    IM(HS,new THREE.CylinderGeometry(.065,.065,.9,8).rotateZ(Math.PI/2).rotateY(Math.PI/2),Mc('#8a6440'),logs);
     for(let i=0;i<10;i++){const p=Wp(133,95);planks.push([p.x,p.y+.03+i*.035,p.z,.3,1])}IM(HS,new THREE.BoxGeometry(.8,.03,.4),Mc('#c9a06a'),planks);
     const wh=eg(HS,123,90,.6);bld(wh,0,0,{w:.9,d:.7,fl:1,fh:.42,tex:TM('plank','#7a5a3a'),roof:'#3f4d3a',gable:.34});lab(129,92,1.4,'Savværket');lab(123,90,1.2,'Skovhuggeren')}
 
@@ -1084,36 +1122,40 @@ let endTick=()=>{};
   const CO=Ar();
   {const HC=[100,80],bush=[];for(let r=3;r<=11;r+=1.6)for(let a=0;a<Math.PI*2;a+=1.25/r){const px=HC[0]+Math.cos(a)*r*1.05,py=HC[1]+Math.sin(a)*r*.9;if(mtAt(px,py)>.05)continue;const p=Wp(px,py);bush.push([p.x,p.y,p.z,r3()*6,.75+r3()*.3])}
     IM(CO,new THREE.IcosahedronGeometry(.13,1).scale(1,.8,1).translate(0,.1,0),Mc('#2f5a2a'),bush);
-    const berries=bush.filter((_,i)=>i%2).map(([x,y,z])=>[x+.06,y+.14,z+.05,0,1]);IM(CO,new THREE.SphereGeometry(.025,5,4),Mc('#b8322a'),berries);lab(100,80,2.2,'Kaffeterrasserne');
-    const rs=eg(CO,110,98,-.2);bld(rs,0,0,{w:1.4,d:.9,fl:2,fh:.32,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.36});cyl(rs,.09,.9,TM('brick','#9a4a34'),.45,1.1,-.2,10);
+    IM(CO,new THREE.SphereGeometry(.025,5,4),Mc('#b8322a'),bush.filter((_,i)=>i%2).map(([x,y,z])=>[x+.06,y+.14,z+.05,0,1]));lab(100,80,2.2,'Kaffeterrasserne');
+    const rs=eg(CO,110,98,-.2,3);bld(rs,0,0,{w:1.4,d:.9,fl:2,fh:.32,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.36});cyl(rs,.09,.9,TM('brick','#9a4a34'),.45,1.1,-.2,10);
     sign(rs,0,.7,.47,.9,.15,signMat('RISTERIET','#3b2a20','#f3d7a6'));const sacks=[];for(let i=0;i<6;i++){const p=Wp(112.5+(i%3)*.3,99.5);sacks.push([p.x,p.y+Math.floor(i/3)*.1,p.z,r3(),1])}IM(CO,new THREE.CapsuleGeometry(.07,.08,3,6).rotateZ(Math.PI/2),Mc('#b49a6a'),sacks);
-    lab(110,98,1.8,'Risteriet');anim.roastSteam=Wp(110,98);anim.roastSteam.x+=.45*Math.cos(-.2);anim.roastSteam.y+=1.6}
+    lab(110,98,1.8,'Risteriet')}
 
   // ===================== ØJESØEN + TÅREÅEN =====================
   const OS=Ar();
   {const kc=eg(OS,157,139,.5);bld(kc,0,0,{w:1.2,d:.8,fl:2,fh:.3,tex:TM('plank','#b57a45'),roof:'#2f5d3a',gable:.36});part(kc,bxT(1.3,.04,.5,.4,.3),Mc('#a8774a'),0,.04,.68);
     sign(kc,0,.68,.41,.9,.14,signMat('KAJAKCENTER','#2f5d3a','#fff4d6'));
     const rack=[];for(let i=0;i<6;i++)rack.push([...Wp(158.6,137.6+i*.12).toArray(),.5,1]);const kayG=new THREE.CapsuleGeometry(.05,.42,3,8).rotateZ(Math.PI/2).scale(1,.6,1);
-    const kays=[[162,144,.4],[168,149,1.8],[171,145,-.6],[160,158,1.2],[159,166,1.6],[157,174,1.9]].map(([px,py,r])=>[wx(px),Math.max(heightAt(px,py),-.1)*0+.02,wz(py),r,1]);
+    const kays=[[162,144,.4],[168,149,1.8],[171,145,-.6],[160,158,1.2],[159,166,1.6],[157,174,1.9]].map(([px,py,r])=>[wx(px),.02,wz(py),r,1]);
     IM(OS,kayG,Mc('#ffffff'),[...rack.map(([x,y,z,r])=>[x,y+.2,z,r,1]),...kays],['#e4573f','#f2c230','#3d6fb6','#3f8a4c','#ef8a3a','#b07ad8']);
-    const pad=[];kays.forEach(([x,y,z,r])=>pad.push([x,y+.1,z,r+1.2,1]));IM(OS,new THREE.CapsuleGeometry(.05,.1,3,8).translate(0,.06,0),Mc('#2f6fa8'),pad);lab(157,139,1.6,'Kajakudlejningen');
-    // Emil statue on the pupil island
-    const st=eg(OS,EYE[0],EYE[1]);const bronze=Mc('#9c7238',{metalness:.75,roughness:.32});const y0=Math.max(0,-heightAt(...EYE))+.0;
-    part(st,new THREE.CylinderGeometry(.55,.7,.5,10),Mc('#8f8b84',{flatShading:true}),0,y0+.1,0);part(st,new THREE.BoxGeometry(.5,.5,.5),Mc('#d6d0c4'),0,y0+.6,0);
-    part(st,new THREE.SphereGeometry(.5,24,18).scale(1,1.12,.95),bronze,0,y0+1.35,0);part(st,new THREE.SphereGeometry(.53,20,12,0,Math.PI*2,0,Math.PI*.45),Mc('#6e4f28',{metalness:.7,roughness:.4}),0,y0+1.43,-.04);
-    part(st,new THREE.ConeGeometry(.09,.26,10).rotateX(Math.PI/2),bronze,0,y0+1.38,.52);const mo=part(st,new THREE.SphereGeometry(.19,16,12).scale(1,1.3,.5),Mc('#1d140c'),0,y0+1.08,.4);
-    for(const s of[-1,1])part(st,new THREE.SphereGeometry(.1,10,8).scale(.6,1,1),bronze,s*.5,y0+1.36,0);lab(EYE[0],EYE[1],2.6,'Emil-statuen')}
-  {// finished bridge to the lighthouse
-    const r=RIVERS[0],seg=[[152,165],[168,169]],c=crossing(r,seg),dx=seg[1][0]-seg[0][0],dy=seg[1][1]-seg[0][1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,rot=Math.atan2(-uy,ux);
-    const o=eg(OS,c.x,c.y,rot);o.position.y=.22;const L=(c.w*2+3.4)*K;part(o,bxT(L,.06,.5,.4,.3),Mc('#a8774a'),0,.1,0);
+    IM(OS,new THREE.CapsuleGeometry(.05,.1,3,8).translate(0,.06,0),Mc('#2f6fa8'),kays.map(([x,y,z,r])=>[x,y+.1,z,r+1.2,1]));lab(157,139,1.6,'Kajakudlejningen');
+    const st=eg(OS,EYE[0],EYE[1],0,0);const bronze=Mc('#9c7238',{metalness:.75,roughness:.32});
+    part(st,new THREE.CylinderGeometry(.55,.7,.5,10),Mc('#8f8b84',{flatShading:true}),0,.1,0);part(st,new THREE.BoxGeometry(.5,.5,.5),Mc('#d6d0c4'),0,.6,0);
+    part(st,new THREE.SphereGeometry(.5,24,18).scale(1,1.12,.95),bronze,0,1.35,0);part(st,new THREE.SphereGeometry(.53,20,12,0,Math.PI*2,0,Math.PI*.45),Mc('#6e4f28',{metalness:.7,roughness:.4}),0,1.43,-.04);
+    part(st,new THREE.ConeGeometry(.09,.26,10).rotateX(Math.PI/2),bronze,0,1.38,.52);part(st,new THREE.SphereGeometry(.19,16,12).scale(1,1.3,.5),Mc('#1d140c'),0,1.08,.4);
+    for(const s of[-1,1])part(st,new THREE.SphereGeometry(.1,10,8).scale(.6,1,1),bronze,s*.5,1.36,0);lab(EYE[0],EYE[1],2.6,'Emil-statuen')}
+  {const r=RIVERS[0],seg=[[152,165],[168,169]],c=crossing(r,seg),dx=seg[1][0]-seg[0][0],dy=seg[1][1]-seg[0][1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,rot=Math.atan2(-uy,ux);
+    const o=og(OS,wx(c.x),.22,wz(c.y),rot);const L=(c.w*2+3.4)*K;part(o,bxT(L,.06,.5,.4,.3),Mc('#a8774a'),0,.1,0);
     for(const s of[-1,1]){part(o,new THREE.BoxGeometry(L,.03,.03),Mc('#f4efe6'),0,.32,s*.24);for(let i=0;i<=8;i++)part(o,new THREE.BoxGeometry(.03,.22,.03),Mc('#f4efe6'),-L/2+i*L/8,.21,s*.24)}
-    const arch=part(o,new THREE.TorusGeometry(L*.36,.07,8,24,Math.PI),Mc('#9b968c'),0,-.16,0);lab(c.x,c.y,1,'Broen til fyret')}
-  {// paper mill with a turning water wheel, glue factory
-    const pm=eg(OS,164,177,-1.3);bld(pm,0,0,{w:1.5,d:1,fl:2,fh:.34,tex:TM('brick','#b0644a'),roof:'#45474a',gable:.42});cyl(pm,.09,1.2,TM('brick','#8e4a36'),-.5,1,-.25,10);
-    sign(pm,0,.82,.52,1,.15,signMat('PAPIRMØLLEN','#f4efe6','#5a3a24'));const wh=og(pm,.95,.42,0);anim.wwheel=wh;
-    const tor=part(wh,new THREE.TorusGeometry(.42,.03,6,24),Mc('#6b4a2a'),0,0,0);tor.rotation.y=Math.PI/2;for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const pd=part(wh,new THREE.BoxGeometry(.18,.02,.14),Mc('#7a5a3a'),0,Math.sin(a)*.42,Math.cos(a)*.42);pd.rotation.x=-a;
-      const sp=part(wh,new THREE.BoxGeometry(.02,.84,.02),Mc('#6b4a2a'),0,0,0);sp.rotation.x=a}keep(wh);lab(164,177,1.8,'Papirmøllen');
-    const lf=eg(OS,172,185,-.4);bld(lf,0,0,{w:1.6,d:1,fl:2,fh:.34,tex:TM('ind','#d6d0c4','#405866'),roof:'#6b6f73'});for(let i=0;i<3;i++)cyl(lf,.2,.9,Mc('#e9ecee',{metalness:.5,roughness:.3}),-.55+i*.5,.45,-.8,16);
+    part(o,new THREE.TorusGeometry(L*.36,.07,8,24,Math.PI),Mc('#9b968c'),0,-.16,0);lab(c.x,c.y,1,'Broen til fyret')}
+  {// Papirmøllen stands on the bank with its water wheel in the river itself
+    const r=RIVERS[0];let bi=0,bd=1e9;r.s.forEach((s,i)=>{const d=Math.hypot(s.x-158,s.y-178);if(d<bd){bd=d;bi=i}});const s=r.s[bi],a=r.s[Math.max(0,bi-3)],b=r.s[Math.min(r.s.length-1,bi+3)];
+    let tx=b.x-a.x,ty=b.y-a.y;const tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;let nx=-ty,ny=tx;const side=d=>heightAt(s.x+nx*d,s.y+ny*d);if(side(s.w+5)<side(-(s.w+5))){nx=-nx;ny=-ny}
+    const th=Math.atan2(-ny,nx),bx0=s.x+nx*(s.w+4),by0=s.y+ny*(s.w+4);
+    const pm=eg(OS,bx0,by0,th,3);bld(pm,0,0,{w:1.5,d:1,fl:2,fh:.34,tex:TM('brick','#b0644a'),roof:'#45474a',gable:.42});cyl(pm,.09,1.2,TM('brick','#8e4a36'),.4,1,-.3,10);
+    sign(pm,0,.82,.52,1,.15,signMat('PAPIRMØLLEN','#f4efe6','#5a3a24'));
+    const wp=[s.x+nx*s.w*.1,s.y+ny*s.w*.1],wg=og(OS,wx(wp[0]),.32,wz(wp[1]),th),wh=og(wg,0,0,0);anim.wwheel=wh;
+    for(const x of[.12,-.12])part(wh,new THREE.TorusGeometry(.48,.03,6,24).rotateY(Math.PI/2),Mc('#6b4a2a'),x,0,0);
+    for(let i=0;i<10;i++){const an=i/10*Math.PI*2;const pd=part(wh,new THREE.BoxGeometry(.26,.02,.16),Mc('#7a5a3a'),0,Math.sin(an)*.46,Math.cos(an)*.46);pd.rotation.x=-an;
+      const sp=part(wh,new THREE.BoxGeometry(.02,.92,.02),Mc('#6b4a2a'),0,0,0);sp.rotation.x=an}keep(wh);
+    const axL=Math.max(.3,Math.hypot(bx0-wp[0],by0-wp[1])*K-.7);part(wg,new THREE.BoxGeometry(axL,.06,.06),Mc('#4f3a28'),axL/2,0,0);lab(bx0,by0,1.8,'Papirmøllen');
+    const lf=eg(OS,172,185,-.4,3);bld(lf,0,0,{w:1.6,d:1,fl:2,fh:.34,tex:TM('ind','#d6d0c4','#405866'),roof:'#6b6f73'});for(let i=0;i<3;i++)cyl(lf,.2,.9,Mc('#e9ecee',{metalness:.5,roughness:.3}),-.55+i*.5,.45,-.8,16);
     cyl(lf,.1,1.6,TM('brick','#a5503a'),.6,.8,.2,10);sign(lf,0,.6,.52,1.1,.15,signMat('LIMFABRIKKEN','#d6d0c4','#2f6fa8'));lab(172,185,2,'Limfabrikken')}
 
   // ===================== NÆSEFYRET: fyrcenter =====================
@@ -1124,64 +1166,67 @@ let endTick=()=>{};
 
   // ===================== SKRIGEBUGTEN =====================
   const SB=Ar();
-  {// saltværk: shallow pans with shades from brine to salt
-    const pans=[],pc=[];const sc=['#f3f1ec','#e8d9df','#bfe0e0','#d7ecec','#f6eee8'];for(let i=0;i<4;i++)for(let j=0;j<3;j++){const px=97+i*2.2,py=193+j*1.8,p=Wp(px,py);pans.push([p.x,Math.max(p.y,.02)+.01,p.z,.1,1])}
-    IM(SB,new THREE.BoxGeometry(.5,.03,.4),Mc('#ffffff'),pans,sc);const piles=[[106.5,193],[106.5,195]].map(([x,y])=>[...Wp(x,y).toArray(),0,1]);IM(SB,new THREE.ConeGeometry(.22,.24,10).translate(0,.12,0),Mc('#fbfbf8'),piles);
-    const sh=eg(SB,108,191,.2);bld(sh,0,0,{w:.8,d:.6,fl:1,fh:.36,tex:TM('plank','#e9e3d6'),roof:'#4a6b8a',gable:.24});lab(100,195,1,'Saltværket');
-    // østersbanke: buoys and a floating hut
+  {// saltværk (trin 3) on the western shore, well away from the festival
+    const pans=[],sc=['#f3f1ec','#e8d9df','#bfe0e0','#d7ecec','#f6eee8'];for(let i=0;i<6;i++)for(let j=0;j<3;j++){const p=Wp(82+i*2.4,195+j*2);pans.push([p.x,p.y+.01,p.z,.05,1])}
+    IM(SB,new THREE.BoxGeometry(.52,.03,.42),Mc('#ffffff'),pans,sc);IM(SB,new THREE.ConeGeometry(.22,.24,10).translate(0,.12,0),Mc('#fbfbf8'),[[79,199],[79,201.5],[81,203]].map(([x,y])=>[...Wp(x,y).toArray(),0,1]));
+    const sh=eg(SB,77,195,.2);bld(sh,0,0,{w:1,d:.7,fl:1,fh:.38,tex:TM('plank','#e9e3d6'),roof:'#4a6b8a',gable:.26});sign(sh,0,.3,.36,.8,.13,signMat('SALTVÆRKET','#4a6b8a','#ffffff'));
+    const wp=eg(SB,96,194);part(wp,new THREE.BoxGeometry(.06,.9,.06),Mc('#cfcfcf'),0,.45,0);const blade=og(wp,0,.9,.06);anim.pump=blade;
+    for(let i=0;i<6;i++){const bl=part(blade,new THREE.BoxGeometry(.04,.36,.01).translate(0,.18,0),Mc('#f4f2ee'),0,0,0);bl.rotation.z=i*Math.PI/3}keep(blade);lab(86,197,1,'Saltværket');
     const bu=[];for(let i=0;i<9;i++)bu.push([wx(116+(i%3)*2.4),.02,wz(208+Math.floor(i/3)*2.2),0,1]);IM(SB,new THREE.SphereGeometry(.07,8,6),Mc('#ef7a22'),bu);
-    const raft=og(SB,wx(122),.02,wz(205),.3);part(raft,new THREE.BoxGeometry(.9,.06,.6),Mc('#8a6a45'),0,0,0);bld(raft,0,0,{w:.45,d:.35,fl:1,fh:.3,tex:TM('plank','#5b8a9a'),roof:'#f4efe6',gable:.18,base:.04});lab(120,207,.9,'Østersbanken');
-    // sejlklub: club house, pontoon and sail boats
+    const raft=og(SB,wx(122),.02,wz(205),.3);part(raft,new THREE.BoxGeometry(.9,.06,.6),Mc('#8a6a45'),0,0,0);bld(raft,0,0,{w:.45,d:.35,fl:1,fh:.3,tex:TM('plank','#5b8a9a'),roof:'#f4efe6',gable:.18,base:.04,pl:0});lab(120,207,.9,'Østersbanken');
     const sk=eg(SB,146,197,-.4);bld(sk,0,0,{w:1.1,d:.7,fl:2,fh:.28,tex:TM('plank','#f4f2ee'),roof:'#2f5f8f',gable:.32});cyl(sk,.012,1.1,Mc('#ffffff'),.75,.55,.2,5);
     part(sk,new THREE.PlaneGeometry(.25,.16),Mc('#2f6fa8',{side:THREE.DoubleSide}),.88,1.0,.2);const pt=og(SB,wx(141),.06,wz(201),-.6);part(pt,new THREE.BoxGeometry(.2,.04,2),Mc('#a8774a'),0,0,0);
     const sail=(px,py,r,c)=>{const b=og(SB,wx(px),0,wz(py),r);part(b,hull(.7,.24,.12),Mc('#ffffff'),0,-.04,0);cyl(b,.012,.9,Mc('#cfcfcf'),0,.5,0,5);const s2=new THREE.Shape();s2.moveTo(0,0);s2.lineTo(-.4,0);s2.lineTo(0,.8);s2.closePath();
       part(b,new THREE.ShapeGeometry(s2),Mc(c,{side:THREE.DoubleSide}),.01,.12,0)};
     sail(128,203,.4,'#ffffff');sail(134,209,2.2,'#e4573f');sail(126,212,1,'#f2c230');sail(139,206,-.8,'#3d6fb6');lab(146,197,1.3,'Sejlklubben');
-    // festivalplads with stage, tents and flags
-    const fp=eg(SB,111,190,.1);part(fp,new THREE.BoxGeometry(1.6,.2,.9),Mc('#3a3a40'),0,.1,0);for(const s of[-1,1])part(fp,new THREE.BoxGeometry(.06,1.1,.06),Mc('#9aa0a6',{metalness:.6}),s*.78,.75,-.4);
+    const fp=eg(SB,122,189,.1,4);part(fp,new THREE.BoxGeometry(1.6,.2,.9),Mc('#3a3a40'),0,.1,0);for(const s of[-1,1])part(fp,new THREE.BoxGeometry(.06,1.1,.06),Mc('#9aa0a6',{metalness:.6}),s*.78,.75,-.4);
     part(fp,new THREE.BoxGeometry(1.62,.06,.06),Mc('#9aa0a6',{metalness:.6}),0,1.3,-.4);part(fp,new THREE.BoxGeometry(1.4,.7,.03),signMat('FESTIVAL','#1b1035','#ffcf4a',{emit:1,sub:'NYTÅR I BUGTEN'}),0,.65,-.42);
-    const tents=[[-1.6,.6,'#e4573f'],[-1.6,-.4,'#3d6fb6'],[1.6,.6,'#f2c230'],[1.6,-.4,'#3f8a4c']];for(const [x,z,c] of tents){part(fp,new THREE.BoxGeometry(.5,.25,.5),Mc('#f6efe0'),x,.12,z);part(fp,new THREE.ConeGeometry(.42,.32,4),Mc(c),x,.4,z).rotation.y=Math.PI/4}
-    lab(111,190,1.6,'Festivalpladsen')}
+    for(const [x,z,c] of[[-1.6,.6,'#e4573f'],[-1.6,-.4,'#3d6fb6'],[1.6,.6,'#f2c230'],[1.6,-.4,'#3f8a4c']]){part(fp,new THREE.BoxGeometry(.5,.25,.5),Mc('#f6efe0'),x,.12,z);part(fp,new THREE.ConeGeometry(.42,.32,4),Mc(c),x,.4,z).rotation.y=Math.PI/4}
+    lab(122,189,1.6,'Festivalpladsen')}
 
-  // ===================== HAVNEN: containerhavn, færgehavn, fiskerihavn =====================
+  // ===================== HAVNEN: moved north into the forest, with a breakwater and proper quays =====================
   const HV=Ar();
-  {const ctn=[],cc=['#c0392b','#2e5e8e','#f2c230','#3f8a4c','#e9e4da','#ef8a3a','#7a4a8a'];
-    // container quay (in the water off the cleared forest edge) with yard behind
-    const quayX=wx(6),q0=wz(116),q1=wz(142);part(HV,new THREE.BoxGeometry(1.4,.6,q1-q0),Mc('#a7a39a',{roughness:.95}),quayX,0,(q0+q1)/2);
-    const yard=new THREE.Mesh(new THREE.BoxGeometry(3.6,.5,q1-q0),Mc('#8f8b83',{roughness:1}));yard.position.set(wx(12),.05,(q0+q1)/2);yard.receiveShadow=true;HV.add(yard);
-    for(let i=0;i<6;i++)for(let j=0;j<3;j++)for(let k=0;k<1+((i+j)%3);k++)ctn.push([wx(10.5)+j*.62,.33+k*.22,q0+.9+i*1.05,0,1]);
-    // STS cranes
-    for(const z of[q0+1.6,q0+4.2]){const cr=og(HV,quayX+.2,.3,z);const blue=Mc('#2e5e8e',{metalness:.4,roughness:.5});
+  {const ctn=[],cc=['#c0392b','#2e5e8e','#f2c230','#3f8a4c','#e9e4da','#ef8a3a','#7a4a8a'],qx=wx(8),Y=.8;
+    const slab=(x0,x1,py0,py1,c='#a7a39a')=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,2,wz(py1)-wz(py0)),Mc(c,{roughness:.95}));m.position.set((x0+x1)/2,Y-1,(wz(py0)+wz(py1))/2);m.receiveShadow=m.castShadow=true;HV.add(m)};
+    // quay strip along the whole harbour + container yard + ferry and fishing aprons (reclaimed land)
+    slab(qx-.2,wx(15),86,147);slab(wx(14),wx(27),88,110,'#8f8b83');slab(wx(14),wx(24),112,128,'#9a968d');slab(wx(14),wx(22),130,146,'#a29d92');
+    const bol=[];for(let py=88;py<147;py+=2.2)bol.push([qx-.1,Y,wz(py),0,1]);IM(HV,new THREE.CylinderGeometry(.04,.05,.1,8).translate(0,.05,0),Mc('#2b2724'),bol);
+    // container yard + three STS cranes
+    for(let i=0;i<7;i++)for(let j=0;j<4;j++)for(let k=0;k<1+((i*3+j)%3);k++)ctn.push([wx(17)+j*.62,Y+k*.21,wz(90)+.4+i*.72,0,1]);
+    for(const pz of[92,98,104]){const cr=og(HV,qx+.15,Y,wz(pz));const blue=Mc('#2e5e8e',{metalness:.4,roughness:.5});
       for(const [x,zz] of[[-.45,-.4],[.45,-.4],[-.45,.4],[.45,.4]])part(cr,new THREE.BoxGeometry(.08,2,.08),blue,x,1,zz);for(const zz of[-.4,.4])part(cr,new THREE.BoxGeometry(1,.08,.08),blue,0,1.6,zz);
       part(cr,new THREE.BoxGeometry(3.6,.14,.16),blue,-.7,2.05,0);part(cr,new THREE.BoxGeometry(.3,.22,.3),Mc('#f2c230'),-1.6,1.85,0);part(cr,new THREE.BoxGeometry(.42,.3,.42),Mc('#e9e4da'),.2,2.25,0)}
-    // two container ships
     const ship=(x,z,rot,hullC)=>{const s=og(HV,x,0,z,rot);part(s,hull(6,1.2,.55,.18),Mc(hullC),0,-.3,0);part(s,new THREE.BoxGeometry(5.5,.06,1.1),Mc('#7a2a22'),-.1,.26,0);
-      const br=bld(s,-2.4,0,{w:.6,d:1,fl:4,fh:.22,tex:TM('win','#f4f2ee','#2f4656','#f4f2ee'),roof:'#e9e6e0',base:.26});cyl(s,.12,.5,Mc('#c0392b'),-2.6,1.4,0,10);
-      const ss=[];for(let i=0;i<8;i++)for(let j=0;j<3;j++)for(let k=0;k<1+((i*j)%3);k++)ss.push([-1.7+i*.55,.4+k*.22,-.33+j*.33]);
-      s.updateMatrixWorld(true);ss.forEach(([a,b,c])=>{const v=new THREE.Vector3(a,b,c).applyMatrix4(s.matrixWorld);ctn.push([v.x,v.y,v.z,rot+Math.PI/2,1])})};
-    ship(wx(-3),wz(123),Math.PI/2,'#1f3a5a');ship(wx(-14),wz(136),Math.PI/2+.15,'#8e2f25');
-    IM(HV,new THREE.BoxGeometry(.2,.21,.5).translate(0,.105,0),Mc('#ffffff',{roughness:.6}),ctn,cc);lab(9,128,2.6,'Containerhavnen');
-    // ferry harbour: terminal + two big ferries at their ramps
-    const ft=eg(HV,25,163,Math.PI/2);bld(ft,0,0,{w:1.8,d:.9,fl:2,fh:.32,tex:TM('glass','#eef0f0','#3d6176','#f4f4f4'),roof:'#d6d3cc'});sign(ft,0,.75,.47,1.2,.16,signMat('FÆRGEHAVN','#1f4f7a','#ffffff'));
-    const ferry=(x,z,rot,funnel)=>{const f=og(HV,x,0,z,rot);part(f,hull(5.6,1.4,.6,.12),Mc('#f4f4f4'),0,-.3,0);part(f,new THREE.BoxGeometry(5.6,.12,1.41),Mc('#1f4f7a'),-.02,0,0);
-      const d1=bld(f,-.2,0,{w:4.4,d:1.3,fl:1,fh:.36,tex:TM('glass','#f4f4f4','#2a4658','#f4f4f4'),roof:'#f4f4f4',base:.3});const d2=bld(f,-.4,0,{w:3.6,d:1.2,fl:1,fh:.3,tex:TM('glass','#f4f4f4','#2a4658','#f4f4f4'),roof:'#f4f4f4',base:.72});
-      const d3=bld(f,-.2,0,{w:1.4,d:1,fl:1,fh:.26,tex:TM('glass','#f4f4f4','#1e3444','#f4f4f4'),roof:'#f4f4f4',base:1.08});part(f,new THREE.BoxGeometry(.42,.55,.3),Mc(funnel),-1.4,1.4,0);
-      for(let i=0;i<4;i++)for(const s of[-1,1])part(f,new THREE.CapsuleGeometry(.05,.18,3,6).rotateZ(Math.PI/2),Mc('#ef7a22'),-1.4+i*.6,.82,s*.66)};
-    ferry(wx(9),wz(162.5),0,'#1f4f7a');ferry(wx(10),wz(170),0,'#d2453b');lab(14,166,2.2,'Færgehavnen');
-    // fishing harbour: stone mole, fish house, market board, two trawlers
-    const mole=og(HV,wx(15)-1.2,0,wz(150),.25);part(mole,new THREE.BoxGeometry(3.2,.5,.5),Mc('#9b968c',{roughness:1}),0,0,0);
-    const fhs=eg(HV,21,147,.3);bld(fhs,0,0,{w:1.2,d:.7,fl:1,fh:.42,tex:TM('plank','#3f6f8f'),roof:'#d6d3cc',gable:.3});sign(fhs,0,.34,.37,.8,.13,signMat('FISKEHUSET','#f4efe6','#2f4f6f'));
-    const mk=eg(HV,24,152,.4);for(const s of[-1,1])cyl(mk,.03,.5,Mc('#6b4a2a'),s*.32,.25,0,6);sign(mk,0,.5,0,.8,.36,signMat('MARKED','#6b4a2a','#fff4d6',{sub:'køb & sælg'}));
+      bld(s,-2.4,0,{w:.6,d:1,fl:4,fh:.22,tex:TM('win','#f4f2ee','#2f4656','#f4f2ee'),roof:'#e9e6e0',base:.26,pl:0});cyl(s,.12,.5,Mc('#c0392b'),-2.6,1.4,0,10);
+      s.updateMatrixWorld(true);for(let i=0;i<8;i++)for(let j=0;j<3;j++)for(let k=0;k<1+((i*j)%3);k++){const v=new THREE.Vector3(-1.7+i*.55,.4+k*.22,-.33+j*.33).applyMatrix4(s.matrixWorld);ctn.push([v.x,v.y,v.z,rot+Math.PI/2,1])}};
+    ship(qx-.75,wz(98),Math.PI/2,'#1f3a5a');ship(wx(-13),wz(101),Math.PI/2+.1,'#8e2f25');
+    IM(HV,new THREE.BoxGeometry(.2,.21,.5).translate(0,.105,0),Mc('#ffffff',{roughness:.6}),ctn,cc);lab(16,98,2.6,'Containerhavnen');
+    // ferry harbour: ferries berth bow-in at linkspans, terminal behind
+    const ft=og(HV,wx(20),Y,wz(121),Math.PI/2);bld(ft,0,0,{w:2.2,d:1,fl:2,fh:.32,tex:TM('glass','#eef0f0','#3d6176','#f4f4f4'),roof:'#d6d3cc',pl:0});sign(ft,0,.75,.52,1.4,.16,signMat('FÆRGEHAVN','#1f4f7a','#ffffff'));
+    const ferry=(pz,funnel)=>{const f=og(HV,qx-2.95,0,wz(pz),0);part(f,hull(5.6,1.4,.6,.12),Mc('#f4f4f4'),0,-.3,0);part(f,new THREE.BoxGeometry(5.6,.12,1.41),Mc('#1f4f7a'),-.02,0,0);
+      bld(f,-.2,0,{w:4.4,d:1.3,fl:1,fh:.36,tex:TM('glass','#f4f4f4','#2a4658','#f4f4f4'),roof:'#f4f4f4',base:.3,pl:0});bld(f,-.4,0,{w:3.6,d:1.2,fl:1,fh:.3,tex:TM('glass','#f4f4f4','#2a4658','#f4f4f4'),roof:'#f4f4f4',base:.72,pl:0});
+      bld(f,-.2,0,{w:1.4,d:1,fl:1,fh:.26,tex:TM('glass','#f4f4f4','#1e3444','#f4f4f4'),roof:'#f4f4f4',base:1.08,pl:0});part(f,new THREE.BoxGeometry(.42,.55,.3),Mc(funnel),-1.4,1.4,0);
+      for(let i=0;i<4;i++)for(const s of[-1,1])part(f,new THREE.CapsuleGeometry(.05,.18,3,6).rotateZ(Math.PI/2),Mc('#ef7a22'),-1.4+i*.6,.82,s*.66);
+      part(HV,new THREE.BoxGeometry(.7,.06,.9),Mc('#6e7378',{metalness:.4}),qx-.15,Y-.06,wz(pz));for(const s of[-1,1])cyl(HV,.12,1.6,Mc('#3a3d40'),qx-.6,Y-.6,wz(pz)+s*1.1,10)};
+    ferry(116.5,'#1f4f7a');ferry(124.5,'#d2453b');lab(14,121,2.4,'Færgehavnen');
+    // fishing harbour inside its own mole
+    for(const [x0,z0,x1,z1] of[[qx-.1,wz(130),qx-3.4,wz(130)],[qx-3.4,wz(130),qx-3.4,wz(141)]]){const L=Math.hypot(x1-x0,z1-z0),m=og(HV,(x0+x1)/2,0,(z0+z1)/2,-Math.atan2(z1-z0,x1-x0));part(m,new THREE.BoxGeometry(L+.45,.9,.45),Mc('#9b968c',{roughness:1}),0,.1,0)}
+    const fhs=og(HV,wx(18),Y,wz(136),Math.PI/2);bld(fhs,0,0,{w:1.2,d:.7,fl:1,fh:.42,tex:TM('plank','#3f6f8f'),roof:'#d6d3cc',gable:.3,pl:0});sign(fhs,0,.34,.37,.8,.13,signMat('FISKEHUSET','#f4efe6','#2f4f6f'));
+    const mk=og(HV,wx(13),Y,wz(142),Math.PI/2);for(const s of[-1,1])cyl(mk,.03,.5,Mc('#6b4a2a'),s*.32,.25,0,6);sign(mk,0,.5,0,.8,.36,signMat('MARKED','#6b4a2a','#fff4d6',{sub:'køb & sælg'}));
     const trawler=(x,z,rot)=>{const t=og(HV,x,0,z,rot);part(t,hull(1.8,.6,.36,.25),Mc('#2e5e8e'),0,-.2,0);part(t,new THREE.BoxGeometry(1.7,.04,.58),Mc('#d9d4ca'),-.05,.15,0);
       part(t,new THREE.BoxGeometry(.45,.32,.42),Mc('#f4f2ee'),.25,.33,0);part(t,new THREE.BoxGeometry(.47,.08,.44),Mc('#c0392b'),.25,.52,0);
       for(const s of[-1,1])part(t,new THREE.BoxGeometry(.04,.6,.04),Mc('#f2c230'),-.6,.45,s*.22);part(t,new THREE.BoxGeometry(.04,.04,.48),Mc('#f2c230'),-.6,.75,0);cyl(t,.12,.3,Mc('#2b6b3a'),-.6,.3,0,10).rotation.x=Math.PI/2};
-    trawler(wx(12)-.4,wz(146),.6);trawler(wx(11),wz(154),-.2);lab(18,150,1.6,'Fiskerihavnen');
-    // the order boat (Hay Day style crates) and the expedition tall ship
-    const ob=og(HV,wx(3),0,wz(148),.4);part(ob,hull(2.4,.8,.45,.25),Mc('#a8352a'),0,-.25,0);part(ob,new THREE.BoxGeometry(2.2,.04,.76),Mc('#c9a06a'),0,.19,0);
-    for(let i=0;i<6;i++)part(ob,new THREE.BoxGeometry(.24,.2,.24),Mc('#b88a56'),-.7+(i%3)*.32,.31,(i<3?-.17:.17));cyl(ob,.02,1,Mc('#6b4a2a'),.6,.7,0,5);lab(3,148,1.4,'Ordrebåden');
-    const ex=og(HV,wx(-8),0,wz(152),-.5);part(ex,hull(3,.8,.5,.3),Mc('#4a3222'),0,-.3,0);part(ex,new THREE.BoxGeometry(2.8,.05,.76),Mc('#c9a06a'),0,.21,0);
+    trawler(qx-1.2,wz(133.5),0);trawler(qx-1.4,wz(137.5),.15);lab(12,136,1.6,'Fiskerihavnen');
+    const ob=og(HV,qx-1.5,0,wz(144.5),0);part(ob,hull(2.4,.8,.45,.25),Mc('#a8352a'),0,-.25,0);part(ob,new THREE.BoxGeometry(2.2,.04,.76),Mc('#c9a06a'),0,.19,0);
+    for(let i=0;i<6;i++)part(ob,new THREE.BoxGeometry(.24,.2,.24),Mc('#b88a56'),-.7+(i%3)*.32,.31,(i<3?-.17:.17));cyl(ob,.02,1,Mc('#6b4a2a'),.6,.7,0,5);lab(4,145,1.4,'Ordrebåden');
+    const ex=og(HV,wx(-18),0,wz(130),-.3);part(ex,hull(3,.8,.5,.3),Mc('#4a3222'),0,-.3,0);part(ex,new THREE.BoxGeometry(2.8,.05,.76),Mc('#c9a06a'),0,.21,0);
     for(const [x,h] of[[-.8,1.6],[0,2],[.8,1.5]]){cyl(ex,.03,h,Mc('#5a4632'),x,h/2+.2,0,6);for(const f of[.45,.75]){const s2=part(ex,new THREE.PlaneGeometry(.7*(1.1-f*.3),h*.25),Mc('#f4efe2',{side:THREE.DoubleSide}),x,.2+h*f,0);s2.rotation.y=Math.PI/2}}
-    lab(-8,152,2.4,'Ekspeditionsskibet')}
+    lab(-18,130,2.4,'Ekspeditionsskibet');
+    // breakwater around the outer basin, with a green light at the entrance
+    const BW=[[18,80],[4,80],[-14,84],[-28,96],[-32,114],[-31,130],[-27,142]],rk=[];for(let i=1;i<BW.length;i++){const [a0,b0]=BW[i-1],[a1,b1]=BW[i],n=Math.ceil(Math.hypot(a1-a0,b1-b0)/1.1);
+      for(let k=0;k<n;k++){const t=k/n,px=a0+(a1-a0)*t,py=b0+(b1-b0)*t;for(const o2 of[-.7,.7])rk.push([wx(px+o2*(r3()-.5)),-.05,wz(py+o2*(r3()-.5)),r3()*6,.35+r3()*.3,.5+r3()*.3])}}
+    IM(HV,new THREE.IcosahedronGeometry(1,0),Mc('#8f8b84',{roughness:.95,flatShading:true}),rk);
+    const bc=og(HV,wx(-27),0,wz(142));cyl(bc,.1,.9,Mc('#3f8a4c'),0,.45,0,10);part(bc,new THREE.SphereGeometry(.07,8,6),mat('greenLight',()=>new THREE.MeshStandardMaterial({color:'#5df08a',emissive:'#2ad26a',emissiveIntensity:2})),0,.95,0)}
 
   // ===================== STRANDEN: juicebar + surfskole =====================
   const ST=Ar();
@@ -1197,41 +1242,45 @@ let endTick=()=>{};
     for(const [px,py,r] of surf){const p=putIn(ST,person(['#1d1d1f','#2f6fa8','#e4573f'][Math.floor(r*10)%3]),wx(px),.02,wz(py));p.rotation.y=r}
     lab(sx,sy,1.4,'Surfskolen')}
 
-  // merge every area per material (instanced meshes and the turning wheels are left alone)
   mergeStatic(endD);
 
-  // ---- things the end state replaces, and forest cleared for the city, the container yard, the sawmill and the coffee hill ----
+  // ---- things the end state replaces, and forest cleared where the city, harbour, velodrome, sawmill, Tivoli and coffee hill grow ----
   const NOWHIDE=nowHide.filter(Boolean);
-  const CLEAR=[[16,129,14,17],[100,80,13,12],[128,92,9,6],[190,84,26,9],[148,97,9,7],[120,118,22,15],[42,133,16,14]];
+  const CLEAR=[[20,98,18,16],[180,75,40,15],[140,91,13,10],[204,92,11,9],[128,92,9,6],[100,80,13,12],[42,133,16,14]];
   const inClear=(px,py)=>CLEAR.some(([x,y,rx,ry])=>((px-x)/rx)**2+((py-y)/ry)**2<1);
   const SAVE=new Map();for(const m of[crowns,cones,trunks,bushes])SAVE.set(m,m.instanceMatrix.array.slice());
   const PALMS=scene.children.filter(o=>{if(!o.isGroup)return false;let f=false;o.traverse(m=>{if(m.material===frondM)f=true});return f&&inClear(o.position.x/K+C,o.position.z/K+C)});
   function clearTrees(on){for(const p of PALMS)p.visible=!on;for(const m of[crowns,cones,trunks,bushes]){const a=m.instanceMatrix.array,s=SAVE.get(m);a.set(s);
     if(on)for(let i=0;i<m.count;i++){const px=s[i*16+12]/K+C,py=s[i*16+14]/K+C;if(inClear(px,py))for(let k=0;k<16;k++)a[i*16+k]=0}m.instanceMatrix.needsUpdate=true}}
-  // ground for the end state: paved city with streets, plantation soil, coffee terraces, fields, pasture, harbour yard
+  // ground: paved city with streets, asphalt roads (top road level), fields, vineyard and plantation soil, coffee terraces, harbour road
   endDraw=()=>{if(!endD.visible)return;const Q=v=>(v+PAD)/(G-1)*TS,S=v=>v/(G-1)*TS;g.save();
-    g.fillStyle='rgba(176,168,154,.92)';g.beginPath();g.ellipse(Q(181),Q(106),S(36),S(26),0,0,7);g.fill();
-    g.strokeStyle='rgba(120,114,104,.9)';g.lineWidth=S(1.6);for(let y=84;y<=132;y+=6.5){g.beginPath();g.moveTo(Q(146),Q(y));g.lineTo(Q(216),Q(y));g.stroke()}for(let x=148;x<=214;x+=8){g.beginPath();g.moveTo(Q(x),Q(82));g.lineTo(Q(x),Q(132));g.stroke()}
-    g.fillStyle='#bdb5a6';g.beginPath();g.ellipse(Q(180),Q(111),S(6),S(4.5),0,0,7);g.fill();
-    for(const [x,y,r] of[[160,118,2.5],[200,104,2.4],[174,94,2.2]]){g.fillStyle='#6f9a45';g.beginPath();g.arc(Q(x),Q(y),S(r),0,7);g.fill()}
-    g.fillStyle='rgba(120,98,62,.75)';g.fillRect(Q(100),Q(104),S(42),S(28));g.strokeStyle='rgba(80,150,190,.8)';g.lineWidth=S(.35);for(let y=105;y<=131;y+=4.4){g.beginPath();g.moveTo(Q(100),Q(y));g.lineTo(Q(142),Q(y));g.stroke()}
-    for(let r=11.5;r>2;r-=1.6){g.strokeStyle=r%3.2<1.6?'rgba(146,110,66,.8)':'rgba(96,130,58,.85)';g.lineWidth=S(1.1);g.beginPath();g.ellipse(Q(100),Q(80),S(r*1.05),S(r*.9),0,0,7);g.stroke()}
+    g.fillStyle='rgba(176,168,154,.93)';g.beginPath();g.ellipse(Q(180),Q(94),S(38),S(33),0,0,7);g.fill();
+    g.save();g.beginPath();g.ellipse(Q(180),Q(94),S(38),S(33),0,0,7);g.clip();g.strokeStyle='#55585b';g.lineWidth=S(1.5);
+    for(let y=66;y<=126;y+=8){g.beginPath();g.moveTo(Q(140),Q(y));g.lineTo(Q(220),Q(y));g.stroke()}for(let x=146;x<=216;x+=10){g.beginPath();g.moveTo(Q(x),Q(60));g.lineTo(Q(x),Q(128));g.stroke()}g.restore();
+    g.fillStyle='#bdb5a6';g.beginPath();g.ellipse(Q(180),Q(111),S(6.5),S(5),0,0,7);g.fill();
+    for(const [x,y,r] of[[160,118,2.6],[200,108,2.4]]){g.fillStyle='#6f9a45';g.beginPath();g.arc(Q(x),Q(y),S(r),0,7);g.fill()}
+    const road=(p,w)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Q(x),Q(y)):g.moveTo(Q(x),Q(y)));g.lineCap=g.lineJoin='round';g.strokeStyle='#4b4e51';g.lineWidth=S(w);g.stroke();
+      g.setLineDash([S(.9),S(.9)]);g.strokeStyle='rgba(245,240,225,.85)';g.lineWidth=S(.18);g.stroke();g.setLineDash([])};
+    for(const p of PATHS)road(p,2.2);road([[17,150],[22,132],[24,112],[28,95]],2.4);
+    for(const f of EF)field(...f);
     field(112,180,12,6,.05,'#6b8a3a','#3f6a2a',8);g.fillStyle='#d8352a';for(let i=0;i<140;i++){const x=106.5+(i%28)*.4,y=177.5+Math.floor(i/28)*1.1;g.fillRect(Q(x),Q(y),3,3)}
-    field(145,178,8,8,0,'#c9a548','#a8862f',10);g.fillStyle='rgba(120,170,80,.55)';g.fillRect(Q(122),Q(158),S(14),S(8));
-    g.fillStyle='rgba(190,90,150,.5)';for(let i=0;i<90;i++){g.fillRect(Q(136+(i*7.3)%9),Q(146+(i*3.1)%6),3,3)}
-    g.fillStyle='#8f8b83';g.fillRect(Q(7),Q(116),S(15),S(26));g.fillStyle='#c4bfb4';g.fillRect(Q(20),Q(158),S(10),S(9));
+    field(145,178,8,8,0,'#c9a548','#a8862f',10);g.fillStyle='rgba(120,170,80,.55)';g.fillRect(Q(124),Q(153),S(12),S(7));
+    g.fillStyle='rgba(100,82,52,.6)';g.fillRect(Q(46),Q(174),S(31),S(17));g.fillRect(Q(101),Q(103.5),S(19),S(11.5));
+    for(let r=11.5;r>2;r-=1.6){g.strokeStyle=r%3.2<1.6?'rgba(146,110,66,.8)':'rgba(96,130,58,.85)';g.lineWidth=S(1.1);g.beginPath();g.ellipse(Q(100),Q(80),S(r*1.05),S(r*.9),0,0,7);g.stroke()}
     g.restore()};
 
-  // toggle: "Nu" ↔ "Slutbillede"
   const bEnd=document.getElementById('bEnd'),lw2=document.getElementById('elabels'),hp=document.querySelector('.hud p');
   const eL=ELBL.map(l=>{const d=document.createElement('div');d.className='elbl';d.textContent=l.t;lw2.appendChild(d);return{...l,d}});
-  function setEnd(on){endD.visible=on;if(!on&&zone&&grassCache.has(zone))grassCache.get(zone).visible=true;for(const o of NOWHIDE)o.visible=!on;clearTrees(on);paint();cafeShow?.(on?2:0);bEnd.setAttribute('aria-pressed',on);document.body.classList.toggle('endmode',on);
-    if(!zone)hp.textContent=on?'Slutbillede · sådan kan øen se ud efter cirka et år':hudP0}
+  const END_TXT='Slutbillede · sådan kan øen se ud efter cirka et år';
+  function setEnd(on){endD.visible=on;if(!on&&zone&&grassCache.has(zone))grassCache.get(zone).visible=true;for(const o of NOWHIDE)o.visible=!on;clearTrees(on);paint();
+    if(cafeRoot){(on?endD:colD).add(cafeRoot);cafeRoot.scale.setScalar(on?1.9:1);}cafeShow?.(on?2:0);bEnd.setAttribute('aria-pressed',on);document.body.classList.toggle('endmode',on);
+    if(!zone)hp.textContent=on?END_TXT:hudP0}
   bEnd.onclick=()=>setEnd(bEnd.getAttribute('aria-pressed')!=='true');
   const v3=new THREE.Vector3();let blink=0;
   endTick=(dt,t)=>{if(!endD.visible)return;
-    if(zone&&zone.name==='Byen'&&grassCache.has(zone))grassCache.get(zone).visible=false;if(!zone&&hp.textContent===hudP0)hp.textContent='Slutbillede · sådan kan øen se ud efter cirka et år';
-    if(!reduce){anim.wheel&&(anim.wheel.rotation.z+=dt*.25);anim.wwheel&&(anim.wwheel.rotation.x-=dt*.9);blink+=dt;if(anim.red)anim.red.emissiveIntensity=(blink%1.6)<.8?2.2:.2;if(anim.bulb)anim.bulb.emissiveIntensity=1.2+Math.sin(t*6)*.6}
+    if(zone&&zone.name==='Byen'&&grassCache.has(zone))grassCache.get(zone).visible=false;if(!zone&&hp.textContent===hudP0)hp.textContent=END_TXT;
+    if(!reduce){anim.wheel.rotation.z+=dt*.25;anim.wwheel.rotation.x-=dt*.9;anim.lykke.rotation.z-=dt*.6;anim.pump.rotation.z+=dt*2;
+      blink+=dt;anim.red.emissiveIntensity=(blink%1.6)<.8?2.2:.2;anim.bulb.emissiveIntensity=1.2+Math.sin(t*6)*.6}
     const show=!!zone,W2=innerWidth,H2=innerHeight;lw2.style.display=show?'':'none';if(!show)return;
     for(const l of eL){v3.copy(l.v).project(camera);const vis=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;l.d.style.display=vis?'':'none';
       if(vis)l.d.style.transform=`translate(${(v3.x*.5+.5)*W2}px,${(-v3.y*.5+.5)*H2}px) translate(-50%,-100%)`}};

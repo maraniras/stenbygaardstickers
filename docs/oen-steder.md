@@ -1,4 +1,4 @@
-# Emils ø: steder, bygninger og funktioner (forslag, revideret 8. december 2026)
+# Emils ø: steder, bygninger og funktioner (forslag, revision 5, 8. december 2026)
 
 Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det bruges til at bygge slutbilledet visuelt.
 
@@ -6,6 +6,16 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - Ved lanceringen er der indhold til niveau 20.
 - "Trin" betyder synlige trin.
 - Ø-valutaen kaldes foreløbig **ø-mønter**. Navnet er ikke besluttet.
+- **Revision 5** (efter første slutbillede):
+  - Byen får en **pier** med Dagens lykkehjul, færre bygninger oven i hinanden, og den vokser ind i skoven mod bjerget i stedet for helt ned til søen.
+  - Gården samles tættere. Gårdshuset og de andre gårdbygninger har 3 trin; **siloen har 10 trin**.
+  - **Låste sorte marker** åbnes med ø-niveauer. Vejen må ikke gå igennem marker.
+  - Bananplantagen er halveret og flyttet **mellem Stranden og gården**, så gården kan vokse mod byen.
+  - Nye råvarer: **byg** → øl på **Bryghuset** → **Ølbaren** i byen, **Citronlunden** og **Vinmarken** med **Vineriet**.
+  - Havnen er større og ligger længere fra stranden inde i skoven. Havnens bygninger, strandens bygninger, Saltværket, Møllen og Radioen har 3 trin.
+  - Vejene opgraderes: **sti → grusvej → asfalt**.
+  - Papirmøllens vandhjul står i Tåreåen.
+  - Skovkysten, især nord for bjerget, er klipper og sten i stedet for strand.
 - **Revision 3** tilføjer:
   - Køer giver mælk, smør og fløde til kager.
   - Bananplantagen ligger mellem Byen og Møllen.
@@ -36,7 +46,10 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 | Jordbær | Jordbærmarker | Juice, syltetøj (Bageriet) og vafler med jordbær |
 | Æbler | Æbleplantagen (gården) | Æblejuice og æblekage |
 | Appelsiner | Appelsinlunden (gården) | Appelsinjuice |
-| Bananer | Bananplantagen mellem Byen og Møllen | Banankage, smoothies |
+| Bananer | Bananplantagen mellem Stranden og gården | Banankage, smoothies |
+| Byg | Bygmarker ved gården | Øl (Bryghuset) → sælges i Ølbaren i Byen |
+| Citroner | Citronlunden | Citronjuice, lemonade og citronkage |
+| Vindruer | Vinmarken | Vin (Vineriet) → Ølbaren, Caféen og ordrer |
 | Kaffebønner | Kaffeplantagen på terrasser ved Col'en | Kaffe (Risteriet) |
 | Frugt | | Juice og smoothies (Juicepresseriet) → sælges i Juicebaren |
 | Kokosnødder | Palmer på Stranden | Juicebaren og souvenirs |
@@ -49,7 +62,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 | Sten | Rydning af sten og klipper | Byggematerialer |
 | Papir + lim + maling | | **Stickers** (Stickertrykkeriet) |
 
-- **Salgssteder** gør varer til ø-mønter og turister: Caféen (kaffe, vafler, kage), Juicebaren (juice, smoothies) og Fiskehuset.
+- **Salgssteder** gør varer til ø-mønter og turister: Caféen (kaffe, vafler, kage), Juicebaren (juice, smoothies), Ølbaren (øl og vin) og Fiskehuset.
 - **Ordrer** kommer fra Torvet, Ordrebåden og Containerskibene.
 - **Stickers og perler** er finvarerne.
 
@@ -69,7 +82,8 @@ Byen har to slags bygninger:
 | Rådhuset | Viser ø-niveau og mål, og låser nye grunde op | 3 | 1 |
 | Torvet med ordretavlen og springvandet | Ordrer på varer giver ø-mønter og XP | 3 | 1 |
 | Biblioteket | Indgang til Wordle og Krydsordet; lille daglig ø-bonus når de er klaret | 3 | 6 |
-| Tivoliet | Indgang til Lykkehjulet | 3 | 7 |
+| Tivoliet | Pariserhjul og karrusel; turister | 3 | 7 |
+| **Pieren** | Indgang til Dagens lykkehjul, som står yderst på pieren ude over vandet | 3 (træbro → pier med boder → lang pier med det store lykkehjul og lyspærer) | 7 |
 | **Bananbanken** | Ø-mønter kan veksles til bananer med et dagligt loft; den kontrollerede kobling til bananøkonomien. Trin 3 får en Bananbørs-afdeling | 3 (lille sparekasse → bank med søjler → bankpalæ med børs) | 15 |
 | **Stenbygaard Casino** | Indgang til Bananditten og Bananjack; neonfacaden vokser med trinene | 3 (spillehal → casino → kæmpe casino med lysreklame) | 20 |
 | Stickermuseet | Viser souvenirs fra ekspeditioner og stickers fra den rigtige app; gruppens rejsealbum | 3 | 26 |
@@ -88,11 +102,15 @@ Byen har to slags bygninger:
 | Butiksgaden | Sælger varer langsomt af sig selv | 3 | 18 |
 | Stickertrykkeriet | Papir, lim og maling → stickers | 3 | 14 |
 | Farveriet | Bær og blomster → maling | 2 | 14 |
+| **Ølbaren** | Salgssted: øl fra Bryghuset og vin fra Vineriet | 3 (kælderbar → pub → ølhal med terrasse) | 21 |
 
 **Slutbillede:** tæt by på panden.
 - Rådhuset og Torvet ligger i midten.
 - Bananbanken og Casinoet står som pragtbygninger ved Torvet.
-- Højhusene og Stenbygaard Tower står bagerst mod skoven.
+- Byen vokser **ind i skoven mod bjerget**; træerne forsvinder, hvor byen breder sig. Den stopper et stykke fra Øjesøen.
+- Højhusene og Stenbygaard Tower står bagerst mod skoven og bjerget.
+- Hver bygning har sin egen grund; ingen bygninger står inde i hinanden.
+- Pieren går ud i havet øst for byen med lykkehjulet yderst.
 
 ### 2. Gården og markerne (kinden)
 
@@ -100,23 +118,32 @@ Et samlet gårdsområde. Hvede og møllen hører sammen her.
 
 | Bygning | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
-| Gårdshuset | Gårdens centrum; låser flere marker op | 3 | 1 |
+| Gårdshuset | Gårdens centrum; låser flere marker op | 3 (lille stuehus → firlænget gård → herregård) | 1 |
 | Hvedemarker | Hvede | 0 (man bygger flere) | 1 |
-| Siloen | Plads til råvarer | 3 | 2 |
+| **Siloen** | Plads til råvarer. Hvert trin giver mere plads og et synligt ekstra siloelement, så siloen bliver til et helt siloanlæg | **10** | 2, derefter løbende |
+| **Låste marker** | Sorte, uopdyrkede marker med skilt "Låst". Åbnes én ad gangen ved bestemte ø-niveauer og kan så bruges til en valgfri afgrøde | – | fx 8, 15, 24, 33, 42 |
+| Bygmarker | Byg til Bryghuset | 0 | 19 |
+| Bryghuset | Eget sted ved gården: byg → øl. Kobberkedler synlige gennem store vinduer | 3 (gårdbryggeri → bryghus → bryggeri med skorsten) | 20 |
+| Citronlunden | Citroner | 2 | 23 |
+| Vinmarken | Vindruer i lange rækker | 2 | 29 |
+| Vineriet | Vindruer → vin | 3 (vinkælder → vingård → château) | 30 |
 | Hønsehuset | Æg; flere høns pr. trin | 3 | 3 |
 | Jordbærmarker | Jordbær | 0 | 5 |
 | Kostalden med køer | Mælk; flere køer pr. trin, og køerne går på marken | 3 | 6 |
 | Æbleplantagen | Æbler; træerne vokser synligt | 2 | 9 |
 | Juicepresseriet | Frugt → juice og smoothies | 3 | 10 |
 | Majsmarker | Majs | 0 | 12 |
-| Blomstereng og bistader | Honning og blomster til maling | 2 | 12 |
+| Blomstereng og bistader | Honning og blomster til maling | 3 | 12 |
 | Appelsinlunden | Appelsiner | 2 | 16 |
 
+Hønsehuset, kostalden, Juicepresseriet og bistaderne har 3 trin ligesom gårdshuset.
+
 **Slutbillede:**
-- Rød gård med hønsegård, kostald og silo.
-- Ternede hvede-, majs- og jordbærmarker.
-- Æble- og appelsintræer i rækker.
-- Bananplantagen ligger mellem Byen og Møllen.
+- Gårdens bygninger står tæt samlet om gårdspladsen: gårdshus, hønsehus, kostald, Juicepresseriet og siloanlægget.
+- Ternede hvede-, majs-, byg- og jordbærmarker. Vejene går **langs** markerne, aldrig igennem dem.
+- Én sort, låst mark med skilt venter på næste ø-niveau.
+- Æble-, appelsin- og citrontræer i rækker; vinmarken med Vineriet og Bryghuset mod byen.
+- Gården vokser mod byen; Bananplantagen ligger mod Stranden.
 - Møllen drejer på Øre-bakken over det hele.
 
 ### 3. Øre-bakken
@@ -128,7 +155,7 @@ Møllen bliver på bakken. Der er vind deroppe, og møllen giver bakken en flot 
 | Møllen | Hvede → mel | 3 (stubmølle → hollandsk mølle → mølle med møllebutik, der sælger mel og brød) | 3 |
 | **Radio Stenbygaard** | En radiomast på "øret" (øret hører, radioen sender). Annoncerer events og regattaer, giver dagens opgaver og "dagens tip" med en lille belønning | 3 (lille antenne → radiohus → stor mast med blinkende lys) | 14 |
 
-**Slutbillede:** Møllen drejer, og radiomasten blinker på toppen af bakken.
+**Slutbillede:** Møllen drejer, og radiomasten blinker på toppen af bakken. Radiohuset står på et fundament oven på bakken, ikke nede i den.
 
 ### 4. Hårskoven (udvidelsesreserven)
 
@@ -143,7 +170,8 @@ Møllen bliver på bakken. Der er vind deroppe, og møllen giver bakken en flot 
 
 Der er ikke plads til plantager på selve bjerget. Plateauet har kun plads til Caféen, og bananryggene er stejle. Derfor:
 
-- **Bananplantagen** ligger **mellem Byen og Møllen** og har sin egen tabel nedenfor.
+- **Bananplantagen** ligger **mellem Stranden og gården** og har sin egen tabel nedenfor.
+- **Caféen** er så stor i slutbilledet, at den kan ses fra overblikket.
 - **Kaffeplantagen** på **terrasser** skåret ind i den nederste del af én af bananryggene, ligesom rigtige kaffeplantager på bjergskråninger. Det ser godt ud fra 2.5D-kameraet og bruger skråningen i stedet for flad jord.
 - **Risteriet** ved foden ved siden af kaffeterrasserne. Duften er en del af stemningen på vejen op.
 
@@ -154,13 +182,13 @@ Der er ikke plads til plantager på selve bjerget. Plateauet har kun plads til C
 | Risteriet | Kaffebønner → kaffe | 2 | 13 |
 | Svævebanen (måske) | Fra Byen til toppen; turisme og hurtigere levering til Caféen | 2 | 34 |
 
-### 5b. Bananplantagen (mellem Byen og Møllen)
+### 5b. Bananplantagen (mellem Stranden og gården)
 
 | Bygning | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
-| Bananplantagen | Bananer; plantagen breder sig med flere rækker pr. trin | 3 (få planter → rækker med vandingskanaler → stor plantage med pakkeri) | 5 |
+| Bananplantagen | Bananer; plantagen breder sig med flere rækker pr. trin | 3 (få planter → rækker med vandingskanaler → plantage med pakkeri) | 5 |
 
-Plantagen ligger i overgangen mellem Byens kant og gårdens marker ved foden af Øre-bakken. Bananerne har kort vej til både Bageriet i Byen og Juicepresseriet på gården.
+Plantagen er halvt så stor som i første slutbillede og ligger mellem Stranden og gårdens marker. Så er der plads til, at gården kan vokse mod byen.
 
 ### 6. Øjesøen og Tåreåen
 
@@ -169,7 +197,7 @@ Plantagen ligger i overgangen mellem Byens kant og gårdens marker ved foden af 
 | Kajakudlejningen | Turistindtægt. Kajakker padler på søen og ned ad Tåreåen. Trin 3 får guidede ture til fyret | 3 (bådebro med tre kajakker → udlejningshus → kajakcenter med café-hjørne) | 12 |
 | Emil-statuen på pupil-øen | Fællesprojekt for hele gruppen | 3 (stillads → halv → færdig) | 28 |
 | Broen til fyret | Låser Næsefyret op | 1 | 8 |
-| Papirmøllen | Vanddrevet: træ → papir | 3 | 12 |
+| Papirmøllen | Vanddrevet: træ → papir. Vandhjulet står ude i Tåreåen | 3 | 12 |
 | Limfabrikken | Majs → lim | 3 | 13 |
 
 ### 7. Næsefyret: starter som en ruin
@@ -188,7 +216,7 @@ Fyret findes fra start, men kun som en ruin. Den er synlig bag Tåreåen og gør
 | Bygning | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
 | Fiskerbådene | Fisk. Hver båd opgraderes for sig selv; se Havnen | 3 | 4 |
-| Saltværket | Salt i lavvandede bassiner langs kanten af bugten | 2 | 22 |
+| Saltværket | Salt i lavvandede bassiner langs kanten af bugten, et stykke fra Festivalpladsen. Trin 3 får vindpumpe | 3 (få bassiner → saltværk med skur → stort saltværk med vindpumpe) | 22 |
 | Østersbanken og perledykkeren | Østers giver af og til **perler**: luksusvare til de dyreste ordrer og pynt | 2 | 27 |
 | Sejlklubben | Ugentlig regatta mellem vennernes øer; sejlbåde krydser bugten | 2 | 32 |
 | Festivalpladsen ved bugten | Sæson-events (jul, påske, Halloween, nytårsfyrværkeri over bugten) med egne ordrer | 3 | 42 |
@@ -202,6 +230,8 @@ Fyret findes fra start, men kun som en ruin. Den er synlig bag Tåreåen og gør
 ### 9. Havnen: fem trin fra træbro til containerhavn
 
 Havnens trin bestemmer, hvor mange skibe der kan ligge til, og hvilke bådtrin man må opgradere til. Bådene opgraderes ikke automatisk.
+
+Havnen ligger på vestkysten, et stykke fra Stranden. Den vokser ind i skoven for hvert trin, og træerne forsvinder, hvor kajen breder sig. En stenmole lukker havnebassinet, så færgerne ligger til ved et rigtigt færgeleje og ikke ved stranden.
 
 | Trin | Udseende | Kajpladser | Nyt | Ø-niveau |
 |---|---|---|---|---|
@@ -235,8 +265,9 @@ Hver opgradering koster ø-mønter og materialer, fx planker, sten og senere st�
 
 | Bygning i havnen | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
-| Fiskehuset | Fisk og salt → røget fisk; salgssted | 2 | 23 |
-| Markedstavlen | Handel mellem spillerne | 2 | 12 |
+| Fiskehuset | Fisk og salt → røget fisk; salgssted | 3 | 23 |
+| Markedstavlen | Handel mellem spillerne | 3 | 12 |
+| Færgeterminalen | Venteskur → billetkontor → terminal med gangbro | 3 | 18 |
 | Ekspeditionsskibet | Sejler til lande med stickers og giver souvenirs | 3 | 24 |
 
 ### 10. Stranden
@@ -245,8 +276,8 @@ Hver opgradering koster ø-mønter og materialer, fx planker, sten og senere st�
 |---|---|---|---|
 | Kokospalmer | Kokosnødder | 0 | 2 |
 | **Juicebaren** | Salgssted: juice, smoothies og kokosdrinks fra Juicepresseriet giver ø-mønter og turister. Ligger på stranden, så Byen ikke får to caféer | 3 (bod med parasol → strandbar → beach club med liggestole) | 10 |
-| Livredderstationen | Pynt og daglig bonus | 1 | 10 |
-| **Surfskolen** | Bølgerne fra skitsen bliver brugt. Turister og et surf-event med highscore blandt vennerne | 2 (surfbrætter under en parasol → surfskole med hytte og instruktører) | 19 |
+| Livredderstationen | Pynt og daglig bonus | 3 (stol → tårn → station med jetski) | 10 |
+| **Surfskolen** | Bølgerne fra skitsen bliver brugt. Turister og et surf-event med highscore blandt vennerne | 3 (surfbrætter under en parasol → surfskole med hytte → surfcenter med instruktører og konkurrencetribune) | 19 |
 
 **Slutbillede:** palmer, Juicebaren som beach club, livredderen og surfere i bølgerne ved kanten af Stranden.
 
@@ -254,20 +285,21 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 
 ## Ud over stederne
 
-- **Veje og stier:** fra grus til brosten. Ét synligt skift.
+- **Veje:** 3 trin, **sti → grusvej → asfaltvej** med midterstriber. Vejene opgraderes strækning for strækning med ø-niveauet og går altid uden om marker.
+- **Kysten:** skovkysten, især nord for bjerget, er klippekyst med sten og skær. Sandstrand findes kun ved Stranden og Skrigebugten.
 - **Pynt og souvenirs:** frit placeret alle steder. Ingen opgraderinger.
 
 ## Optælling
 
-- Cirka **56 bygningstyper** plus individuelt opgraderbare både (færger og fiskerbåde, 3 trin hver). De fleste bygninger har 2–3 synlige trin; boligerne og havnen har 5.
-- Det giver cirka **120–130 synlige modeller** i alt. Mange deler dele med Café Bananier.
+- Cirka **64 bygningstyper** plus individuelt opgraderbare både (færger og fiskerbåde, 3 trin hver). De fleste bygninger har 3 synlige trin; boligerne og havnen har 5, siloen 10.
+- Det giver cirka **150–165 synlige modeller** i alt. Mange deler dele med Café Bananier.
 
 ## Fordeling på udgivelsesbølgerne
 
 | Bølge | Ø-niveau | Hvad der kommer |
 |---|---|---|
-| Lancering | 1–20 | Byens kerne med Rådhus, Torv, Bibliotek, Tivoli, Bananbanken og Stenbygaard Casino. Hele gården med frugt og juice, Bageriet med vafler og Mejeriet. Caféen trin 1–2, banan- og kaffeplantagen og Risteriet. Radio Stenbygaard og bistaderne. Den lille øfærge og kutteren. Kajakudlejningen, Broen og Fyret trin 1, Havnen trin 1–3 med færger, Juicebaren, Surfskolen og hele stickerkæden |
-| Bølge 2 | 21–30 | Handelshavnen med Ordrebåden og ekspeditioner, Saltværket og Fiskehuset, Østersbanken, Stickermuseet, Emil-statuen, Fyret trin 2, Caféen trin 3, etageejendomme |
+| Lancering | 1–20 | Byens kerne med Rådhus, Torv, Bibliotek, Tivoli, Pieren med lykkehjulet, Bananbanken og Stenbygaard Casino. Hele gården med frugt og juice, Bageriet med vafler og Mejeriet. Caféen trin 1–2, banan- og kaffeplantagen og Risteriet. Radio Stenbygaard og bistaderne. Den lille øfærge og kutteren. Kajakudlejningen, Broen og Fyret trin 1, Havnen trin 1–3 med færger, Juicebaren, Surfskolen og hele stickerkæden |
+| Bølge 2 | 21–30 | Handelshavnen med Ordrebåden og ekspeditioner, Saltværket og Fiskehuset, Østersbanken, Stickermuseet, Emil-statuen, Fyret trin 2, Caféen trin 3, etageejendomme. Byg, Bryghuset og Ølbaren, Citronlunden, Vinmarken og Vineriet |
 | Bølge 3 | 31–40 | Containerhavnen, Sejlklubben, Velodromen, Svævebanen (måske) og højhuse |
 | Bølge 4 | 41–50 | Festivalpladsen, Fyrcentret, Stenbygaard Tower, Undervandsrestauranten (måske) og skyskrabere |
 
@@ -275,23 +307,23 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 
 Knappen **Slutbillede** i `docs/designs/oen/emils-oe-3d.html` viser hele øen, som den kan se ud efter cirka et år. Knappen skifter frem og tilbage til "nu".
 
-- **Hvad skifter:** dagens fem huse, højhuset, havnebroen med sejlbåden og byggepladsen ved Tåreåen skjules. Skoven ryddes til byen, containerhavnen, savværket, kaffebakken, plantagen og frugtlundene. Jorden males med brosten, gader, plantagejord, kaffeterrasser, jordbær, majs, eng og havneplads. Caféen springer til trin 3.
-- **Med i billedet:**
-  - **Byen:** Rådhus med urtårn, Bananbanken med guldkuppel og kursbånd, Casinoet med neon og pærer, Biblioteket, Tivoliet med pariserhjul og karrusel, Stickermuseet, Velodromen og Stenbygaard Tower. Desuden Butiksgaden med bageri, post og mejeri, Stickertrykkeriet, Farveriet, Lageret og ordretavlen på Torvet. Boligerne går fra villaer forrest til skyskrabere bagerst.
-  - **Gården:** Gårdshus, hønsehus med høns, kostald med køer på fold, siloer, Juicepresseriet, bistader, æble- og appelsinlund.
+- **Hvad skifter:** dagens fem huse, højhuset, havnebroen med sejlbåden og byggepladsen ved Tåreåen skjules. Skoven ryddes til byen (helt ind mod bjerget), containerhavnen, savværket, kaffebakken, plantagerne og frugtlundene. Jorden males med brosten, gader, asfaltveje med midterstriber, plantagejord, vinmark, kaffeterrasser, jordbær, majs, byg, eng og havneplads. Caféen springer til trin 3 og vises større, så den kan ses fra overblikket. Skovkysten er altid klippekyst med sten.
+- **Med i billedet** (revision 5):
+  - **Byen:** Rådhus med urtårn, Bananbanken med guldkuppel og kursbånd, Casinoet med neon og pærer, Biblioteket, Tivoliet med pariserhjul og karrusel, Stickermuseet, Velodromen og Stenbygaard Tower. Desuden Butiksgaden med bageri, post og mejeri, Ølbaren, Stickertrykkeriet, Farveriet, Lageret og ordretavlen på Torvet. Hver bygning har sin egen grund, og boligerne går fra villaer mod søen til skyskrabere inde i skoven mod bjerget. **Pieren** går ud i havet med det drejende Dagens lykkehjul yderst.
+  - **Gården:** Tæt samlet gårdshus, hønsehus med høns, kostald med køer på fold, siloanlæg (trin 10), Juicepresseriet og bistader. Én sort låst mark med skilt. Æble-, appelsin- og citronlund, bygmarker, Bryghuset med kobberkedler, Vinmarken og Vineriet.
   - **Resten af øen:**
-    - Bananplantage med pakkeri.
-    - Radio Stenbygaard med mast og radiohus.
+    - Halv så stor bananplantage med pakkeri mellem Stranden og gården.
+    - Radio Stenbygaard med mast og radiohus på fundament.
     - Savværk og skovhugger.
     - Kaffeterrasser og Risteriet.
     - Kajakcenter med kajakker og Emil-statuen på pupiløen.
-    - Den færdige bro, Papirmøllen med vandhjul og Limfabrikken.
+    - Den færdige bro, Papirmøllen med vandhjulet ude i åen og Limfabrikken.
     - Fyrcentret.
-    - Saltværk, østersbanke, sejlklub med både og festivalplads.
-    - Containerhavn med kraner og to containerskibe, færgehavn med terminal og to store færger, fiskerihavn med trawlere, Fiskehuset og markedet, ordrebåden og ekspeditionsskibet.
+    - Saltværk med vindpumpe et stykke fra festivalpladsen, østersbanke, sejlklub med både og festivalplads.
+    - Havnen længere mod nord og ind i skoven, lukket af en stenmole med fyrlygte: containerhavn med kraner og to containerskibe, færgehavn med terminal, færgelejer og to store færger, fiskerihavn med trawlere, Fiskehuset og markedet, ordrebåden og ekspeditionsskibet.
     - Juicebaren som beach club og Surfskolen med surfere.
 - **Navneskilte:** når man zoomer ind, viser små skilte navnene på de nye steder.
-- **Ydelse:** ved overblikket koster slutbilledet cirka 470 draw calls mod cirka 300 uden. Det er nok til en skitse. Det rigtige spil skal have færre unikke skiltetekster og genbruge gentagne huse som instanser.
+- **Ydelse:** ved overblikket koster slutbilledet cirka 570 draw calls mod cirka 300 uden. Det er nok til en skitse. Det rigtige spil skal have færre unikke skiltetekster og genbruge gentagne huse som instanser.
 
 ## Åbne spørgsmål
 
