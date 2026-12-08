@@ -916,7 +916,8 @@ let endTick=()=>{};
   // ground under a footprint: highest point, so nothing sinks into a slope (the deep plinth fills the low side)
   const ground=(px,py,r=0)=>{let h=heightAt(px,py);if(r)for(let a=0;a<6.28;a+=.785)for(const f of[.5,1])h=Math.max(h,heightAt(px+Math.cos(a)*r*f,py+Math.sin(a)*r*f));return Math.max(h,0)};
   const Wp=(px,py,lift=0)=>new THREE.Vector3(wx(px),Math.max(heightAt(px,py),0)+lift,wz(py));
-  const eg=(P,px,py,rot=0,r=2.5)=>{const o=new THREE.Group();o.position.set(wx(px),ground(px,py,r),wz(py));o.rotation.y=rot;P.add(o);return o};
+  const CLRC=[],CLRR=[];const clrRect=(x0,y0,x1,y1)=>CLRR.push([x0,y0,x1,y1]);
+  const eg=(P,px,py,rot=0,r=2.5)=>{CLRC.push([px,py,r+1]);const o=new THREE.Group();o.position.set(wx(px),ground(px,py,r),wz(py));o.rotation.y=rot;P.add(o);return o};
   const og=(P,x,y,z,rot=0)=>{const o=new THREE.Group();o.position.set(x,y,z);o.rotation.y=rot;P.add(o);return o};
   const MC=new Map(),mat=(k,f)=>{if(!MC.has(k))MC.set(k,f());return MC.get(k)};
   const Mc=(c,o={})=>mat('c'+c+JSON.stringify(o),()=>M(c,o));
@@ -1076,14 +1077,14 @@ let endTick=()=>{};
   // orchards: apples, oranges and the new lemon grove
   {const orchard=(cx,cy,nx,ny,fruit,leaf,lbl)=>{const tr2=[],cr=[],fr=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const px=cx+(i-(nx-1)/2)*2.4,py=cy+(j-(ny-1)/2)*2.4;if(heightAt(px,py)<.4||pathD(px,py)<2)continue;
         const p=Wp(px,py);tr2.push([p.x,p.y,p.z,0,1]);cr.push([p.x,p.y+.42,p.z,r3()*6,.95+r3()*.2]);for(let k=0;k<6;k++){const a=k*1.05+r3(),e=r3()*1.2-.2;fr.push([p.x+Math.cos(a)*.2*Math.cos(e),p.y+.42+Math.sin(e)*.18,p.z+Math.sin(a)*.2*Math.cos(e),0,1])}}
-      IM(GA,new THREE.CylinderGeometry(.03,.04,.32,6).translate(0,.16,0),Mc('#6b4a2e'),tr2);IM(GA,new THREE.IcosahedronGeometry(.24,1),Mc(leaf),cr);IM(GA,new THREE.SphereGeometry(.045,6,5),Mc(fruit),fr);lab(cx,cy,1.4,lbl)};
+      IM(GA,new THREE.CylinderGeometry(.03,.04,.32,6).translate(0,.16,0),Mc('#6b4a2e'),tr2);IM(GA,new THREE.IcosahedronGeometry(.24,1),Mc(leaf),cr);IM(GA,new THREE.SphereGeometry(.045,6,5),Mc(fruit),fr);clrRect(cx-nx*1.2-1,cy-ny*1.2-1,cx+nx*1.2+1,cy+ny*1.2+1);lab(cx,cy,1.4,lbl)};
     orchard(40,126,7,4,'#d8352a','#4f8a3a','Æbleplantagen');orchard(48,141,6,3,'#f08a1c','#2f6a2e','Appelsinlunden');orchard(135,110,6,4,'#f4d93a','#3f7a34','Citronlunden')}
   // vineyard + Vineriet, barley fields + Bryghuset (the farm grows towards the city where the banana plantation used to be)
-  {const posts=[],vines=[];for(let j=0;j<8;j++){const py=104.5+j*1.35;for(let px=102;px<=119;px+=1.2){if(pathD(px,py)<2||heightAt(px,py)<.4)continue;const p=Wp(px,py);vines.push([p.x,p.y,p.z,0,1]);if(Math.round((px-102)/1.2)%4===0)posts.push([p.x,p.y,p.z,0,1])}}
+  {const posts=[],vines=[];for(let j=0;j<7;j++){const py=146.2+j*1.35;for(let px=31;px<=59;px+=1.2){if(pathD(px,py)<2||heightAt(px,py)<.4)continue;const p=Wp(px,py);vines.push([p.x,p.y,p.z,0,1]);if(Math.round((px-31)/1.2)%4===0)posts.push([p.x,p.y,p.z,0,1])}}
     IM(GA,new THREE.BoxGeometry(.32,.2,.09).translate(0,.2,0),Mc('#4e7a2c'),vines);IM(GA,new THREE.BoxGeometry(.025,.34,.025).translate(0,.17,0),Mc('#7a5a3a'),posts);
-    IM(GA,new THREE.SphereGeometry(.035,6,5),Mc('#5b2a5e'),vines.filter((_,i)=>i%2).map(([x,y,z])=>[x+.05,y+.13,z+.05,0,1]));lab(110,109,1,'Vinmarken');
-    const vn=eg(GA,124,104,0,3);bld(vn,0,0,{w:1.3,d:.8,fl:2,fh:.3,tex:TM('win','#e9dcc0','#3e5664','#7a4630'),roof:'#b4563a',gable:.36});sign(vn,0,.72,.42,.9,.15,signMat('VINERIET','#5b2a3e','#f3e3c2'));
-    IM(GA,new THREE.CylinderGeometry(.09,.09,.22,10).rotateX(Math.PI/2),Mc('#8a5a32'),[0,1,2,3].map(i=>{const p=Wp(125.8+i*.4,106.8);return[p.x,p.y+.09,p.z,0,1]}));lab(124,104,1.6,'Vineriet');
+    IM(GA,new THREE.SphereGeometry(.035,6,5),Mc('#5b2a5e'),vines.filter((_,i)=>i%2).map(([x,y,z])=>[x+.05,y+.13,z+.05,0,1]));clrRect(29,144.5,61,156);lab(45,150,1,'Vinmarken');
+    const vn=eg(GA,64,147,-.2,3);bld(vn,0,0,{w:1.3,d:.8,fl:2,fh:.3,tex:TM('win','#e9dcc0','#3e5664','#7a4630'),roof:'#b4563a',gable:.36});sign(vn,0,.72,.42,.9,.15,signMat('VINERIET','#5b2a3e','#f3e3c2'));
+    IM(GA,new THREE.CylinderGeometry(.09,.09,.22,10).rotateX(Math.PI/2),Mc('#8a5a32'),[0,1,2,3].map(i=>{const p=Wp(65.6+i*.4,149.8);return[p.x,p.y+.09,p.z,0,1]}));lab(64,147,1.6,'Vineriet');
     efield(110,122,14,8,.05,'#d4b65a','#bf9e42',10);efield(127,123,12,8,-.04,'#d8bd62','#c2a24a',9);lab(118,123,.8,'Bygmarkerne');
     const bh=eg(GA,141,131,-.3,4);bld(bh,0,0,{w:1.8,d:1.1,fl:2,fh:.34,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.44});cyl(bh,.1,1.6,TM('brick','#8a4030'),.6,1.2,-.3,10);
     for(let i=0;i<2;i++){const k=og(bh,-1.25,0,-.3+i*.6);cyl(k,.26,.6,Mc('#c47a3e',{metalness:.7,roughness:.3}),0,.3,0,18);dome(k,.26,Mc('#c47a3e',{metalness:.7,roughness:.3}),0,.6,0)}
@@ -1093,11 +1094,11 @@ let endTick=()=>{};
   const BP=Ar();
   {const leaf=new THREE.PlaneGeometry(.42,.11,6,1);{const p=leaf.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+.21;p.setXYZ(i,x,-x*x*.9,p.getY(i)*(1-x/.5))}}
     const crown=mergeGeometries([0,1,2,3,4,5].map(k=>leaf.clone().rotateZ(.5).rotateY(k*1.05+.2).translate(0,.5,0)));crown.computeVertexNormals();
-    const pl=[];for(let px=46;px<=76;px+=1.6)for(let py=175;py<=190;py+=2.1){if(heightAt(px,py)<.45||pathD(px,py)<2.4||dinAt(px,py)<3)continue;const p=Wp(px+(r3()-.5)*.6,py+(r3()-.5)*.6);pl.push([p.x,p.y,p.z,r3()*6,1.25+r3()*.6])}
+    const pl=[];for(let px=43;px<=67;px+=1.6)for(let py=172;py<=184;py+=2.1){if(heightAt(px,py)<.45||pathD(px,py)<2.4||dinAt(px,py)<3)continue;const p=Wp(px+(r3()-.5)*.6,py+(r3()-.5)*.6);pl.push([p.x,p.y,p.z,r3()*6,1.25+r3()*.6])}
     IM(BP,new THREE.CylinderGeometry(.03,.045,.5,6).translate(0,.25,0),Mc('#7c8a45'),pl);const lm=M('#5d9a3c',{side:THREE.DoubleSide,roughness:.75});windify(lm,.03,'banana-leaf');IM(BP,crown,lm,pl);
-    const pk=eg(BP,61,194,.05);bld(pk,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('plank','#f2c230'),roof:'#4a6b3a',gable:.32});sign(pk,0,.36,.41,1,.14,signMat('BANANPAKKERIET','#2f5d3a','#f6d24a'));
-    const crates=[];for(let i=0;i<8;i++){const p=Wp(64+(i%4)*.35,196.5+Math.floor(i/4)*.4);crates.push([p.x,p.y,p.z,0,1])}IM(BP,new THREE.BoxGeometry(.16,.12,.12).translate(0,.06,0),Mc('#a8773e'),crates);
-    lab(61,182,1.4,'Bananplantagen')}
+    clrRect(41,170.5,69,186);const pk=eg(BP,73,180,Math.PI/2);bld(pk,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('plank','#f2c230'),roof:'#4a6b3a',gable:.32});sign(pk,0,.36,.41,1,.14,signMat('BANANPAKKERIET','#2f5d3a','#f6d24a'));
+    const crates=[];for(let i=0;i<8;i++){const p=Wp(75.5+Math.floor(i/4)*.4,178.6+(i%4)*.35);crates.push([p.x,p.y,p.z,0,1])}IM(BP,new THREE.BoxGeometry(.16,.12,.12).translate(0,.06,0),Mc('#a8773e'),crates);
+    lab(55,178,1.4,'Bananplantagen')}
 
   // ===================== ØRE-BAKKEN: Radio Stenbygaard (trin 3) next to Møllen =====================
   const OB=Ar();
@@ -1249,10 +1250,24 @@ let endTick=()=>{};
     for(const [px,py,r] of surf){const p=putIn(ST,person(['#1d1d1f','#2f6fa8','#e4573f'][Math.floor(r*10)%3]),wx(px),.02,wz(py));p.rotation.y=r}
     lab(sx,sy,1.4,'Surfskolen')}
 
+  // ---- Lyskryds: traffic lights at every place where roads branch (3+ arms), cycling red/yellow/green ----
+  const TLM=[0,1].map(s=>({r:new THREE.MeshStandardMaterial({color:s?'#e5483b':'#e5483a',emissive:'#ff3020',emissiveIntensity:0,roughness:.4}),
+    y:new THREE.MeshStandardMaterial({color:s?'#e8b830':'#e8b831',emissive:'#ffc020',emissiveIntensity:0,roughness:.4}),
+    g:new THREE.MeshStandardMaterial({color:s?'#38b45a':'#38b45b',emissive:'#30ff70',emissiveIntensity:0,roughness:.4})}));
+  {const ROADS=[...PATHS,[[17,150],[22,132],[24,112],[28,95]]],TL=Ar(),near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1.6,J=[];
+    for(const p of ROADS)for(const e of[p[0],p[p.length-1]]){if(J.some(j=>near(j,e)))continue;const arms=[];
+      for(const q of ROADS)for(let i=0;i<q.length;i++){if(near(q[i],e)){if(i>0)arms.push(q[i-1]);if(i<q.length-1)arms.push(q[i+1])}
+        else if(i>0&&!near(q[i-1],e)&&segD(e[0],e[1],q[i-1],q[i])<1.6)arms.push(q[i-1],q[i])}
+      const dirs=[];for(const a of arms){const dx=a[0]-e[0],dy=a[1]-e[1],l=Math.hypot(dx,dy);if(l<.5)continue;const u=[dx/l,dy/l];if(!dirs.some(d=>d[0]*u[0]+d[1]*u[1]>.95))dirs.push(u)}
+      if(dirs.length>=3)J.push(e),dirs.forEach((u,k)=>{const px=e[0]+u[0]*2-u[1]*1.6,py=e[1]+u[1]*2+u[0]*1.6,o=og(TL,wx(px),Math.max(heightAt(px,py),0),wz(py),Math.atan2(u[0],u[1])),S=TLM[k%2];
+        cyl(o,.02,.62,Mc('#3a3d40',{metalness:.5}),0,.31,0,8);part(o,new THREE.BoxGeometry(.1,.27,.07),Mc('#26282a'),0,.6,0);
+        part(o,new THREE.SphereGeometry(.028,10,8),S.r,0,.68,.037);part(o,new THREE.SphereGeometry(.028,10,8),S.y,0,.6,.037);part(o,new THREE.SphereGeometry(.028,10,8),S.g,0,.52,.037);
+        part(o,new THREE.BoxGeometry(.1,.04,.03),Mc('#f2c230'),0,.12,0)})}
+    for(const e of J)lab(e[0],e[1],1.2,'Lyskryds');anim.tl=TLM}
   mergeStatic(endD);
 
   // ---- Sneskoven: snowy forest behind (north of) Col du Bananier, reserved for later; visible both now and in the end state ----
-  {const SN=[112,19,25,10],sd=(px,py)=>Math.hypot((px-SN[0])/SN[2],(py-SN[1])/SN[3]);
+  {const SN=[112,13,28,15],sd=(px,py)=>Math.hypot((px-SN[0])/SN[2],(py-SN[1])/SN[3]);
     const m4=new THREE.Matrix4(),v=new THREE.Vector3(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),c2=new THREE.Color(),white=new THREE.Color('#f2f6fa');
     const caps={cone:[],crown:[]};
     for(const [m,kind] of [[cones,'cone'],[crowns,'crown']])for(let i=0;i<m.count;i++){m.getMatrixAt(i,m4);m4.decompose(v,q,sc);const d=sd(v.x/K+C,v.z/K+C);if(d>1.05)continue;
@@ -1272,10 +1287,11 @@ let endTick=()=>{};
   // ---- things the end state replaces, and forest cleared where the city, harbour, velodrome, sawmill, Tivoli and coffee hill grow ----
   const NOWHIDE=nowHide.filter(Boolean);
   const CLEAR=[[20,98,18,16],[180,75,40,15],[140,91,13,10],[204,92,11,9],[128,92,9,6],[100,80,13,12],[42,133,16,14]];
-  const inClear=(px,py)=>CLEAR.some(([x,y,rx,ry])=>((px-x)/rx)**2+((py-y)/ry)**2<1);
-  const SAVE=new Map();for(const m of[crowns,cones,trunks,bushes])SAVE.set(m,m.instanceMatrix.array.slice());
+  for(const [x,y,w,h] of EF)clrRect(x-w/2-1,y-h/2-1,x+w/2+1,y+h/2+1);for(const [x,y,r] of occ)CLRC.push([x,y,r]);CLEAR.push([180,94,39,34]);
+  const inClear=(px,py)=>CLEAR.some(([x,y,rx,ry])=>((px-x)/rx)**2+((py-y)/ry)**2<1)||CLRC.some(([x,y,r])=>Math.hypot(px-x,py-y)<r)||CLRR.some(([a,b,c,d])=>px>a&&px<c&&py>b&&py<d);
+  const SAVE=new Map();for(const m of[crowns,cones,trunks,bushes,rocks])SAVE.set(m,m.instanceMatrix.array.slice());
   const PALMS=scene.children.filter(o=>{if(!o.isGroup)return false;let f=false;o.traverse(m=>{if(m.material===frondM)f=true});return f&&inClear(o.position.x/K+C,o.position.z/K+C)});
-  function clearTrees(on){for(const p of PALMS)p.visible=!on;for(const m of[crowns,cones,trunks,bushes]){const a=m.instanceMatrix.array,s=SAVE.get(m);a.set(s);
+  function clearTrees(on){for(const p of PALMS)p.visible=!on;for(const m of[crowns,cones,trunks,bushes,rocks]){const a=m.instanceMatrix.array,s=SAVE.get(m);a.set(s);
     if(on)for(let i=0;i<m.count;i++){const px=s[i*16+12]/K+C,py=s[i*16+14]/K+C;if(inClear(px,py))for(let k=0;k<16;k++)a[i*16+k]=0}m.instanceMatrix.needsUpdate=true}}
   // ground: paved city with streets, asphalt roads (top road level), fields, vineyard and plantation soil, coffee terraces, harbour road
   endDraw=()=>{if(!endD.visible)return;const Q=v=>(v+PAD)/(G-1)*TS,S=v=>v/(G-1)*TS;g.save();
@@ -1290,7 +1306,7 @@ let endTick=()=>{};
     for(const f of EF)field(...f);
     field(112,180,12,6,.05,'#6b8a3a','#3f6a2a',8);g.fillStyle='#d8352a';for(let i=0;i<140;i++){const x=106.5+(i%28)*.4,y=177.5+Math.floor(i/28)*1.1;g.fillRect(Q(x),Q(y),3,3)}
     field(145,178,8,8,0,'#c9a548','#a8862f',10);g.fillStyle='rgba(120,170,80,.55)';g.fillRect(Q(124),Q(153),S(12),S(7));
-    g.fillStyle='rgba(100,82,52,.6)';g.fillRect(Q(46),Q(174),S(31),S(17));g.fillRect(Q(101),Q(103.5),S(19),S(11.5));
+    g.fillStyle='rgba(100,82,52,.6)';g.fillRect(Q(42),Q(171),S(27),S(14.5));g.fillRect(Q(30),Q(145.5),S(30.5),S(9.6));
     for(let r=11.5;r>2;r-=1.6){g.strokeStyle=r%3.2<1.6?'rgba(146,110,66,.8)':'rgba(96,130,58,.85)';g.lineWidth=S(1.1);g.beginPath();g.ellipse(Q(100),Q(80),S(r*1.05),S(r*.9),0,0,7);g.stroke()}
     g.restore()};
 
@@ -1298,14 +1314,14 @@ let endTick=()=>{};
   const eL=ELBL.map(l=>{const d=document.createElement('div');d.className='elbl';d.textContent=l.t;lw2.appendChild(d);return{...l,d}});
   const END_TXT='Slutbillede · sådan kan øen se ud efter cirka et år';
   function setEnd(on){endD.visible=on;if(!on&&zone&&grassCache.has(zone))grassCache.get(zone).visible=true;for(const o of NOWHIDE)o.visible=!on;clearTrees(on);paint();
-    if(cafeRoot){(on?endD:colD).add(cafeRoot);cafeRoot.scale.setScalar(on?1.9:1);}cafeShow?.(on?2:0);bEnd.setAttribute('aria-pressed',on);document.body.classList.toggle('endmode',on);
+    if(cafeRoot){(on?endD:colD).add(cafeRoot);cafeRoot.scale.setScalar(on?1.35:1);}cafeShow?.(on?2:0);bEnd.setAttribute('aria-pressed',on);document.body.classList.toggle('endmode',on);
     if(!zone)hp.textContent=on?END_TXT:hudP0}
   bEnd.onclick=()=>setEnd(bEnd.getAttribute('aria-pressed')!=='true');
   const v3=new THREE.Vector3();let blink=0;
   endTick=(dt,t)=>{if(!endD.visible)return;
     if(zone&&zone.name==='Byen'&&grassCache.has(zone))grassCache.get(zone).visible=false;if(!zone&&hp.textContent===hudP0)hp.textContent=END_TXT;
     if(!reduce){anim.wheel.rotation.y+=dt*.8;anim.wwheel.rotation.x-=dt*.9;anim.lykke.rotation.z-=dt*.6;anim.pump.rotation.z+=dt*2;
-      blink+=dt;anim.red.emissiveIntensity=(blink%1.6)<.8?2.2:.2;anim.bulb.emissiveIntensity=1.2+Math.sin(t*6)*.6}
+      blink+=dt;{const c=t%8;[[c<3,c>=3&&c<4,c>=4],[c>=4&&c<7,c>=7,c<4]].forEach(([G2,Y2,R2],s)=>{const S=anim.tl[s];S.g.emissiveIntensity=G2?2:0;S.y.emissiveIntensity=Y2?2:0;S.r.emissiveIntensity=R2?2:0})}anim.red.emissiveIntensity=(blink%1.6)<.8?2.2:.2;anim.bulb.emissiveIntensity=1.2+Math.sin(t*6)*.6}
     const show=!!zone,W2=innerWidth,H2=innerHeight;lw2.style.display=show?'':'none';if(!show)return;
     for(const l of eL){v3.copy(l.v).project(camera);const vis=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;l.d.style.display=vis?'':'none';
       if(vis)l.d.style.transform=`translate(${(v3.x*.5+.5)*W2}px,${(-v3.y*.5+.5)*H2}px) translate(-50%,-100%)`}};
