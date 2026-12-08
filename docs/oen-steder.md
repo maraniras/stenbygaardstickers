@@ -6,6 +6,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - Ved lanceringen er der indhold til niveau 20.
 - "Trin" betyder synlige trin.
 - Ø-valutaen kaldes foreløbig **ø-mønter**. Navnet er ikke besluttet.
+- **Revision 7:** lyskryds ved alle vejforgreninger (i slutbilledet ved gården og ved Tåreåen), mindre café på toppen, større Sneskov mod nord, Vinmarken og Vineriet flyttet ned mellem Appelsinlunden og Bananplantagen, og Bananplantagen gjort 75 % af den forrige størrelse og flyttet lidt væk fra stranden. Når noget bygges, ryddes træer, buske, palmer og sten på grunden.
 - **Revision 6:** kun ét lykkehjul (på pieren; Tivoliet har frit fald-tårn og karrusel i stedet for pariserhjul), de to skyskrabere tættest på bjerget er fjernet, broen til fyret er en flad vejbro fra brink til brink, vejen ved Øjesøen går uden om stenene, og der er en **Sneskov** bag bjerget, gemt til senere. Et tryk på et område zoomer mindre ind, så hele området, fx hele Byen med Velodromen, kan ses på én skærm.
 - **Revision 5** (efter første slutbillede):
   - Byen får en **pier** med Dagens lykkehjul, færre bygninger oven i hinanden, og den vokser ind i skoven mod bjerget i stedet for helt ned til søen.
@@ -191,7 +192,7 @@ Der er ikke plads til plantager på selve bjerget. Plateauet har kun plads til C
 |---|---|---|---|
 | Bananplantagen | Bananer; plantagen breder sig med flere rækker pr. trin | 3 (få planter → rækker med vandingskanaler → plantage med pakkeri) | 5 |
 
-Plantagen er halvt så stor som i første slutbillede og ligger mellem Stranden og gårdens marker. Så er der plads til, at gården kan vokse mod byen.
+Plantagen ligger mellem Stranden og gårdens marker, lidt inde i landet fra stranden, med Vinmarken og Appelsinlunden nord for sig. Den er cirka 40 % af størrelsen i første slutbillede. Så er der plads til, at gården kan vokse mod byen.
 
 ### 6. Øjesøen og Tåreåen
 
@@ -288,8 +289,9 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 
 ## Ud over stederne
 
-- **Veje:** 3 trin, **sti → grusvej → asfaltvej** med midterstriber. Vejene opgraderes strækning for strækning med ø-niveauet og går altid uden om marker.
+- **Veje:** 3 trin, **sti → grusvej → asfaltvej** med midterstriber. Asfaltvejene får **lyskryds** ved alle forgreninger. Vejene opgraderes strækning for strækning med ø-niveauet og går altid uden om marker.
 - **Kysten:** skovkysten, især nord for bjerget, er klippekyst med sten og skær. Sandstrand findes kun ved Stranden og Skrigebugten.
+- **Byggegrunde ryddes:** når noget bygges, fjernes eksisterende træer, buske, palmer og sten på grunden.
 - **Pynt og souvenirs:** frit placeret alle steder. Ingen opgraderinger.
 
 ## Optælling
