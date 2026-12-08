@@ -1404,14 +1404,34 @@ function onKey(event: KeyboardEvent) {
           aria-label="Forrige ord"
           @click="chooseWord((selected + entries.length - 1) % entries.length)"
         >
-          ‹
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 6-6 6 6 6" />
+          </svg>
         </button>
         <button
           type="button"
           aria-label="Næste ord"
           @click="chooseWord((selected + 1) % entries.length)"
         >
-          ›
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
         </button>
       </div>
       <button
@@ -2880,6 +2900,17 @@ function onKey(event: KeyboardEvent) {
 .clue-navigation {
   display: flex;
   gap: 3px;
+}
+.clue-navigation button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+.clue-navigation svg {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 .active-clue small {
   display: block;

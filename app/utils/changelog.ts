@@ -23,7 +23,10 @@ export const CHANGELOG: Release[] = [
     sections: [
       {
         title: 'På Tværs',
-        items: ['Ledetrådsfelterne er mørkere og har mere diskrete kanter i mørk visning.'],
+        items: [
+          'Ledetrådsfelterne er mørkere og har mere diskrete kanter i mørk visning.',
+          'Pilene til forrige og næste ord er centreret lodret i ledetrådsbjælken.',
+        ],
       },
     ],
   },
