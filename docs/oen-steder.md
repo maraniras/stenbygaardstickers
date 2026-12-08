@@ -9,6 +9,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - **Revision 9:** Gården er flyttet op mod skoven med siloerne bagerst. En indkørsel fra hovedvejen (grusvej → lille asfaltvej) ender ved en lastbil-p-plads foran Kostalden, hvor mælkebilen henter mælk; Juicepresseriet ligger på den anden side af indkørslen. Alle marker ligger på gårdens side af hovedvejen, ud til møllevejen og vejen mod byen. Krydset ved Bananplantagen er et helt kryds med en vej ned til Saltværket, og **Bryghuset** ligger ved den vej på byens side af plantagen. Savværket ligger længere fra havnen i en lysning, der bliver større for hvert trin. Møllevejen får en sidevej til Radio Stenbygaard, når radioen låses op.
 - **Revision 10:** Jordbærmarken ligger nu på den sydlige bygmark ved siden af Bygmarken, så der ikke er nogen mark på bakken over gården. Bistaderne står foran stuehuset, og hønsene er rykket lidt mod vest. Majsmarken er blevet til en Kartoffelmark; kartoflerne giver stivelse til Limfabrikken.
 - **Revision 11:** Fyrcentret ligger ved vejen lige før Næsefyret (efter broen) i stedet for ude på klippen. En lille asfaltvej uden striber går fra fyrvejen ned forbi Papirmøllen til Limfabrikken; vejen kommer med, når de bygges.
+- **Revision 12:** Radiovejen går helt op til Radiohuset. Bryghuset og Bananplantagen har byttet plads: Bryghuset ligger helt op ad vejen til Saltværket (vestsiden), og Bananplantagen (nu 80 % størrelse) ligger på den anden side af vejen med en lille sidevej ned til Bananpakkeriet. Når Havnen opgraderes, ryddes træerne på kajerne, og vejen langs Havnen går nu øst om kajerne i stedet for igennem dem. Stranden har fået et **Ishus** mellem Juicebaren og Surfskolen.
 - **Revision 8:** Citronlunden ligger ved Appelsinlunden. Forgreningen mod byen og fyret er et rigtigt T-kryds. Skovhuggeren og Savværket ligger i det sydlige Hårskoven ved en ny skovvej, der går fra havnen op til Sneskoven med **Langrendscentret** og en **langrendsløjpe**. Risteriet ligger på den anden side af kaffeterrasserne for enden af en smal vej forbi Møllen. Vejen op ad bjerget og de små veje har ingen midterstriber.
 - **Revision 7:** lyskryds ved alle vejforgreninger (i slutbilledet ved gården og ved Tåreåen), mindre café på toppen, større Sneskov mod nord, Vinmarken og Vineriet flyttet ned mellem Appelsinlunden og Bananplantagen, og Bananplantagen gjort 75 % af den forrige størrelse og flyttet lidt væk fra stranden. Når noget bygges, ryddes træer, buske, palmer og sten på grunden.
 - **Revision 6:** kun ét lykkehjul (på pieren; Tivoliet har frit fald-tårn og karrusel i stedet for pariserhjul), de to skyskrabere tættest på bjerget er fjernet, broen til fyret er en flad vejbro fra brink til brink, vejen ved Øjesøen går uden om stenene, og der er en **Sneskov** bag bjerget, gemt til senere. Et tryk på et område zoomer mindre ind, så hele området, fx hele Byen med Velodromen, kan ses på én skærm.
@@ -130,7 +131,7 @@ Et samlet gårdsområde. Hvede og møllen hører sammen her.
 | **Siloen** | Plads til råvarer. Hvert trin giver mere plads og et synligt ekstra siloelement, så siloen bliver til et helt siloanlæg | **10** | 2, derefter løbende |
 | **Låste marker** | Sorte, uopdyrkede marker med skilt "Låst". Åbnes én ad gangen ved bestemte ø-niveauer og kan så bruges til en valgfri afgrøde | – | fx 8, 15, 24, 33, 42 |
 | Bygmarker | Byg til Bryghuset | 0 | 19 |
-| Bryghuset | Eget sted på vejen ned mod Saltværket, på byens side af Bananplantagen: byg → øl. Kobberkedler synlige gennem store vinduer | 3 (gårdbryggeri → bryghus → bryggeri med skorsten) | 20 |
+| Bryghuset | Ligger helt op ad vejen ned mod Saltværket, over for Bananplantagen: byg → øl. Kobberkedler synlige gennem store vinduer | 3 (gårdbryggeri → bryghus → bryggeri med skorsten) | 20 |
 | Citronlunden | Citroner; ligger ved Appelsinlunden | 2 | 23 |
 | Vinmarken | Vindruer i lange rækker | 2 | 29 |
 | Vineriet | Vindruer → vin | 3 (vinkælder → vingård → château) | 30 |
@@ -150,7 +151,7 @@ Hønsehuset, kostalden, Juicepresseriet og bistaderne har 3 trin ligesom gårdsh
 - Hvede-, kartoffel-, byg- og jordbærmarker ligger rundt om gården (ingen mark på bakken) og helt ud til møllevejen og hovedvejen, **alle på gårdens side af hovedvejen**. Vejene går langs markerne, aldrig igennem dem.
 - Én sort, låst mark med skilt venter på næste ø-niveau.
 - Æble-, appelsin- og citrontræer i rækker; vinmarken med Vineriet og Bryghuset mod byen.
-- Gården vokser mod byen; Bananplantagen ligger mod Stranden.
+- Gården vokser mod byen; Bananplantagen ligger ved vejen til Saltværket med egen lille sidevej til Bananpakkeriet.
 - Møllen drejer på Øre-bakken over det hele.
 
 ### 3. Øre-bakken
@@ -182,7 +183,7 @@ Skovhuggeren og Savværket ligger i den **sydlige del af Hårskoven** ved Skovve
 
 Der er ikke plads til plantager på selve bjerget. Plateauet har kun plads til Caféen, og bananryggene er stejle. Derfor:
 
-- **Bananplantagen** ligger **mellem Stranden og gården** og har sin egen tabel nedenfor.
+- **Bananplantagen** ligger **øst for vejen til Saltværket**, over for Bryghuset, med en lille sidevej til Bananpakkeriet. Den har sin egen tabel nedenfor.
 - **Caféen** er så stor i slutbilledet, at den kan ses fra overblikket.
 - **Kaffeplantagen** på **terrasser** skåret ind i den nederste del af én af bananryggene, ligesom rigtige kaffeplantager på bjergskråninger. Det ser godt ud fra 2.5D-kameraet og bruger skråningen i stedet for flad jord.
 - **Risteriet** ved foden på den anden side af kaffeterrasserne (mod Hårskoven), for enden af en smal vej, der går fra gården forbi Møllen og derop. Vejen ender som smal asfaltvej uden striber.
@@ -288,10 +289,11 @@ Hver opgradering koster ø-mønter og materialer, fx planker, sten og senere st�
 |---|---|---|---|
 | Kokospalmer | Kokosnødder | 0 | 2 |
 | **Juicebaren** | Salgssted: juice, smoothies og kokosdrinks fra Juicepresseriet giver ø-mønter og turister. Ligger på stranden, så Byen ikke får to caféer | 3 (bod med parasol → strandbar → beach club med liggestole) | 10 |
+| **Ishuset** | Salgssted: is lavet af mælk fra Mejeriet og jordbær fra gården giver ø-mønter og turister | 3 (isvogn → ishus med parasoller → isbar med kø) | 8 |
 | Livredderstationen | Pynt og daglig bonus | 3 (stol → tårn → station med jetski) | 10 |
 | **Surfskolen** | Bølgerne fra skitsen bliver brugt. Turister og et surf-event med highscore blandt vennerne | 3 (surfbrætter under en parasol → surfskole med hytte → surfcenter med instruktører og konkurrencetribune) | 19 |
 
-**Slutbillede:** palmer, Juicebaren som beach club, livredderen og surfere i bølgerne ved kanten af Stranden.
+**Slutbillede:** palmer, Juicebaren som beach club, Ishuset med kæmpe-isvaffel på taget, livredderen og surfere i bølgerne ved kanten af Stranden.
 
 Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 
@@ -334,7 +336,7 @@ Knappen **Slutbillede** i `docs/designs/oen/emils-oe-3d.html` viser hele øen, s
     - Fyrcentret.
     - Saltværk med vindpumpe et stykke fra festivalpladsen, østersbanke, sejlklub med både og festivalplads.
     - Havnen længere mod nord og ind i skoven, lukket af en stenmole med fyrlygte: containerhavn med kraner og to containerskibe, færgehavn med terminal, færgelejer og to store færger, fiskerihavn med trawlere, Fiskehuset og markedet, ordrebåden og ekspeditionsskibet.
-    - Juicebaren som beach club og Surfskolen med surfere.
+    - Juicebaren som beach club, Ishuset og Surfskolen med surfere.
 - **Navneskilte:** når man zoomer ind, viser små skilte navnene på de nye steder.
 - **Ydelse:** ved overblikket koster slutbilledet cirka 570 draw calls mod cirka 300 uden. Det er nok til en skitse. Det rigtige spil skal have færre unikke skiltetekster og genbruge gentagne huse som instanser.
 
