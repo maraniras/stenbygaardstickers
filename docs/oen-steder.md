@@ -6,6 +6,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - Ved lanceringen er der indhold til niveau 20.
 - "Trin" betyder synlige trin.
 - Ø-valutaen kaldes foreløbig **ø-mønter**. Navnet er ikke besluttet.
+- **Revision 9:** Gården er flyttet op mod skoven med siloerne bagerst. En indkørsel fra hovedvejen (grusvej → lille asfaltvej) ender ved en lastbil-p-plads foran Kostalden, hvor mælkebilen henter mælk; Juicepresseriet ligger på den anden side af indkørslen. Alle marker ligger på gårdens side af hovedvejen, ud til møllevejen og vejen mod byen. Krydset ved Bananplantagen er et helt kryds med en vej ned til Saltværket, og **Bryghuset** ligger ved den vej på byens side af plantagen. Savværket ligger længere fra havnen i en lysning, der bliver større for hvert trin. Møllevejen får en sidevej til Radio Stenbygaard, når radioen låses op.
 - **Revision 8:** Citronlunden ligger ved Appelsinlunden. Forgreningen mod byen og fyret er et rigtigt T-kryds. Skovhuggeren og Savværket ligger i det sydlige Hårskoven ved en ny skovvej, der går fra havnen op til Sneskoven med **Langrendscentret** og en **langrendsløjpe**. Risteriet ligger på den anden side af kaffeterrasserne for enden af en smal vej forbi Møllen. Vejen op ad bjerget og de små veje har ingen midterstriber.
 - **Revision 7:** lyskryds ved alle vejforgreninger (i slutbilledet ved gården og ved Tåreåen), mindre café på toppen, større Sneskov mod nord, Vinmarken og Vineriet flyttet ned mellem Appelsinlunden og Bananplantagen, og Bananplantagen gjort 75 % af den forrige størrelse og flyttet lidt væk fra stranden. Når noget bygges, ryddes træer, buske, palmer og sten på grunden.
 - **Revision 6:** kun ét lykkehjul (på pieren; Tivoliet har frit fald-tårn og karrusel i stedet for pariserhjul), de to skyskrabere tættest på bjerget er fjernet, broen til fyret er en flad vejbro fra brink til brink, vejen ved Øjesøen går uden om stenene, og der er en **Sneskov** bag bjerget, gemt til senere. Et tryk på et område zoomer mindre ind, så hele området, fx hele Byen med Velodromen, kan ses på én skærm.
@@ -121,12 +122,13 @@ Et samlet gårdsområde. Hvede og møllen hører sammen her.
 
 | Bygning | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
-| Gårdshuset | Gårdens centrum; låser flere marker op | 3 (lille stuehus → firlænget gård → herregård) | 1 |
+| Gårdshuset | Gårdens centrum; låser flere marker op. Ligger mod skoven med siloerne bagved | 3 (lille stuehus → firlænget gård → herregård) | 1 |
+| **Indkørslen og p-pladsen** | Vej fra hovedvejen op til gården. Bliver til en lille asfaltvej med en lastbil-p-plads foran Kostalden, hvor mælkebilen henter mælk (mælkeordrer) | 3 (grusvej → lille asfaltvej → asfalt med p-plads til lastbiler) | 1 / 10 / 20 |
 | Hvedemarker | Hvede | 0 (man bygger flere) | 1 |
 | **Siloen** | Plads til råvarer. Hvert trin giver mere plads og et synligt ekstra siloelement, så siloen bliver til et helt siloanlæg | **10** | 2, derefter løbende |
 | **Låste marker** | Sorte, uopdyrkede marker med skilt "Låst". Åbnes én ad gangen ved bestemte ø-niveauer og kan så bruges til en valgfri afgrøde | – | fx 8, 15, 24, 33, 42 |
 | Bygmarker | Byg til Bryghuset | 0 | 19 |
-| Bryghuset | Eget sted ved gården: byg → øl. Kobberkedler synlige gennem store vinduer | 3 (gårdbryggeri → bryghus → bryggeri med skorsten) | 20 |
+| Bryghuset | Eget sted på vejen ned mod Saltværket, på byens side af Bananplantagen: byg → øl. Kobberkedler synlige gennem store vinduer | 3 (gårdbryggeri → bryghus → bryggeri med skorsten) | 20 |
 | Citronlunden | Citroner; ligger ved Appelsinlunden | 2 | 23 |
 | Vinmarken | Vindruer i lange rækker | 2 | 29 |
 | Vineriet | Vindruer → vin | 3 (vinkælder → vingård → château) | 30 |
@@ -142,8 +144,8 @@ Et samlet gårdsområde. Hvede og møllen hører sammen her.
 Hønsehuset, kostalden, Juicepresseriet og bistaderne har 3 trin ligesom gårdshuset.
 
 **Slutbillede:**
-- Gårdens bygninger står tæt samlet om gårdspladsen: gårdshus, hønsehus, kostald, Juicepresseriet og siloanlægget.
-- Ternede hvede-, majs-, byg- og jordbærmarker. Vejene går **langs** markerne, aldrig igennem dem.
+- Gården ligger op mod skoven: gårdshuset med siloanlægget bagved, hønsehuset og Kostalden med fold. Indkørslen fra hovedvejen ender ved lastbil-p-pladsen foran Kostalden; Juicepresseriet ligger på den anden side af indkørslen.
+- Hvede-, majs-, byg- og jordbærmarker ligger rundt om gården og helt ud til møllevejen og hovedvejen, **alle på gårdens side af hovedvejen**. Vejene går langs markerne, aldrig igennem dem.
 - Én sort, låst mark med skilt venter på næste ø-niveau.
 - Æble-, appelsin- og citrontræer i rækker; vinmarken med Vineriet og Bryghuset mod byen.
 - Gården vokser mod byen; Bananplantagen ligger mod Stranden.
@@ -156,7 +158,7 @@ Møllen bliver på bakken. Der er vind deroppe, og møllen giver bakken en flot 
 | Bygning | Funktion | Trin | Ø-niveau |
 |---|---|---|---|
 | Møllen | Hvede → mel | 3 (stubmølle → hollandsk mølle → mølle med møllebutik, der sælger mel og brød) | 3 |
-| **Radio Stenbygaard** | En radiomast på "øret" (øret hører, radioen sender). Annoncerer events og regattaer, giver dagens opgaver og "dagens tip" med en lille belønning | 3 (lille antenne → radiohus → stor mast med blinkende lys) | 14 |
+| **Radio Stenbygaard** | En radiomast på "øret" (øret hører, radioen sender). Når radioen låses op, får vejen forbi Møllen en lille sidevej derop. Annoncerer events og regattaer, giver dagens opgaver og "dagens tip" med en lille belønning | 3 (lille antenne → radiohus → stor mast med blinkende lys) | 14 |
 
 **Slutbillede:** Møllen drejer, og radiomasten blinker på toppen af bakken. Radiohuset står på et fundament oven på bakken, ikke nede i den.
 
@@ -166,11 +168,11 @@ Møllen bliver på bakken. Der er vind deroppe, og møllen giver bakken en flot 
 |---|---|---|---|
 | Rydning af skov | Giver nye felter | – | 10 |
 | Skovhuggeren | Træ | 3 | 11 |
-| Savværket | Træ → planker | 3 | 11 |
+| Savværket | Træ → planker. For hvert trin fældes mere af skoven omkring det, så lysningen vokser med stubbe og stakke af træstammer | 3 (lille lysning → større lysning med stammestakke → stor fældet plads med flere stakke) | 11 |
 | Bærsankeren | Bær til maling | 2 | 13 |
 | **Skovvejen** | Fra havnen op gennem Hårskoven til Sneskoven; i starten kun skov | sti → grusvej → smal asfaltvej uden striber | 11 |
 
-Skovhuggeren og Savværket ligger i den **sydlige del af Hårskoven** ved Skovvejen, tæt på havnen, så planker kan skibes ud. Ved spillets start er der bare træer.
+Skovhuggeren og Savværket ligger i den **sydlige del af Hårskoven** ved Skovvejen, et stykke fra havnen, så planker kan skibes ud. Ved spillets start er der bare træer.
 
 **Sneskoven:** et snedækket skovområde nord for Col du Bananier, bag bjerget, for enden af Skovvejen. Første bygning er **Langrendscentret** (rød træhytte med skistativ) med en **langrendsløjpe** rundt i sneen. Resten er sat af til senere (fx vinterevents eller sneboldkamp).
 
@@ -293,7 +295,7 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 
 ## Ud over stederne
 
-- **Veje:** 3 trin, **sti → grusvej → asfaltvej** med midterstriber. Hovedvejene får **lyskryds** ved alle forgreninger; forgreningen mod Byen og Fyret er et T-kryds. Vejen op ad Col du Bananier, Skovvejen og vejen forbi Møllen er smallere og har ingen midterstriber. Vejene opgraderes strækning for strækning med ø-niveauet og går altid uden om marker.
+- **Veje:** 3 trin, **sti → grusvej → asfaltvej** med midterstriber. Hovedvejene får **lyskryds** ved alle forgreninger; ved Bananplantagen er det et helt kryds med vej ned til Saltværket; forgreningen mod Byen og Fyret er et T-kryds. Vejen op ad Col du Bananier, Skovvejen og vejen forbi Møllen er smallere og har ingen midterstriber. Vejene opgraderes strækning for strækning med ø-niveauet og går altid uden om marker.
 - **Kysten:** skovkysten, især nord for bjerget, er klippekyst med sten og skær. Sandstrand findes kun ved Stranden og Skrigebugten.
 - **Byggegrunde ryddes:** når noget bygges, fjernes eksisterende træer, buske, palmer og sten på grunden.
 - **Pynt og souvenirs:** frit placeret alle steder. Ingen opgraderinger.

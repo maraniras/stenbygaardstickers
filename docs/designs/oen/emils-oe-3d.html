@@ -228,15 +228,15 @@ const FLOWERS=[],TUFTS=[],WORN=[];
 const photo=new Image();
 const tex=new THREE.CanvasTexture(tc);tex.colorSpace=THREE.SRGBColorSpace;
 let emilOn=false;
-let aoDraw=null,endDraw=null,snowDraw=null;
+let aoDraw=null,endDraw=null,snowDraw=null,endOn=false;
 function paint(){
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(base,0,0,TS,TS);
   for(const[x,y,c]of grain){g.fillStyle=c>.5?'rgba(235,230,170,.08)':'rgba(20,50,15,.10)';g.fillRect(P(x),P(y),3,3)}
   for(const[x,y,s,r]of WORN){g.save();g.translate(P(x),P(y));g.rotate(r);g.fillStyle='rgba(150,135,90,.22)';g.beginPath();g.ellipse(0,0,s/(G-1)*TS,s*.6/(G-1)*TS,0,0,7);g.fill();g.restore()}
   g.lineWidth=1.6;for(const[x,y,c]of TUFTS){g.strokeStyle=c>.55?'rgba(30,70,20,.35)':'rgba(190,210,120,.3)';const X=P(x),Y=P(y);g.beginPath();g.moveTo(X-2,Y+2);g.lineTo(X-1,Y-3);g.moveTo(X,Y+2);g.lineTo(X+.5,Y-4);g.moveTo(X+2,Y+2);g.lineTo(X+3,Y-2.5);g.stroke()}
   g.globalAlpha=.8;for(const[x,y,c]of FLOWERS){g.fillStyle=c;g.beginPath();g.arc(P(x),P(y),1.4,0,7);g.fill()}g.globalAlpha=1;
-  field(116,161,14,8,-.12,'#b39a52','#9c8443',9);field(97,176,11,6,-.08,'#6f7f37','#5a6a2c',8);
-  field(132,181,10,6,.08,'#7a5b3c','#5f452c',7);field(84,178,9,6,-.06,'#86964a','#6c7b38',6);
+  if(!endOn){field(116,161,14,8,-.12,'#b39a52','#9c8443',9);field(97,176,11,6,-.08,'#6f7f37','#5a6a2c',8);
+  field(132,181,10,6,.08,'#7a5b3c','#5f452c',7);field(84,178,9,6,-.06,'#86964a','#6c7b38',6);}
   g.lineCap=g.lineJoin='round';
   const stroke=(p,w,c)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(P(x),P(y)):g.moveTo(P(x),P(y)));g.lineWidth=w;g.strokeStyle=c;g.stroke()};
   for(const r of RIVERS)stroke(r.s.map(s=>[s.x,s.y]),(r.w0+r.w1+3.5)/(G-1)*TS,'rgba(104,88,58,.5)');
@@ -365,10 +365,11 @@ function house(px,py,rot,roof,wall='#ece3d3'){const o=grp(px,py,rot),frame=M('#f
 const _n0=scene.children.length;[[173,107,.3,'#8b3a2e'],[187,106,-.4,'#555a60'],[188,115,.9,'#7a4630'],[173,116,-.2,'#8b3a2e','#e4d8c2'],[166,102,1.2,'#5b5148']].forEach(a=>house(...a));
 {const o=grp(181,99);part(o,new THREE.BoxGeometry(1.3,2.3,1.1),M('#d4cdc2'),0,1.15,0);part(o,new THREE.BoxGeometry(1.36,.1,1.16),M('#6b6f73'),0,2.33,0);
   for(let f=0;f<4;f++)for(const x of[-.38,0,.38]){part(o,new THREE.BoxGeometry(.22,.28,.02),glassM,x,.4+f*.52,.56);part(o,new THREE.BoxGeometry(.02,.28,.22),glassM,.66,.4+f*.52,x*.8)}}
-const _nowCity=scene.children.slice(_n0);{const p=at(...PLAZA);const w=new THREE.Mesh(new THREE.CylinderGeometry(.24,.26,.3,14),M('#8f8a80'));add(w,p.x,p.y+.15,p.z)}
+const _nowCity=scene.children.slice(_n0);const _f0=scene.children.length;{const p=at(...PLAZA);const w=new THREE.Mesh(new THREE.CylinderGeometry(.24,.26,.3,14),M('#8f8a80'));add(w,p.x,p.y+.15,p.z)}
 {const o=grp(101,150,-.2);part(o,new THREE.BoxGeometry(1.6,1,1.1),M('#8e2f25'),0,.5,0);part(o,prismG(1.78,.72,1.22),M('#45474a'),0,1,0);
   part(o,new THREE.BoxGeometry(.56,.64,.02),M('#efe8dc'),0,.32,.56);part(o,new THREE.BoxGeometry(.48,.56,.025),M('#7a2a20'),0,.3,.56)}
 for(const[px,py]of[[93,151],[92,148],[95,154],[90,153]]){const b=at(px,py);const hb=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.32,14),M('#c9ab5c'));hb.rotation.x=Math.PI/2;hb.rotation.z=rnd()*3;add(hb,b.x,b.y+.22,b.z)}
+const _nowFarm=scene.children.slice(_f0);
 // windmill on the ear hill
 const mill=grp(EAR[0],EAR[1]-3);part(mill,new THREE.CylinderGeometry(.3,.48,1.9,8),M('#ebe5d8'),0,.95,0);part(mill,new THREE.CylinderGeometry(.52,.52,.06,8),M('#5d5046'),0,.8,0);
 part(mill,new THREE.ConeGeometry(.38,.46,8),M('#3e3e3e'),0,2.13,0);
@@ -536,7 +537,7 @@ const _b0=scene.children.length;{const r=RIVERS[0],seg=[[152,165],[168,169]],c=c
   part(site,new THREE.BoxGeometry(.3,.03,.05),M('#8a6a45'),-.1,.16,.3);for(const x of[-.22,.02])part(site,new THREE.BoxGeometry(.03,.16,.12),M('#8a6a45'),x,.08,.3);
   barrier(W[0]-ux*.8,W[1]-uy*.8,rot);
   signAt(W[0]-ux*2.2-uy*2.4,W[1]-uy*2.2+ux*2.4,.15,[['BRO TIL FYRET',46],['Level 6 · 40 planker · 20 sten',30]])}
-const nowHide=[..._nowCity,dock,boat,...scene.children.slice(_b0)];
+const nowHide=[..._nowCity,..._nowFarm,dock,boat,...scene.children.slice(_b0)];
 // boulders between Øjesøen and the east coast, so the lighthouse is only reachable over the bridge
 {const rm=M('#8f8b84',{roughness:.95,flatShading:true});for(let px=172,k=0;px<230;px+=.8,k++){const py=149.5-(px-174)*.12+Math.sin(k*1.7)*1.4;if(heightAt(px,py)<-.08)break;
   const s=.38+rnd()*.4,b=new THREE.Mesh(new THREE.IcosahedronGeometry(s,0),rm);b.scale.y=.75;b.rotation.set(rnd()*3,rnd()*3,rnd()*3);add(b,wx(px),heightAt(px,py)+s*.35,wz(py))}}
@@ -916,7 +917,8 @@ let endTick=()=>{};
   // ground under a footprint: highest point, so nothing sinks into a slope (the deep plinth fills the low side)
   const ground=(px,py,r=0)=>{let h=heightAt(px,py);if(r)for(let a=0;a<6.28;a+=.785)for(const f of[.5,1])h=Math.max(h,heightAt(px+Math.cos(a)*r*f,py+Math.sin(a)*r*f));return Math.max(h,0)};
   const Wp=(px,py,lift=0)=>new THREE.Vector3(wx(px),Math.max(heightAt(px,py),0)+lift,wz(py));
-  const NEWROADS=[[[28,95],[33,85],[40,75],[48,63],[58,51],[70,41],[83,31],[94,24],[101,20]],[[74,136],[75,123],[76.5,111],[80,99],[83.5,88],[86,77],[86.5,71]]];
+  const NEWROADS=[[[28,95],[33,85],[40,75],[48,63],[58,51],[70,41],[83,31],[94,24],[101,20]],[[74,136],[75,123],[76.5,111],[80,99],[83.5,88],[86,77],[86.5,71]],
+    [[75,167],[76.5,176],[79,186],[84,193]],[[106,168.2],[106,150],[106,136.5]],[[76.5,111],[82,109.5],[87.5,112]]];
   const CLRC=[],CLRR=[];const clrRect=(x0,y0,x1,y1)=>CLRR.push([x0,y0,x1,y1]);
   const eg=(P,px,py,rot=0,r=2.5)=>{CLRC.push([px,py,r+1]);const o=new THREE.Group();o.position.set(wx(px),ground(px,py,r),wz(py));o.rotation.y=rot;P.add(o);return o};
   const og=(P,x,y,z,rot=0)=>{const o=new THREE.Group();o.position.set(x,y,z);o.rotation.y=rot;P.add(o);return o};
@@ -1056,25 +1058,32 @@ let endTick=()=>{};
 
   // ===================== GÅRDEN: tighter yard around the barn; fields beside the roads, never across them =====================
   const GA=Ar();
-  {const fh=eg(GA,109,145,.15);bld(fh,0,0,{w:1.4,d:.8,fl:2,fh:.28,tex:TM('win','#f4f1ea','#3e5664','#f8f4ea'),roof:'#2f2f33',gable:.5});cyl(fh,.07,.5,Mc('#8a6d5c'),.4,.95,0,8);
-    part(fh,new THREE.BoxGeometry(.9,.04,.4),TM('plank','#b08458'),0,.1,.6);lab(109,145,1.6,'Gårdhuset');
-    const hh=eg(GA,94,144,-.2);bld(hh,0,0,{w:1,d:.6,fl:1,fh:.36,tex:TM('plank','#a8352a'),roof:'#45474a',gable:.3});lab(94,144,1.1,'Hønsehuset');
-    const ks=eg(GA,117,151,.05);bld(ks,0,0,{w:2.4,d:.9,fl:1,fh:.5,tex:TM('plank','#8e2f25'),roof:'#3b3d40',gable:.5});for(const x of[-.7,0,.7])part(ks,new THREE.BoxGeometry(.3,.36,.02),Mc('#f4efe6'),x,.24,.46);lab(117,151,1.4,'Kostalden');
+  {const fh=eg(GA,106,130.5,0);bld(fh,0,0,{w:1.4,d:.8,fl:2,fh:.28,tex:TM('win','#f4f1ea','#3e5664','#f8f4ea'),roof:'#2f2f33',gable:.5});cyl(fh,.07,.5,Mc('#8a6d5c'),.4,.95,0,8);
+    part(fh,new THREE.BoxGeometry(.9,.04,.4),TM('plank','#b08458'),0,.1,.6);lab(106,130.5,1.6,'Gårdhuset');
+    const hh=eg(GA,97,130,.1);bld(hh,0,0,{w:1,d:.6,fl:1,fh:.36,tex:TM('plank','#a8352a'),roof:'#45474a',gable:.3});lab(97,130,1.1,'Hønsehuset');
+    const ks=eg(GA,119,133,0);bld(ks,0,0,{w:2.4,d:.9,fl:1,fh:.5,tex:TM('plank','#8e2f25'),roof:'#3b3d40',gable:.5});for(const x of[-.7,0,.7])part(ks,new THREE.BoxGeometry(.3,.36,.02),Mc('#f4efe6'),x,.24,.46);lab(119,133,1.4,'Kostalden');
+    {// milk tanker on the truck park in front of the barn
+      const tk=eg(GA,114.5,140.8,Math.PI/2,1);part(tk,new THREE.BoxGeometry(.26,.24,.3),Mc('#3d6fb6'),0,.17,.55);part(tk,new THREE.BoxGeometry(.24,.1,.02),Mc('#22313d'),0,.24,.7);
+      part(tk,new THREE.CylinderGeometry(.15,.15,.85,14).rotateX(Math.PI/2),Mc('#e9eef0',{metalness:.5,roughness:.3}),0,.24,-.05);part(tk,new THREE.BoxGeometry(.24,.04,1.2),Mc('#3a3d40'),0,.07,.1);
+      sign(tk,.16,.26,-.05,.5,.1,signMat('MÆLK','#e9eef0','#2f6fa8'),Math.PI/2);for(const z of[-.35,.05,.55])for(const s of[-1,1])cyl(tk,.06,.04,Mc('#1d1d1f'),s*.12,.06,z,10).rotation.z=Math.PI/2;
+      lab(114.5,140.8,.8,'Lastbil-p-plads')}
     // silo battery = silo level 10: four tall silos, elevator tower and conveyor
-    const sl=eg(GA,104,156,-.2,3);for(let i=0;i<4;i++){const x=-.9+i*.6;cyl(sl,.28,2.4,TM('ind',i%2?'#c7cfd3':'#b9c3c8','#9aa3a8'),x,1.2,0,18);dome(sl,.28,Mc('#8c959b',{metalness:.5}),x,2.4,0)}
-    part(sl,new THREE.BoxGeometry(.3,3,.3),Mc('#d8a93a'),1.35,1.5,0);part(sl,new THREE.BoxGeometry(2.4,.06,.08),Mc('#9aa3a8',{metalness:.5}),.15,2.75,0);lab(104,156,3.1,'Siloerne (trin 10)');
-    const jp=eg(GA,101,141,0);bld(jp,0,0,{w:1.5,d:.9,fl:2,fh:.3,tex:TM('win','#f6c56a','#3e5664','#fff8ea'),roof:'#d06a2a',gable:.36});
-    for(let i=0;i<3;i++)cyl(jp,.17,.7,Mc('#d9dde0',{metalness:.6,roughness:.3}),-.5+i*.4,.35,-.75,14);sign(jp,0,.72,.47,1.1,.16,signMat('JUICEPRESSERIET','#fff4dc','#d0601e'));lab(101,141,1.7,'Juicepresseriet');
-    const bees=[];for(let i=0;i<8;i++)bees.push([...Wp(122+(i%4)*1.4,146+Math.floor(i/4)*2).toArray(),0,1]);IM(GA,new THREE.BoxGeometry(.14,.16,.14).translate(0,.08,0),Mc('#f2ead8'),bees);
-    IM(GA,new THREE.BoxGeometry(.17,.03,.17).translate(0,.17,0),Mc('#c99a3a'),bees);lab(124,147,.8,'Bistaderne');
-    const fence=[];for(let t=0;t<1;t+=.025){for(const [x,y]of[[124+t*12,153],[124+t*12,160],[124,153+t*7],[136,153+t*7]])fence.push([...Wp(x,y).toArray(),0,1])}
+    const sl=eg(GA,106,122,0,3);for(let i=0;i<4;i++){const x=-.9+i*.6;cyl(sl,.28,2.4,TM('ind',i%2?'#c7cfd3':'#b9c3c8','#9aa3a8'),x,1.2,0,18);dome(sl,.28,Mc('#8c959b',{metalness:.5}),x,2.4,0)}
+    part(sl,new THREE.BoxGeometry(.3,3,.3),Mc('#d8a93a'),1.35,1.5,0);part(sl,new THREE.BoxGeometry(2.4,.06,.08),Mc('#9aa3a8',{metalness:.5}),.15,2.75,0);lab(106,122,3.1,'Siloerne (trin 10)');
+    const jp=eg(GA,99,145,Math.PI/2);bld(jp,0,0,{w:1.5,d:.9,fl:2,fh:.3,tex:TM('win','#f6c56a','#3e5664','#fff8ea'),roof:'#d06a2a',gable:.36});
+    for(let i=0;i<3;i++)cyl(jp,.17,.7,Mc('#d9dde0',{metalness:.6,roughness:.3}),-.5+i*.4,.35,-.75,14);sign(jp,0,.72,.47,1.1,.16,signMat('JUICEPRESSERIET','#fff4dc','#d0601e'));lab(99,145,1.7,'Juicepresseriet');
+    const bees=[];for(let i=0;i<8;i++)bees.push([...Wp(88+(i%4)*1.4,123+Math.floor(i/4)*2).toArray(),0,1]);IM(GA,new THREE.BoxGeometry(.14,.16,.14).translate(0,.08,0),Mc('#f2ead8'),bees);
+    IM(GA,new THREE.BoxGeometry(.17,.03,.17).translate(0,.17,0),Mc('#c99a3a'),bees);lab(90,124,.8,'Bistaderne');
+    const fence=[];for(let t=0;t<1;t+=.025){for(const [x,y]of[[125+t*11,125],[125+t*11,134],[125,125+t*9],[136,125+t*9]])fence.push([...Wp(x,y).toArray(),0,1])}
     IM(GA,new THREE.BoxGeometry(.03,.14,.03).translate(0,.07,0),Mc('#8a6a45'),fence);
     const cowB=mergeGeometries([new THREE.BoxGeometry(.3,.14,.13).translate(0,.17,0),new THREE.BoxGeometry(.1,.1,.09).translate(.19,.2,0),...[[-.1,-.04],[-.1,.04],[.1,-.04],[.1,.04]].map(([x,z])=>new THREE.BoxGeometry(.03,.11,.03).translate(x,.055,z))]);
-    const cows=[];for(let i=0;i<9;i++)cows.push([...Wp(125.5+r3()*9,154.5+r3()*4.5).toArray(),r3()*6.3,1]);IM(GA,cowB,Mc('#f4f2ee'),cows);
-    IM(GA,new THREE.BoxGeometry(.12,.08,.135).translate(-.04,.21,0),Mc('#1d1d1f'),cows);lab(130,157,.8,'Køerne');
-    const ch=[];for(let i=0;i<16;i++)ch.push([...Wp(89+r3()*6,145+r3()*3).toArray(),r3()*6,1]);IM(GA,new THREE.SphereGeometry(.05,8,6).scale(1.2,1,1).translate(0,.05,0),Mc('#fbf8f0'),ch);
+    const cows=[];for(let i=0;i<9;i++)cows.push([...Wp(126.5+r3()*8.5,126.5+r3()*6).toArray(),r3()*6.3,1]);IM(GA,cowB,Mc('#f4f2ee'),cows);
+    IM(GA,new THREE.BoxGeometry(.12,.08,.135).translate(-.04,.21,0),Mc('#1d1d1f'),cows);lab(130,129,.8,'Køerne');clrRect(124,124,137,135);
+    const ch=[];for(let i=0;i<16;i++)ch.push([...Wp(94+r3()*5,133+r3()*2.5).toArray(),r3()*6,1]);IM(GA,new THREE.SphereGeometry(.05,8,6).scale(1.2,1,1).translate(0,.05,0),Mc('#fbf8f0'),ch);
     // locked field: black until it is unlocked with levels
-    efield(133,141,10,6,0,'#1f1d1b','#141312',6);const lk=eg(GA,133,141);sign(lk,0,.3,0,.9,.3,signMat('LÅST','#1f1d1b','#f2c94a',{sub:'åbner på level 42'}));for(const s of[-1,1])cyl(lk,.02,.3,Mc('#5a4632'),s*.35,.15,-.02,6);lab(133,141,.9,'Låst mark')}
+    efield(86,148,16,7,0,'#d9bb5c','#c4a446',9);efield(89,157,22,7,0,'#c9a548','#a8862f',10);lab(86,148,.8,'Hvedemarken');lab(89,157,.8,'Majsmarken');
+    efield(122,151,16,7,0,'#d4b65a','#bf9e42',10);efield(122,160,16,6,0,'#d8bd62','#c2a24a',9);lab(122,155,.8,'Bygmarkerne');
+    efield(139,150,8,6,0,'#1f1d1b','#141312',6);const lk=eg(GA,139,150);sign(lk,0,.3,0,.9,.3,signMat('LÅST','#1f1d1b','#f2c94a',{sub:'åbner på level 42'}));for(const s of[-1,1])cyl(lk,.02,.3,Mc('#5a4632'),s*.35,.15,-.02,6);lab(139,150,.9,'Låst mark')}
   // orchards: apples, oranges and the new lemon grove
   {const orchard=(cx,cy,nx,ny,fruit,leaf,lbl)=>{const tr2=[],cr=[],fr=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const px=cx+(i-(nx-1)/2)*2.4,py=cy+(j-(ny-1)/2)*2.4;if(heightAt(px,py)<.4||pathD(px,py)<2)continue;
         const p=Wp(px,py);tr2.push([p.x,p.y,p.z,0,1]);cr.push([p.x,p.y+.42,p.z,r3()*6,.95+r3()*.2]);for(let k=0;k<6;k++){const a=k*1.05+r3(),e=r3()*1.2-.2;fr.push([p.x+Math.cos(a)*.2*Math.cos(e),p.y+.42+Math.sin(e)*.18,p.z+Math.sin(a)*.2*Math.cos(e),0,1])}}
@@ -1086,10 +1095,10 @@ let endTick=()=>{};
     IM(GA,new THREE.SphereGeometry(.035,6,5),Mc('#5b2a5e'),vines.filter((_,i)=>i%2).map(([x,y,z])=>[x+.05,y+.13,z+.05,0,1]));clrRect(29,144.5,61,156);lab(45,150,1,'Vinmarken');
     const vn=eg(GA,64,147,-.2,3);bld(vn,0,0,{w:1.3,d:.8,fl:2,fh:.3,tex:TM('win','#e9dcc0','#3e5664','#7a4630'),roof:'#b4563a',gable:.36});sign(vn,0,.72,.42,.9,.15,signMat('VINERIET','#5b2a3e','#f3e3c2'));
     IM(GA,new THREE.CylinderGeometry(.09,.09,.22,10).rotateX(Math.PI/2),Mc('#8a5a32'),[0,1,2,3].map(i=>{const p=Wp(65.6+i*.4,149.8);return[p.x,p.y+.09,p.z,0,1]}));lab(64,147,1.6,'Vineriet');
-    efield(110,122,14,8,.05,'#d4b65a','#bf9e42',10);efield(127,123,12,8,-.04,'#d8bd62','#c2a24a',9);lab(118,123,.8,'Bygmarkerne');
-    const bh=eg(GA,141,131,-.3,4);bld(bh,0,0,{w:1.8,d:1.1,fl:2,fh:.34,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.44});cyl(bh,.1,1.6,TM('brick','#8a4030'),.6,1.2,-.3,10);
+    
+    const bh=eg(GA,85,178,-Math.PI/2+.2,4);bld(bh,0,0,{w:1.8,d:1.1,fl:2,fh:.34,tex:TM('brick','#9a4a34'),roof:'#3b3330',gable:.44});cyl(bh,.1,1.6,TM('brick','#8a4030'),.6,1.2,-.3,10);
     for(let i=0;i<2;i++){const k=og(bh,-1.25,0,-.3+i*.6);cyl(k,.26,.6,Mc('#c47a3e',{metalness:.7,roughness:.3}),0,.3,0,18);dome(k,.26,Mc('#c47a3e',{metalness:.7,roughness:.3}),0,.6,0)}
-    sign(bh,0,.86,.57,1.1,.17,signMat('BRYGHUSET','#2b1d12','#f2b632'));lab(141,131,2,'Bryghuset')}
+    sign(bh,0,.86,.57,1.1,.17,signMat('BRYGHUSET','#2b1d12','#f2b632'));lab(85,178,2,'Bryghuset')}
 
   // ===================== BANANPLANTAGEN: half size, between Stranden and the farm =====================
   const BP=Ar();
@@ -1097,8 +1106,8 @@ let endTick=()=>{};
     const crown=mergeGeometries([0,1,2,3,4,5].map(k=>leaf.clone().rotateZ(.5).rotateY(k*1.05+.2).translate(0,.5,0)));crown.computeVertexNormals();
     const pl=[];for(let px=43;px<=67;px+=1.6)for(let py=172;py<=184;py+=2.1){if(heightAt(px,py)<.45||pathD(px,py)<2.4||dinAt(px,py)<3)continue;const p=Wp(px+(r3()-.5)*.6,py+(r3()-.5)*.6);pl.push([p.x,p.y,p.z,r3()*6,1.25+r3()*.6])}
     IM(BP,new THREE.CylinderGeometry(.03,.045,.5,6).translate(0,.25,0),Mc('#7c8a45'),pl);const lm=M('#5d9a3c',{side:THREE.DoubleSide,roughness:.75});windify(lm,.03,'banana-leaf');IM(BP,crown,lm,pl);
-    clrRect(41,170.5,69,186);const pk=eg(BP,73,180,Math.PI/2);bld(pk,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('plank','#f2c230'),roof:'#4a6b3a',gable:.32});sign(pk,0,.36,.41,1,.14,signMat('BANANPAKKERIET','#2f5d3a','#f6d24a'));
-    const crates=[];for(let i=0;i<8;i++){const p=Wp(75.5+Math.floor(i/4)*.4,178.6+(i%4)*.35);crates.push([p.x,p.y,p.z,0,1])}IM(BP,new THREE.BoxGeometry(.16,.12,.12).translate(0,.06,0),Mc('#a8773e'),crates);
+    clrRect(41,170.5,69,186);const pk=eg(BP,55,188,0);bld(pk,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('plank','#f2c230'),roof:'#4a6b3a',gable:.32});sign(pk,0,.36,.41,1,.14,signMat('BANANPAKKERIET','#2f5d3a','#f6d24a'));
+    const crates=[];for(let i=0;i<8;i++){const p=Wp(58.6+(i%4)*.35,190.2+Math.floor(i/4)*.4);crates.push([p.x,p.y,p.z,0,1])}IM(BP,new THREE.BoxGeometry(.16,.12,.12).translate(0,.06,0),Mc('#a8773e'),crates);
     lab(55,178,1.4,'Bananplantagen')}
 
   // ===================== ØRE-BAKKEN: Radio Stenbygaard (trin 3) next to Møllen =====================
@@ -1113,18 +1122,22 @@ let endTick=()=>{};
 
   // ===================== HÅRSKOVEN: skovhugger + savværk =====================
   const HS=Ar();
-  {const o=eg(HS,45,94,-.5,4);for(const [x,z] of[[-1,-.45],[1,-.45],[-1,.45],[1,.45]])part(o,new THREE.BoxGeometry(.06,.6,.06),Mc('#6b4a2a'),x,.3,z);
+  {const SW=[47,79];CLRC.push([SW[0],SW[1],13.5]);const o=eg(HS,SW[0],SW[1],-.6,4);for(const [x,z] of[[-1,-.45],[1,-.45],[-1,.45],[1,.45]])part(o,new THREE.BoxGeometry(.06,.6,.06),Mc('#6b4a2a'),x,.3,z);
     part(o,prismG(2.3,.36,1.1),Mc('#5b5148'),0,.6,0);part(o,new THREE.BoxGeometry(1.4,.12,.3),Mc('#8d959b',{metalness:.5}),0,.2,0);part(o,new THREE.CylinderGeometry(.16,.16,.02,20),Mc('#c9cdd2',{metalness:.8,roughness:.2}),.2,.3,0).rotation.x=Math.PI/2;
-    const logs=[],planks=[];for(let i=0;i<14;i++){const p=Wp(42+(i%5)*.4,98.5);logs.push([p.x,p.y+.08+Math.floor(i/5)*.13,p.z,0,1])}
+    const logs=[],planks=[];for(let i=0;i<14;i++){const p=Wp(SW[0]-3+(i%5)*.4,SW[1]+4);logs.push([p.x,p.y+.08+Math.floor(i/5)*.13,p.z,0,1])}
     IM(HS,new THREE.CylinderGeometry(.065,.065,.9,8).rotateZ(Math.PI/2).rotateY(Math.PI/2),Mc('#8a6440'),logs);
-    for(let i=0;i<10;i++){const p=Wp(49.5,97);planks.push([p.x,p.y+.03+i*.035,p.z,.3,1])}IM(HS,new THREE.BoxGeometry(.8,.03,.4),Mc('#c9a06a'),planks);
-    const wh=eg(HS,39,84,.9);bld(wh,0,0,{w:.9,d:.7,fl:1,fh:.42,tex:TM('plank','#7a5a3a'),roof:'#3f4d3a',gable:.34});lab(45,94,1.4,'Savværket');lab(39,84,1.2,'Skovhuggeren')}
+    for(let i=0;i<10;i++){const p=Wp(SW[0]+4.5,SW[1]-1);planks.push([p.x,p.y+.03+i*.035,p.z,.3,1])}IM(HS,new THREE.BoxGeometry(.8,.03,.4),Mc('#c9a06a'),planks);
+    const wh=eg(HS,52,71,.9);bld(wh,0,0,{w:.9,d:.7,fl:1,fh:.42,tex:TM('plank','#7a5a3a'),roof:'#3f4d3a',gable:.34});{const st=[],lg=[];for(let i=0;i<90&&st.length<48;i++){const a=r3()*6.28,d=5+r3()*8,px=SW[0]+Math.cos(a)*d,py=SW[1]+Math.sin(a)*d;if(NEWROADS.some(p=>p.some((q,k)=>k&&segD(px,py,p[k-1],q)<1.6))||heightAt(px,py)<.3)continue;const p=Wp(px,py);st.push([p.x,p.y,p.z,r3()*6,.8+r3()*.5])}
+      IM(HS,new THREE.CylinderGeometry(.07,.085,.1,8).translate(0,.05,0),Mc('#7a5a3a'),st);IM(HS,new THREE.CylinderGeometry(.068,.068,.012,8).translate(0,.104,0),Mc('#d8b886'),st);
+      for(const [dx,dy,r] of[[-5,-3,.4],[3,5,1.2],[6,-4,2.4]]){for(let i=0;i<9;i++){const p=Wp(SW[0]+dx+(i%4)*.35-(i>=4?.17:0)*(i<8?1:0),SW[1]+dy);lg.push([p.x+(i>=8?0:0),p.y+.07+(i>=4?(i>=7?.24:.12):0),p.z,r,1])}}
+      IM(HS,new THREE.CylinderGeometry(.065,.065,.9,8).rotateZ(Math.PI/2).rotateY(Math.PI/2),Mc('#8a6440'),lg)}
+    lab(SW[0],SW[1],1.4,'Savværket');lab(52,71,1.2,'Skovhuggeren');lab(SW[0]+6,SW[1]+6,.6,'Fældet skov')}
   // ===================== SNESKOVEN: langrendscenter + langrendsløjpe at the end of the forest road =====================
   const LG=Ar();const TRK=[116,15,10,5];
   {const o=eg(LG,100,19,.5,3.5);bld(o,0,0,{w:1.5,d:.9,fl:2,fh:.3,tex:TM('plank','#8a3a2e'),roof:'#f4f8fb',gable:.42});
     sign(o,0,.72,.47,1.1,.15,signMat('LANGREND','#1f3a5a','#f4f8fb'));const rack=og(o,-1.05,0,.2);for(let i=0;i<6;i++)part(rack,new THREE.BoxGeometry(.02,.5,.035),Mc(['#e4573f','#f2c230','#3d6fb6'][i%3]),-.15+i*.06,.25,0);
     part(rack,new THREE.BoxGeometry(.42,.03,.06),Mc('#6b4a2a'),0,.4,0);const ft=og(o,1.2,0,.5);cyl(ft,.02,.7,Mc('#ddd'),0,.35,0,6);part(ft,new THREE.BoxGeometry(.3,.18,.01),Mc('#3d6fb6'),.15,.6,0);
-    anim.skiers=[0,2.1,4.2].map((a,i)=>{const p=person(['#e4573f','#3d6fb6','#f2c230'][i]);LG.add(p);keep(p);p.userData.a=a;const px=TRK[0]+Math.cos(a)*TRK[2],py=TRK[1]+Math.sin(a)*TRK[3];p.position.set(wx(px),Math.max(heightAt(px,py),0)+.02,wz(py));return p});lab(100,19,1.6,'Langrendscentret');lab(TRK[0],TRK[1],.8,'Langrendsløjpen')}
+    anim.skiers=[0,2.1,4.2].map((a,i)=>{const p=person(['#e4573f','#3d6fb6','#f2c230'][i]);LG.add(p);keep(p);p.userData.a=a;const px=TRK[0]+Math.cos(a)*TRK[2],py=TRK[1]+Math.sin(a)*TRK[3];p.position.set(wx(px),Math.max(heightAt(px,py),0)+.02,wz(py));return p});lab(100,19,1.6,'Langrendscentret');lab(82,109.5,.6,'Vej til radioen');lab(TRK[0],TRK[1],.8,'Langrendsløjpen')}
 
   // ===================== COL DU BANANIER: kaffeterrasser + risteri =====================
   const CO=Ar();
@@ -1261,7 +1274,7 @@ let endTick=()=>{};
   const TLM=[0,1].map(s=>({r:new THREE.MeshStandardMaterial({color:s?'#e5483b':'#e5483a',emissive:'#ff3020',emissiveIntensity:0,roughness:.4}),
     y:new THREE.MeshStandardMaterial({color:s?'#e8b830':'#e8b831',emissive:'#ffc020',emissiveIntensity:0,roughness:.4}),
     g:new THREE.MeshStandardMaterial({color:s?'#38b45a':'#38b45b',emissive:'#30ff70',emissiveIntensity:0,roughness:.4})}));
-  {const ROADS=[...PATHS,[[17,150],[22,132],[24,112],[28,95]]],TL=Ar(),near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1.6,J=[];
+  {const ROADS=[...PATHS,[[17,150],[22,132],[24,112],[28,95]],NEWROADS[2]],TL=Ar(),near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1.6,J=[];
     for(const p of ROADS)for(const e of[p[0],p[p.length-1]]){if(J.some(j=>near(j,e)))continue;const arms=[];
       for(const q of ROADS)for(let i=0;i<q.length;i++){if(near(q[i],e)){if(i>0)arms.push(q[i-1]);if(i<q.length-1)arms.push(q[i+1])}
         else if(i>0&&!near(q[i-1],e)&&segD(e[0],e[1],q[i-1],q[i])<1.6)arms.push(q[i-1],q[i])}
@@ -1310,12 +1323,13 @@ let endTick=()=>{};
     for(const [x,y,r] of[[160,118,2.6],[200,108,2.4]]){g.fillStyle='#6f9a45';g.beginPath();g.arc(Q(x),Q(y),S(r),0,7);g.fill()}
     const road=(p,w,stripes=true)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Q(x),Q(y)):g.moveTo(Q(x),Q(y)));g.lineCap=g.lineJoin='round';g.strokeStyle='#4b4e51';g.lineWidth=S(w);g.stroke();
       if(stripes){g.setLineDash([S(.9),S(.9)]);g.strokeStyle='rgba(245,240,225,.85)';g.lineWidth=S(.18);g.stroke();g.setLineDash([])}};
-    PATHS.forEach((p,i)=>road(p,2.2,i<PATHS.length-1));road(NEWROADS[0],1.7,false);road(NEWROADS[1],1.4,false);
+    PATHS.forEach((p,i)=>road(p,2.2,i<PATHS.length-1));road(NEWROADS[0],1.7,false);road(NEWROADS[1],1.4,false);road(NEWROADS[2],2.2);road(NEWROADS[3],1.4,false);road(NEWROADS[4],1.1,false);
+    g.fillStyle='#6a6d70';g.fillRect(Q(107.5),Q(137.5),S(13.5),S(6));g.strokeStyle='rgba(245,240,225,.85)';g.lineWidth=S(.15);for(let x=110;x<=120;x+=2.5){g.beginPath();g.moveTo(Q(x),Q(137.8));g.lineTo(Q(x),Q(140.2));g.stroke()}
     g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=S(1.7);g.beginPath();g.ellipse(Q(TRK[0]),Q(TRK[1]),S(TRK[2]),S(TRK[3]),0,0,7);g.stroke();
     for(const dr of[-.35,.35]){g.strokeStyle='rgba(90,120,155,.9)';g.lineWidth=S(.2);g.beginPath();g.ellipse(Q(TRK[0]),Q(TRK[1]),S(TRK[2]+dr),S(TRK[3]+dr),0,0,7);g.stroke()}road([[17,150],[22,132],[24,112],[28,95]],2.4);
     for(const f of EF)field(...f);
-    field(112,180,12,6,.05,'#6b8a3a','#3f6a2a',8);g.fillStyle='#d8352a';for(let i=0;i<140;i++){const x=106.5+(i%28)*.4,y=177.5+Math.floor(i/28)*1.1;g.fillRect(Q(x),Q(y),3,3)}
-    field(145,178,8,8,0,'#c9a548','#a8862f',10);g.fillStyle='rgba(120,170,80,.55)';g.fillRect(Q(124),Q(153),S(12),S(7));
+    field(85,137,12,6,0,'#6b8a3a','#3f6a2a',8);g.fillStyle='#d8352a';for(let i=0;i<130;i++){const x=79.6+(i%26)*.42,y=134.8+Math.floor(i/26)*1.1;g.fillRect(Q(x),Q(y),3,3)}
+    g.fillStyle='rgba(120,170,80,.55)';g.fillRect(Q(125),Q(125),S(11),S(9));
     g.fillStyle='rgba(100,82,52,.6)';g.fillRect(Q(42),Q(171),S(27),S(14.5));g.fillRect(Q(30),Q(145.5),S(30.5),S(9.6));
     for(let r=11.5;r>2;r-=1.6){g.strokeStyle=r%3.2<1.6?'rgba(146,110,66,.8)':'rgba(96,130,58,.85)';g.lineWidth=S(1.1);g.beginPath();g.ellipse(Q(100),Q(80),S(r*1.05),S(r*.9),0,0,7);g.stroke()}
     g.restore()};
@@ -1323,7 +1337,7 @@ let endTick=()=>{};
   const bEnd=document.getElementById('bEnd'),lw2=document.getElementById('elabels'),hp=document.querySelector('.hud p');
   const eL=ELBL.map(l=>{const d=document.createElement('div');d.className='elbl';d.textContent=l.t;lw2.appendChild(d);return{...l,d}});
   const END_TXT='Slutbillede · sådan kan øen se ud efter cirka et år';
-  function setEnd(on){endD.visible=on;if(!on&&zone&&grassCache.has(zone))grassCache.get(zone).visible=true;for(const o of NOWHIDE)o.visible=!on;clearTrees(on);paint();
+  function setEnd(on){endD.visible=on;endOn=on;if(!on&&zone&&grassCache.has(zone))grassCache.get(zone).visible=true;for(const o of NOWHIDE)o.visible=!on;clearTrees(on);paint();
     if(cafeRoot){(on?endD:colD).add(cafeRoot);cafeRoot.scale.setScalar(on?1.35:1);}cafeShow?.(on?2:0);bEnd.setAttribute('aria-pressed',on);document.body.classList.toggle('endmode',on);
     if(!zone)hp.textContent=on?END_TXT:hudP0}
   bEnd.onclick=()=>setEnd(bEnd.getAttribute('aria-pressed')!=='true');
