@@ -239,8 +239,7 @@ function paint(){
   for(const[x,y,s,r]of WORN){g.save();g.translate(P(x),P(y));g.rotate(r);g.fillStyle='rgba(150,135,90,.22)';g.beginPath();g.ellipse(0,0,s/(G-1)*TS,s*.6/(G-1)*TS,0,0,7);g.fill();g.restore()}
   g.lineWidth=1.6;for(const[x,y,c]of TUFTS){g.strokeStyle=c>.55?'rgba(30,70,20,.35)':'rgba(190,210,120,.3)';const X=P(x),Y=P(y);g.beginPath();g.moveTo(X-2,Y+2);g.lineTo(X-1,Y-3);g.moveTo(X,Y+2);g.lineTo(X+.5,Y-4);g.moveTo(X+2,Y+2);g.lineTo(X+3,Y-2.5);g.stroke()}
   g.globalAlpha=.8;for(const[x,y,c]of FLOWERS){g.fillStyle=c;g.beginPath();g.arc(P(x),P(y),1.4,0,7);g.fill()}g.globalAlpha=1;
-  if(!endOn){field(116,161,14,8,-.12,'#b39a52','#9c8443',9);field(97,176,11,6,-.08,'#6f7f37','#5a6a2c',8);
-  field(132,181,10,6,.08,'#7a5b3c','#5f452c',7);field(84,178,9,6,-.06,'#86964a','#6c7b38',6);}
+  if(!endOn){field(86,148,16,7,0,'#b39a52','#9c8443',9);field(122,151,16,7,0,'#6f7f37','#5a6a2c',8);field(89,157,14,6,0,'#7a5b3c','#5f452c',7);}
   g.lineCap=g.lineJoin='round';
   const stroke=(p,w,c)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(P(x),P(y)):g.moveTo(P(x),P(y)));g.lineWidth=w;g.strokeStyle=c;g.stroke()};
   for(const r of RIVERS)stroke(r.s.map(s=>[s.x,s.y]),(r.w0+r.w1+3.5)/(G-1)*TS,'rgba(104,88,58,.5)');
@@ -327,7 +326,7 @@ for(let tries=0;tries<30000&&bushes.count<520;tries++){const px=rnd()*260-5,py=r
   if(fbm(px*.06,py*.06)<.52)continue;const b=at(px,py);
   if(rnd()<.12){const s=.7+rnd()*.5;put(trunks,b.clone().setY(b.y+.3*s),s);put(crowns,b.clone().setY(b.y+.85*s),s,.9+rnd()*.3,rnd()*6,BUSH[Math.floor(rnd()*4)])}
   else put(bushes,b.clone().setY(b.y+.1),.6+rnd()*.7,.8,rnd()*6,BUSH[Math.floor(rnd()*4)])}
-for(const m of[crowns,cones,trunks,bushes]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+{const mx=new THREE.Matrix4(),v=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);for(const m of[crowns,cones,trunks,bushes])for(let i=0;i<m.count;i++){m.getMatrixAt(i,mx);v.setFromMatrixPosition(mx);const px=v.x/K+C,py=v.z/K+C;if(Math.hypot((px-119)/8,(py-134)/5.5)<1||Math.hypot((px-128)/4.5,(py-138)/3.5)<1)m.setMatrixAt(i,z0)}}for(const m of[crowns,cones,trunks,bushes]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
 
 // palms
 const frondG=(()=>{const f=new THREE.PlaneGeometry(1.5,.36,10,2);const p=f.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+.75,y=p.getY(i);p.setXYZ(i,x,-x*x*.3,y*(1-x/1.65))}f.computeVertexNormals();return f})();
@@ -370,9 +369,9 @@ const _n0=scene.children.length;[[173,107,.3,'#8b3a2e'],[187,106,-.4,'#555a60'],
 {const o=grp(181,99);part(o,new THREE.BoxGeometry(1.3,2.3,1.1),M('#d4cdc2'),0,1.15,0);part(o,new THREE.BoxGeometry(1.36,.1,1.16),M('#6b6f73'),0,2.33,0);
   for(let f=0;f<4;f++)for(const x of[-.38,0,.38]){part(o,new THREE.BoxGeometry(.22,.28,.02),glassM,x,.4+f*.52,.56);part(o,new THREE.BoxGeometry(.02,.28,.22),glassM,.66,.4+f*.52,x*.8)}}
 const _nowCity=scene.children.slice(_n0);const _f0=scene.children.length;{const p=at(...PLAZA);const w=new THREE.Mesh(new THREE.CylinderGeometry(.24,.26,.3,14),M('#8f8a80'));add(w,p.x,p.y+.15,p.z)}
-{const o=grp(101,150,-.2);part(o,new THREE.BoxGeometry(1.6,1,1.1),M('#8e2f25'),0,.5,0);part(o,prismG(1.78,.72,1.22),M('#45474a'),0,1,0);
+{const o=grp(119,133,0);part(o,new THREE.BoxGeometry(1.6,1,1.1),M('#8e2f25'),0,.5,0);part(o,prismG(1.78,.72,1.22),M('#45474a'),0,1,0);
   part(o,new THREE.BoxGeometry(.56,.64,.02),M('#efe8dc'),0,.32,.56);part(o,new THREE.BoxGeometry(.48,.56,.025),M('#7a2a20'),0,.3,.56)}
-for(const[px,py]of[[93,151],[92,148],[95,154],[90,153]]){const b=at(px,py);const hb=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.32,14),M('#c9ab5c'));hb.rotation.x=Math.PI/2;hb.rotation.z=rnd()*3;add(hb,b.x,b.y+.22,b.z)}
+for(const[px,py]of[[126,137.5],[128,136],[127.5,139.5],[130,138.5]]){const b=at(px,py);const hb=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.32,14),M('#c9ab5c'));hb.rotation.x=Math.PI/2;hb.rotation.z=rnd()*3;add(hb,b.x,b.y+.22,b.z)}
 const _nowFarm=scene.children.slice(_f0);
 // windmill on the ear hill
 const mill=grp(EAR[0],EAR[1]-3);part(mill,new THREE.CylinderGeometry(.3,.48,1.9,8),M('#ebe5d8'),0,.95,0);part(mill,new THREE.CylinderGeometry(.52,.52,.06,8),M('#5d5046'),0,.8,0);
@@ -479,7 +478,7 @@ const SECTIONS=[
     end:[[132,72],[150,58],[180,55],[210,58],[228,75],[262,96],[262,114],[226,118],[212,128],[190,134],[175,130],[160,126],[145,128],[136,112],[130,90]]},
   {name:'Næsehalvøen',lbl:[171,156,2],
     end:[[145,128],[160,126],[175,130],[190,135],[202,150],[208,172],[200,192],[186,204],[170,210],[165,205],[160,192],[156,178],[150,168],[142,160],[140,140]]},
-  {name:'Gården',lbl:[116,170,1],lblEnd:[112,141,1.4],now:[[78,158],[96,157],[112,164],[136,162],[142,176],[138,188],[112,190],[82,188]],
+  {name:'Gården',lbl:[112,141,1.4],now:[[78,140],[95,124],[110,121],[130,123],[136,138],[134,161],[110,166],[78,163]],
     end:[[72,118],[90,120],[100,117],[115,116],[118,100],[118,86],[130,90],[136,112],[145,128],[140,140],[142,160],[150,168],[132,170],[112,170],[92,165],[75,166],[74,163],[74,140]]},
   {name:'Skrigebugten',lbl:[MOUTH[0],MOUTH[1],.9],now:[[100,190],[140,188],[158,195],[164,206],[162,226],[130,232],[98,226],[96,206]],
     end:[[112,170],[132,170],[150,168],[156,178],[160,192],[165,205],[162,226],[130,232],[98,226],[98,212],[103,196],[108,188]]},
@@ -633,7 +632,7 @@ const SPL=1024,splC=document.createElement('canvas');splC.width=splC.height=SPL;
   for(const p of PATHS){sg.beginPath();p.forEach(([x,y],i)=>i?sg.lineTo(Ps(x),Ps(y)):sg.moveTo(Ps(x),Ps(y)));sg.stroke()}
   sg.beginPath();sg.ellipse(Ps(EAR[0]),Ps(EAR[1]),12/(G-1)*SPL,17/(G-1)*SPL,0,.6,5.4);sg.stroke();
   sg.fillStyle='rgb(0,0,255)';sg.beginPath();sg.ellipse(Ps(PLAZA[0]),Ps(PLAZA[1]),15,12,0,0,7);sg.fill();
-  for(const[cx,cy,w,h,r]of[[116,161,14,8,-.12],[100,166,12,7,-.08],[132,181,10,6,.08],[84,178,9,6,-.06]]){sg.save();sg.translate(Ps(cx),Ps(cy));sg.rotate(r);sg.fillRect(-w/(G-1)*SPL/2,-h/(G-1)*SPL/2,w/(G-1)*SPL,h/(G-1)*SPL);sg.restore()}}
+  for(const[cx,cy,w,h,r]of[[86,148,16,7,0],[122,151,16,7,0],[89,157,14,6,0]]){sg.save();sg.translate(Ps(cx),Ps(cy));sg.rotate(r);sg.fillRect(-w/(G-1)*SPL/2,-h/(G-1)*SPL/2,w/(G-1)*SPL,h/(G-1)*SPL);sg.restore()}}
 const splT=new THREE.CanvasTexture(splC);
 {const U={tSplat:{value:splT},tGrass:{value:T_GRASS},tSand:{value:T_SAND},tDirt:{value:T_DIRT}};const m=terrain.material;
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
@@ -711,7 +710,7 @@ const tuftG=(()=>{const parts=[];for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3,h
   b.translate(Math.cos(a)*.018,0,Math.sin(a)*.018);b.rotateY(a);parts.push(b)}const g2=mergeGeometries(parts);const nn=new Float32Array(g2.attributes.position.count*3);for(let i=1;i<nn.length;i+=3)nn[i]=1;g2.setAttribute('normal',new THREE.BufferAttribute(nn,3));return g2})();
 const tuftM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,envMapIntensity:.5,side:THREE.DoubleSide});windify(tuftM,.09,'tuft');
 const pebM=M('#ffffff',{roughness:.95,flatShading:true}),pebG=new THREE.IcosahedronGeometry(.03,0);
-const FIELDS=[[116,161,14,8],[97,176,11,6],[132,181,10,6],[84,178,9,6]];
+const FIELDS=[[86,148,16,7],[122,151,16,7],[89,157,14,6]];
 const grassCache=new Map();let grassZone=null;
 function buildGrass(z){const grp2=new THREE.Group(),R=z.r+6,N=2600,tufts=new THREE.InstancedMesh(tuftG,tuftM,N),pebs=new THREE.InstancedMesh(pebG,pebM,400);
   tufts.receiveShadow=true;pebs.receiveShadow=true;tufts.count=pebs.count=0;let s=z.c[0]*31+z.c[1];const rr=()=>{s=(s*16807+7)%2147483647;return (s-1)/2147483646};
