@@ -1,5 +1,15 @@
 # Spil og valuta — brainstorm
 
+## Bananasplit — gemt 8. december 2026
+
+Brugeren synes, at konceptet er en okay idé og har bedt om at gemme det til senere. Ikke bestilt til implementering; andre spilkoncepter undersøges stadig.
+
+- Indsatsen deles ligeligt mellem tre skåle banana split. Hver skål kan fortsættes eller indløses uafhængigt af de andre.
+- »Én kugle mere« åbner et valg mellem to skjulte toppings: én god og én rådden. God topping øger skålens værdi og bygger desserten visuelt større. Rådden topping taber kun den pågældende skål.
+- »Spis gevinsten« sikrer skålens værdi; de andre skåle kan fortsætte. Det centrale er at kunne sikre én del og tage chancer med resten i samme runde.
+- Eksemplet bruger 30 bananer i alt, 10 pr. skål. Prototypen bruger cirka 1,9× pr. succes og 50/50 valg. Disse tal, indsatser, grænser og endelig tilbagebetalingsprocent er IKKE besluttet.
+- Interaktiv skitse: `C:/Users/MARA/.codex/visualizations/2026/10/28/01a181c6-2fab-71d2-8c4e-29693ebc8fea/bananasplit-koncept.html`. Kun prøvebananer; ingen integration med appens saldo.
+
 ## Fremtidige features — gemt 7. november 2026
 
 Disse fire ønsker skal kunne findes igen, når brugeren spørger efter fremtidige idéer. De er ikke bestilt til implementering endnu.
