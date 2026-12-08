@@ -7,6 +7,8 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - "Trin" betyder synlige trin.
 - Ø-valutaen kaldes foreløbig **ø-mønter**. Navnet er ikke besluttet.
 - **Revision 9:** Gården er flyttet op mod skoven med siloerne bagerst. En indkørsel fra hovedvejen (grusvej → lille asfaltvej) ender ved en lastbil-p-plads foran Kostalden, hvor mælkebilen henter mælk; Juicepresseriet ligger på den anden side af indkørslen. Alle marker ligger på gårdens side af hovedvejen, ud til møllevejen og vejen mod byen. Krydset ved Bananplantagen er et helt kryds med en vej ned til Saltværket, og **Bryghuset** ligger ved den vej på byens side af plantagen. Savværket ligger længere fra havnen i en lysning, der bliver større for hvert trin. Møllevejen får en sidevej til Radio Stenbygaard, når radioen låses op.
+- **Revision 10:** Jordbærmarken ligger nu på den sydlige bygmark ved siden af Bygmarken, så der ikke er nogen mark på bakken over gården. Bistaderne står foran stuehuset, og hønsene er rykket lidt mod vest. Majsmarken er blevet til en Kartoffelmark; kartoflerne giver stivelse til Limfabrikken.
+- **Revision 11:** Fyrcentret ligger ved vejen lige før Næsefyret (efter broen) i stedet for ude på klippen. En lille asfaltvej uden striber går fra fyrvejen ned forbi Papirmøllen til Limfabrikken; vejen kommer med, når de bygges.
 - **Revision 8:** Citronlunden ligger ved Appelsinlunden. Forgreningen mod byen og fyret er et rigtigt T-kryds. Skovhuggeren og Savværket ligger i det sydlige Hårskoven ved en ny skovvej, der går fra havnen op til Sneskoven med **Langrendscentret** og en **langrendsløjpe**. Risteriet ligger på den anden side af kaffeterrasserne for enden af en smal vej forbi Møllen. Vejen op ad bjerget og de små veje har ingen midterstriber.
 - **Revision 7:** lyskryds ved alle vejforgreninger (i slutbilledet ved gården og ved Tåreåen), mindre café på toppen, større Sneskov mod nord, Vinmarken og Vineriet flyttet ned mellem Appelsinlunden og Bananplantagen, og Bananplantagen gjort 75 % af den forrige størrelse og flyttet lidt væk fra stranden. Når noget bygges, ryddes træer, buske, palmer og sten på grunden.
 - **Revision 6:** kun ét lykkehjul (på pieren; Tivoliet har frit fald-tårn og karrusel i stedet for pariserhjul), de to skyskrabere tættest på bjerget er fjernet, broen til fyret er en flad vejbro fra brink til brink, vejen ved Øjesøen går uden om stenene, og der er en **Sneskov** bag bjerget, gemt til senere. Et tryk på et område zoomer mindre ind, så hele området, fx hele Byen med Velodromen, kan ses på én skærm.
@@ -57,8 +59,8 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 | Kaffebønner | Kaffeplantagen på terrasser ved Col'en | Kaffe (Risteriet) |
 | Frugt | | Juice og smoothies (Juicepresseriet) → sælges i Juicebaren |
 | Kokosnødder | Palmer på Stranden | Juicebaren og souvenirs |
-| Honning | Bistader på Øre-bakken | Bageriet og Juicebaren |
-| Majs | Majsmarker | Lim (Limfabrikken) |
+| Honning | Bistader foran gården | Bageriet og Juicebaren |
+| Kartofler | Kartoffelmarker | Stivelse → lim (Limfabrikken) |
 | Fisk | Fiskerbåde | Røget fisk (Fiskehuset) |
 | Salt | Saltværket | Fiskehuset og Mejeriet |
 | Østers | Østersbanken i Skrigebugten | Sjældne **perler**: luksusvare til de bedste ordrer |
@@ -137,7 +139,7 @@ Et samlet gårdsområde. Hvede og møllen hører sammen her.
 | Kostalden med køer | Mælk; flere køer pr. trin, og køerne går på marken | 3 | 6 |
 | Æbleplantagen | Æbler; træerne vokser synligt | 2 | 9 |
 | Juicepresseriet | Frugt → juice og smoothies | 3 | 10 |
-| Majsmarker | Majs | 0 | 12 |
+| Kartoffelmarker | Kartofler | 0 | 12 |
 | Blomstereng og bistader | Honning og blomster til maling | 3 | 12 |
 | Appelsinlunden | Appelsiner | 2 | 16 |
 
@@ -145,7 +147,7 @@ Hønsehuset, kostalden, Juicepresseriet og bistaderne har 3 trin ligesom gårdsh
 
 **Slutbillede:**
 - Gården ligger op mod skoven: gårdshuset med siloanlægget bagved, hønsehuset og Kostalden med fold. Indkørslen fra hovedvejen ender ved lastbil-p-pladsen foran Kostalden; Juicepresseriet ligger på den anden side af indkørslen.
-- Hvede-, majs-, byg- og jordbærmarker ligger rundt om gården og helt ud til møllevejen og hovedvejen, **alle på gårdens side af hovedvejen**. Vejene går langs markerne, aldrig igennem dem.
+- Hvede-, kartoffel-, byg- og jordbærmarker ligger rundt om gården (ingen mark på bakken) og helt ud til møllevejen og hovedvejen, **alle på gårdens side af hovedvejen**. Vejene går langs markerne, aldrig igennem dem.
 - Én sort, låst mark med skilt venter på næste ø-niveau.
 - Æble-, appelsin- og citrontræer i rækker; vinmarken med Vineriet og Bryghuset mod byen.
 - Gården vokser mod byen; Bananplantagen ligger mod Stranden.
@@ -208,7 +210,7 @@ Plantagen ligger mellem Stranden og gårdens marker, lidt inde i landet fra stra
 | Emil-statuen på pupil-øen | Fællesprojekt for hele gruppen | 3 (stillads → halv → færdig) | 28 |
 | Broen til fyret | Låser Næsefyret op | 1 | 8 |
 | Papirmøllen | Vanddrevet: træ → papir. Vandhjulet står ude i Tåreåen | 3 | 12 |
-| Limfabrikken | Majs → lim | 3 | 13 |
+| Limfabrikken | Kartofler → stivelse/lim | 3 | 13 |
 
 ### 7. Næsefyret: starter som en ruin
 
@@ -318,7 +320,7 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 
 Knappen **Slutbillede** i `docs/designs/oen/emils-oe-3d.html` viser hele øen, som den kan se ud efter cirka et år. Knappen skifter frem og tilbage til "nu".
 
-- **Hvad skifter:** dagens fem huse, højhuset, havnebroen med sejlbåden og byggepladsen ved Tåreåen skjules. Skoven ryddes til byen (helt ind mod bjerget), containerhavnen, savværket, kaffebakken, plantagerne og frugtlundene. Jorden males med brosten, gader, asfaltveje med midterstriber, plantagejord, vinmark, kaffeterrasser, jordbær, majs, byg, eng og havneplads. Caféen springer til trin 3 og vises større, så den kan ses fra overblikket. Skovkysten er altid klippekyst med sten.
+- **Hvad skifter:** dagens fem huse, højhuset, havnebroen med sejlbåden og byggepladsen ved Tåreåen skjules. Skoven ryddes til byen (helt ind mod bjerget), containerhavnen, savværket, kaffebakken, plantagerne og frugtlundene. Jorden males med brosten, gader, asfaltveje med midterstriber, plantagejord, vinmark, kaffeterrasser, jordbær, kartofler, byg, eng og havneplads. Caféen springer til trin 3 og vises større, så den kan ses fra overblikket. Skovkysten er altid klippekyst med sten.
 - **Med i billedet** (revision 5):
   - **Byen:** Rådhus med urtårn, Bananbanken med guldkuppel og kursbånd, Casinoet med neon og pærer, Biblioteket, Tivoliet med pariserhjul og karrusel, Stickermuseet, Velodromen og Stenbygaard Tower. Desuden Butiksgaden med bageri, post og mejeri, Ølbaren, Stickertrykkeriet, Farveriet, Lageret og ordretavlen på Torvet. Hver bygning har sin egen grund, og boligerne går fra villaer mod søen til skyskrabere inde i skoven mod bjerget. **Pieren** går ud i havet med det drejende Dagens lykkehjul yderst.
   - **Gården:** Tæt samlet gårdshus, hønsehus med høns, kostald med køer på fold, siloanlæg (trin 10), Juicepresseriet og bistader. Én sort låst mark med skilt. Æble-, appelsin- og citronlund, bygmarker, Bryghuset med kobberkedler, Vinmarken og Vineriet.

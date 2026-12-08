@@ -918,7 +918,7 @@ let endTick=()=>{};
   const ground=(px,py,r=0)=>{let h=heightAt(px,py);if(r)for(let a=0;a<6.28;a+=.785)for(const f of[.5,1])h=Math.max(h,heightAt(px+Math.cos(a)*r*f,py+Math.sin(a)*r*f));return Math.max(h,0)};
   const Wp=(px,py,lift=0)=>new THREE.Vector3(wx(px),Math.max(heightAt(px,py),0)+lift,wz(py));
   const NEWROADS=[[[28,95],[33,85],[40,75],[48,63],[58,51],[70,41],[83,31],[94,24],[101,20]],[[74,136],[75,123],[76.5,111],[80,99],[83.5,88],[86,77],[86.5,71]],
-    [[75,167],[76.5,176],[79,186],[84,193]],[[106,168.2],[106,150],[106,136.5]],[[76.5,111],[82,109.5],[87.5,112]]];
+    [[75,167],[76.5,176],[79,186],[84,193]],[[106,168.2],[106,150],[106,136.5]],[[76.5,111],[82,109.5],[87.5,112]],[[169.5,169.3],[166.5,173],[167.5,178],[170.5,181.8]],[[166.5,173],[164.4,174.4]]];
   const CLRC=[],CLRR=[];const clrRect=(x0,y0,x1,y1)=>CLRR.push([x0,y0,x1,y1]);
   const eg=(P,px,py,rot=0,r=2.5)=>{CLRC.push([px,py,r+1]);const o=new THREE.Group();o.position.set(wx(px),ground(px,py,r),wz(py));o.rotation.y=rot;P.add(o);return o};
   const og=(P,x,y,z,rot=0)=>{const o=new THREE.Group();o.position.set(x,y,z);o.rotation.y=rot;P.add(o);return o};
@@ -1072,17 +1072,17 @@ let endTick=()=>{};
     part(sl,new THREE.BoxGeometry(.3,3,.3),Mc('#d8a93a'),1.35,1.5,0);part(sl,new THREE.BoxGeometry(2.4,.06,.08),Mc('#9aa3a8',{metalness:.5}),.15,2.75,0);lab(106,122,3.1,'Siloerne (trin 10)');
     const jp=eg(GA,99,145,Math.PI/2);bld(jp,0,0,{w:1.5,d:.9,fl:2,fh:.3,tex:TM('win','#f6c56a','#3e5664','#fff8ea'),roof:'#d06a2a',gable:.36});
     for(let i=0;i<3;i++)cyl(jp,.17,.7,Mc('#d9dde0',{metalness:.6,roughness:.3}),-.5+i*.4,.35,-.75,14);sign(jp,0,.72,.47,1.1,.16,signMat('JUICEPRESSERIET','#fff4dc','#d0601e'));lab(99,145,1.7,'Juicepresseriet');
-    const bees=[];for(let i=0;i<8;i++)bees.push([...Wp(88+(i%4)*1.4,123+Math.floor(i/4)*2).toArray(),0,1]);IM(GA,new THREE.BoxGeometry(.14,.16,.14).translate(0,.08,0),Mc('#f2ead8'),bees);
-    IM(GA,new THREE.BoxGeometry(.17,.03,.17).translate(0,.17,0),Mc('#c99a3a'),bees);lab(90,124,.8,'Bistaderne');
+    const bees=[];for(let i=0;i<8;i++)bees.push([...Wp(97.5+(i%4)*1.3,136.6+Math.floor(i/4)*1.7).toArray(),0,1]);IM(GA,new THREE.BoxGeometry(.14,.16,.14).translate(0,.08,0),Mc('#f2ead8'),bees);
+    IM(GA,new THREE.BoxGeometry(.17,.03,.17).translate(0,.17,0),Mc('#c99a3a'),bees);lab(99.5,137.5,.8,'Bistaderne');
     const fence=[];for(let t=0;t<1;t+=.025){for(const [x,y]of[[125+t*11,125],[125+t*11,134],[125,125+t*9],[136,125+t*9]])fence.push([...Wp(x,y).toArray(),0,1])}
     IM(GA,new THREE.BoxGeometry(.03,.14,.03).translate(0,.07,0),Mc('#8a6a45'),fence);
     const cowB=mergeGeometries([new THREE.BoxGeometry(.3,.14,.13).translate(0,.17,0),new THREE.BoxGeometry(.1,.1,.09).translate(.19,.2,0),...[[-.1,-.04],[-.1,.04],[.1,-.04],[.1,.04]].map(([x,z])=>new THREE.BoxGeometry(.03,.11,.03).translate(x,.055,z))]);
     const cows=[];for(let i=0;i<9;i++)cows.push([...Wp(126.5+r3()*8.5,126.5+r3()*6).toArray(),r3()*6.3,1]);IM(GA,cowB,Mc('#f4f2ee'),cows);
     IM(GA,new THREE.BoxGeometry(.12,.08,.135).translate(-.04,.21,0),Mc('#1d1d1f'),cows);lab(130,129,.8,'Køerne');clrRect(124,124,137,135);
-    const ch=[];for(let i=0;i<16;i++)ch.push([...Wp(94+r3()*5,133+r3()*2.5).toArray(),r3()*6,1]);IM(GA,new THREE.SphereGeometry(.05,8,6).scale(1.2,1,1).translate(0,.05,0),Mc('#fbf8f0'),ch);
+    const ch=[];for(let i=0;i<16;i++)ch.push([...Wp(90+r3()*5,131.5+r3()*2.5).toArray(),r3()*6,1]);IM(GA,new THREE.SphereGeometry(.05,8,6).scale(1.2,1,1).translate(0,.05,0),Mc('#fbf8f0'),ch);
     // locked field: black until it is unlocked with levels
-    efield(86,148,16,7,0,'#d9bb5c','#c4a446',9);efield(89,157,22,7,0,'#c9a548','#a8862f',10);lab(86,148,.8,'Hvedemarken');lab(89,157,.8,'Majsmarken');
-    efield(122,151,16,7,0,'#d4b65a','#bf9e42',10);efield(122,160,16,6,0,'#d8bd62','#c2a24a',9);lab(122,155,.8,'Bygmarkerne');
+    efield(86,148,16,7,0,'#d9bb5c','#c4a446',9);efield(89,157,22,7,0,'#6f8f3a','#6b4f33',12);lab(86,148,.8,'Hvedemarken');lab(89,157,.8,'Kartoffelmarken');
+    efield(122,151,16,7,0,'#d4b65a','#bf9e42',10);clrRect(113,156,131,164);lab(122,151,.8,'Bygmarken');lab(122,160,.8,'Jordbærmarken');
     efield(139,150,8,6,0,'#1f1d1b','#141312',6);const lk=eg(GA,139,150);sign(lk,0,.3,0,.9,.3,signMat('LÅST','#1f1d1b','#f2c94a',{sub:'åbner på level 42'}));for(const s of[-1,1])cyl(lk,.02,.3,Mc('#5a4632'),s*.35,.15,-.02,6);lab(139,150,.9,'Låst mark')}
   // orchards: apples, oranges and the new lemon grove
   {const orchard=(cx,cy,nx,ny,fruit,leaf,lbl)=>{const tr2=[],cr=[],fr=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const px=cx+(i-(nx-1)/2)*2.4,py=cy+(j-(ny-1)/2)*2.4;if(heightAt(px,py)<.4||pathD(px,py)<2)continue;
@@ -1188,9 +1188,9 @@ let endTick=()=>{};
 
   // ===================== NÆSEFYRET: fyrcenter =====================
   const NF=Ar();
-  {const o=eg(NF,184,164,-.6);bld(o,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('glass','#f2efe8','#5b8094','#f4f4f4'),roof:'#e9e6e0'});for(const s of[-1,1])part(o,new THREE.BoxGeometry(1.6,.03,.03),Mc('#f4efe6'),0,.68,s*.4);
+  {const o=eg(NF,173,165.6,-.1);bld(o,0,0,{w:1.6,d:.8,fl:1,fh:.45,tex:TM('glass','#f2efe8','#5b8094','#f4f4f4'),roof:'#e9e6e0'});for(const s of[-1,1])part(o,new THREE.BoxGeometry(1.6,.03,.03),Mc('#f4efe6'),0,.68,s*.4);
     for(let i=0;i<=8;i++)for(const s of[-1,1])part(o,new THREE.BoxGeometry(.02,.16,.02),Mc('#f4efe6'),-.8+i*.2,.6,s*.4);sign(o,0,.36,.42,1,.14,signMat('FYRCENTRET','#a8302a','#ffffff'));
-    putIn(o,person('#3d6fb6'),.3,.53,0);putIn(o,person('#f2c230'),-.2,.53,.1);lab(184,164,1.4,'Fyrcentret')}
+    putIn(o,person('#3d6fb6'),.3,.53,0);putIn(o,person('#f2c230'),-.2,.53,.1);lab(173,165.6,1.4,'Fyrcentret')}
 
   // ===================== SKRIGEBUGTEN =====================
   const SB=Ar();
@@ -1323,12 +1323,12 @@ let endTick=()=>{};
     for(const [x,y,r] of[[160,118,2.6],[200,108,2.4]]){g.fillStyle='#6f9a45';g.beginPath();g.arc(Q(x),Q(y),S(r),0,7);g.fill()}
     const road=(p,w,stripes=true)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Q(x),Q(y)):g.moveTo(Q(x),Q(y)));g.lineCap=g.lineJoin='round';g.strokeStyle='#4b4e51';g.lineWidth=S(w);g.stroke();
       if(stripes){g.setLineDash([S(.9),S(.9)]);g.strokeStyle='rgba(245,240,225,.85)';g.lineWidth=S(.18);g.stroke();g.setLineDash([])}};
-    PATHS.forEach((p,i)=>road(p,2.2,i<PATHS.length-1));road(NEWROADS[0],1.7,false);road(NEWROADS[1],1.4,false);road(NEWROADS[2],2.2);road(NEWROADS[3],1.4,false);road(NEWROADS[4],1.1,false);
+    PATHS.forEach((p,i)=>road(p,2.2,i<PATHS.length-1));road(NEWROADS[0],1.7,false);road(NEWROADS[1],1.4,false);road(NEWROADS[2],2.2);road(NEWROADS[3],1.4,false);road(NEWROADS[4],1.1,false);road(NEWROADS[5],1.1,false);road(NEWROADS[6],1.1,false);
     g.fillStyle='#6a6d70';g.fillRect(Q(107.5),Q(137.5),S(13.5),S(6));g.strokeStyle='rgba(245,240,225,.85)';g.lineWidth=S(.15);for(let x=110;x<=120;x+=2.5){g.beginPath();g.moveTo(Q(x),Q(137.8));g.lineTo(Q(x),Q(140.2));g.stroke()}
     g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=S(1.7);g.beginPath();g.ellipse(Q(TRK[0]),Q(TRK[1]),S(TRK[2]),S(TRK[3]),0,0,7);g.stroke();
     for(const dr of[-.35,.35]){g.strokeStyle='rgba(90,120,155,.9)';g.lineWidth=S(.2);g.beginPath();g.ellipse(Q(TRK[0]),Q(TRK[1]),S(TRK[2]+dr),S(TRK[3]+dr),0,0,7);g.stroke()}road([[17,150],[22,132],[24,112],[28,95]],2.4);
     for(const f of EF)field(...f);
-    field(85,137,12,6,0,'#6b8a3a','#3f6a2a',8);g.fillStyle='#d8352a';for(let i=0;i<130;i++){const x=79.6+(i%26)*.42,y=134.8+Math.floor(i/26)*1.1;g.fillRect(Q(x),Q(y),3,3)}
+    field(122,160,16,6,0,'#6b8a3a','#3f6a2a',8);g.fillStyle='#d8352a';for(let i=0;i<180;i++){const x=114.4+(i%36)*.42,y=157.6+Math.floor(i/36)*1.1;g.fillRect(Q(x),Q(y),3,3)}
     g.fillStyle='rgba(120,170,80,.55)';g.fillRect(Q(125),Q(125),S(11),S(9));
     g.fillStyle='rgba(100,82,52,.6)';g.fillRect(Q(42),Q(171),S(27),S(14.5));g.fillRect(Q(30),Q(145.5),S(30.5),S(9.6));
     for(let r=11.5;r>2;r-=1.6){g.strokeStyle=r%3.2<1.6?'rgba(146,110,66,.8)':'rgba(96,130,58,.85)';g.lineWidth=S(1.1);g.beginPath();g.ellipse(Q(100),Q(80),S(r*1.05),S(r*.9),0,0,7);g.stroke()}
