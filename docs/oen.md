@@ -227,3 +227,60 @@ Caféen på Col du Bananier er første eksempel på en bygning, der opgraderes i
 - Opgraderingen squasher det gamle trin væk, laver en støvsky og lader det nye trin hoppe op med elastisk fjedring. Derudover er der røg fra skorstenen og et flag, der vajer. Reduceret bevægelse skifter trinnet med det samme.
 - Småting følger terrænet, så intet svæver ud over plateaukanten.
 - Opgraderingerne skal senere koste ø-valuta og måske kræve, at man har bygget andet først. Det er ikke afklaret.
+
+## Opgraderingstrin og tempo: ét år til maks (besluttet 8. december 2026)
+
+**Brugerens mål:** det skal tage cirka ét år at nå maks med alt, hvis man spiller et par gange om dagen hele året. Features til de sene niveauer behøver ikke være klar fra start. De udgives løbende, mens spillerne stadig er langt fra dem.
+
+### Trin pr. type (forslag)
+
+| Type | Synlige trin | Niveauer | Eksempler |
+|---|---|---|---|
+| Seværdigheder | 3 | 3 | Caféen, Næsefyret, Havnen, Rådhuset |
+| Produktion | 3 | 6 (synligt skifte ved 1, 3 og 6) | Bageri, mølle, bananplantage, fiskerbåd |
+| Byens huse | 5 | 5 | Hytte → rækkehus → byhus → etageejendom → højhus |
+| Lager og silo | 2–3 | 10–15 | Lageret og siloen |
+| Infrastruktur | 1–2 | 1–2 | Broen til fyret, veje, kaj |
+| Marker, dyr og pynt | 0 | 0 | Man bygger flere i stedet for at opgradere |
+
+- Ø-niveauet bestemmer, hvor højt hver bygning må opgraderes.
+- Tiden vokser for hvert trin: minutter i starten, op til et døgn til sidst. Man straffes ikke for at være væk.
+- Det giver cirka 25–35 synlige modeller i alt, bygget i kode som Café Bananier.
+
+### Kurve
+
+- **Maks:** ø-niveau 50.
+- **Mål for en normal spiller** (2–3 besøg om dagen à cirka 5 minutter): ø-niveau L nås omkring dag `365 · (L/50)²`.
+
+| Ø-niveau | Cirka dag | Eksempel på oplåsning |
+|---|---|---|
+| 3 | 1 | Bageri og de første marker |
+| 8 | 9 | Broen til fyret |
+| 10 | 15 | Ryd Hårskoven |
+| 15 | 33 | Caféen trin 2 |
+| 20 | 58 | |
+| 30 | 131 | Caféen trin 3 |
+| 40 | 233 | Højhuse |
+| 50 | 365 | Alt i maks |
+
+- Begyndelsen er hurtig, så nye spillere hurtigt får noget at vise frem. Til sidst tager hvert niveau cirka to uger.
+- Tempoet styres især af ventetider og lagerplads, ikke af hvor meget man klikker. De mest aktive spillere bør derfor højst være cirka 1,5 gange hurtigere end en normal spiller.
+- Balancetal (XP, tider og priser) ligger i serverkonfigurationen, så de kan justeres uden en ny version.
+- Serveren logger XP pr. spiller pr. dag, så vi kan se, om kurven holder.
+- Nye spillere og spillere, der vender tilbage, får en "udhvilet"-bonus, så de kan indhente de andre uden at nogen bliver straffet.
+
+### Udgivelse i bølger
+
+Hver bølge skal være ude, før de hurtigste spillere (cirka 1,5 gange normalt tempo) når loftet fra den forrige bølge.
+
+| Bølge | Indhold op til ø-niveau | Skal senest være ude | Hurtigste spillere rammer loftet cirka |
+|---|---|---|---|
+| Lancering | 20 | | dag 39 |
+| Bølge 2 | 30 | cirka uge 5 | dag 87 |
+| Bølge 3 | 40 | cirka uge 11 | dag 155 |
+| Bølge 4 | 50 | cirka uge 20 | |
+
+- Lanceringen behøver kun cirka 40 % af niveauerne, men med en sikker start.
+- Et loft må gerne være synligt, fx "Kommer snart: Højhuse (ø-niveau 40)", så folk har noget at se frem til.
+
+Katalog over alle steder, bygninger og funktioner: `docs/oen-steder.md`.
