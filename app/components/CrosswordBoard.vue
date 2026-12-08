@@ -2218,7 +2218,7 @@ function onKey(event: KeyboardEvent) {
   --puzzle-field: light-dark(var(--surface), color-mix(in srgb, var(--surface) 89%, var(--text)));
   --puzzle-clue: light-dark(
     color-mix(in srgb, var(--surface) 76%, var(--text)),
-    color-mix(in srgb, var(--surface) 65%, var(--text))
+    color-mix(in srgb, var(--surface) 92%, #000)
   );
   --puzzle-edge: light-dark(
     color-mix(in srgb, var(--text) 23%, var(--surface)),
@@ -2561,8 +2561,12 @@ function onKey(event: KeyboardEvent) {
   justify-content: center;
   align-items: center;
   background: var(--puzzle-clue);
-  border-color: color-mix(in srgb, var(--text) 48%, var(--surface));
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--text) 16%, transparent);
+  border-color: light-dark(
+    color-mix(in srgb, var(--text) 48%, var(--surface)),
+    color-mix(in srgb, var(--text) 18%, var(--surface))
+  );
+  box-shadow: inset 0 -2px 0
+    light-dark(color-mix(in srgb, var(--text) 16%, transparent), rgb(0 0 0 / 20%));
   cursor: pointer;
   line-height: 1.05;
   overflow-wrap: anywhere;

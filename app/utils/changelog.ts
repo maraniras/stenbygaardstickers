@@ -18,6 +18,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.0.0.2',
+    notes: [],
+    sections: [
+      {
+        title: 'På Tværs',
+        items: ['Ledetrådsfelterne er mørkere og har mere diskrete kanter i mørk visning.'],
+      },
+    ],
+  },
+  {
     version: '3.0.0.1',
     date: '2026-12-07',
     notes: [],
