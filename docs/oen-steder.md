@@ -271,6 +271,28 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 | Bølge 3 | 31–40 | Containerhavnen, Sejlklubben, Velodromen, Svævebanen (måske) og højhuse |
 | Bølge 4 | 41–50 | Festivalpladsen, Fyrcentret, Stenbygaard Tower, Undervandsrestauranten (måske) og skyskrabere |
 
+## Slutbilledet i 3D-skitsen (8. december 2026)
+
+Knappen **Slutbillede** i `docs/designs/oen/emils-oe-3d.html` viser hele øen, som den kan se ud efter cirka et år. Knappen skifter frem og tilbage til "nu".
+
+- **Hvad skifter:** dagens fem huse, højhuset, havnebroen med sejlbåden og byggepladsen ved Tåreåen skjules. Skoven ryddes til byen, containerhavnen, savværket, kaffebakken, plantagen og frugtlundene. Jorden males med brosten, gader, plantagejord, kaffeterrasser, jordbær, majs, eng og havneplads. Caféen springer til trin 3.
+- **Med i billedet:**
+  - **Byen:** Rådhus med urtårn, Bananbanken med guldkuppel og kursbånd, Casinoet med neon og pærer, Biblioteket, Tivoliet med pariserhjul og karrusel, Stickermuseet, Velodromen og Stenbygaard Tower. Desuden Butiksgaden med bageri, post og mejeri, Stickertrykkeriet, Farveriet, Lageret og ordretavlen på Torvet. Boligerne går fra villaer forrest til skyskrabere bagerst.
+  - **Gården:** Gårdshus, hønsehus med høns, kostald med køer på fold, siloer, Juicepresseriet, bistader, æble- og appelsinlund.
+  - **Resten af øen:**
+    - Bananplantage med pakkeri.
+    - Radio Stenbygaard med mast og radiohus.
+    - Savværk og skovhugger.
+    - Kaffeterrasser og Risteriet.
+    - Kajakcenter med kajakker og Emil-statuen på pupiløen.
+    - Den færdige bro, Papirmøllen med vandhjul og Limfabrikken.
+    - Fyrcentret.
+    - Saltværk, østersbanke, sejlklub med både og festivalplads.
+    - Containerhavn med kraner og to containerskibe, færgehavn med terminal og to store færger, fiskerihavn med trawlere, Fiskehuset og markedet, ordrebåden og ekspeditionsskibet.
+    - Juicebaren som beach club og Surfskolen med surfere.
+- **Navneskilte:** når man zoomer ind, viser små skilte navnene på de nye steder.
+- **Ydelse:** ved overblikket koster slutbilledet cirka 470 draw calls mod cirka 300 uden. Det er nok til en skitse. Det rigtige spil skal have færre unikke skiltetekster og genbruge gentagne huse som instanser.
+
 ## Åbne spørgsmål
 
 - Hvilke andre vartegn skal Byen have, og hvilke af appens dele skal være bygninger?
