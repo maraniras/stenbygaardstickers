@@ -6,6 +6,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - Ved lanceringen er der indhold til niveau 20.
 - "Trin" betyder synlige trin.
 - Ø-valutaen kaldes foreløbig **ø-mønter**. Navnet er ikke besluttet.
+- **Revision 6:** kun ét lykkehjul (på pieren; Tivoliet har frit fald-tårn og karrusel i stedet for pariserhjul), de to skyskrabere tættest på bjerget er fjernet, broen til fyret er en flad vejbro fra brink til brink, vejen ved Øjesøen går uden om stenene, og der er en **Sneskov** bag bjerget, gemt til senere. Et tryk på et område zoomer mindre ind, så hele området, fx hele Byen med Velodromen, kan ses på én skærm.
 - **Revision 5** (efter første slutbillede):
   - Byen får en **pier** med Dagens lykkehjul, færre bygninger oven i hinanden, og den vokser ind i skoven mod bjerget i stedet for helt ned til søen.
   - Gården samles tættere. Gårdshuset og de andre gårdbygninger har 3 trin; **siloen har 10 trin**.
@@ -82,7 +83,7 @@ Byen har to slags bygninger:
 | Rådhuset | Viser ø-niveau og mål, og låser nye grunde op | 3 | 1 |
 | Torvet med ordretavlen og springvandet | Ordrer på varer giver ø-mønter og XP | 3 | 1 |
 | Biblioteket | Indgang til Wordle og Krydsordet; lille daglig ø-bonus når de er klaret | 3 | 6 |
-| Tivoliet | Pariserhjul og karrusel; turister | 3 | 7 |
+| Tivoliet | Frit fald-tårn og karrusel; turister. Intet pariserhjul, så lykkehjulet på pieren er det eneste hjul | 3 | 7 |
 | **Pieren** | Indgang til Dagens lykkehjul, som står yderst på pieren ude over vandet | 3 (træbro → pier med boder → lang pier med det store lykkehjul og lyspærer) | 7 |
 | **Bananbanken** | Ø-mønter kan veksles til bananer med et dagligt loft; den kontrollerede kobling til bananøkonomien. Trin 3 får en Bananbørs-afdeling | 3 (lille sparekasse → bank med søjler → bankpalæ med børs) | 15 |
 | **Stenbygaard Casino** | Indgang til Bananditten og Bananjack; neonfacaden vokser med trinene | 3 (spillehal → casino → kæmpe casino med lysreklame) | 20 |
@@ -165,6 +166,8 @@ Møllen bliver på bakken. Der er vind deroppe, og møllen giver bakken en flot 
 | Skovhuggeren | Træ | 3 | 11 |
 | Savværket | Træ → planker | 3 | 11 |
 | Bærsankeren | Bær til maling | 2 | 13 |
+
+**Sneskoven:** et snedækket skovområde nord for Col du Bananier, bag bjerget. Det er sat af til en senere udvidelse (fx vinterevents, skihytte eller sneboldkamp); indholdet er ikke besluttet.
 
 ### 5. Col du Bananier og foden af bjerget
 
