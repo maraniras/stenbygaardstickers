@@ -47,7 +47,7 @@ export const NOTIFY_TYPES: { type: NotifyType; emoji: string; label: string; des
     type: 'crossword',
     emoji: '🧩',
     label: 'Kryds & tværs',
-    desc: 'Startdato, påmindelser, åbning, vinderen og når en ven stjæler dit bogstav',
+    desc: 'Startdato, påmindelser, morgenstatus kl. 06, åbning, vinderen og når en ven stjæler dit bogstav',
   },
   {
     type: 'parcels',

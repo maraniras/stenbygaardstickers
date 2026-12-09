@@ -246,9 +246,14 @@ export async function syncBadges(names?: string[], options: { strict?: boolean }
   }
 }
 export async function deliverQueuedUserNotifications(key: string) {
-  return drainUserNotifications(key, (user, job) =>
-    pushToUser(key, user, [{ type: job.type, message: job.message }], true),
-  )
+  return drainUserNotifications(key, async (user, job) => {
+    if (
+      job.message.tag?.startsWith('crossword-morning:') &&
+      !(await crosswordMorningPushValid(user.name, job.message.tag))
+    )
+      return
+    await pushToUser(key, user, [{ type: job.type, message: job.message }], true)
+  })
 }
 
 /** Kører syncBadges efter svaret, hvis platformen kan (Vercel), ellers venter vi på den */

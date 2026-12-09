@@ -18,6 +18,19 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.0.1.0',
+    notes: [],
+    sections: [
+      {
+        title: 'Morgenstatus i På Tværs',
+        items: [
+          'Er du i gang med et krydsord uden vinder, får du en push kl. 06, når det daglige tjek er tilgængeligt.',
+          'Beskeden viser, om du er i front eller halter bagefter, og åbner det pågældende krydsord. Du kan slå beskederne fra under notifikationer.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.0.0.2',
     date: '2026-12-08',
     notes: [],
