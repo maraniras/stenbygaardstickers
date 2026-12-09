@@ -19,6 +19,7 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     version: '3.0.1.0',
+    date: '2026-12-09',
     notes: [],
     sections: [
       {
