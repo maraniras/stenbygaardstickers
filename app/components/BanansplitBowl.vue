@@ -7,6 +7,7 @@ defineEmits<{ more: []; cashout: [] }>()
   <section
     class="split-bowl"
     :class="bowl.status"
+    :style="{ '--bowl-tint': ['#ef9bb7', '#edc572', '#8dc9b9'][index] }"
     :aria-label="`Skål ${index + 1}`"
   >
     <span class="bowl-label">Skål {{ index + 1 }}</span>
@@ -14,17 +15,27 @@ defineEmits<{ more: []; cashout: [] }>()
       class="dessert"
       aria-hidden="true"
     >
-      <span
-        v-for="scoop in Math.min(5, 2 + bowl.level)"
-        :key="scoop"
-        class="scoop"
+      <div class="dessert-halo" />
+      <BananasplitArt
+        :level="bowl.level"
+        :variant="index"
+        :lost="bowl.status === 'lost'"
       />
-      <span class="banana" /><span
-        class="cherry"
-        :style="{ bottom: `${80 + Math.min(bowl.level, 3) * 17}px` }"
-        >{{ bowl.status === 'lost' ? '×' : '●' }}</span
+      <span
+        v-if="bowl.status === 'cashed'"
+        class="secured-seal"
+        >✓</span
       >
-      <span class="glass" /><span class="foot" /><span class="plate" />
+    </div>
+    <div
+      class="topping-progress"
+      aria-hidden="true"
+    >
+      <i
+        v-for="step in 5"
+        :key="step"
+        :class="{ filled: step <= bowl.level }"
+      />
     </div>
     <strong class="bowl-value">{{ bowl.value.toLocaleString('da-DK') }} 🍌</strong>
     <span class="bowl-state">{{
@@ -68,110 +79,77 @@ defineEmits<{ more: []; cashout: [] }>()
   flex-direction: column;
   align-items: center;
   padding: 12px 6px 7px;
-  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      color-mix(in srgb, var(--bowl-tint) 11%, transparent),
+      transparent 68%
+    ),
+    var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 17px;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 #ffffff09,
+    0 8px 22px #0000000a;
 }
 .bowl-label {
-  font-size: 11px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   color: var(--muted);
+  font-weight: 700;
 }
 .dessert {
-  width: 100%;
-  height: 145px;
+  width: calc(100% + 10px);
+  height: 158px;
   position: relative;
   display: grid;
-  place-items: end center;
+  place-items: center;
   isolation: isolate;
 }
-.plate {
+.dessert-halo {
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--bowl-tint) 20%, transparent),
+    transparent 70%
+  );
+  z-index: -1;
+}
+.secured-seal {
   position: absolute;
   bottom: 13px;
-  width: 85%;
-  height: 14px;
-  background: var(--surface-2);
+  right: 3px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #368865;
+  color: white;
+  border: 2px solid var(--surface);
+  font-size: 13px;
+  font-weight: 800;
 }
-.glass {
-  position: absolute;
-  bottom: 23px;
-  width: 80%;
-  height: 40px;
-  border-radius: 8px 8px 50px 50px;
-  background: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--text) 12%, var(--surface)),
-    color-mix(in srgb, var(--text) 28%, var(--surface))
-  );
-  box-shadow: inset 4px 0 0 #ffffff28;
-  z-index: 5;
+.topping-progress {
+  display: flex;
+  gap: 4px;
+  padding: 0 0 10px;
 }
-.glass::before {
-  content: '';
-  position: absolute;
-  left: 8%;
-  top: 6px;
-  width: 84%;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--surface);
-  opacity: 0.5;
-}
-.foot {
-  position: absolute;
-  bottom: 20px;
+.topping-progress i {
   width: 6px;
-  height: 9px;
-  background: var(--surface-2);
-  z-index: 6;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 24%, transparent);
 }
-.scoop {
-  position: absolute;
-  width: 40px;
-  height: 38px;
-  border-radius: 48% 52% 43% 48%;
-  background: #f6e5bb;
-  bottom: 53px;
-  z-index: 3;
-  box-shadow: inset -5px -5px 0 #0000000c;
-  animation: scoop-arrive 0.3s ease both;
-}
-.scoop:nth-child(2) {
-  background: #e795a8;
-  margin-left: -35px;
-  bottom: 48px;
-}
-.scoop:nth-child(3) {
-  background: #8cbe9c;
-  margin-right: -35px;
-  bottom: 48px;
-}
-.scoop:nth-child(4) {
-  bottom: 76px;
-  z-index: 2;
-}
-.scoop:nth-child(5) {
-  background: #e795a8;
-  bottom: 99px;
-  z-index: 1;
-}
-.banana {
-  position: absolute;
-  bottom: 44px;
-  width: 66%;
-  height: 55px;
-  border-bottom: 11px solid #f7d15c;
-  border-radius: 0 0 80% 80%;
-  transform: rotate(-30deg);
-  left: 3%;
-  z-index: 4;
-}
-.cherry {
-  position: absolute;
-  z-index: 7;
-  color: #d84c65;
-  font-size: 21px;
-  line-height: 1;
+.topping-progress .filled {
+  background: var(--bowl-tint);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--bowl-tint) 35%, transparent);
 }
 .bowl-value {
   font-size: clamp(16px, 4.7vw, 22px);
@@ -191,7 +169,7 @@ button {
   width: 100%;
   min-height: 44px;
   padding: 6px 2px;
-  border-radius: 10px;
+  border-radius: 11px;
   font-size: 11px;
   font-weight: 700;
 }
@@ -199,6 +177,7 @@ button {
   border: 0;
   background: var(--accent);
   color: var(--on-accent);
+  box-shadow: inset 0 1px 0 #ffffff20;
 }
 .cashout {
   border: 1px solid var(--hairline);
@@ -218,31 +197,18 @@ button:disabled {
   color: var(--muted);
   font-size: 11px;
 }
-.lost .dessert {
-  filter: grayscale(0.85);
-  opacity: 0.4;
-}
 .lost .bowl-value {
   color: light-dark(#a53746, #ff9daa);
 }
 .cashed .bowl-value {
   color: light-dark(#257348, #7ad9a0);
 }
-@keyframes scoop-arrive {
-  from {
-    opacity: 0;
-    scale: 0.7;
-    translate: 0 -12px;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-    translate: 0 0;
-  }
+.cashed {
+  border-color: color-mix(in srgb, #53ac7a 45%, var(--hairline));
 }
-@media (prefers-reduced-motion: reduce) {
-  .scoop {
-    animation: none;
+@media (max-width: 380px) {
+  .dessert {
+    height: 138px;
   }
 }
 </style>

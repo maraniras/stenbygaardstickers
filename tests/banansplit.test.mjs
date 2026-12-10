@@ -30,7 +30,7 @@ test('three independent bowls debit once and never expose future choices', () =>
 })
 test('invalid starts and invalid choices leave the wallet and round unchanged', () => {
   const { a, r, start, act } = fixture()
-  for (const bet of [0, -30, 31, 300, NaN, '30']) {
+  for (const bet of [0, -30, 31, 60, 90, 150, 300, NaN, '30']) {
     assert.throws(() => a.playSplit(r, { action: 'start', id, previous: null, bet }, now))
   }
   assert.throws(() => a.playSplit(r, null, now))
@@ -71,11 +71,11 @@ test('cashout pays once; a rotten topping loses only its own bowl', () => {
 })
 test('five successes automatically cash out, with exact floored integer payouts', () => {
   const { r, start, act } = fixture()
-  start(150)
+  start(45)
   for (let b = 0; b < 3; b++) for (let i = 0; i < 5; i++) act('choose', b)
   assert.equal(r.banansplit.status, 'finished')
-  assert.equal(r.banansplit.payout, 3714)
-  assert.equal(r.balance, 5000 - 150 + 3714)
+  assert.equal(r.banansplit.payout, 1113)
+  assert.equal(r.balance, 5000 - 45 + 1113)
   assert.equal(r.history.length, 4)
   assert.throws(() => act('cashout'))
 })
@@ -150,7 +150,7 @@ test('new rounds reject stale previous ids and decisions from an older round', (
 })
 test('every fixed stopping strategy has an expected return at most 95%, declining with risk', () => {
   const { a } = fixture()
-  for (const unit of [10, 20, 30, 50]) {
+  for (const unit of [5, 10, 15]) {
     let previous = 1
     for (let level = 1; level <= 5; level++) {
       const rtp = a.splitValue(unit, level) / (unit * 2 ** level)
@@ -165,6 +165,7 @@ test('casino feature gates cover both the new API and game page', () => {
   const { api: a } = setup(false, ['shared/utils/features.ts'])
   assert.equal(a.featureForPath('/api/games/banansplit'), 'casino')
   assert.equal(a.featureForPath('/spil/banansplit'), 'casino')
+  assert.equal(a.featureForPath('/spil/bananasplit'), 'casino')
   assert.equal(
     a.featureState({ rules: { casino: { mode: 'paused', opensAt: null } } }, 'casino').open,
     false,
@@ -232,9 +233,25 @@ test('roulette read model includes the unresolved Banansplit reservation', async
   await a.mutateEconomy('Tester', (r) => {
     r.balance = 5000
     r.casinoDaily = { day: a.gameDay(at), netLoss: 0 }
-    a.playSplit(r, { action: 'start', id, previous: null, bet: 150 }, at, () => 0)
+    a.playSplit(r, { action: 'start', id, previous: null, bet: 45 }, at, () => 0)
   })
   const view = await a.rouletteView('Tester')
-  assert.equal(view.me.limit.reserved, 150)
-  assert.equal(view.me.limit.remaining, 150)
+  assert.equal(view.me.limit.reserved, 45)
+  assert.equal(view.me.limit.remaining, 255)
+})
+
+test('new stakes divide into whole bananas and pay the correct floored first topping', () => {
+  for (const [bet, unit, payout] of [
+    [15, 5, 9],
+    [30, 10, 19],
+    [45, 15, 28],
+  ]) {
+    const { r, start, act } = fixture()
+    start(bet)
+    assert.equal(r.banansplit.unit, unit)
+    assert.equal(r.balance, 5000 - bet)
+    act('choose')
+    act('cashout')
+    assert.equal(r.balance, 5000 - bet + payout)
+  }
 })

@@ -22,7 +22,7 @@ export const CHANGELOG: Release[] = [
     notes: [],
     sections: [
       {
-        title: 'Banansplit',
+        title: 'Bananasplit',
         items: [
           'Et nyt casinospil med tre skåle banana split. Byg hver skål større med gode toppings, og tag gevinsterne hjem hver for sig.',
           'En rådden topping taber kun den pågældende skål. Efter fem gode toppings indløses skålen automatisk.',

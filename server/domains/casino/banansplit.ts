@@ -62,7 +62,7 @@ function settleBowl(
       record,
       `banansplit:${game.id}:bowl:${index}`,
       payout,
-      `Banansplit · skål ${index + 1}, udbetaling inkl. indsats`,
+      `Bananasplit · skål ${index + 1}, udbetaling inkl. indsats`,
       now,
     )
   recordCasinoResult(record, game.unit - payout, now)
@@ -116,7 +116,7 @@ export function playSplit(
       record,
       `banansplit:${request.id}:bet`,
       -request.bet,
-      'Banansplit · indsats i tre skåle',
+      'Bananasplit · indsats i tre skåle',
       now,
     )
     return

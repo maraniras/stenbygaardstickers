@@ -53,9 +53,7 @@ function fixture() {
     watch,
     nextTick,
     require: (id) =>
-      id.includes('refresh')
-        ? { registerRefresh: () => () => {} }
-        : { SPLIT_BETS: [30, 60, 90, 150] },
+      id.includes('refresh') ? { registerRefresh: () => () => {} } : { SPLIT_BETS: [15, 30, 45] },
     useUser: () => ({ name, ready, refreshMe: async () => {} }),
     useEconomy: () => ({
       reload: async () => {

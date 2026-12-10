@@ -58,21 +58,19 @@ const { bananjackEnabled, banandittenEnabled, banansplitEnabled } = useRuntimeCo
       <template #art><CasinoMenuArt kind="roulette" /></template>
     </CompactGameCard>
     <CompactGameCard
-      title="Banansplit"
+      title="Bananasplit"
       kind="split"
-      :to="banansplitEnabled ? '/spil/banansplit' : undefined"
+      :to="banansplitEnabled ? '/spil/bananasplit' : undefined"
       :action="banansplitEnabled ? 'Spil nu' : 'Kommer snart'"
-      meta="30–150 🍌 fordelt på tre skåle"
+      meta="15–45 🍌 fordelt på tre skåle"
     >
       <template #status><span class="table-label">TRE SKÅLE · DIT VALG</span></template>
       Byg desserten. Spis gevinsten. Undgå rådden topping.
       <template #art
-        ><span
+        ><BananasplitArt
           class="split-menu-art"
-          aria-hidden="true"
-          >🍨</span
-        ></template
-      >
+          :level="5"
+      /></template>
     </CompactGameCard>
     <NuxtLink
       class="daily-link"
@@ -84,10 +82,9 @@ const { bananjackEnabled, banandittenEnabled, banansplitEnabled } = useRuntimeCo
 </template>
 <style scoped>
 .split-menu-art {
-  font-size: 64px;
-  display: grid;
-  place-items: center;
-  height: 100%;
+  width: 86px;
+  height: 98px;
+  margin-top: -6px;
 }
 .casino-page {
   max-width: 480px;

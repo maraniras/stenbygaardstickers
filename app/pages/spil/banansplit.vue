@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { SPLIT_BETS, SPLIT_MAX_LEVEL, splitValue } from '../../../shared/utils/banansplit'
 definePageMeta({
+  alias: ['/spil/bananasplit'],
   middleware: () => {
     if (!useRuntimeConfig().public.banansplitEnabled)
       return navigateTo('/spil/casino', { replace: true })
   },
 })
-useHead({ title: 'Banansplit · Stenbygaard Stickers' })
+useHead({ title: 'Bananasplit · Stenbygaard Stickers' })
 const {
   name,
   ready,
@@ -80,14 +81,14 @@ async function choose(choice: number) {
       back-to="/spil/casino"
       compact
     >
-      <template #title>Banan<span class="game-title-accent">split</span></template>
+      <template #title>Banana<span class="game-title-accent">split</span></template>
       <template #actions
         ><BananaBalance
           v-if="data"
           :balance="data.balance"
         /><button
           class="info-button"
-          aria-label="Sådan spiller du Banansplit"
+          aria-label="Sådan spiller du Bananasplit"
           @click="rules = true"
         >
           ⓘ
@@ -162,7 +163,12 @@ async function choose(choice: number) {
         class="dessert-preview"
         aria-hidden="true"
       >
-        🍨 <span>🍌</span> 🍨
+        <BananasplitArt
+          v-for="variant in [0, 1, 2]"
+          :key="variant"
+          :variant="variant"
+          :level="3"
+        />
       </div>
       <div
         class="round-result"
@@ -249,14 +255,16 @@ async function choose(choice: number) {
             }"
             @click="choose(choice)"
           >
-            <span aria-hidden="true">{{
-              reveal?.goodChoice === choice
-                ? '🍒'
-                : reveal && reveal.goodChoice !== undefined
-                  ? '🤢'
-                  : '?'
-            }}</span
-            ><b>{{
+            <BananasplitToppingArt
+              :result="
+                reveal?.goodChoice === undefined
+                  ? undefined
+                  : reveal.goodChoice === choice
+                    ? 'good'
+                    : 'rotten'
+              "
+            />
+            <b>{{
               reveal?.goodChoice === choice
                 ? 'God topping'
                 : reveal && reveal.goodChoice !== undefined
@@ -283,7 +291,7 @@ async function choose(choice: number) {
     </AppDialog>
     <AppDialog
       v-if="rules"
-      label="Sådan spiller du Banansplit"
+      label="Sådan spiller du Bananasplit"
       @close="rules = false"
     >
       <section class="rules">
@@ -307,12 +315,12 @@ async function choose(choice: number) {
         </p>
         <p>
           Udbetalinger inkluderer skålens indsats og rundes ned til hele bananer. Tilbagebetalingen
-          afhænger af, hvornår du stopper: ca. 95 % efter ét valg og lavere ved flere valg.
-          Afrunding kan reducere den lidt yderligere.
+          afhænger af, hvornår du stopper: 90–95 % efter ét valg og lavere ved flere valg. Afrunding
+          kan reducere den lidt yderligere.
         </p>
         <p>
-          Højeste indsats er 150 bananer. Højeste udbetaling er
-          {{ (3 * splitValue(50, SPLIT_MAX_LEVEL)).toLocaleString('da-DK') }} bananer, hvis alle tre
+          Højeste indsats er 45 bananer. Højeste udbetaling er
+          {{ (3 * splitValue(15, SPLIT_MAX_LEVEL)).toLocaleString('da-DK') }} bananer, hvis alle tre
           skåle når fem gode toppings. Udfaldet vælges på serveren. Din runde gemmes, hvis du
           forlader spillet.
         </p>
@@ -387,10 +395,15 @@ async function choose(choice: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 68px;
+  gap: 0;
+  padding: 0 12px;
 }
-.dessert-preview span {
-  font-size: 45px;
+.dessert-preview .split-art {
+  width: 34%;
+  height: 180px;
+}
+.dessert-preview .split-art:nth-child(2) {
+  transform: translateY(-12px) scale(1.12);
 }
 .round-result {
   min-height: 75px;
@@ -415,7 +428,7 @@ async function choose(choice: number) {
 }
 .bets {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-top: 8px;
 }
@@ -485,7 +498,7 @@ h2 {
   margin-top: 18px;
 }
 .toppings button {
-  min-height: 154px;
+  min-height: 170px;
   display: flex;
   flex-direction: column;
   align-items: center;
