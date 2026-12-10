@@ -1,3 +1,4 @@
+import { BANANASPLIT_BADGES } from './bananasplit-badges'
 import type { Badge } from './badges'
 import { NEW_BADGE_DEFINITIONS } from './new-badge-definitions'
 import { NEW_PARCEL_BADGES } from './parcel-badge-rules'
@@ -11,6 +12,9 @@ const cumulative = (values: number[]) =>
   values.map((_, i) => values.slice(0, i + 1).reduce((a, n) => a + n, 0))
 /** Total points at each level; never sum these again. */
 export const BADGE_TIER_TOTALS: Record<string, number[]> = {
+  ...Object.fromEntries(
+    BANANASPLIT_BADGES.filter((b) => b.thresholds.length > 1).map((b) => [b.id, [...b.points]]),
+  ),
   ...Object.fromEntries(
     NEW_BADGE_DEFINITIONS.filter((b) => b.names.length > 1).map((b) => [b.id, [...b.points]]),
   ),
@@ -50,6 +54,9 @@ export const BADGE_TIER_TOTALS: Record<string, number[]> = {
   },
 }
 export const BADGE_SINGLE_POINTS: Record<string, number> = {
+  ...Object.fromEntries(
+    BANANASPLIT_BADGES.filter((b) => b.thresholds.length === 1).map((b) => [b.id, b.points[0]]),
+  ),
   ...Object.fromEntries(NEW_PARCEL_BADGES.map((badge) => [badge.id, badge.points])),
   ...Object.fromEntries(
     NEW_BADGE_DEFINITIONS.filter((b) => b.names.length === 1).map((b) => [b.id, b.points[0]]),
@@ -70,6 +77,7 @@ export const BADGE_SINGLE_POINTS: Record<string, number> = {
   },
 }
 export const BADGE_BANANA_REWARDS: Record<string, number[]> = {
+  ...Object.fromEntries(BANANASPLIT_BADGES.map((b) => [b.id, [...b.bananas]])),
   ...Object.fromEntries(NEW_PARCEL_BADGES.map((badge) => [badge.id, [badge.bananas]])),
   ...Object.fromEntries(NEW_BADGE_DEFINITIONS.map((b) => [b.id, [...b.bananas]])),
   stickers: [20, 40, 80, 150, 300],

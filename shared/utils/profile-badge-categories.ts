@@ -15,7 +15,7 @@ export function badgeCategory(id: string): BadgeCategory {
   if (['admin-gift', 'shop-first-purchase', 'profile-dresscode'].includes(id)) return 'community'
   if (/^(advent-|parcel-|boxes-)/.test(id)) return 'christmas'
   if (id.startsWith('crossword-')) return 'crosswords'
-  if (/^(jack-|slot-|roulette-)/.test(id)) return 'casino'
+  if (/^(jack-|slot-|roulette-|bananasplit-)/.test(id)) return 'casino'
   if (/^(wordle-|wheel-|city-)/.test(id) || id === 'banana-baron') return 'daily'
   if (['commenter', 'tagged', 'likes', 'hit', 'viral'].includes(id)) return 'community'
   return 'stickers'

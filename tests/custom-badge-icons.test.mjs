@@ -13,6 +13,12 @@ vm.runInNewContext(
   { exports },
 )
 const ids = [
+  'bananasplit-rounds',
+  'bananasplit-cherry',
+  'bananasplit-perfect',
+  'bananasplit-sour',
+  'bananasplit-careful',
+  'bananasplit-profit',
   'crossword-help',
   'roulette-rounds',
   'roulette-wins',
@@ -153,7 +159,7 @@ test('every badge in the fixed numbered catalogue has a custom asset, including 
     .split(/\r?\n/)
     .filter((row) => /^\| x\d+\s+\|/.test(row))
     .map((row) => row.match(/`([^`]+)`/))
-  assert.equal(catalogue.length, 143)
+  assert.equal(catalogue.length, 149)
   const files = new Set()
   for (const [, id] of catalogue) {
     const icon = exports.badgeIcon(id.replace('<år>', '2026'))
@@ -161,5 +167,16 @@ test('every badge in the fixed numbered catalogue has a custom asset, including 
     assert.ok(readFileSync('public' + icon).length > 0, id)
     files.add(icon)
   }
-  assert.equal(files.size, 137)
+  assert.equal(files.size, 143)
+})
+
+test('Bananasplit badges have transparent full-size artwork for zoom', async () => {
+  for (const suffix of ['rounds', 'cherry', 'perfect', 'sour', 'careful', 'profit']) {
+    const id = 'bananasplit-' + suffix
+    assert.equal(exports.badgeZoomIcon(id), '/badges/full/' + id + '.webp')
+    const meta = await sharp('public' + exports.badgeZoomIcon(id)).metadata()
+    assert.equal(meta.width, 1024)
+    assert.equal(meta.height, 1024)
+    assert.equal(meta.hasAlpha, true)
+  }
 })

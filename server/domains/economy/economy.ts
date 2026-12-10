@@ -1,3 +1,4 @@
+import { syncSplitAchievements } from '../casino/bananasplit-achievements'
 import type { EconomyRecord } from '../../../shared/types/economy'
 import { syncJackStats } from '../casino/jack-stats'
 import { syncWordleStats } from '../../utils/wordle-stats'
@@ -57,6 +58,7 @@ export function settleEconomy(
   prepareCasinoDay(record, now)
   syncJackStats(record)
   syncWordleStats(record)
+  syncSplitAchievements(record)
   creditBananas(record, 'welcome', STARTING_BANANAS, 'Velkommen · startsaldo', now)
   settleStickerRewards(record, name, context.stickers, now)
   const ordered = [...context.stickers].sort(

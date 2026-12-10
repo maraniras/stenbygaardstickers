@@ -20,6 +20,7 @@ export interface BananaTransaction {
   at: string
 }
 export interface EconomyPublic {
+  bananasplit?: import('./banansplit').SplitStats
   shopPurchased?: boolean
   profileDressed?: boolean
   crosswordUnaided?: boolean
@@ -56,6 +57,7 @@ export interface WheelRun {
   jackpotAmount?: number
 }
 export interface EconomyRecord extends EconomyPublic {
+  bananasplitStats?: import('./banansplit').SplitStats
   profileDressedAt?: string
   crosswordUnaidedAt?: string
   shopPurchases?: Record<string, import('./shop').ShopPurchase>

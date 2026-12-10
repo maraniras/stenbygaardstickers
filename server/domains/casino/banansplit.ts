@@ -1,3 +1,4 @@
+import { syncSplitAchievements } from './bananasplit-achievements'
 import { randomInt } from 'node:crypto'
 import type { EconomyRecord } from '../../../shared/types/economy'
 import type {
@@ -67,6 +68,7 @@ function settleBowl(
     )
   recordCasinoResult(record, game.unit - payout, now)
   if (game.bowls.every((b) => b.status !== 'active')) game.status = 'finished'
+  syncSplitAchievements(record)
 }
 export function playSplit(
   record: EconomyRecord,
@@ -95,6 +97,7 @@ export function playSplit(
     if (toppings.some((row) => row.some((value) => value !== 0 && value !== 1)))
       throw Error('Ugyldigt toppingtræk')
     prepareCasinoDay(record, now)
+    syncSplitAchievements(record)
     const unit = request.bet / 3
     record.banansplit = {
       id: request.id,

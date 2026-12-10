@@ -24,3 +24,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Bananasplit · egne motiver
+
+Motiverne bananasplit-rounds, bananasplit-cherry, bananasplit-perfect, bananasplit-sour, bananasplit-careful og bananasplit-profit i custom/ og full/ er skabt til appen med den indbyggede imagegen. De er ikke Microsoft Fluent Emoji. Stilreferencer og prompts findes i docs/bananasplit-badge-art.json.

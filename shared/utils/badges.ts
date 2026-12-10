@@ -1,3 +1,4 @@
+import { bananasplitBadges } from './bananasplit-badges'
 // Badges på profilsiden. Udregnes ud fra alle godkendte stickers (og 👍 og kommentarer) – i
 // browseren og på serveren, som sender besked om nye badges (server/utils/badge-push.ts).
 // Tre slags:
@@ -801,6 +802,7 @@ export function badgesFor(
     ...parcelBadges(wallet),
     ...crosswordBadges(wallet),
     ...rouletteBadges(wallet),
+    ...(!opts.legacyPoints ? bananasplitBadges(wallet) : []),
     ...wordleBadges(wallet),
     ...jackBadges(wallet),
     ...slotBadges(wallet),

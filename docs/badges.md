@@ -275,4 +275,17 @@ Alle tidligere gemte slag tæller til sekserbadges. Comeback-badgen kræver nul 
 
 Alle tre gives én gang. Tidligere gennemførelser af På Tværs #1 tæller ikke til Uden støttehjul; nye serverregistrerede gennemførelser kan tælle. At genindsende en gammel løsning ændrer ikke dens historiske status.
 
-Næste ledige nummer: **x144**
+## Bananasplit — 3.1
+
+| Nr. | Badge (id) | Krav | Bananer | Point |
+| --- | --- | --- | --- | --- |
+| x144 | Der er altid plads til dessert (`bananasplit-rounds`) | Afslut 1 / 10 / 50 / 100 / 250 runder | 10 / 20 / 40 / 75 / 150 | 1 / 2 / 4 / 7 / 10 i alt |
+| x145 | Med kirsebær på toppen (`bananasplit-cherry`) | Fem gode toppings i samme skål | 50 | 3 |
+| x146 | Den perfekte split (`bananasplit-perfect`) | Alle tre skåle på maksimum i samme runde | 250 | 6 |
+| x147 | Sur dessert (`bananasplit-sour`) | Alle tre skåle tabes på deres første topping i samme runde | 25 | 1 |
+| x148 | Jeg tager ingen chancer (`bananasplit-careful`) | Indløs alle tre skåle efter præcis én god topping i samme runde | 25 | 1 |
+| x149 | Dessert på husets regning (`bananasplit-profit`) | Mindst 250 bananer netto i én runde, uden badgebonusser | 75 | 3 |
+
+Bananer gives én gang pr. trin. Tier-point er samlede point, ikke point der lægges sammen. Rundebadges tæller først, når alle skåle er afgjort. En skål på maksimum kan udløse kirsebærbadgen, mens de andre fortsætter. Serveren gemmer tællere og kvitteringer atomisk med runden; genindlæsning eller dobbelttryk udløser ikke ekstra badges. Den senest gemte runde kan migreres én gang; ældre slettede runder rekonstrueres ikke.
+
+Næste ledige nummer: **x150**

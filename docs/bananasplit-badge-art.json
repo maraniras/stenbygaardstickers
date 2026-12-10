@@ -1,0 +1,45 @@
+{
+  "tool": "image_gen (built-in)",
+  "styleReferences": [
+    "public/badges/custom/slot-spins.webp",
+    "public/badges/full/market-buy.webp"
+  ],
+  "style": "Create ONE new achievement icon matching the attached existing app icons: glossy colorful 3D rendering, chunky proportions, polished gold metal, saturated purple accents, bright banana-casino aesthetic. References are STYLE ONLY. Object-only cutout on genuinely transparent background. NO enclosing medal, NO circular background disc, NO circular frame, NO laurel wreath, NO text, NO letters, NO numbers. Do not copy slot machine or basket from references. The object fills most of the square with about 6% transparent padding, full object visible, crisp and readable as a small mobile profile achievement icon, three-quarter front view, same toy-like polished premium rendering as the references. ",
+  "prompts": {
+    "bananasplit-cherry": "Create ONE new achievement icon matching the attached existing app icons: glossy colorful 3D rendering, chunky proportions, polished gold metal, saturated purple accents, bright banana-casino aesthetic. References are STYLE ONLY. Object-only cutout on genuinely transparent background. NO enclosing medal, NO circular background disc, NO circular frame, NO laurel wreath, NO text, NO letters, NO numbers. Do not copy slot machine or basket from references. The object fills most of the square with about 6% transparent padding, full object visible, crisp and readable as a small mobile profile achievement icon, three-quarter front view, same toy-like polished premium rendering as the references. Centerpiece: one magnificent glossy ruby-red cherry with a curved polished golden stem and bright green leaf, sitting atop an elegant swirl of ivory whipped cream above a little purple-and-gold banana split dessert cup with yellow banana halves. The cherry dominates the icon. Add three tiny bright gold sparkles for a five-topping success.",
+    "bananasplit-perfect": "Create ONE new achievement icon matching the attached existing app icons: glossy colorful 3D rendering, chunky proportions, polished gold metal, saturated purple accents, bright banana-casino aesthetic. References are STYLE ONLY. Object-only cutout on genuinely transparent background. NO enclosing medal, NO circular background disc, NO circular frame, NO laurel wreath, NO text, NO letters, NO numbers. Do not copy slot machine or basket from references. The object fills most of the square with about 6% transparent padding, full object visible, crisp and readable as a small mobile profile achievement icon, three-quarter front view, same toy-like polished premium rendering as the references. Centerpiece: three complete banana split desserts grouped as a triumphant trio on a small purple-and-gold serving tray, each with yellow banana halves, ice cream, whipped cream, a waffle stick and a glossy red cherry. A chunky polished gold crown with purple and emerald gems is behind the center dessert. Extremely rare perfect-three-desserts achievement. Keep trio distinct and readable.",
+    "bananasplit-sour": "Create ONE new achievement icon matching the attached existing app icons: glossy colorful 3D rendering, chunky proportions, polished gold metal, saturated purple accents, bright banana-casino aesthetic. References are STYLE ONLY. Object-only cutout on genuinely transparent background. NO enclosing medal, NO circular background disc, NO circular frame, NO laurel wreath, NO text, NO letters, NO numbers. Do not copy slot machine or basket from references. The object fills most of the square with about 6% transparent padding, full object visible, crisp and readable as a small mobile profile achievement icon, three-quarter front view, same toy-like polished premium rendering as the references. Centerpiece: three little purple-and-gold dessert bowls grouped together, with melted grayish green ice cream, wilted yellow banana peels and a little green rotten-food vapor rising above. Comically unlucky, cute and non-gory, tiny red X shapes above the bowls. Funny three spoiled desserts achievement, keep purple-and-gold bowls like references.",
+    "bananasplit-careful": "Create ONE new achievement icon matching the attached existing app icons: glossy colorful 3D rendering, chunky proportions, polished gold metal, saturated purple accents, bright banana-casino aesthetic. References are STYLE ONLY. Object-only cutout on genuinely transparent background. NO enclosing medal, NO circular background disc, NO circular frame, NO laurel wreath, NO text, NO letters, NO numbers. Do not copy slot machine or basket from references. The object fills most of the square with about 6% transparent padding, full object visible, crisp and readable as a small mobile profile achievement icon, three-quarter front view, same toy-like polished premium rendering as the references. Centerpiece: a charming small purple-and-gold banana split dessert cup with one simple vanilla scoop, one yellow banana slice and a small red cherry, cradled protectively in a pair of white soft cartoon oven mittens. A small gleaming gold-and-emerald checkmark beside the dessert. Prudent early cashout achievement, dessert remains clearly visible.",
+    "bananasplit-profit": "Create ONE new achievement icon matching the attached existing app icons: glossy colorful 3D rendering, chunky proportions, polished gold metal, saturated purple accents, bright banana-casino aesthetic. References are STYLE ONLY. Object-only cutout on genuinely transparent background. NO enclosing medal, NO circular background disc, NO circular frame, NO laurel wreath, NO text, NO letters, NO numbers. Do not copy slot machine or basket from references. The object fills most of the square with about 6% transparent padding, full object visible, crisp and readable as a small mobile profile achievement icon, three-quarter front view, same toy-like polished premium rendering as the references. Centerpiece: a generous purple-and-gold banana split dessert cup overflowing with polished gold banana-emblem coins and yellow bananas, one scoop of vanilla ice cream and a glossy cherry on top. Beside it a tiny gold house figurine with a purple roof, indicating the house paid for dessert. A joyful windfall achievement, strong centered silhouette.",
+    "bananasplit-rounds": "Create ONE new achievement icon matching the attached existing app icons in glossy colorful 3D rendering, chunky proportions, polished gold metal, saturated purple accents and playful banana-casino aesthetic. References are STYLE ONLY. New subject: a delicious banana split dessert in a shallow ornate PURPLE and GOLD footed ice cream dish, vanilla strawberry chocolate scoops between bright yellow banana halves, chocolate sauce, fluffy cream, cherry and a small gold dessert spoon resting at the side. Object-only cutout on genuinely transparent background. NO enclosing medal, NO circular background disc, NO circular frame, NO laurel wreath, NO shield, NO text, NO letters, NO numbers. Do not copy slot machine or basket from references. The dessert itself fills most of the square with about 6% transparent padding, full object visible, crisp and readable as a small mobile profile achievement icon, three-quarter front view, same toy-like polished premium rendering as the references."
+  },
+  "edits": {
+    "bananasplit-sour": "Edit this achievement icon: remove the entire soft white, beige and gray halo/backdrop/smoke around and between the objects. Make all background space fully transparent alpha. Keep exactly the three purple-and-gold dessert bowls, the spoiled ice cream and banana peels, the three narrow GREEN vapor curls and the three red-and-gold X symbols, unchanged in position, color and glossy 3D style. No white glow anywhere around objects, no white fog, no drop shadow on a surface, no backdrop. Crisp clean object-only cutout on transparent alpha, centered with a small transparent margin so no object touches edges."
+  },
+  "assets": {
+    "bananasplit-rounds": {
+      "icon": "public/badges/custom/bananasplit-rounds.webp",
+      "zoom": "public/badges/full/bananasplit-rounds.webp"
+    },
+    "bananasplit-cherry": {
+      "icon": "public/badges/custom/bananasplit-cherry.webp",
+      "zoom": "public/badges/full/bananasplit-cherry.webp"
+    },
+    "bananasplit-perfect": {
+      "icon": "public/badges/custom/bananasplit-perfect.webp",
+      "zoom": "public/badges/full/bananasplit-perfect.webp"
+    },
+    "bananasplit-sour": {
+      "icon": "public/badges/custom/bananasplit-sour.webp",
+      "zoom": "public/badges/full/bananasplit-sour.webp"
+    },
+    "bananasplit-careful": {
+      "icon": "public/badges/custom/bananasplit-careful.webp",
+      "zoom": "public/badges/full/bananasplit-careful.webp"
+    },
+    "bananasplit-profit": {
+      "icon": "public/badges/custom/bananasplit-profit.webp",
+      "zoom": "public/badges/full/bananasplit-profit.webp"
+    }
+  }
+}

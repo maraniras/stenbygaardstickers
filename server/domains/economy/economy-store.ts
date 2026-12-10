@@ -331,6 +331,7 @@ export function publicEconomy(record: EconomyRecord): EconomyPublic {
     wordle: publicWordleStats(record),
     slots: record.slotGame?.stats,
     roulette: record.rouletteGame?.stats,
+    bananasplit: record.bananasplitStats ? { ...record.bananasplitStats } : undefined,
   }
 }
 interface PublicEconomyEntry {

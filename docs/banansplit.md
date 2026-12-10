@@ -12,6 +12,6 @@ Første spilbare version, endnu ikke udgivet. Navnet er Bananasplit.
 - Runde-id og revisionsnummer beskytter mod dobbelttryk og samtidige enheder. Afbrudte POST-svar genfindes med GET, aldrig automatisk gentagelse af et pengevalg.
 - Toppingresultatet vises før saldo og badge-popupper frigives. Kasinoets pausedialog kan først komme efter sidste afsluttede skål.
 
-Ingen nye badges eller lyde er inkluderet i denne første version. Den tidligere konceptskitse i spil-ideer.md er historik; ovenstående beskriver den aktuelle implementering.
+Seks badges med nye 3D-motiver er inkluderet; se x144–149 i badges.md. Lyde er endnu ikke tilføjet. Den tidligere konceptskitse i spil-ideer.md er historik; ovenstående beskriver den aktuelle implementering.
 
 Åbning styres i Admin → Casino. Uden dato eller før åbningen vises Kommer snart og en eventuel nedtælling. GET og POST til spillet er låst indtil åbning. Efter åbningen kan datoen ikke ændres. Ved gemning på drift planlægges en push til alle med beskeder slået til; flyttede/fjernede åbningstider annullerer forældede callbacks. Lokal og preview sender ingen pushes.

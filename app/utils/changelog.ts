@@ -23,7 +23,16 @@ export const CHANGELOG: Release[] = [
     sections: [
       {
         title: 'Bananasplit',
+        badges: [
+          'bananasplit-rounds',
+          'bananasplit-cherry',
+          'bananasplit-perfect',
+          'bananasplit-sour',
+          'bananasplit-careful',
+          'bananasplit-profit',
+        ],
         items: [
+          'Seks nye badges belønner både aktivitet, gode skåle, uheld og forskellige måder at spille på.',
           'Et nyt casinospil med tre skåle banana split. Byg hver skål større med gode toppings, og tag gevinsterne hjem hver for sig.',
           'En rådden topping taber kun den pågældende skål. Efter fem gode toppings indløses skålen automatisk.',
           'Bananasplit ligger øverst i casinoet og viser en nedtælling, når åbningsdatoen er klar. Du får en pushbesked, når spillet åbner.',
