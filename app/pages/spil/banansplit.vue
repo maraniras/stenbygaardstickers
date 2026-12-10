@@ -186,11 +186,12 @@ async function choose(choice: number) {
         class="start-controls"
       >
         <button
-          class="btn start"
+          class="start"
           :disabled="!canStart"
           @click="play('start')"
         >
-          {{ busy ? 'Henter…' : `${game ? 'Ny runde' : 'Start runde'} · ${bet} 🍌` }}
+          <span>{{ busy ? 'Henter…' : `${game ? 'Ny runde' : 'Start runde'} · ${bet} 🍌` }}</span>
+          <span aria-hidden="true">↻</span>
         </button>
         <div
           class="bets"
@@ -424,7 +425,37 @@ async function choose(choice: number) {
 }
 .start {
   width: 100%;
-  min-height: 46px;
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 19px;
+  border: 1px solid #bd965c;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff0bb, #edc477 45%, #d3a15a);
+  box-shadow: 0 3px 0 #81572f;
+  color: #3b2930;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.start > span + span {
+  font-size: 28px;
+}
+.start:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.start:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+.start:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #81572f;
 }
 .bets {
   display: grid;
