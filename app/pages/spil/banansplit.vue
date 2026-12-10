@@ -8,6 +8,7 @@ definePageMeta({
   },
 })
 useHead({ title: 'Bananasplit · Stenbygaard Stickers' })
+const launch = useBananasplitLaunch()
 const {
   name,
   ready,
@@ -22,7 +23,7 @@ const {
   animation,
   refresh,
   play,
-} = useBanansplit()
+} = useBanansplit(launch.open)
 const rules = ref(false)
 const chosen = ref<number | null>(null)
 const selected = computed(() => (chosen.value === null ? null : game.value?.bowls[chosen.value]))
@@ -95,8 +96,40 @@ async function choose(choice: number) {
         </button></template
       >
     </PageHeader>
+    <AppLoading
+      v-if="!launch.ready.value && !launch.error.value"
+      compact
+      label="Henter Bananasplit…"
+    />
     <section
-      v-if="ready && !name"
+      v-else-if="!launch.open.value"
+      class="panel launch-panel"
+    >
+      <BananasplitArt :level="5" />
+      <span class="launch-eyebrow">Kommer snart</span>
+      <h2>Bananasplit åbner snart</h2>
+      <p>Tre skåle. Gode toppings. Og en dessert, der kan blive dyr.</p>
+      <GameLaunchCountdown
+        v-if="launch.config.value?.opensAt"
+        :opens-at="launch.config.value.opensAt"
+        :now="launch.clock.value"
+      />
+      <p v-else>Vi gør skålene klar. Åbningsdatoen kommer her.</p>
+      <p
+        v-if="launch.error.value"
+        role="alert"
+      >
+        {{ launch.error.value }}
+        <button
+          class="chip"
+          @click="launch.reload"
+        >
+          Hent igen
+        </button>
+      </p>
+    </section>
+    <section
+      v-else-if="ready && !name"
       class="login panel"
     >
       <strong>Hvem vil have dessert?</strong>
@@ -126,7 +159,7 @@ async function choose(choice: number) {
         Hent runden igen
       </button>
     </div>
-    <template v-if="data">
+    <template v-if="data && launch.open.value">
       <section
         class="split-totals"
         aria-label="Rundens bananer"
@@ -338,6 +371,33 @@ async function choose(choice: number) {
   max-width: 500px;
   margin: 0 auto;
   padding: calc(12px + var(--safe-t)) 12px 20px;
+}
+.launch-panel {
+  text-align: center;
+  margin: 20px 0;
+}
+.launch-panel > .split-art {
+  width: 180px;
+  height: 190px;
+  margin: 0 auto;
+  display: block;
+}
+.launch-panel h2 {
+  margin: 10px 0;
+}
+.launch-panel p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.launch-panel .launch-countdown {
+  margin-top: 20px;
+}
+.launch-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--title);
+  font-weight: 800;
 }
 .info-button {
   width: 40px;

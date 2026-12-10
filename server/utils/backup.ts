@@ -13,6 +13,7 @@ import { marketEngineBackup, marketBackupSnapshot } from '../domains/market/mark
 import { readMarketNotifications } from '../domains/market/market-notification-state'
 import { listScheduledPushes } from '../domains/platform/scheduled-push'
 import { CROSSWORD_IDS } from '../../shared/utils/crosswords'
+import { readBananasplitLaunch } from '../domains/casino/bananasplit-launch'
 import { readShopConfig } from '../domains/platform/shop-config'
 import { scrubErasedBackup } from '../domains/platform/user-erasure'
 import { acquirePrivacyLease, releasePrivacyLease } from '../domains/platform/user-erasure-lock'
@@ -21,6 +22,7 @@ import { randomUUID } from 'node:crypto'
 const KEEP = 30
 
 export interface Backup {
+  bananasplitLaunch?: Awaited<ReturnType<typeof readBananasplitLaunch>>
   shop?: Awaited<ReturnType<typeof readShopConfig>>
   scheduledPushes?: Awaited<ReturnType<typeof listScheduledPushes>>
   effects?: Record<string, string>
@@ -71,6 +73,7 @@ export async function createBackup(): Promise<Backup> {
   return scrubErasedBackup({
     schemaVersion: 2,
     shop: await readShopConfig(),
+    bananasplitLaunch: await readBananasplitLaunch(),
     scheduledPushes: await listScheduledPushes(),
     createdAt: new Date().toISOString(),
     stickers: await listStickers(),

@@ -1,8 +1,9 @@
+import type { Ref } from 'vue'
 import type { SplitResponse, SplitRequest, SplitResult } from '../../shared/types/banansplit'
 import { registerRefresh } from '../utils/refresh'
 import { SPLIT_BETS } from '../../shared/utils/banansplit'
 
-export function useBanansplit() {
+export function useBanansplit(access: Ref<boolean> = ref(true)) {
   const { name, ready, refreshMe } = useUser()
   const economy = useEconomy()
   const data = ref<SplitResponse | null>(null)
@@ -68,7 +69,7 @@ export function useBanansplit() {
     return true
   }
   async function refresh() {
-    if (!alive || !name.value || !ready.value || busy.value) return
+    if (!alive || !access.value || !name.value || !ready.value || busy.value) return
     const owner = revision,
       token = userToken()
     busy.value = true
@@ -88,7 +89,7 @@ export function useBanansplit() {
     }
   }
   async function play(action: 'start' | 'choose' | 'cashout', bowl?: number, choice?: number) {
-    if (!alive || busy.value || !name.value || !authoritative) return false
+    if (!alive || !access.value || busy.value || !name.value || !authoritative) return false
     const old = authoritative.game
     if (action !== 'start' && !old) return false
     const body: SplitRequest =
@@ -150,7 +151,7 @@ export function useBanansplit() {
     return updated
   }
   watch(
-    [name, ready],
+    [name, ready, access],
     () => {
       revision++
       clearTimeout(timer)

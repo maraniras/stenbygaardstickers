@@ -216,6 +216,10 @@ for (const method of ['get', 'post'])
     await assert.rejects(route({}), (e) => e.statusCode === 401)
     assert.equal(bodies, 0)
     authenticated = true
+    await h.storage.set('bananasplit:launch:v1', {
+      revision: 1,
+      opensAt: '2026-01-01T00:00:00.000Z',
+    })
     const result = await route({})
     assert.equal(headers['Cache-Control'], 'private, no-store')
     assert.equal(JSON.stringify(result).includes('toppings'), false)

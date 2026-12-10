@@ -234,7 +234,9 @@ function submitted(s: StoredSticker) {
 
         <AdminPush
       /></template>
-      <AdminJackSettings v-else-if="section.id === 'casino'" />
+      <template v-else-if="section.id === 'casino'"
+        ><AdminBananasplitLaunch /><AdminJackSettings
+      /></template>
       <AdminMarket v-else-if="section.id === 'marked'" />
       <AdminUsers v-else-if="section.id === 'brugere'" />
       <template v-else-if="section.id === 'jul'">

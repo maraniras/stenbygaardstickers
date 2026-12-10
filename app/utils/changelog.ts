@@ -26,6 +26,7 @@ export const CHANGELOG: Release[] = [
         items: [
           'Et nyt casinospil med tre skåle banana split. Byg hver skål større med gode toppings, og tag gevinsterne hjem hver for sig.',
           'En rådden topping taber kun den pågældende skål. Efter fem gode toppings indløses skålen automatisk.',
+          'Bananasplit ligger øverst i casinoet og viser en nedtælling, når åbningsdatoen er klar. Du får en pushbesked, når spillet åbner.',
           'Runden følger dig på tværs af enheder og indgår i casinoets fælles dagsgrænse.',
           'Roulette hedder nu Bananhjulet. Casinoets spilnavne har fået et fælles udtryk med Banan eller Banana fremhævet.',
         ],

@@ -7,6 +7,7 @@ const props = defineProps<{
   action: string
   meta?: string
   completed?: boolean
+  comingSoon?: boolean
 }>()
 const titleParts = computed(() => props.title.match(/^(Banana|Banan)(.*)$/i))
 </script>
@@ -17,6 +18,11 @@ const titleParts = computed(() => props.title.match(/^(Banana|Banan)(.*)$/i))
     class="compact-game"
     :class="[kind, { completed, unavailable: !to }]"
   >
+    <span
+      v-if="comingSoon"
+      class="coming-ribbon"
+      >Kommer snart</span
+    >
     <div class="copy">
       <div
         v-if="$slots.status"
@@ -57,10 +63,17 @@ const titleParts = computed(() => props.title.match(/^(Banana|Banan)(.*)$/i))
     >
       <slot name="art" />
     </div>
+    <div
+      v-if="$slots.extra"
+      class="game-extra"
+    >
+      <slot name="extra" />
+    </div>
   </component>
 </template>
 <style scoped>
 .compact-game {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(82px, 24vw, 110px);
   align-items: center;
@@ -79,6 +92,25 @@ const titleParts = computed(() => props.title.match(/^(Banana|Banan)(.*)$/i))
   transition:
     border-color 0.15s,
     transform 0.15s;
+}
+.coming-ribbon {
+  position: absolute;
+  z-index: 3;
+  right: -34px;
+  top: 21px;
+  width: 156px;
+  padding: 6px 0;
+  transform: rotate(35deg);
+  text-align: center;
+  background: #e8c278;
+  color: #382919;
+  font-size: 10px;
+  font-weight: 850;
+  box-shadow: 0 2px 6px #00000028;
+  pointer-events: none;
+}
+.game-extra {
+  grid-column: 1 / -1;
 }
 .copy {
   min-width: 0;

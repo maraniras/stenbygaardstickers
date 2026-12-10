@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SLOT_RTP } from '../../../shared/utils/slots'
+const launch = useBananasplitLaunch()
 useHead({ title: 'Casino · Stenbygaard Stickers' })
 const { walletState: state } = useEconomy()
 const { season: christmasSeason } = useChristmasGames()
@@ -22,6 +23,29 @@ const { bananjackEnabled, banandittenEnabled, banansplitEnabled } = useRuntimeCo
       class="casino-budget"
       :limit="state?.casinoLimit"
     />
+    <CompactGameCard
+      title="Bananasplit"
+      kind="split"
+      :to="banansplitEnabled ? '/spil/bananasplit' : undefined"
+      :action="launch.open.value ? 'Spil nu' : 'Kommer snart'"
+      :coming-soon="!launch.open.value"
+      meta="15–45 🍌 fordelt på tre skåle"
+    >
+      <template #status><span class="table-label">TRE SKÅLE · DIT VALG</span></template>
+      Byg desserten. Spis gevinsten. Undgå rådden topping.
+      <template #art
+        ><BananasplitArt
+          class="split-menu-art"
+          :level="5"
+      /></template>
+      <template
+        v-if="!launch.open.value && launch.config.value?.opensAt"
+        #extra
+        ><GameLaunchCountdown
+          :opens-at="launch.config.value.opensAt"
+          :now="launch.clock.value"
+      /></template>
+    </CompactGameCard>
     <CompactGameCard
       title="Bananjack"
       kind="jack"
@@ -57,21 +81,7 @@ const { bananjackEnabled, banandittenEnabled, banansplitEnabled } = useRuntimeCo
       Find din plads rundt om bordet.
       <template #art><CasinoMenuArt kind="roulette" /></template>
     </CompactGameCard>
-    <CompactGameCard
-      title="Bananasplit"
-      kind="split"
-      :to="banansplitEnabled ? '/spil/bananasplit' : undefined"
-      :action="banansplitEnabled ? 'Spil nu' : 'Kommer snart'"
-      meta="15–45 🍌 fordelt på tre skåle"
-    >
-      <template #status><span class="table-label">TRE SKÅLE · DIT VALG</span></template>
-      Byg desserten. Spis gevinsten. Undgå rådden topping.
-      <template #art
-        ><BananasplitArt
-          class="split-menu-art"
-          :level="5"
-      /></template>
-    </CompactGameCard>
+
     <NuxtLink
       class="daily-link"
       to="/spil"

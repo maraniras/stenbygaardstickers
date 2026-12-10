@@ -1,3 +1,4 @@
+import { readBananasplitLaunch } from '../casino/bananasplit-launch'
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import type { PushSubscription } from 'web-push'
 import type { ScheduledPush } from '../../../shared/types/scheduled-push'
@@ -96,7 +97,7 @@ async function queue(job: ScheduledPush, now: number) {
 export async function createScheduledPush(
   input: unknown,
   now = Date.now(),
-  internal?: { id: string; shopOpensAt: string },
+  internal?: { id: string; shopOpensAt?: string; bananasplitOpensAt?: string },
 ) {
   if (internal) {
     const existing = (await listScheduledPushes()).find((j) => j.id === internal.id)
@@ -156,7 +157,8 @@ export async function createScheduledPush(
         ]
   const job: ScheduledPush = {
     id: internal?.id ?? randomUUID(),
-    ...(internal ? { shopOpensAt: internal.shopOpensAt } : {}),
+    ...(internal?.shopOpensAt ? { shopOpensAt: internal.shopOpensAt } : {}),
+    ...(internal?.bananasplitOpensAt ? { bananasplitOpensAt: internal.bananasplitOpensAt } : {}),
     title: b.title.trim(),
     body: b.body.trim(),
     url: b.url,
@@ -221,6 +223,13 @@ export async function deliverScheduledPush(input: unknown, now = Date.now()) {
   let job = (await listScheduledPushes()).find((j) => j.id === id)
   if (!job || !['scheduled', 'failed'].includes(job.status)) return { skipped: true }
   if (job.shopOpensAt && (await readShopConfig()).opensAt !== job.shopOpensAt) {
+    await mutate(id, (j) => ({ job: { ...j!, status: 'cancelled' }, result: null }))
+    return { skipped: true }
+  }
+  if (
+    job.bananasplitOpensAt &&
+    (await readBananasplitLaunch()).opensAt !== job.bananasplitOpensAt
+  ) {
     await mutate(id, (j) => ({ job: { ...j!, status: 'cancelled' }, result: null }))
     return { skipped: true }
   }

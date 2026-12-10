@@ -37,7 +37,7 @@ const flush = async () => {
   for (let i = 0; i < 10; i++) await Promise.resolve()
   await nextTick()
 }
-function fixture() {
+function fixture(allowed = true) {
   const pending = [],
     timers = new Map(),
     name = ref('Anna'),
@@ -85,8 +85,9 @@ function fixture() {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText
   vm.runInNewContext(code, context)
+  const access = ref(allowed)
   const scope = effectScope()
-  const game = scope.run(() => context.exports.useBanansplit())
+  const game = scope.run(() => context.exports.useBanansplit(access))
   function finishAnimation() {
     for (const [id, t] of timers)
       if (t.ms <= 1000) {
@@ -96,6 +97,7 @@ function fixture() {
   }
   return {
     game,
+    access,
     pending,
     animation,
     name,
@@ -173,5 +175,18 @@ test('switching user during a request discards the old wallet and result', async
   fresh.resolve(response())
   await flush()
   assert.equal(f.game.data.value.balance, 500)
+  f.close()
+})
+
+test('closed launch never fetches a private round or submits a wager; opening loads the saved round', async () => {
+  const f = fixture(false)
+  assert.equal(f.pending.length, 0)
+  assert.equal(await f.game.play('start'), false)
+  f.access.value = true
+  await flush()
+  assert.equal(f.pending.length, 1)
+  f.pending.shift().resolve(response(0))
+  await flush()
+  assert.equal(f.game.game.value.revision, 0)
   f.close()
 })
