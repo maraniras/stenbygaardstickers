@@ -102,6 +102,7 @@ export interface EconomyRecord extends EconomyPublic {
   jackDailyWagers?: { day: string; amount: number }
   casinoDaily?: { day: string; netLoss: number }
   jackStats?: import('./jackStats').JackStats
+  banansplit?: import('./banansplit').SplitGame
   bananjack?: import('./bananjack').JackGame
   version: 1
   claims: Record<string, true>

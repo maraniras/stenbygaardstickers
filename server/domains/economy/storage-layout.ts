@@ -13,6 +13,7 @@ const GAME_FIELDS = [
   'advent',
   'slotGame',
   'bananjack',
+  'banansplit',
   'rouletteGame',
 ] as const
 export type StoredWallet = Partial<EconomyRecord> & {

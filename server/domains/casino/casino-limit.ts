@@ -5,13 +5,24 @@ import { gameDay, nextGameReset } from '../../../shared/utils/game-day'
 
 type BudgetRecord = Pick<
   EconomyRecord,
-  'bananjack' | 'rouletteGame' | 'history' | 'jackDailyWagers' | 'slotGame' | 'casinoDaily'
+  | 'banansplit'
+  | 'bananjack'
+  | 'rouletteGame'
+  | 'history'
+  | 'jackDailyWagers'
+  | 'slotGame'
+  | 'casinoDaily'
 >
 function reservedJackStake(record: BudgetRecord) {
   return record.bananjack?.status === 'playing' ? record.bananjack.staked : 0
 }
 function reservedStake(record: BudgetRecord) {
-  return reservedJackStake(record) + (record.rouletteGame?.pending?.total ?? 0)
+  const split = record.banansplit
+  const splitStake =
+    split?.status === 'playing'
+      ? split.bowls.filter((bowl) => bowl.status === 'active').length * split.unit
+      : 0
+  return reservedJackStake(record) + (record.rouletteGame?.pending?.total ?? 0) + splitStake
 }
 /** One-time migration: legacy gross counters are complete even if history was trimmed.
  * Only known casino payouts reduce them; unrelated credits never fund the limit. */

@@ -34,6 +34,7 @@ export default defineNuxtPlugin(() => {
         useState<boolean>('daily-game-animation').value ||
         useState<boolean>('bananjack-animation').value ||
         useState<boolean>('slot-animation').value ||
+        useState<boolean>('banansplit-animation').value ||
         useState<boolean>('roulette-animation').value ||
         useState<boolean>('crossword-animation').value ||
         useState<boolean>('crossword-completion-open').value ||

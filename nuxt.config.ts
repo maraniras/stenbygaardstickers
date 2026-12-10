@@ -8,6 +8,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       banandittenEnabled: true,
+      banansplitEnabled: true,
       bananjackEnabled: true,
     },
   },

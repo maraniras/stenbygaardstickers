@@ -40,7 +40,7 @@ export function featureForPath(path: string): FeatureId | undefined {
   if (/^\/(?:api\/games\/crossword|spil\/(?:krydsord|oevrige))(?:\/|$)/.test(path))
     return 'crosswords'
   if (
-    /^\/(?:api\/games\/(?:bananjack|slots|roulette)|spil\/(?:casino|bananjack|bananditten|roulette))(?:\/|$)/.test(
+    /^\/(?:api\/games\/(?:bananjack|banansplit|slots|roulette)|spil\/(?:casino|bananjack|banansplit|bananditten|roulette))(?:\/|$)/.test(
       path,
     )
   )

@@ -3,7 +3,7 @@ import { SLOT_RTP } from '../../../shared/utils/slots'
 useHead({ title: 'Casino · Stenbygaard Stickers' })
 const { walletState: state } = useEconomy()
 const { season: christmasSeason } = useChristmasGames()
-const { bananjackEnabled, banandittenEnabled } = useRuntimeConfig().public
+const { bananjackEnabled, banandittenEnabled, banansplitEnabled } = useRuntimeConfig().public
 </script>
 
 <template>
@@ -57,6 +57,23 @@ const { bananjackEnabled, banandittenEnabled } = useRuntimeConfig().public
       Find din plads rundt om bordet.
       <template #art><CasinoMenuArt kind="roulette" /></template>
     </CompactGameCard>
+    <CompactGameCard
+      title="Banansplit"
+      kind="split"
+      :to="banansplitEnabled ? '/spil/banansplit' : undefined"
+      :action="banansplitEnabled ? 'Spil nu' : 'Kommer snart'"
+      meta="30–150 🍌 fordelt på tre skåle"
+    >
+      <template #status><span class="table-label">TRE SKÅLE · DIT VALG</span></template>
+      Byg desserten. Spis gevinsten. Undgå rådden topping.
+      <template #art
+        ><span
+          class="split-menu-art"
+          aria-hidden="true"
+          >🍨</span
+        ></template
+      >
+    </CompactGameCard>
     <NuxtLink
       class="daily-link"
       to="/spil"
@@ -66,6 +83,12 @@ const { bananjackEnabled, banandittenEnabled } = useRuntimeConfig().public
   </div>
 </template>
 <style scoped>
+.split-menu-art {
+  font-size: 64px;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
 .casino-page {
   max-width: 480px;
   margin: 0 auto;

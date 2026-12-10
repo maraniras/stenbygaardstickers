@@ -16,9 +16,11 @@ export function useEconomy(options: { daily?: boolean } = {}) {
   const loading = useState('economy-loading', () => false)
   const { availability } = useDailyAvailability()
   const crosswordAnimation = useState('crossword-animation', () => false)
+  const splitAnimation = useState('banansplit-animation', () => false)
+  const balanceAnimation = computed(() => crosswordAnimation.value || splitAnimation.value)
 
   function apply(response: DailyResponse | WalletResponse) {
-    if (crosswordAnimation.value && name.value) {
+    if (balanceAnimation.value && name.value) {
       delayedWallet = { owner: name.value, response }
       return
     }
@@ -91,7 +93,7 @@ export function useEconomy(options: { daily?: boolean } = {}) {
       )
       if (name.value && (walletState.value || state.value))
         response[name.value.toLocaleLowerCase('da')] = (walletState.value || state.value)!.wallet
-      else if (name.value && crosswordAnimation.value) {
+      else if (name.value && balanceAnimation.value) {
         const key = name.value.toLocaleLowerCase('da')
         if (people.value[key]) response[key] = people.value[key]!
         else delete response[key]
@@ -132,7 +134,7 @@ export function useEconomy(options: { daily?: boolean } = {}) {
   if (import.meta.client && !started) {
     started = true
     watch(
-      crosswordAnimation,
+      balanceAnimation,
       (active) => {
         if (active || !delayedWallet) return
         const pending = delayedWallet

@@ -12,6 +12,7 @@ const { people: economy, loading: economyLoading } = useEconomy()
 const gameAnimation = useState('daily-game-animation', () => false)
 const jackAnimation = useState('bananjack-animation', () => false)
 const slotAnimation = useState('slot-animation', () => false)
+const splitAnimation = useState('banansplit-animation', () => false)
 const rouletteAnimation = useState('roulette-animation', () => false)
 const crosswordAnimation = useState('crossword-animation', () => false)
 const crosswordCompletionOpen = useState('crossword-completion-open', () => false)
@@ -68,6 +69,7 @@ const blocked = computed(
     gameAnimation.value ||
     jackAnimation.value ||
     slotAnimation.value ||
+    splitAnimation.value ||
     rouletteAnimation.value ||
     crosswordAnimation.value ||
     crosswordCompletionOpen.value ||

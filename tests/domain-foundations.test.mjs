@@ -4,7 +4,7 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import { readFileSync } from 'node:fs'
 import { setup } from './helpers/economy-harness.mjs'
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 
 for (const remote of [false, true]) {
   test(`legacy wallets migrate without losing games or the oldest receipt; journal survives the recent-history cap (${remote ? 'Redis' : 'local'})`, async () => {
@@ -237,6 +237,7 @@ test('ordinary navigation loads only wallet data; daily pages opt in and release
     {
       exports,
       ref,
+      computed,
       watch,
       Date,
       console,
@@ -277,6 +278,12 @@ test('ordinary navigation loads only wallet data; daily pages opt in and release
   assert.equal(plain.people.value.test.balance, 500)
   states.get('crossword-animation').value = false
   assert.equal(plain.walletState.value.wallet.balance, 750)
+  states.get('banansplit-animation').value = true
+  wallet.wallet = { balance: 900 }
+  await plain.reload()
+  assert.equal(plain.walletState.value.wallet.balance, 750)
+  states.get('banansplit-animation').value = false
+  assert.equal(plain.walletState.value.wallet.balance, 900)
   exports.useEconomy({ daily: true })
   await mounts[0]()
   assert.ok(calls.includes('/api/economy/me'))

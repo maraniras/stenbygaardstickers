@@ -9,6 +9,7 @@ const badgeSheet = useState('badge-sheet-open', () => false)
 const dailyAnimation = useState('daily-game-animation', () => false)
 const jackAnimation = useState('bananjack-animation', () => false)
 const slotAnimation = useState('slot-animation', () => false)
+const splitAnimation = useState('banansplit-animation', () => false)
 const rouletteAnimation = useState('roulette-animation', () => false)
 const giftOpen = useState('advent-gift-open', () => false)
 const prizesOpen = useState('advent-prizes-open', () => false)
@@ -31,6 +32,7 @@ watchEffect(() => {
     dailyAnimation.value ||
     jackAnimation.value ||
     slotAnimation.value ||
+    splitAnimation.value ||
     rouletteAnimation.value ||
     giftOpen.value ||
     prizesOpen.value ||

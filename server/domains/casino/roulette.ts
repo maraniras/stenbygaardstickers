@@ -284,6 +284,7 @@ export async function rouletteView(
         'casinoDaily',
         'rouletteGame',
         'bananjack',
+        'banansplit',
         'slotGame',
         'history',
         'jackDailyWagers',

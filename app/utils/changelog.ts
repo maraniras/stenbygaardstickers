@@ -18,6 +18,20 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.0.0',
+    notes: [],
+    sections: [
+      {
+        title: 'Banansplit',
+        items: [
+          'Et nyt casinospil med tre skåle banana split. Byg hver skål større med gode toppings, og tag gevinsterne hjem hver for sig.',
+          'En rådden topping taber kun den pågældende skål. Efter fem gode toppings indløses skålen automatisk.',
+          'Runden følger dig på tværs af enheder og indgår i casinoets fælles dagsgrænse.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.0.0.3',
     date: '2026-12-09',
     notes: [],
