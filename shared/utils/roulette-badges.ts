@@ -75,16 +75,10 @@ export function rouletteBadges(economy?: EconomyPublic): Badge[] {
     make(
       'roulette-rounds',
       '🎡',
-      [
-        'Første rotation',
-        'Med i svinget',
-        'Fast ved hjulet',
-        'Hjulets stamgæst',
-        'Rouletteinventar',
-      ],
+      ['Første rotation', 'Med i svinget', 'Fast ved hjulet', 'Hjulets stamgæst', 'Bananinventar'],
       [1, 10, 50, 100, 250],
       stats.rounds,
-      'Afsluttede roulette-runder med indsats',
+      'Afsluttede runder i Bananhjulet med indsats',
     ),
     make(
       'roulette-wins',
@@ -92,7 +86,7 @@ export function rouletteBadges(economy?: EconomyPublic): Badge[] {
       ['Første gevinst', 'Vinderkurs', 'Medvind', 'Hjulet makker ret', 'Banken bæver'],
       [1, 10, 25, 50, 100],
       stats.wins,
-      'Roulette-runder med nettooverskud',
+      'Runder i Bananhjulet med nettooverskud',
     ),
     make(
       'roulette-straight',
@@ -100,7 +94,7 @@ export function rouletteBadges(economy?: EconomyPublic): Badge[] {
       ['Lige på tallet'],
       [1],
       stats.straightWins,
-      'Vind på et enkelt tal i roulette',
+      'Vind på et enkelt tal i Bananhjulet',
     ),
     make(
       'roulette-zero',
@@ -116,7 +110,7 @@ export function rouletteBadges(economy?: EconomyPublic): Badge[] {
       ['Fuldtræffer'],
       [500],
       stats.biggestWin,
-      'Vind mindst 500 bananer netto i én roulette-runde',
+      'Vind mindst 500 bananer netto i én runde i Bananhjulet',
     ),
   ]
 }

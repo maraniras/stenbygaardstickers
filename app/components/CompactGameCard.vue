@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
-defineProps<{
+const props = defineProps<{
   title: string
   to?: string
   kind: string
@@ -8,6 +8,7 @@ defineProps<{
   meta?: string
   completed?: boolean
 }>()
+const titleParts = computed(() => props.title.match(/^(Banana|Banan)(.*)$/i))
 </script>
 <template>
   <component
@@ -23,7 +24,12 @@ defineProps<{
       >
         <slot name="status" />
       </div>
-      <h2>{{ title }}</h2>
+      <h2>
+        <template v-if="titleParts"
+          ><span class="banana-name">{{ titleParts[1] }}</span
+          >{{ titleParts[2] }}</template
+        ><template v-else>{{ title }}</template>
+      </h2>
       <p
         v-if="$slots.default"
         class="description"
@@ -92,6 +98,9 @@ h2 {
   margin: 0;
   overflow-wrap: anywhere;
 }
+.banana-name {
+  color: var(--game-name-accent, light-dark(#89551b, #f5cb70));
+}
 .description {
   margin: 7px 0 0;
   color: var(--muted);
@@ -132,6 +141,7 @@ h2 {
 .jack,
 .slots,
 .roulette {
+  --game-name-accent: #f5cb70;
   color: #fff8e8;
   border-color: #cda75f55;
   --muted: #e2d7bd;

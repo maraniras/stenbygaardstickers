@@ -5,7 +5,7 @@ defineProps<{ stats: RouletteStats }>()
 <template>
   <CasinoProfileStats
     v-if="stats.rounds > 0"
-    title="Roulette"
+    title="Bananhjulet"
     image="/badges/custom/roulette-rounds.webp"
     :summary="`${stats.rounds.toLocaleString('da-DK')} runder · ${stats.wins.toLocaleString('da-DK')} med overskud`"
     :rows="[

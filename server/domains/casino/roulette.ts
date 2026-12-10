@@ -61,7 +61,7 @@ export function cleanRouletteRequest(body: unknown): RouletteRequest {
     !Array.isArray(value.bets) ||
     value.bets.length > 10
   )
-    throw createError({ statusCode: 400, statusMessage: 'Ugyldig rouletteindsats.' })
+    throw createError({ statusCode: 400, statusMessage: 'Ugyldig indsats i Bananhjulet.' })
   const seen = new Set<string>()
   const bets: RouletteBet[] = value.bets
     .map((bet) => {
@@ -148,7 +148,7 @@ export function placeRouletteBets(
     record.history.unshift({
       id: `roulette:${request.round}:${current.revision}:stake`,
       amount: -additional,
-      label: additional > 0 ? 'Roulette · indsats' : 'Roulette · indsats tilbage',
+      label: additional > 0 ? 'Bananhjulet · indsats' : 'Bananhjulet · indsats tilbage',
       at: now.toISOString(),
     })
   record.history = record.history.slice(0, 250)
@@ -177,7 +177,7 @@ export async function settleRouletteRecord(
       record.history.unshift({
         id: `roulette:${pending.round}:payout`,
         amount: payout,
-        label: `Roulette · ${number}`,
+        label: `Bananhjulet · ${number}`,
         at: at.toISOString(),
       })
     const stats = current.stats

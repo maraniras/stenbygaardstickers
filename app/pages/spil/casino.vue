@@ -47,7 +47,7 @@ const { bananjackEnabled, banandittenEnabled, banansplitEnabled } = useRuntimeCo
       <template #art><CasinoMenuArt kind="slots" /></template>
     </CompactGameCard>
     <CompactGameCard
-      title="Roulette"
+      title="Bananhjulet"
       kind="roulette"
       to="/spil/roulette"
       action="Spil nu"

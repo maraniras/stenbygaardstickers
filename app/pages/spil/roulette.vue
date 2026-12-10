@@ -2,7 +2,7 @@
 import { ROULETTE_CHIPS, rouletteColour, rouletteSpotLabel } from '../../../shared/utils/roulette'
 import type { RouletteNumber } from '../../../shared/types/roulette'
 
-useHead({ title: 'Roulette · Stenbygaard Stickers' })
+useHead({ title: 'Bananhjulet · Stenbygaard Stickers' })
 const { name } = useUser()
 const {
   view,
@@ -120,7 +120,7 @@ function label(spot: string) {
       @close="pause.close"
     />
     <PageHeader
-      title="Roulette"
+      title="Bananhjulet"
       back-to="/spil/casino"
     >
       <template #actions>
@@ -133,7 +133,7 @@ function label(spot: string) {
 
     <section
       class="felt"
-      aria-label="Fælles roulettebord"
+      aria-label="Fælles bord i Bananhjulet"
     >
       <div class="table-heading">
         <span>AMERIKANSK · 0 + 00</span
@@ -310,7 +310,7 @@ function label(spot: string) {
       <div
         class="bet-board"
         role="group"
-        aria-label="Roulettebord: vælg felt til din indsats"
+        aria-label="Bananhjulet: vælg felt til din indsats"
       >
         <div
           class="colour-grid"

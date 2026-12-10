@@ -104,10 +104,10 @@ onBeforeUnmount(() => {
       result !== undefined
         ? isSettled
           ? `Hjulet viser ${result}`
-          : 'Roulettehjulet lander'
+          : 'Bananhjulet lander'
         : spinning
-          ? 'Roulettehjulet drejer. Resultatet afventes.'
-          : 'Amerikansk roulettehjul med 0 og 00'
+          ? 'Bananhjulet drejer. Resultatet afventes.'
+          : 'Bananhjulet med 0 og 00'
     "
   >
     <span
