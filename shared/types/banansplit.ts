@@ -1,6 +1,11 @@
 import type { CasinoDailyLimit } from './casino'
 
 export interface SplitStats {
+  financialRounds?: number
+  profitableRounds?: number
+  totalStaked?: number
+  totalPaid?: number
+  net?: number
   rounds: number
   maximumBowls: number
   perfectRounds: number
@@ -34,9 +39,13 @@ export interface SplitGame {
   /** Private, independently drawn future choices. Never returned to the browser. */
   toppings: number[][]
   statsRecorded?: boolean
+  statsFinancialRecorded?: boolean
   statsMaximums?: number
 }
-export type SplitPublic = Omit<SplitGame, 'toppings' | 'statsRecorded' | 'statsMaximums'>
+export type SplitPublic = Omit<
+  SplitGame,
+  'toppings' | 'statsRecorded' | 'statsMaximums' | 'statsFinancialRecorded'
+>
 export type SplitRequest =
   | { action: 'start'; id: string; previous: string | null; bet: number }
   | { action: 'choose'; id: string; revision: number; bowl: number; choice: number }

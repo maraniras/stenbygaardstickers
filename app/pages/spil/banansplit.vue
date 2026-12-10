@@ -10,6 +10,8 @@ definePageMeta({
 useHead({ title: 'Bananasplit · Stenbygaard Stickers' })
 const launch = useBananasplitLaunch()
 const {
+  soundEnabled,
+  toggleSound,
   name,
   ready,
   data,
@@ -258,6 +260,15 @@ async function choose(choice: number) {
         </p>
       </section>
       <CasinoLimit :limit="data.dailyLimit" />
+      <div class="split-tools">
+        <button
+          :aria-pressed="soundEnabled"
+          aria-label="Spillyd"
+          @click="toggleSound"
+        >
+          Lyd {{ soundEnabled ? 'til' : 'fra' }}
+        </button>
+      </div>
     </template>
     <AppDialog
       v-if="chosen !== null && selected"
@@ -401,6 +412,20 @@ async function choose(choice: number) {
   text-transform: uppercase;
   color: var(--title);
   font-weight: 800;
+}
+.split-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.split-tools button {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
 }
 .info-button {
   width: 40px;

@@ -6,6 +6,7 @@ import { SPLIT_BETS } from '../../shared/utils/banansplit'
 export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () => Promise<void>) {
   const { name, ready, refreshMe } = useUser()
   const economy = useEconomy()
+  const sound = useBananasplitSound()
   const data = ref<SplitResponse | null>(null)
   const busy = ref(false)
   const error = ref('')
@@ -55,12 +56,17 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
     authoritative = response
     if (animate && changed) {
       reveal.value = next?.lastAction ?? null
+      await nextTick()
+      if (!sameOwner(owner, token)) return false
+      if (next?.lastAction && next.lastAction.kind !== 'cashout') sound.result(next.lastAction.kind)
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       await pause(reduced ? 100 : next?.lastAction ? 950 : 350)
     }
     if (!sameOwner(owner, token)) return false
     data.value = response
     await nextTick()
+    if (animate && changed && next?.lastAction?.kind === 'cashout' && sameOwner(owner, token))
+      sound.result('cashout')
     clearTimeout(resetTimer)
     resetTimer = setTimeout(
       () => void refresh(),
@@ -111,6 +117,8 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
     animation.value = true
     error.value = ''
     reveal.value = null
+    sound.unlock()
+    if (action === 'choose') sound.choose()
     let updated = false
     try {
       const response = await $fetch<SplitResponse>('/api/games/banansplit', {
@@ -163,6 +171,7 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
     [name, ready, access],
     () => {
       revision++
+      sound.stop()
       clearTimeout(timer)
       cancelWait?.()
       cancelWait = undefined
@@ -182,6 +191,7 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
   })
   onBeforeUnmount(() => {
     alive = false
+    sound.stop()
     revision++
     clearTimeout(timer)
     cancelWait?.()
@@ -190,6 +200,8 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
     stop?.()
   })
   return {
+    soundEnabled: sound.enabled,
+    toggleSound: sound.toggle,
     name,
     ready,
     data,

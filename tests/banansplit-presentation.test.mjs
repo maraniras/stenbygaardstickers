@@ -38,6 +38,7 @@ const flush = async () => {
   await nextTick()
 }
 function fixture(allowed = true) {
+  const soundEvents = []
   const pending = [],
     timers = new Map(),
     name = ref('Anna'),
@@ -55,6 +56,22 @@ function fixture(allowed = true) {
     nextTick,
     require: (id) =>
       id.includes('refresh') ? { registerRefresh: () => () => {} } : { SPLIT_BETS: [15, 30, 45] },
+    useBananasplitSound: () => ({
+      enabled: ref(true),
+      toggle() {},
+      unlock() {
+        soundEvents.push('unlock')
+      },
+      choose() {
+        soundEvents.push('choose')
+      },
+      result(kind) {
+        soundEvents.push(kind)
+      },
+      stop() {
+        soundEvents.push('stop')
+      },
+    }),
     useUser: () => ({ name, ready, refreshMe: async () => {} }),
     useEconomy: () => ({
       reload: async () => {
@@ -103,6 +120,7 @@ function fixture(allowed = true) {
   }
   return {
     game,
+    soundEvents,
     access,
     pending,
     animation,
@@ -226,5 +244,32 @@ test('a rejected wager before launch does not attempt another game request', asy
   assert.equal(f.pending.length, 0)
   assert.equal(f.animation.value, false)
   assert.equal(f.game.error.value, '')
+  f.close()
+})
+
+test('result sounds wait for visible reveals; restored rounds remain silent', async () => {
+  const f = fixture()
+  f.pending.shift().resolve(response(0))
+  await flush()
+  assert.equal(
+    f.soundEvents.some((e) => ['good', 'rotten', 'cashout', 'maximum'].includes(e)),
+    false,
+  )
+  const pick = f.game.play('choose', 0, 0)
+  assert.equal(f.soundEvents.at(-1), 'choose')
+  f.pending.shift().resolve(response(1))
+  await flush()
+  assert.equal(f.game.reveal.value.kind, 'good')
+  assert.equal(f.soundEvents.at(-1), 'good')
+  f.finishAnimation()
+  await pick
+  const cash = f.game.play('cashout', 0)
+  f.pending.shift().resolve(response(2))
+  await flush()
+  assert.equal(f.soundEvents.includes('cashout'), false)
+  f.finishAnimation()
+  await cash
+  assert.equal(f.game.data.value.balance, 489)
+  assert.equal(f.soundEvents.at(-1), 'cashout')
   f.close()
 })

@@ -200,3 +200,46 @@ test('a saved finished round migrates once; no earlier deleted rounds are guesse
   assert.equal(r.bananasplitStats.rounds, 1)
   assert.equal(r.bananasplitStats.sourRounds, 1)
 })
+
+test('lifetime financial totals include only completed rounds, exclude badges and survive reload', () => {
+  const { a, r, start, act } = fixture()
+  start()
+  act('choose')
+  act('cashout')
+  assert.equal(r.bananasplitStats.financialRounds, 0)
+  act('choose', 1, 1)
+  act('choose', 2, 1)
+  assert.equal(r.bananasplitStats.net, -17)
+  assert.equal(r.bananasplitStats.totalStaked, 45)
+  assert.equal(r.bananasplitStats.totalPaid, 28)
+  start()
+  for (let b = 0; b < 3; b++) {
+    act('choose', b)
+    act('cashout', b)
+  }
+  a.settleEconomy(r, 'Tester', ctx, now)
+  assert.equal(r.bananasplitStats.financialRounds, 2)
+  assert.equal(r.bananasplitStats.profitableRounds, 1)
+  assert.equal(r.bananasplitStats.net, 22)
+  assert.equal(r.bananasplitStats.totalStaked, 90)
+  assert.equal(r.bananasplitStats.totalPaid, 112)
+  const before = JSON.stringify(r.bananasplitStats)
+  a.settleEconomy(r, 'Tester', ctx, now)
+  assert.equal(JSON.stringify(r.bananasplitStats), before)
+  assert.equal(a.publicEconomy(r).bananasplit.net, 22)
+  assert.equal(a.splitPublic(r).statsFinancialRecorded, undefined)
+})
+test('older achievement-only stats migrate only the latest preserved round, without inventing missing money', () => {
+  const { a, r, start, act } = fixture()
+  start()
+  for (let b = 0; b < 3; b++) act('choose', b, 1)
+  r.bananasplitStats.rounds = 5
+  for (const field of ['financialRounds', 'profitableRounds', 'totalStaked', 'totalPaid', 'net'])
+    delete r.bananasplitStats[field]
+  delete r.banansplit.statsFinancialRecorded
+  a.syncSplitAchievements(r)
+  a.syncSplitAchievements(r)
+  assert.equal(r.bananasplitStats.rounds, 5)
+  assert.equal(r.bananasplitStats.financialRounds, 1)
+  assert.equal(r.bananasplitStats.net, -45)
+})

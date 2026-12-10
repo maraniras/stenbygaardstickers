@@ -37,6 +37,7 @@ export const CHANGELOG: Release[] = [
           'En rådden topping taber kun den pågældende skål. Efter fem gode toppings indløses skålen automatisk.',
           'Bananasplit ligger øverst i casinoet og viser en nedtælling, når åbningsdatoen er klar. Du får en pushbesked, når spillet åbner.',
           'Runden følger dig på tværs af enheder og indgår i casinoets fælles dagsgrænse.',
+          'Nye spillyde kan slås fra. På profilen kan du følge dine runder, samlede netto og største gevinst i Bananasplit.',
           'Roulette hedder nu Bananhjulet. Casinoets spilnavne har fået et fælles udtryk med Banan eller Banana fremhævet.',
         ],
       },

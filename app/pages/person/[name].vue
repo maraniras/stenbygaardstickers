@@ -28,6 +28,9 @@ const displayName = computed(
 const stats = computed(() => statsFor(list.value))
 const jackStats = computed(() => economy.value[name.value.toLocaleLowerCase('da')]?.jack)
 const slotStats = computed(() => economy.value[name.value.toLocaleLowerCase('da')]?.slots)
+const bananasplitStats = computed(
+  () => economy.value[name.value.toLocaleLowerCase('da')]?.bananasplit,
+)
 const rouletteStats = computed(() => economy.value[name.value.toLocaleLowerCase('da')]?.roulette)
 const wordleStats = computed(() => economy.value[name.value.toLocaleLowerCase('da')]?.wordle)
 const { bannerFor } = useUsers()
@@ -239,6 +242,10 @@ watch(
       <SlotProfileStats
         v-if="slotStats?.spins"
         :stats="slotStats"
+      />
+      <BananasplitProfileStats
+        v-if="bananasplitStats?.rounds"
+        :stats="bananasplitStats"
       />
       <RouletteProfileStats
         v-if="rouletteStats?.rounds"
