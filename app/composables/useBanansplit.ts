@@ -3,7 +3,7 @@ import type { SplitResponse, SplitRequest, SplitResult } from '../../shared/type
 import { registerRefresh } from '../utils/refresh'
 import { SPLIT_BETS } from '../../shared/utils/banansplit'
 
-export function useBanansplit(access: Ref<boolean> = ref(true)) {
+export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () => Promise<void>) {
   const { name, ready, refreshMe } = useUser()
   const economy = useEconomy()
   const data = ref<SplitResponse | null>(null)
@@ -68,6 +68,13 @@ export function useBanansplit(access: Ref<boolean> = ref(true)) {
     )
     return true
   }
+  async function handleClosed(e: any) {
+    const status = e?.statusCode ?? e?.status ?? e?.data?.statusCode
+    if (status !== 403 || e?.data?.statusMessage !== 'Bananasplit kommer snart.') return false
+    error.value = 'Bananasplit kommer snart.'
+    await onClosed?.()
+    return true
+  }
   async function refresh() {
     if (!alive || !access.value || !name.value || !ready.value || busy.value) return
     const owner = revision,
@@ -81,7 +88,7 @@ export function useBanansplit(access: Ref<boolean> = ref(true)) {
       })
       if (await accept(response, owner, token)) error.value = ''
     } catch (e: any) {
-      if (sameOwner(owner, token))
+      if (sameOwner(owner, token) && !(await handleClosed(e)) && sameOwner(owner, token))
         error.value = e?.data?.statusMessage || 'Runden kunne ikke hentes. Prøv igen.'
     } finally {
       busy.value = false
@@ -122,6 +129,8 @@ export function useBanansplit(access: Ref<boolean> = ref(true)) {
         void shootConfetti('small')
     } catch (e: any) {
       if (sameOwner(owner, token)) {
+        if (await handleClosed(e)) return false
+        if (!sameOwner(owner, token)) return false
         error.value =
           e?.data?.statusMessage ||
           'Forbindelsen blev afbrudt. Hent runden igen — din indsats og dine valg er gemt, hvis de nåede frem.'

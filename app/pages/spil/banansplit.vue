@@ -23,7 +23,10 @@ const {
   animation,
   refresh,
   play,
-} = useBanansplit(launch.open)
+} = useBanansplit(launch.open, launch.reload)
+const waitingForLaunch = computed(
+  () => !launch.open.value || error.value === 'Bananasplit kommer snart.',
+)
 const rules = ref(false)
 const chosen = ref<number | null>(null)
 const selected = computed(() => (chosen.value === null ? null : game.value?.bowls[chosen.value]))
@@ -102,7 +105,7 @@ async function choose(choice: number) {
       label="Henter Bananasplit…"
     />
     <section
-      v-else-if="!launch.open.value"
+      v-else-if="waitingForLaunch"
       class="panel launch-panel"
     >
       <BananasplitArt :level="5" />
@@ -146,7 +149,7 @@ async function choose(choice: number) {
       label="Gør dine skåle klar…"
     />
     <div
-      v-if="error"
+      v-if="error && !waitingForLaunch"
       class="error"
       role="alert"
     >
@@ -159,7 +162,7 @@ async function choose(choice: number) {
         Hent runden igen
       </button>
     </div>
-    <template v-if="data && launch.open.value">
+    <template v-if="data && !waitingForLaunch">
       <section
         class="split-totals"
         aria-label="Rundens bananer"

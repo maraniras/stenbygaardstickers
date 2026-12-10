@@ -45,6 +45,7 @@ function fixture(allowed = true) {
     animation = ref(false)
   let timer = 0,
     reloads = 0,
+    closedReads = 0,
     disposed
   const context = {
     exports: {},
@@ -87,7 +88,12 @@ function fixture(allowed = true) {
   vm.runInNewContext(code, context)
   const access = ref(allowed)
   const scope = effectScope()
-  const game = scope.run(() => context.exports.useBanansplit(access))
+  const game = scope.run(() =>
+    context.exports.useBanansplit(access, async () => {
+      closedReads++
+      access.value = false
+    }),
+  )
   function finishAnimation() {
     for (const [id, t] of timers)
       if (t.ms <= 1000) {
@@ -102,6 +108,9 @@ function fixture(allowed = true) {
     animation,
     name,
     finishAnimation,
+    get closedReads() {
+      return closedReads
+    },
     get reloads() {
       return reloads
     },
@@ -188,5 +197,34 @@ test('closed launch never fetches a private round or submits a wager; opening lo
   f.pending.shift().resolve(response(0))
   await flush()
   assert.equal(f.game.game.value.revision, 0)
+  f.close()
+})
+
+test('closed response after a stale launch state refreshes launch metadata instead of showing a retry error', async () => {
+  const f = fixture()
+  f.pending
+    .shift()
+    .reject({ statusCode: 403, data: { statusMessage: 'Bananasplit kommer snart.' } })
+  await flush()
+  assert.equal(f.closedReads, 1)
+  assert.equal(f.access.value, false)
+  assert.equal(f.game.error.value, '')
+  assert.equal(f.pending.length, 0)
+  f.close()
+})
+test('a rejected wager before launch does not attempt another game request', async () => {
+  const f = fixture()
+  f.pending.shift().resolve(response(0))
+  await flush()
+  const play = f.game.play('choose', 0, 0)
+  f.pending
+    .shift()
+    .reject({ statusCode: 403, data: { statusMessage: 'Bananasplit kommer snart.' } })
+  assert.equal(await play, false)
+  await flush()
+  assert.equal(f.closedReads, 1)
+  assert.equal(f.pending.length, 0)
+  assert.equal(f.animation.value, false)
+  assert.equal(f.game.error.value, '')
   f.close()
 })
