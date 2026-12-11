@@ -3,6 +3,7 @@
 // ikon hver. Alle nuværende badges har eget motiv; indlæsningsfejl falder tilbage til flag/emoji.
 const SHARED: Record<string, string> = { jubilee: 'jubilee', year: 'year' }
 const NEW_DESIGN_ART = new Set([
+  'crossword-wins',
   'bananasplit-rounds',
   'bananasplit-cherry',
   'bananasplit-perfect',

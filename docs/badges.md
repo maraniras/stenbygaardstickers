@@ -288,4 +288,12 @@ Alle tre gives én gang. Tidligere gennemførelser af På Tværs #1 tæller ikke
 
 Bananer gives én gang pr. trin. Tier-point er samlede point, ikke point der lægges sammen. Rundebadges tæller først, når alle skåle er afgjort. En skål på maksimum kan udløse kirsebærbadgen, mens de andre fortsætter. Serveren gemmer tællere og kvitteringer atomisk med runden; genindlæsning eller dobbelttryk udløser ikke ekstra badges. Den senest gemte runde kan migreres én gang; ældre slettede runder rekonstrueres ikke.
 
-Næste ledige nummer: **x150**
+## Flere førstepladser i På Tværs
+
+| Nr. | Badge (id) | Krav | Bananer | Point |
+| --- | --- | --- | --- | --- |
+| x150 | På Tværs-mester (`crossword-wins`) | Vind 3 / 4 / 5 / 6 / 7 forskellige På Tværs som første korrekte løser | 250 / 350 / 500 / 750 / 1000 | 4 / 6 / 8 / 10 / 12 i alt |
+
+Tidligere serverregistrerede sejre tæller med. Kun én sejr pr. krydsord; gennemførelser efter vinderen tæller ikke. Bananer gives én gang pr. niveau, point er samlede point ved niveauet.
+
+Næste ledige nummer: **x151**

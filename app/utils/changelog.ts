@@ -18,6 +18,19 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.0.1',
+    notes: [],
+    sections: [
+      {
+        title: 'På Tværs-mester',
+        badges: ['crossword-wins'],
+        items: [
+          'En ny badgeserie belønner 3, 4, 5, 6 og 7 førstepladser i På Tværs. Tidligere registrerede sejre tæller også.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.1.0.0',
     date: '2026-12-11',
     push: {

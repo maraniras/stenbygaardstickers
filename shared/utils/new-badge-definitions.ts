@@ -1,6 +1,22 @@
 // Shared definitions for achievement rules, rewards, artwork and preview.
 export const NEW_BADGE_DEFINITIONS = [
   {
+    id: 'crossword-wins',
+    category: 'crosswords',
+    names: [
+      'På Tværs-mester',
+      'På Tværs-mester',
+      'På Tværs-mester',
+      'På Tværs-mester',
+      'På Tværs-mester',
+    ],
+    requirements: [3, 4, 5, 6, 7].map(
+      (wins) => `Bliv den første til at løse ${wins} forskellige På Tværs`,
+    ),
+    points: [4, 6, 8, 10, 12],
+    bananas: [250, 350, 500, 750, 1000],
+  },
+  {
     id: 'shop-first-purchase',
     category: 'community',
     names: ['Ny garderobe'],

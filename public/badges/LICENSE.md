@@ -28,3 +28,5 @@ SOFTWARE.
 ## Bananasplit · egne motiver
 
 Motiverne bananasplit-rounds, bananasplit-cherry, bananasplit-perfect, bananasplit-sour, bananasplit-careful og bananasplit-profit i custom/ og full/ er skabt til appen med den indbyggede imagegen. De er ikke Microsoft Fluent Emoji. Stilreferencer og prompts findes i docs/bananasplit-badge-art.json.
+
+På Tværs-mester (`crossword-wins`): eget motiv genereret med OpenAI imagegen, december 2026.

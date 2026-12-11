@@ -22,12 +22,12 @@ const wallet = (a) => {
 }
 const badges = (a, r) => a.badgesFor('Anna', [], {}, { economy: { anna: a.publicEconomy(r) } })
 
-test('catalog has 16 series / 36 levels, correct rewards and categories', () => {
+test('catalog has 17 series / 41 levels, correct rewards and categories', () => {
   const { api: a } = setup(false, ['shared/utils/profile-badge-categories.ts'])
-  assert.equal(a.NEW_BADGE_DEFINITIONS.length, 16)
+  assert.equal(a.NEW_BADGE_DEFINITIONS.length, 17)
   assert.equal(
     a.NEW_BADGE_DEFINITIONS.reduce((sum, d) => sum + d.names.length, 0),
-    36,
+    41,
   )
   for (const d of a.NEW_BADGE_DEFINITIONS) {
     assert.equal(a.badgeCategory(d.id), d.category)
@@ -38,6 +38,9 @@ test('catalog has 16 series / 36 levels, correct rewards and categories', () => 
     r.crosswordUnaidedAt = now.toISOString()
     r.crosswordCompletions = Object.fromEntries(
       Array.from({ length: 25 }, (_, i) => [String(i), now.toISOString()]),
+    )
+    r.crosswordWins = Object.fromEntries(
+      Array.from({ length: 7 }, (_, i) => [String(i), now.toISOString()]),
     )
     trade(a, r, 'buy', 'buy', 1)
     Object.assign(r.marketProgress.stats, {
@@ -240,3 +243,36 @@ test('new tiers pay every reached reward once, total points do not sum tier tota
   assert.ok(route.includes('409'))
   assert.ok(route.includes('applyConfirmedMarketTrade'))
 })
+
+for (const remote of [false, true])
+  test(`crossword wins count first-place receipts once, not completions (${remote})`, async () => {
+    const { api: a } = setup(remote)
+    a.economyContext = async () => context
+    await a.mutateEconomy('Anna', (r) => {
+      r.claims.welcome = true
+      r.crosswordCompletions = Object.fromEntries(
+        Array.from({ length: 10 }, (_, i) => ['done-' + i, now.toISOString()]),
+      )
+      r.crosswordWins = { first: now.toISOString(), second: now.toISOString() }
+    })
+    let r = await a.readEconomy('Anna')
+    assert.equal(badges(a, r).find((b) => b.id === 'crossword-wins').earned, false)
+    for (let wins = 3; wins <= 7; wins++) {
+      await a.mutateEconomy('Anna', (wallet) => {
+        wallet.crosswordWins['winner-' + wins] = now.toISOString()
+      })
+      await Promise.all(Array.from({ length: 3 }, () => a.syncEconomy('Anna', context)))
+      r = await a.readEconomy('Anna')
+      const badge = badges(a, r).find((b) => b.id === 'crossword-wins')
+      assert.equal(badge.level, wins - 2)
+      assert.equal(badge.value, wins)
+      assert.equal(badge.points, [4, 6, 8, 10, 12][wins - 3])
+      assert.equal(r.history.filter((t) => t.id === 'badge:crossword-wins:' + (wins - 2)).length, 1)
+    }
+    assert.equal(
+      r.history
+        .filter((t) => t.id.startsWith('badge:crossword-wins:'))
+        .reduce((n, t) => n + t.amount, 0),
+      2850,
+    )
+  })
