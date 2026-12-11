@@ -1,6 +1,20 @@
 <script setup lang="ts">
 import { NEW_BADGE_DEFINITIONS } from '../../shared/utils/new-badge-definitions'
 import type { Badge } from '../../shared/utils/badges'
+import { BANANASPLIT_BADGES } from '../../shared/utils/bananasplit-badges'
+
+const definitions = [
+  ...NEW_BADGE_DEFINITIONS,
+  ...BANANASPLIT_BADGES.map((badge) => ({
+    id: badge.id,
+    names: badge.thresholds.map(() => badge.name),
+    requirements: badge.thresholds.map((threshold) =>
+      badge.id === 'bananasplit-rounds' ? `${badge.about}: ${threshold}` : badge.about,
+    ),
+    points: badge.points,
+    bananas: badge.bananas,
+  })),
+]
 
 const props = defineProps<{ ids: string[] }>()
 const selected = ref<Badge>()
@@ -8,12 +22,10 @@ const zoom = ref(false)
 watch(selected, () => {
   zoom.value = false
 })
-const definition = computed(() =>
-  NEW_BADGE_DEFINITIONS.find((badge) => badge.id === selected.value?.id),
-)
+const definition = computed(() => definitions.find((badge) => badge.id === selected.value?.id))
 const badges = computed(() =>
   props.ids.flatMap((id): Badge[] => {
-    const definition = NEW_BADGE_DEFINITIONS.find((badge) => badge.id === id)
+    const definition = definitions.find((badge) => badge.id === id)
     if (!definition) return []
     return [
       {
