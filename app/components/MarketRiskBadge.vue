@@ -34,7 +34,7 @@ const label = computed(() => ({ low: 'Lav', medium: 'Mellem', high: 'Høj' })[pr
   align-items: center;
   gap: 5px;
   width: fit-content;
-  max-width: 100%;
+  flex-shrink: 0;
   padding: 4px 7px;
   margin-top: 5px;
   border: 1px solid currentColor;

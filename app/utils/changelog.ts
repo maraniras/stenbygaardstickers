@@ -22,6 +22,12 @@ export const CHANGELOG: Release[] = [
     notes: [],
     sections: [
       {
+        title: 'Bananbørsen',
+        items: [
+          'Firmalisten giver lange firmanavne mere plads, viser risikobadges uden overlap og bruger den korte status Lukket.',
+        ],
+      },
+      {
         title: 'På Tværs-mester',
         badges: ['crossword-wins'],
         items: [
