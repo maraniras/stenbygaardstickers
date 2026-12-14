@@ -14,6 +14,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 - **Revision 14:** Øen er delt i **sektioner**, man zoomer ind på (se Sektioner nedenfor). Saltværket ligger et stykke længere væk fra Bananplantagen, og Havnevejen svinger nu blødt fra hovedvejen op langs havnen uden hak.
 - **Revision 15:** Gården starter samme sted, som den ender: laden står, hvor Kostalden kommer til at ligge, med høballer ved siden af, og de første marker ligger, hvor Hvedemarken, Kartoffelmarken og Bygmarken ligger i slutbilledet (nord for hovedvejen). Gården vokser derfra i stedet for at flytte.
 - **Revision 16 (starttilstand = niveau 0):** Gården har ingen marker, kun et lille gårdhus (niveau 1) på Gårdhusets plads og en trampesti op til det, der hvor indkørslen kommer senere. Havnen er i stykker: en halvt sammenfalden træbro med manglende planker, skæve pæle og et sunket skib. Stranden er tom med en forladt træ-robåd på sandet (parasoller og livredder kommer senere). Fyret er en slukket ruin uden lys (forslag til niveau 0: det gamle fyr, der skal genopbygges). Der er ingen vej op på Col du Bananier og ingen cykelryttere; Kaffevognen på toppen er uændret.
+- **Revision 19:** **Norsk Offshore**, en boreplatform ude i havet nordøst for Byen, med 3 trin. Den hører til samme firma som aktien Norsk Offshore (NO) på Bananbørsen og er bygget efter dets logo. Platformen er sin egen sektion i slutbilledet med et trin-panel. Klik ude på havet rammer nu vandoverfladen, så man kan trykke på platformen.
 - **Revision 18:** Gården får **Laden** med 10 trin, fra et skævt træskur til Storladen. Laden er lageret til varer og står samme sted i start og slut, mellem Siloerne og Kostalden. Inde i Gården kan man vælge trin 1–10 i et panel. Den sorte låste mark er fjernet helt, og gårdspladsen ryddes for træer fra start.
 - **Revision 17:** Visningen drejer ikke længere rundt af sig selv (knappen Drej slår det til). I starten står Møllen stille med en revet vinge, og grusvejen går op til den fra start. Stranden er fyldt med affald (flasker, dåser, plastikposer, bøjer, dæk, net, kasser og tønder), som ryddes, når Stranden bygges op. De stiplede byggefelter i Byen og på toppen af Col du Bananier er fjernet.
 - **Revision 8:** Citronlunden ligger ved Appelsinlunden. Forgreningen mod byen og fyret er et rigtigt T-kryds. Skovhuggeren og Savværket ligger i det sydlige Hårskoven ved en ny skovvej, der går fra havnen op til Sneskoven med **Langrendscentret** og en **langrendsløjpe**. Risteriet ligger på den anden side af kaffeterrasserne for enden af en smal vej forbi Møllen. Vejen op ad bjerget og de små veje har ingen midterstriber.
@@ -74,6 +75,7 @@ Dette er et katalog over alt, man skal kunne bygge og opgradere på øen. Det br
 | Træ | Skovhugger | Planker (Savværket) og papir (Papirmøllen) |
 | Sten | Rydning af sten og klipper | Byggematerialer |
 | Papir + lim + maling | | **Stickers** (Stickertrykkeriet) |
+| Råolie | Norsk Offshore (boreplatformen) | Store ordrer og containerskibe; dyr vare, kun fra højt ø-niveau |
 
 - **Salgssteder** gør varer til ø-mønter og turister: Caféen (kaffe, vafler, kage), Juicebaren (juice, smoothies), Ølbaren (øl og vin) og Fiskehuset.
 - **Ordrer** kommer fra Torvet, Ordrebåden og Containerskibene.
@@ -288,6 +290,18 @@ Hver opgradering koster ø-mønter og materialer, fx planker, sten og senere st�
 | Færgeterminalen | Venteskur → billetkontor → terminal med gangbro | 3 | 18 |
 | Ekspeditionsskibet | Sejler til lande med stickers og giver souvenirs | 3 | 24 |
 
+### 9b. Norsk Offshore: boreplatformen ude i havet
+
+En boreplatform ude i havet nordøst for Byen. Den hører til samme firma som aktien **Norsk Offshore (NO)** på Bananbørsen og ligner firmaets logo: mørkeblå ben med gule bånd, rødt boretårn, gul kran, norsk flag og en dråbe sort guld. Platformen er sin egen sektion og kan først ses fra et højt ø-niveau.
+
+| Trin | Udseende | Funktion | Ø-niveau |
+|---|---|---|---|
+| 1 Prøveboringen | Lille jack-up-rig på fire ben, kort boretårn, container og forsyningsbåd | Lidt råolie | 35 (forslag) |
+| 2 Boreplatformen | Højt boretårn med blinkende lys, kran, beboelsesmodul med kontroltårn, tanke og firmaskilt | Mere råolie og større olieordrer | 40 (forslag) |
+| 3 Norsk Offshore-feltet | Seks ben, boretårn på eget dæk, to kraner (den ene med en dråbe sort guld), helikopterdæk, flammetårn og et tankskib | Mest råolie og fast tankskibsordre | 45 (forslag) |
+
+**Kobling til Bananbørsen (forslag):** platformen kan vise dagens kurs på NO og være en genvej til Bananbørsen, ligesom vartegnene i Byen er genveje til appens spil.
+
 ### 10. Stranden
 
 | Bygning | Funktion | Trin | Ø-niveau |
@@ -321,7 +335,7 @@ Casinoet er flyttet fra strandpromenaden til Byen som Stenbygaard Casino.
 |---|---|---|
 | Lancering | 1–20 | Byens kerne med Rådhus, Torv, Bibliotek, Tivoli, Pieren med lykkehjulet, Bananbanken og Stenbygaard Casino. Hele gården med frugt og juice, Bageriet med vafler og Mejeriet. Caféen trin 1–2, banan- og kaffeplantagen og Risteriet. Radio Stenbygaard og bistaderne. Den lille øfærge og kutteren. Kajakudlejningen, Broen og Fyret trin 1, Havnen trin 1–3 med færger, Juicebaren, Surfskolen og hele stickerkæden |
 | Bølge 2 | 21–30 | Handelshavnen med Ordrebåden og ekspeditioner, Saltværket og Fiskehuset, Østersbanken, Stickermuseet, Emil-statuen, Fyret trin 2, Caféen trin 3, etageejendomme. Byg, Bryghuset og Ølbaren, Citronlunden, Vinmarken og Vineriet |
-| Bølge 3 | 31–40 | Containerhavnen, Sejlklubben, Velodromen, Svævebanen (måske) og højhuse |
+| Bølge 3 | 31–40 | Containerhavnen, Sejlklubben, Velodromen, Svævebanen (måske), højhuse og Norsk Offshore trin 1–2 |
 | Bølge 4 | 41–50 | Festivalpladsen, Fyrcentret, Stenbygaard Tower, Undervandsrestauranten (måske) og skyskrabere |
 
 ## Slutbilledet i 3D-skitsen (8. december 2026)

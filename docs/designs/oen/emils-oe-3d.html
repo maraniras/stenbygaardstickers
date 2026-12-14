@@ -45,6 +45,16 @@ body[data-zone="Col du Bananier"] #cafeUi{display:block}
 #cafeUi button:active{transform:translateY(2px)}
 #cafeUi .cd{margin:8px 0 0;font-size:13px;line-height:1.35;font-weight:600;opacity:.92}
 @media (max-width:640px){#cafeUi{top:auto;right:16px;left:16px;width:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px)}body[data-zone="Col du Bananier"] .hud p{display:none}}
+#offUi{display:none;position:fixed;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:min(330px,calc(100vw - 32px));background:rgba(15,35,45,.74);color:#fff;border-radius:18px;padding:10px 12px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+body[data-zone="Norsk Offshore"] #offUi{display:block}
+#offUi .ct{margin:0 0 6px;font-weight:800;font-size:17px}
+#offUi .cb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#offUi button{min-height:44px;border:0;border-radius:12px;font:800 14px "Baloo 2",system-ui,sans-serif;color:#fff;background:#4f6f80;box-shadow:0 3px 0 #34505e;cursor:pointer;padding:0 4px}
+#offUi button[aria-pressed=true]{background:#e08a1e;box-shadow:0 3px 0 #a5600c}
+#offUi button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#offUi button:active{transform:translateY(2px)}
+#offUi .cd{margin:8px 0 0;font-size:13px;line-height:1.35;font-weight:600;opacity:.92}
+@media (max-width:640px){#offUi{top:auto;right:16px;left:16px;width:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px)}body[data-zone="Norsk Offshore"] .hud p{display:none}}
 #ladeUi{display:none;position:fixed;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:min(330px,calc(100vw - 32px));background:rgba(15,35,45,.74);color:#fff;border-radius:18px;padding:10px 12px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
 body[data-zone="Gården"] #ladeUi{display:block}
 #ladeUi .ct{margin:0 0 6px;font-weight:800;font-size:17px}
@@ -69,6 +79,7 @@ body[data-zone="Gården"] #ladeUi{display:block}
 <p class="cd" id="cafeDesc"></p></div>
 <div class="bar">
 <div id="ladeUi" role="group" aria-label="Laden – opgraderingstrin"><p class="ct">Laden <span id="ladeCap"></span></p><div class="cb"><button type="button" data-l="0" aria-pressed="true" aria-label="Trin 1">1</button><button type="button" data-l="1" aria-pressed="false" aria-label="Trin 2">2</button><button type="button" data-l="2" aria-pressed="false" aria-label="Trin 3">3</button><button type="button" data-l="3" aria-pressed="false" aria-label="Trin 4">4</button><button type="button" data-l="4" aria-pressed="false" aria-label="Trin 5">5</button><button type="button" data-l="5" aria-pressed="false" aria-label="Trin 6">6</button><button type="button" data-l="6" aria-pressed="false" aria-label="Trin 7">7</button><button type="button" data-l="7" aria-pressed="false" aria-label="Trin 8">8</button><button type="button" data-l="8" aria-pressed="false" aria-label="Trin 9">9</button><button type="button" data-l="9" aria-pressed="false" aria-label="Trin 10">10</button></div><p class="cd" id="ladeDesc"></p></div>
+<div id="offUi" role="group" aria-label="Norsk Offshore – opgraderingstrin"><p class="ct">Norsk Offshore</p><div class="cb"><button type="button" data-o="0" aria-pressed="false">1 · Prøveboring</button><button type="button" data-o="1" aria-pressed="false">2 · Platform</button><button type="button" data-o="2" aria-pressed="true">3 · Feltet</button></div><p class="cd" id="offDesc"></p></div>
 <button id="bBack" type="button">← Overblik</button>
 <button id="bEmil" type="button" aria-pressed="false">Vis Emil</button>
 <button id="bNames" type="button" aria-pressed="true">Navne</button>
@@ -518,6 +529,7 @@ const SECTIONS=[
     end:[[100,45],[106,30],[120,25],[140,28],[162,35],[188,44],[205,56],[180,55],[150,58],[132,72],[130,90],[118,86],[115,70],[105,62]]},
   {name:'Hårskoven',lbl:[50,74,2.6],now:circ(64,80,24),
     end:[[8,80],[18,60],[34,40],[54,25],[80,18],[95,22],[106,30],[100,45],[105,62],[90,60],[80,66],[72,85],[66,100],[62,110],[48,104],[30,110],[32,98],[30,80]]},
+  {name:'Norsk Offshore',lbl:[238,40,4.6],now:null,end:circ(238,40,12)},
   {name:'Sneskoven',lbl:[112,12,3],now:null,
     end:[[80,18],[84,6],[98,-2],[126,-2],[142,6],[146,18],[140,28],[120,25],[106,30],[95,22]]}];
 for(const s of SECTIONS)if(!('now' in s))s.now=s.end;
@@ -580,13 +592,13 @@ function stepFly(dt){if(!fly)return false;fly.t+=dt;const k=fly.dur?ease(Math.mi
 function clampZone(){if(fly)return;if(!zone)return clampFree();const tp=controls.target,qx=tp.x/K+C,qy=tp.z/K+C;
   if(!inPoly(zone.poly,qx,qy)){const [nx,ny]=nearestIn(zone.poly,qx,qy),ox=(qx-nx)*K,oz=(qy-ny)*K;tp.x-=ox;tp.z-=oz;camera.position.x-=ox;camera.position.z-=oz}
   const gy=Math.max(0,heightAt(controls.target.x/K+C,controls.target.z/K+C)),dy=(gy-controls.target.y)*.15;controls.target.y+=dy;camera.position.y+=dy}
-{const ray=new THREE.Raycaster(),nd=new THREE.Vector2();let down=null;
+{const ray=new THREE.Raycaster(),nd=new THREE.Vector2();let down=null;const seaP=new THREE.Plane(new THREE.Vector3(0,1,0),0),seaV=new THREE.Vector3();const seaFix=h=>{if(h&&h.point.y<0&&ray.ray.intersectPlane(seaP,seaV))h.point.copy(seaV);return h};
   canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()}});
   canvas.addEventListener('pointerup',e=>{if(!down||zone||fly)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(moved>6||dt>400)return;
-    const r=canvas.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(nd,camera);const hit=ray.intersectObject(terrain)[0];if(!hit)return;
+    const r=canvas.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(nd,camera);const hit=seaFix(ray.intersectObject(terrain)[0]);if(!hit)return;
     const px=hit.point.x/K+C,py=hit.point.z/K+C;const s=secAt(px,py);if(s)enterZone(zoneFor(s))});
   let hT=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||zone||fly){hoverSec=null;return}const now=performance.now();if(now-hT<60)return;hT=now;
-    const r=canvas.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(nd,camera);const hit=ray.intersectObject(terrain)[0];
+    const r=canvas.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(nd,camera);const hit=seaFix(ray.intersectObject(terrain)[0]);
     hoverSec=hit?secAt(hit.point.x/K+C,hit.point.z/K+C)||null:null;canvas.style.cursor=hoverSec?'pointer':''});
   canvas.addEventListener('pointerleave',()=>{hoverSec=null;canvas.style.cursor=''})}
 function animateDetails(t,dt){
@@ -1272,6 +1284,67 @@ let endTick=()=>{};let ladeSet=()=>{};
     btns.forEach((b,k)=>b.onclick=()=>{const same=k===cur;if(!same)show(k,true);closeUp()});
     show(0,false);ladeSet=i=>show(i,false);lab(LX,LY,2.6,'Laden (trin 10)')}
 
+  // ===================== NORSK OFFSHORE: boreplatform ude i havet nordøst for byen, 3 trin (samme firma som på Bananbørsen) =====================
+  {const OX=238,OY=40,root=og(endD,wx(OX),0,wz(OY),-.5);
+    const navyM=Mc('#283552',{roughness:.6}),yelM=Mc('#f2b81e',{roughness:.5}),redD=Mc('#d23a2a',{roughness:.55}),beigeM=Mc('#e6dcc6'),greyM=Mc('#aeb4b8',{metalness:.5,roughness:.35}),
+      foamM=Mc('#ffffff',{transparent:true,opacity:.75}),goldM=Mc('#e6a817',{metalness:.8,roughness:.2}),flameM=mat('flare',()=>new THREE.MeshStandardMaterial({color:'#ff7a1a',emissive:'#ff4a00',emissiveIntensity:1.6})),flameIn=mat('flareIn',()=>new THREE.MeshStandardMaterial({color:'#ffe066',emissive:'#ffd23a',emissiveIntensity:1.8}));
+    const V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=V(0,1,0);
+    function strut(o,a,b,r,m){const d=b.clone().sub(a),L=d.length(),s=part(o,new THREE.CylinderGeometry(r,r,L,6),m,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);s.quaternion.setFromUnitVectors(UP,d.normalize());return s}
+    // legs standing in the sea, yellow bands and a ring of foam
+    function legs(o,pts,D,r){for(const [x,z] of pts){cyl(o,r,D+.6,navyM,x,(D-.6)/2,z,12);for(const y of[.12,.42])cyl(o,r+.012,.09,yelM,x,y,z,12);
+        part(o,new THREE.TorusGeometry(r+.06,.025,6,16).rotateX(Math.PI/2),foamM,x,.01,z)}
+      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const [ax,az]=pts[i],[bx,bz]=pts[j];if(Math.abs(ax-bx)<1e-3||Math.abs(az-bz)<1e-3){strut(o,V(ax,D*.55,az),V(bx,D*.55,bz),.035,navyM);strut(o,V(ax,.2,az),V(bx,D*.55,bz),.025,navyM)}}}
+    function deck(o,w,d,D,th=.16){part(o,new THREE.BoxGeometry(w,th,d),navyM,0,D,0);const y=D+th/2;
+      for(const s of[-1,1]){part(o,new THREE.BoxGeometry(w,.02,.02),yelM,0,y+.12,s*d/2);part(o,new THREE.BoxGeometry(.02,.02,d),yelM,s*w/2,y+.12,0)}
+      const n=Math.round(w/.3);for(let i=0;i<=n;i++)for(const s of[-1,1])part(o,new THREE.BoxGeometry(.015,.12,.015),yelM,-w/2+w*i/n,y+.06,s*d/2);return y}
+    // red lattice derrick with a blinking beacon on top
+    function derrick(o,x,y,z,h,w){const b=w/2,t=w*.2,seg=Math.max(3,Math.round(h/.35));const P=(k,sx,sz)=>{const f=k/seg,hw=b+(t-b)*f;return V(x+sx*hw,y+h*f,z+sz*hw)};
+      const C=[[-1,-1],[1,-1],[1,1],[-1,1]];for(const [sx,sz] of C)strut(o,P(0,sx,sz),P(seg,sx,sz),.03,redD);
+      for(let k=1;k<=seg;k++)for(let c=0;c<4;c++){const [ax,az]=C[c],[bx,bz]=C[(c+1)%4];strut(o,P(k,ax,az),P(k,bx,bz),.018,redD);strut(o,P(k-1,ax,az),P(k,bx,bz),.014,redD)}
+      part(o,new THREE.BoxGeometry(t*2+.1,.06,t*2+.1),redD,x,y+h+.03,z);part(o,new THREE.SphereGeometry(.06,10,8),redM,x,y+h+.12,z);
+      cyl(o,.06,h*.55,Mc('#c9a54a',{metalness:.6,roughness:.3}),x,y+h*.28,z,10)}
+    function crane(o,x,y,z,len,rot,drop){const c=og(o,x,y,z,rot);cyl(c,.08,.3,yelM,0,.15,0,10);part(c,new THREE.BoxGeometry(.18,.14,.16),yelM,0,.36,0);part(c,new THREE.BoxGeometry(.06,.07,.1),Mc('#2b2724'),.08,.38,.04);
+      const a=V(.06,.36,0),b=V(len*.86,.36+len*.5,0);strut(c,a,b,.035,yelM);strut(c,V(-.05,.44,0),b,.012,Mc('#3a3d40'));const ly=b.y-.5;strut(c,b,V(b.x,ly,0),.006,Mc('#2b2724'));
+      if(drop){part(c,new THREE.SphereGeometry(.07,12,10),goldM,b.x,ly-.06,0);part(c,new THREE.ConeGeometry(.06,.1,12),goldM,b.x,ly+.02,0)}else part(c,new THREE.BoxGeometry(.04,.06,.02),Mc('#3a3d40'),b.x,ly,0)}
+    const NOR=mat('norFlag',()=>new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.8,map:canvasTex(220,160,(g,w,h)=>{g.fillStyle='#ba0c2f';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(60,0,40,h);g.fillRect(0,60,w,40);g.fillStyle='#00205b';g.fillRect(70,0,20,h);g.fillRect(0,70,w,20)})}));
+    function flagpole(o,x,y,z,h=.6){cyl(o,.012,h,Mc('#d9d9d9'),x,y+h/2,z,6);part(o,new THREE.PlaneGeometry(.3,.22),NOR,x+.15,y+h-.12,z).castShadow=false;part(o,new THREE.SphereGeometry(.025,8,6),goldM,x,y+h+.02,z)}
+    function quarters(o,x,y,z,w,d,fl,ctrl){const b=bld(o,x,z,{w,d,fl,fh:.26,tex:TM('win','#e6dcc6','#f1c24a','#f4efe6'),roof:'#7b8086',pl:0});b.position.y=y;
+      if(ctrl){const c=og(o,x-w*.18,y+.06+fl*.26,z,0);part(c,new THREE.BoxGeometry(w*.5,.2,d*.7),beigeM,0,.1,0);part(c,new THREE.BoxGeometry(w*.5+.02,.08,d*.7+.02),Mc('#f1c24a',{emissive:'#a8761a',emissiveIntensity:.4}),0,.12,0);
+        part(c,new THREE.BoxGeometry(w*.56,.03,d*.76),Mc('#7b8086'),0,.215,0);for(const [dx,h] of[[.1,.22],[-.12,.3]])cyl(c,.008,h,Mc('#d9d9d9'),dx,.21+h/2,0,5);
+        const dish=part(c,new THREE.SphereGeometry(.07,12,8,0,Math.PI*2,0,Math.PI/2),Mc('#f4f4f4'),w*.2,.3,0);dish.rotation.z=-1}}
+    function tanks(o,x,y,z,n,col='#c33'){for(let i=0;i<n;i++){cyl(o,.1,.26,greyM,x+i*.22,y+.13,z,14);cyl(o,.102,.05,Mc(col),x+i*.22,y+.2,z,14)}}
+    function containers(o,x,y,z,n){const C2=['#c8382b','#2f6fa8','#e2a31a'];for(let i=0;i<n;i++)part(o,new THREE.BoxGeometry(.3,.13,.14),Mc(C2[i%3]),x,y+.065+Math.floor(i/2)*.13,z+(i%2)*.16)}
+    function boat(o,x,z,rot,len,hullC,big){const b=og(o,x,0,z,rot);part(b,hull(len,len*.28,.12),Mc(hullC),0,-.04,0);part(b,new THREE.BoxGeometry(len*.95,.02,len*.26),Mc(big?'#5f6b70':'#e9e4da'),-len*.03,.09,0);
+      if(big){part(b,new THREE.BoxGeometry(len*.14,.22,len*.24),Mc('#f4efe6'),-len*.4,.2,0);for(let i=0;i<4;i++)part(b,new THREE.BoxGeometry(.03,.04,len*.2),greyM,-len*.15+i*len*.15,.12,0)}
+      else{part(b,new THREE.BoxGeometry(len*.28,.16,len*.22),Mc('#f4efe6'),len*.18,.17,0);part(b,new THREE.BoxGeometry(len*.3,.04,len*.24),Mc('#d23a2a'),len*.18,.27,0)}}
+    function helipad(o,x,y,z,r){const t=mat('heli',()=>new THREE.MeshStandardMaterial({roughness:.8,map:canvasTex(256,256,(g,w)=>{g.fillStyle='#3d5a4a';g.fillRect(0,0,w,w);g.strokeStyle='#f2c230';g.lineWidth=14;g.beginPath();g.arc(w/2,w/2,w*.36,0,7);g.stroke();
+        g.fillStyle='#fff';g.font='900 120px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('H',w/2,w/2+6)})}));
+      part(o,new THREE.CylinderGeometry(r,r,.05,8),navyM,x,y,z);part(o,new THREE.CircleGeometry(r*.96,8).rotateX(-Math.PI/2),t,x,y+.03,z);strut(o,V(x-r*.4,y-.02,z),V(x-r*1.2,y-.5,z),.03,navyM)}
+    const SPEC=[
+      o=>{const D=.62;legs(o,[[-.55,-.42],[.55,-.42],[.55,.42],[-.55,.42]],D,.09);const y=deck(o,1.4,1.1,D);derrick(o,.25,y,0,1.25,.4);containers(o,-.35,y,-.3,2);
+        const c=bld(o,-.35,.22,{w:.42,d:.32,fl:1,fh:.26,tex:TM('win','#e6dcc6','#3e5664'),roof:'#7b8086',pl:0});c.position.y=y;flagpole(o,-.6,y,.45);boat(o,1.2,.9,.4,.8,'#d65a1e')},
+      o=>{const D=.8,P=[[-.9,-.6],[.9,-.6],[.9,.6],[-.9,.6]];legs(o,P,D,.13);const y=deck(o,2.2,1.6,D,.2);derrick(o,.45,y,0,2.1,.6);
+        quarters(o,-.6,y,.2,.75,.6,2,true);crane(o,.95,y,-.62,.9,.6,false);tanks(o,-.85,y,-.55,3);containers(o,.2,y,.55,3);flagpole(o,-1.0,y,-.72);
+        sign(o,-.6,y+.36,.515,.7,.13,signMat('NORSK OFFSHORE','#283552','#f2b81e'));boat(o,1.7,1.0,.3,.9,'#d65a1e')},
+      o=>{const D=.95,P=[[-1.3,-.85],[0,-.85],[1.3,-.85],[1.3,.85],[0,.85],[-1.3,.85]];legs(o,P,D,.16);const y=deck(o,3.0,2.1,D,.22);
+        part(o,new THREE.BoxGeometry(1.4,.1,1.2),navyM,.55,y+.5,0);for(const [x,z] of[[-.1,-.55],[1.2,-.55],[1.2,.55],[-.1,.55]])cyl(o,.04,.5,navyM,x,y+.25,z,8);
+        derrick(o,.55,y+.55,0,2.6,.7);quarters(o,-.95,y,.25,1.0,.75,3,true);crane(o,1.35,y,-.85,1.1,.5,true);crane(o,-1.35,y,-.85,.9,2.5,false);
+        tanks(o,-.4,y,-.6,4);tanks(o,.05,y+.55,.4,2,'#2f6fa8');containers(o,-1.25,y,-.55,4);helipad(o,-1.95,y+.3,.45,.55);flagpole(o,-1.35,y+.06+.78,.6,.55);
+        sign(o,-.95,y+.45,.64,.95,.16,signMat('NORSK OFFSHORE','#283552','#f2b81e'));
+        const fb=V(1.45,y+.1,.8),ft=V(2.2,y+1.9,1.15);strut(o,fb,ft,.055,greyM);for(let k=1;k<4;k++){const q=fb.clone().lerp(ft,k/4);part(o,new THREE.BoxGeometry(.12,.04,.12),redD,q.x,q.y,q.z)}const fl=og(o,ft.x,ft.y,ft.z);part(fl,new THREE.ConeGeometry(.16,.6,10).translate(0,.3,0),flameM,0,0,0).castShadow=false;part(fl,new THREE.ConeGeometry(.09,.38,10).translate(0,.19,0),flameIn,0,0,.0).castShadow=false;part(fl,new THREE.SphereGeometry(.13,10,8),Mc('#4a4a4a',{transparent:true,opacity:.45}),.12,.78,0).castShadow=false;anim.flare=fl;
+        boat(o,2.0,-1.9,.2,2.6,'#7a2a24',true);boat(o,-.3,1.85,-.1,.9,'#d65a1e')}];
+    const STG=SPEC.map(f=>{const o=new THREE.Group();root.add(o);f(o);o.visible=false;return o});
+    const NAMES=['Prøveboringen','Boreplatformen','Norsk Offshore-feltet'],
+      DESC=['En lille jack-up-rig på fire ben med et kort boretårn, en container og det norske flag. Forsyningsbåden ligger klar.',
+        'Rigtig boreplatform med højt rødt boretårn og blinkende lys, gul kran, beboelsesmodul med kontroltårn, tanke og firmaskilt.',
+        'Stor platform på seks ben: højt boretårn på eget dæk, to kraner (den ene med en dråbe sort guld), helikopterdæk, flammetårn og et tankskib ved siden af.'];
+    const ui=document.getElementById('offUi'),btns=[...ui.querySelectorAll('button[data-o]')],desc=document.getElementById('offDesc');let cur=2,popT=-1,last=0;
+    function render(){btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));desc.textContent=NAMES[cur]+': '+DESC[cur]}
+    function step(ts){if(popT<0)return;if(!last)last=ts;popT+=Math.min(.05,(ts-last)/1000);last=ts;const u=Math.min(1,popT/.8),sy=u>=1?1:1-Math.exp(-5*u)*Math.cos(11*u),sxz=1+(1-sy)*.22;
+      STG[cur].scale.set(sxz,Math.max(.02,sy),sxz);if(u<1)requestAnimationFrame(step);else{popT=-1;last=0;STG[cur].scale.set(1,1,1)}}
+    function show(i,pop){STG.forEach((s,k)=>{s.visible=k===i;s.scale.set(1,1,1)});cur=i;render();if(pop&&!reduce){popT=0;requestAnimationFrame(step)}}
+    keep(root);btns.forEach((b,k)=>b.onclick=()=>{if(k!==cur)show(k,true)});show(2,false);lab(OX,OY,4.2,'Norsk Offshore (trin 3)')}
+
   // ===================== ØRE-BAKKEN: Radio Stenbygaard (trin 3) next to Møllen =====================
   const OB=Ar();
   {const o=eg(OB,88,110,0,1.2);part(o,new THREE.BoxGeometry(1,1.2,1),foundM,0,-.5,0);const segs=8,Hh=3.6;const red=Mc('#d0392b'),wht=Mc('#f4f2ee');
@@ -1511,7 +1584,7 @@ let endTick=()=>{};let ladeSet=()=>{};
   const v3=new THREE.Vector3();let blink=0;
   endTick=(dt,t)=>{if(!endD.visible){lw2.style.display='none';return}
     if(zone&&grassCache.has(zone))grassCache.get(zone).visible=false;if(!zone&&hp.textContent===hudP0)hp.textContent=END_TXT;
-    if(!reduce){anim.wheel.rotation.y+=dt*.8;anim.wwheel.rotation.x-=dt*.9;anim.lykke.rotation.z-=dt*.6;anim.pump.rotation.z+=dt*2;
+    if(!reduce){anim.wheel.rotation.y+=dt*.8;anim.wwheel.rotation.x-=dt*.9;anim.lykke.rotation.z-=dt*.6;anim.pump.rotation.z+=dt*2;if(anim.flare){const f=anim.flare;f.scale.set(1+Math.sin(t*23)*.08,1+Math.sin(t*17)*.18+Math.sin(t*31)*.08,1+Math.cos(t*19)*.08)}
       blink+=dt;for(const p of anim.skiers){p.userData.a+=dt*.25;const a=p.userData.a,px=TRK[0]+Math.cos(a)*TRK[2],py=TRK[1]+Math.sin(a)*TRK[3];p.position.set(wx(px),Math.max(heightAt(px,py),0)+.02,wz(py));p.rotation.y=Math.atan2(-Math.sin(a)*TRK[2],Math.cos(a)*TRK[3])+Math.PI}{const c=t%8;[[c<3,c>=3&&c<4,c>=4],[c>=4&&c<7,c>=7,c<4]].forEach(([G2,Y2,R2],s)=>{const S=anim.tl[s];S.g.emissiveIntensity=G2?2:0;S.y.emissiveIntensity=Y2?2:0;S.r.emissiveIntensity=R2?2:0})}anim.red.emissiveIntensity=(blink%1.6)<.8?2.2:.2;anim.bulb.emissiveIntensity=1.2+Math.sin(t*6)*.6}
     const show=!!zone,W2=innerWidth,H2=innerHeight;lw2.style.display=show?'':'none';if(!show)return;
     for(const l of eL){v3.copy(l.v).project(camera);const vis=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05&&zoneHas(l.v);l.d.style.display=vis?'':'none';
