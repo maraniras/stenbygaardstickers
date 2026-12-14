@@ -42,7 +42,8 @@ function reset() {
       back-label="Tilbage til Bananbørsen"
       ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
     ><MarketOpening
-      v-if="m.config.value || m.demo.value"
+      v-if="m.config.value || m.demo.value || !m.error.value"
+      :loading="!m.config.value && !m.demo.value"
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
       :quote-at="m.config.value?.quoteAt"

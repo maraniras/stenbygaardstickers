@@ -1,7 +1,7 @@
 // Laver favicon, PWA-ikoner og kortnål ud fra logoet.
 // Brug: node scripts/make-icons.mjs [sti-til-logo.png]
 import sharp from 'sharp'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 
 const src = process.argv[2] || 'branding/logo.png'
 const BG = '#ffd23f'
@@ -25,6 +25,18 @@ await icon(512, 'public/icons/icon-512.png', 0.08)
 await icon(512, 'public/icons/maskable-512.png', 0.18)
 await icon(180, 'public/icons/apple-touch-icon.png', 0.08)
 await icon(48, 'public/favicon.png', 0.04)
+copyFileSync('public/icons/apple-touch-icon.png', 'public/apple-touch-icon.png')
+// Conventional fallback for clients that look up /favicon.ico directly.
+const png = readFileSync('public/favicon.png'),
+  ico = Buffer.alloc(22)
+ico.writeUInt16LE(1, 2)
+ico.writeUInt16LE(1, 4)
+ico[6] = ico[7] = 48
+ico.writeUInt16LE(1, 10)
+ico.writeUInt16LE(32, 12)
+ico.writeUInt32LE(png.length, 14)
+ico.writeUInt32LE(22, 18)
+writeFileSync('public/favicon.ico', Buffer.concat([ico, png]))
 
 // Gennemsigtigt hoved til kortnål og header
 await sharp(head)

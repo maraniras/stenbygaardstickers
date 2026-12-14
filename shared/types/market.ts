@@ -54,7 +54,13 @@ export interface MarketTrade {
   rounding?: number
   at: string
 }
+export type MarketChartTrade = Pick<
+  MarketTrade,
+  'id' | 'companyId' | 'side' | 'price' | 'quantity' | 'at'
+>
 export interface MarketAccount {
+  /** Private read-only projection of all trade markers; never saved by trading. */
+  chartTrades?: MarketChartTrade[]
   favorites: string[]
   holdings: MarketHolding[]
   history: MarketTrade[]

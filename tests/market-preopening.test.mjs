@@ -27,7 +27,14 @@ test('48-hour preview starts at the exact instant and ends at launch, including 
 })
 
 async function openingHtml(props, now) {
-  props = { demo: false, hideOpenStatus: false, pausedAt: null, quoteAt: null, ...props }
+  props = {
+    loading: false,
+    demo: false,
+    hideOpenStatus: false,
+    pausedAt: null,
+    quoteAt: null,
+    ...props,
+  }
   const source = readFileSync('app/components/MarketOpening.vue', 'utf8')
   const script = source.match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1]
   const template = source.match(/<template>([\s\S]*?)<\/template>\s*<style/)[1]
@@ -61,6 +68,7 @@ async function openingHtml(props, now) {
     setup: () => ({ ...props, ...context.view }),
     render: compile(template),
   })
+  app.component('AppLoading', { props: ['label'], template: '<p role="status">{{ label }}</p>' })
   app.component('MarketLaunchCountdown', { props: ['parts'], render: compile(countdownTemplate) })
   return renderToString(app)
 }
@@ -139,4 +147,13 @@ test('real buy, sell and quote endpoints remain closed throughout the preview wi
   }
   assert.equal(JSON.stringify(await a.readEconomy('Anna')), before)
   assert.equal(await a.readMarketEngine(), null)
+})
+
+test('loading a market snapshot never flashes a false coming-soon or open status', async () => {
+  for (const opensAt of [null, opening]) {
+    const html = await openingHtml({ loading: true, opensAt }, start + 3600000)
+    assert.match(html, /Henter Bananbørsen/)
+    assert.doesNotMatch(html, /åbner snart|er åben|er lukket|spare dine bananer/)
+  }
+  assert.match(await openingHtml({ loading: false, opensAt: null }, start), /åbner snart/)
 })

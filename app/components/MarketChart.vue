@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { marketChartTime } from '../../shared/utils/market-hours'
-import type { MarketSeries } from '../../shared/types/market'
+import { marketTradeMarkers } from '../../shared/utils/market-trade-markers'
+import type { MarketSeries, MarketChartTrade } from '../../shared/types/market'
 import { marketRanges, marketPeriodPoints, marketPeriodChange } from '../../shared/utils/market'
 import { marketNumber, marketPercent } from '../utils/marketFormat'
 const props = withDefaults(
   defineProps<{
     series: MarketSeries[]
+    trades?: MarketChartTrade[]
     opensAt?: string | null
     initialMode?: 'percent' | 'indexed' | 'price'
     label: string
@@ -92,17 +94,20 @@ const visible = computed(() => {
       }
     })
 })
-const coordinates = computed(
-  () =>
-    new Map(
-      [...new Set(visible.value.flatMap((s) => s.points.map((p) => p.at)))].map((at) => [
-        at,
-        marketChartTime(at),
-      ]),
-    ),
+const tradeMarkers = computed(() =>
+  marketTradeMarkers(
+    visible.value.map((s) => ({
+      ...s,
+      points: props.series.find((raw) => raw.id === s.id)!.points,
+    })),
+    props.trades ?? [],
+    range.value,
+    mode.value,
+    props.asOf ?? Date.now(),
+  ),
 )
 const bounds = computed(() => {
-  const points = visible.value.flatMap((s) => s.points),
+  const points = [...visible.value.flatMap((s) => s.points), ...tradeMarkers.value],
     values = points.map((p) => p.value)
   const min = Math.min(...values, mode.value === 'percent' ? 0 : Infinity),
     max = Math.max(...values, mode.value === 'percent' ? 0 : -Infinity)
@@ -115,11 +120,9 @@ const bounds = computed(() => {
   }
 })
 const x = (at: number) => {
-  const start = coordinates.value.get(bounds.value.start) ?? 0
-  const end = coordinates.value.get(bounds.value.end) ?? start
-  return (
-    54 + (((coordinates.value.get(at) ?? start) - start) / (end - start || 1)) * plotWidth.value
-  )
+  const start = marketChartTime(bounds.value.start)
+  const end = marketChartTime(bounds.value.end)
+  return 54 + ((marketChartTime(at) - start) / (end - start || 1)) * plotWidth.value
 }
 const y = (v: number) =>
   14 + ((bounds.value.max - v) / (bounds.value.max - bounds.value.min || 1)) * 154
@@ -383,6 +386,26 @@ function selectRange(id: string) {
             fill="currentColor"
           />
         </g>
+        <g
+          v-for="trade in tradeMarkers"
+          :key="trade.id"
+          class="trade-marker"
+        >
+          <circle
+            :cx="x(trade.at)"
+            :cy="y(trade.value)"
+            r="4.5"
+            :fill="trade.side === 'buy' ? '#3b82f6' : '#ef4444'"
+            stroke="var(--surface)"
+            stroke-width="1.5"
+            vector-effect="non-scaling-stroke"
+          />
+          <title>
+            {{ trade.side === 'buy' ? 'Køb' : 'Salg' }} · {{ trade.quantity }} aktier ·
+            {{ marketNumber(trade.price) }} 🍌 ·
+            {{ new Date(trade.at).toLocaleString('da-DK', { timeZone: 'Europe/Copenhagen' }) }}
+          </title>
+        </g>
         <text
           x="54"
           y="192"
@@ -442,6 +465,12 @@ function selectRange(id: string) {
         >Høj <b>{{ axisValue(extremes.high) }}</b></span
       >
     </div>
+    <p
+      v-if="tradeMarkers.length"
+      class="trade-legend"
+    >
+      <span><i class="buy-dot" />Køb</span><span><i class="sell-dot" />Salg</span>
+    </p>
     <p
       class="chart-readout"
       aria-live="polite"
@@ -512,6 +541,29 @@ function selectRange(id: string) {
   </div>
 </template>
 <style scoped>
+.trade-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.trade-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.trade-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.buy-dot {
+  background: #3b82f6;
+}
+.sell-dot {
+  background: #ef4444;
+}
 .comparison-legend {
   display: flex;
   flex-wrap: wrap;

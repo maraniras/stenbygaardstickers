@@ -42,6 +42,8 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
       back-label="Tilbage til Bananbørsen"
       ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
     ><MarketOpening
+      v-if="m.config.value || m.demo.value || !m.error.value"
+      :loading="!m.config.value && !m.demo.value"
       hide-open-status
       :opens-at="m.config.value?.opensAt"
       :demo="m.demo.value"
@@ -135,6 +137,7 @@ const back = computed(() => ({ path: '/marked', query: m.demo.value ? { demo: '1
         <MarketChart
           v-model:range="m.range.value"
           :series="chart"
+          :trades="m.account.value?.chartTrades ?? m.account.value?.history ?? []"
           :opens-at="company.opensAt || m.config.value?.opensAt"
           label="Kursudvikling"
           initial-mode="price"

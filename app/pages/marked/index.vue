@@ -146,7 +146,8 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
       back-to="/"
       ><template #actions><MarketBalance :portfolio-value="m.value.value" /></template></PageHeader
     ><MarketOpening
-      v-if="m.config.value || m.demo.value || launchPreview"
+      v-if="m.config.value || m.demo.value || !m.error.value || launchPreview"
+      :loading="!m.config.value && !m.demo.value && !launchPreview"
       :opens-at="
         launchPreview
           ? launchPreview === 'preopening'
@@ -173,10 +174,6 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
         Prøv igen
       </button>
     </p>
-    <LoadingCards
-      v-if="!launchPreview && !m.config.value && !m.error.value"
-      label="Henter Bananbørsen…"
-    />
     <template v-if="!launchPreview && m.canExplore.value">
       <MarketTabs />
       <MarketWelcome />

@@ -436,6 +436,15 @@ test('portfolio reads recognize concentration from current prices without requir
   const balance = (await a.readEconomy('Anna')).balance
   const result = await route({})
   assert.equal(result.ledger, undefined)
+  assert.equal(result.chartTrades.length, 3)
+  assert.deepEqual(Object.keys(result.chartTrades[0]).sort(), [
+    'at',
+    'companyId',
+    'id',
+    'price',
+    'quantity',
+    'side',
+  ])
   assert.equal((await a.readEconomy('Anna')).marketProgress.stats.concentrated, true)
   assert.equal((await a.readEconomy('Anna')).balance, balance)
   assert.equal(syncs, 1)

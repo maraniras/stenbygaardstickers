@@ -2,6 +2,7 @@
 import { marketPreopeningPreview } from '../../shared/utils/market'
 import { marketHours, marketReopeningLabel } from '../../shared/utils/market-hours'
 const props = defineProps<{
+  loading?: boolean
   opensAt?: string | null
   demo?: boolean
   quoteAt?: string | null
@@ -36,8 +37,12 @@ const countdown = computed(() => {
 })
 </script>
 <template>
+  <AppLoading
+    v-if="loading"
+    label="Henter Bananbørsen…"
+  />
   <section
-    v-if="!demo && !launched && !preopening"
+    v-else-if="!demo && !launched && !preopening"
     class="market-launch"
     aria-labelledby="market-launch-title"
   >

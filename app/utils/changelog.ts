@@ -25,6 +25,7 @@ export const CHANGELOG: Release[] = [
         title: 'Bananbørsen',
         items: [
           'Afkastet opdateres korrekt lige efter køb og salg, så nye handler ikke midlertidigt vises som gevinst eller tab.',
+          'En loader vises, mens Bananbørsen hentes. På firmagraferne viser blå prikker dine køb og røde prikker dine salg.',
         ],
       },
     ],

@@ -27,5 +27,18 @@ export default defineEventHandler(async (event) => {
       }
     }
   }
-  return { ...account, ledger: undefined }
+  return {
+    ...account,
+    ledger: undefined,
+    chartTrades: (account.ledger ?? account.history).map(
+      ({ id, companyId, side, price, quantity, at }) => ({
+        id,
+        companyId,
+        side,
+        price,
+        quantity,
+        at,
+      }),
+    ),
+  }
 })
