@@ -20,8 +20,7 @@ export default defineEventHandler(async (event) => {
   } else {
     owner = (await economyUser(event)).user.name
   }
-  const snapshot = await marketSnapshot(),
-    now = Date.parse(snapshot.quoteAt ?? snapshot.serverNow)
+  const snapshot = await marketSnapshot()
   if (!snapshot.quoteAt) return { series: [], totalReturn: 0, totalAmount: 0, periodAmount: 0 }
   const range = marketRanges(snapshot.opensAt, Date.parse(snapshot.serverNow)).find(
     (r) => r.id === (query.range ?? '7d'),
@@ -31,6 +30,13 @@ export default defineEventHandler(async (event) => {
   const account = (await readEconomySlice(owner, ['market']))?.market
   if (!account?.ledger?.length)
     return { series: [], totalReturn: 0, totalAmount: 0, periodAmount: 0 }
+  // Holdings include every committed trade. Quotes are minute-granular, while trades
+  // have exact timestamps: valuing at quoteAt would omit newer cash flows and make
+  // a purchase appear as profit (or a sale as a loss) until the next quote.
+  const now = account.ledger.reduce(
+    (latest, trade) => Math.max(latest, Date.parse(trade.at)),
+    Date.parse(snapshot.quoteAt),
+  )
   const from = Math.max(Date.parse(snapshot.opensAt!), now - range.days * 86400000)
   const history = await readMarketPriceHistory(from - 60000, now)
   for (const [id, value] of Object.entries(snapshot.prices)) {

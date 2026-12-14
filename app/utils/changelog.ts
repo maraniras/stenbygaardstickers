@@ -18,6 +18,18 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.0.2',
+    notes: [],
+    sections: [
+      {
+        title: 'Bananbørsen',
+        items: [
+          'Afkastet opdateres korrekt lige efter køb og salg, så nye handler ikke midlertidigt vises som gevinst eller tab.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.1.0.1',
     date: '2026-12-12',
     notes: [],

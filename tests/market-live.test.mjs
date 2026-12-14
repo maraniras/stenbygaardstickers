@@ -501,3 +501,56 @@ test('QStash schedules one 15-minute job, authenticates callbacks and never sche
   assert.equal(await job.scheduleMarketEngine(), 'scheduled')
   assert.equal(calls, 2)
 })
+
+test('performance includes confirmed trades newer than the latest quote minute', async () => {
+  for (const [side, quantity] of [
+    ['buy', 10],
+    ['sell', 5],
+    ['sell', 20],
+  ]) {
+    const h = harness(),
+      a = h.api,
+      record = a.freshEconomy()
+    record.balance = 10000
+    a.applyConfirmedMarketTrade(
+      record,
+      { id: 'minute-first-buy-001', companyId: 'a', side: 'buy', quantity: 20, price: 100 },
+      new Date(start),
+      { a: 100 },
+    )
+    a.applyConfirmedMarketTrade(
+      record,
+      { id: 'minute-next-trade-001', companyId: 'a', side, quantity, price: 100 },
+      new Date(start + 90000),
+      { a: 100 },
+    )
+    h.load('server/domains/market/market-engine.ts').marketSnapshot = async () => ({
+      ...config,
+      prices: { a: 100 },
+      quoteAt: new Date(start + 60000).toISOString(),
+      serverNow: new Date(start + 100000).toISOString(),
+    })
+    a.readEconomySlice = async () => ({ market: record.market })
+    a.readMarketPriceHistory = async () => [
+      {
+        id: 'a',
+        name: 'a',
+        points: [
+          { at: start, value: 100 },
+          { at: start + 60000, value: 100 },
+        ],
+      },
+    ]
+    const result = await h
+      .load('server/api/market/performance.get.ts')
+      .default({ query: { range: '1h' } })
+    assert.equal(result.totalAmount, 0, side + ' must not count as profit or loss')
+    assert.equal(result.periodAmount, 0, side + ' must be included in period cash flow')
+    assert.equal(result.totalReturn, 0)
+    assert.ok(
+      result.series[0].points.some((p) => p.at === start + 90000),
+      'chart includes the confirmed trade',
+    )
+    assert.ok(result.series[0].points.every((p) => p.value === 100))
+  }
+})
