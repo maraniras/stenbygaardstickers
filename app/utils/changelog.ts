@@ -19,13 +19,22 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     version: '3.1.0.2',
+    date: '2026-12-14',
     notes: [],
     sections: [
       {
         title: 'Bananbørsen',
         items: [
           'Afkastet opdateres korrekt lige efter køb og salg, så nye handler ikke midlertidigt vises som gevinst eller tab.',
-          'En loader vises, mens Bananbørsen hentes. På firmagraferne viser blå prikker dine køb og røde prikker dine salg.',
+          'En loader erstatter den kortvarige Bananbørsen åbner snart-visning under indlæsning.',
+          'Firmagrafer viser dine køb med blå prikker og salg med røde.',
+          'Mindre afstand mellem firmanavn og ticker i firmalisten.',
+        ],
+      },
+      {
+        title: 'Appnavn og ikon',
+        items: [
+          'Forbedrede navn- og ikonoplysninger til iPhone med Stenbygaard Stickers og appens logo.',
         ],
       },
     ],
