@@ -167,7 +167,8 @@
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) max-content;
   align-items: center;
-  gap: 10px;
+  column-gap: 10px;
+  row-gap: 2px;
   min-width: 0;
   flex: 1;
   color: var(--text);
@@ -187,6 +188,9 @@
 .company-details {
   grid-column: 2;
   grid-row: 2;
+}
+.company-details > small {
+  margin-top: 0;
 }
 .company-row > a > span:not(.market-logo) {
   min-width: 0;
@@ -333,7 +337,7 @@
     font-size: 14px;
   }
   .company-row > a {
-    gap: 7px;
+    column-gap: 7px;
   }
   .company-price b {
     font-size: 12px;
