@@ -10,7 +10,6 @@ const selected = ref<Sticker>()
 const toolsOpen = ref(false)
 const { stickers, stickersBy, getSticker } = useStickers()
 const { basemap, toggle: toggleBasemap } = useBasemap()
-const { walletState: economy } = useEconomy()
 
 const person = computed(() => (typeof route.query.by === 'string' ? route.query.by : ''))
 const country = computed(() => (typeof route.query.country === 'string' ? route.query.country : ''))
@@ -251,10 +250,6 @@ function showOverview() {
             </p>
           </div>
         </div>
-        <BananaBalance
-          v-if="economy"
-          :balance="economy.wallet.balance"
-        />
       </div>
       <ExploreToolbar view="map" />
     </header>

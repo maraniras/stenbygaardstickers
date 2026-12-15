@@ -18,6 +18,18 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.0.3',
+    notes: [],
+    sections: [
+      {
+        title: 'Kortet',
+        items: [
+          'Banansaldoen og genvejen til Bananbørsen er fjernet fra kortsiden, så der er mere plads til kortet.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.1.0.2',
     date: '2026-12-14',
     notes: [],
