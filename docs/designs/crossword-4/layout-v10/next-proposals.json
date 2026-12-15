@@ -1,0 +1,70 @@
+{
+  "selected": false,
+  "lowerLeft": [
+    {
+      "word": "TRÆNING",
+      "x": -9,
+      "y": 4,
+      "d": 0,
+      "cross": [
+        {
+          "word": "RTALPEN",
+          "letter": "N",
+          "index": 4
+        }
+      ],
+      "newLetters": 6,
+      "clue": "Vejen til formen"
+    },
+    {
+      "word": "GEL",
+      "x": -3,
+      "y": 4,
+      "d": 1,
+      "cross": [
+        {
+          "word": "TRÆNING",
+          "letter": "G",
+          "index": 1
+        }
+      ],
+      "newLetters": 2,
+      "clue": "Sukker i lommen"
+    },
+    {
+      "word": "STYRKE",
+      "x": -9,
+      "y": 3,
+      "d": 1,
+      "cross": [
+        {
+          "word": "TRÆNING",
+          "letter": "T",
+          "index": 2
+        }
+      ],
+      "newLetters": 5,
+      "clue": "I fitnesscentret"
+    },
+    {
+      "word": "LÅRMUSKEL",
+      "x": -11,
+      "y": 6,
+      "d": 0,
+      "cross": [
+        {
+          "word": "STYRKE",
+          "letter": "R",
+          "index": 3
+        },
+        {
+          "word": "GEL",
+          "letter": "L",
+          "index": 9
+        }
+      ],
+      "newLetters": 7,
+      "clue": "Motor på cyklen"
+    }
+  ]
+}
