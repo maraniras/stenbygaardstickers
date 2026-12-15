@@ -1,0 +1,596 @@
+[
+  {
+    "word": "SPEED",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "SPEJL",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "SKEMA",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "STEAK",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "STEMPEL",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 5,
+    "used": false
+  },
+  {
+    "word": "SNEGL",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "SNEGLEFART",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 8,
+    "used": false
+  },
+  {
+    "word": "SPEJLVENDT",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 8,
+    "used": false
+  },
+  {
+    "word": "SPEJLKUGLE",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 8,
+    "used": false
+  },
+  {
+    "word": "STENALDER",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 7,
+    "used": false
+  },
+  {
+    "word": "STENHÅRD",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 6,
+    "used": false
+  },
+  {
+    "word": "STENBYGAARD",
+    "x": 1,
+    "y": -1,
+    "d": 1,
+    "cross": [
+      {
+        "word": "CHELSEA",
+        "letter": "S"
+      },
+      {
+        "word": "REFLEKSER",
+        "letter": "E"
+      }
+    ],
+    "free": 9,
+    "used": false
+  },
+  {
+    "word": "JOKER",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "POKER",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "DRONE",
+    "x": 4,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "KODEN",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "DOVEN",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "KRONE",
+    "x": 4,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "MODEL",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "MODEM",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "MODEM",
+    "x": 2,
+    "y": 3,
+    "d": 0,
+    "cross": [
+      {
+        "word": "RUNTOGETHERAALBORG",
+        "letter": "O"
+      },
+      {
+        "word": "SWEDISHHOUSEMAFIA",
+        "letter": "M"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "OCEAN",
+    "x": 6,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "FOYER",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "BOGEY",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "COVER",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "RODEO",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "KLOGE",
+    "x": 4,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 3,
+    "used": false
+  },
+  {
+    "word": "KOMEDIE",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 5,
+    "used": false
+  },
+  {
+    "word": "MOMENT",
+    "x": 5,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 4,
+    "used": false
+  },
+  {
+    "word": "KROKET",
+    "x": 4,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 4,
+    "used": false
+  },
+  {
+    "word": "KROGEN",
+    "x": 4,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 4,
+    "used": false
+  },
+  {
+    "word": "FLODEN",
+    "x": 4,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 4,
+    "used": false
+  },
+  {
+    "word": "BRODER",
+    "x": 4,
+    "y": -14,
+    "d": 0,
+    "cross": [
+      {
+        "word": "PUREPOWER",
+        "letter": "O"
+      },
+      {
+        "word": "HULLEDE",
+        "letter": "E"
+      }
+    ],
+    "free": 4,
+    "used": false
+  }
+]
