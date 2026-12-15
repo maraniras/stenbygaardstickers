@@ -1,3 +1,4 @@
+import { cloudServicesEnabled } from './deployment'
 // Uploadede billeder og videoer ligger i Vercel Blob. Nye Blob-stores logger ind med
 // OIDC (BLOB_STORE_ID + headeren x-vercel-oidc-token), ældre med BLOB_READ_WRITE_TOKEN.
 // Under `npm run dev` uden nogen af dem gemmes filerne i `.data/` og serveres fra /api/media/.
@@ -6,18 +7,21 @@ import { del } from '@vercel/blob'
 import type { H3Event } from 'h3'
 
 const readWriteToken = process.env.BLOB_READ_WRITE_TOKEN
-export const blobEnabled = Boolean(readWriteToken || process.env.BLOB_STORE_ID)
+export const blobEnabled =
+  cloudServicesEnabled && Boolean(readWriteToken || process.env.BLOB_STORE_ID)
 
-export const uploadMode: 'blob' | 'presigned' | 'local' | 'off' = readWriteToken
-  ? 'blob'
-  : process.env.BLOB_STORE_ID
-    ? 'presigned'
-    : import.meta.dev
-      ? 'local'
-      : 'off'
+export const uploadMode: 'blob' | 'presigned' | 'local' | 'off' =
+  cloudServicesEnabled && readWriteToken
+    ? 'blob'
+    : cloudServicesEnabled && process.env.BLOB_STORE_ID
+      ? 'presigned'
+      : import.meta.dev
+        ? 'local'
+        : 'off'
 
 /** OIDC-tokenet som Vercel sender med hver request til funktionen */
 export function blobAuth(event: H3Event) {
+  if (!cloudServicesEnabled) throw Error('Cloud-filer er deaktiveret i dette miljø')
   const oidcToken = getHeader(event, 'x-vercel-oidc-token')
   return !readWriteToken && oidcToken ? { oidcToken } : {}
 }

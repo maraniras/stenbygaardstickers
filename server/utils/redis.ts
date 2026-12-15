@@ -1,10 +1,11 @@
+import { cloudServicesEnabled } from './deployment'
 // Upstash Redis (Vercel Marketplace) via REST. Uden nøgler bruger stjerner og
 // stickers Nitros lokale storage i `.data/`, så det også virker under `npm run dev`.
 
 const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
 const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
 
-export const redisEnabled = Boolean(url && token)
+export const redisEnabled = cloudServicesEnabled && Boolean(url && token)
 
 // Dev-siden (Vercel Preview) deler database med prod, men alle dens nøgler får
 // "dev:" foran, så den aldrig kan læse eller ændre prod's data. Alle kommandoer
@@ -13,6 +14,7 @@ export const isPreview = process.env.VERCEL_ENV === 'preview'
 
 /** SCAN has a cursor, not a key; never send it through the ordinary key-prefix wrapper. */
 export async function redisDataKeys() {
+  if (!redisEnabled) throw Error('Cloud-databasen er deaktiveret i dette miljø')
   const found = new Set<string>()
   let cursor = '0'
   do {
@@ -51,6 +53,7 @@ const SOURCE_WRITES = new Set(['HSET', 'HSETNX', 'HDEL', 'SET', 'DEL', 'SADD', '
 
 /** Lua keys are prefixed explicitly: EVAL's first argument is the script, not a key. */
 export async function redisEval(script: string, keys: string[], args: string[]) {
+  if (!redisEnabled) throw Error('Cloud-databasen er deaktiveret i dette miljø')
   const prefixed = keys.map((k) => (isPreview ? `dev:${k}` : k))
   const response = await $fetch<{ result: unknown; error?: string }[]>(`${url}/pipeline`, {
     method: 'POST',
@@ -63,6 +66,7 @@ export async function redisEval(script: string, keys: string[], args: string[]) 
 }
 
 export async function redis(cmds: (string | number)[][]) {
+  if (!redisEnabled) throw Error('Cloud-databasen er deaktiveret i dette miljø')
   const body = isPreview ? cmds.map(([cmd, key, ...rest]) => [cmd!, `dev:${key}`, ...rest]) : cmds
   const sourceChange = cmds.some(
     ([cmd, key]) => SOURCE_WRITES.has(String(cmd)) && SOURCE_KEYS.test(String(key)),

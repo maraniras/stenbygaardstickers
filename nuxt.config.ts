@@ -1,5 +1,25 @@
 import { fileURLToPath } from 'node:url'
 
+// Local dev/builds never inherit production service credentials from a copied env file.
+if (process.env.NODE_ENV === 'development' || process.env.VERCEL !== '1') {
+  for (const key of [
+    'KV_REST_API_URL',
+    'KV_REST_API_TOKEN',
+    'KV_REST_API_READ_ONLY_TOKEN',
+    'UPSTASH_REDIS_REST_URL',
+    'UPSTASH_REDIS_REST_TOKEN',
+    'BLOB_READ_WRITE_TOKEN',
+    'BLOB_STORE_ID',
+    'VERCEL_OIDC_TOKEN',
+    'QSTASH_TOKEN',
+    'QSTASH_URL',
+    'QSTASH_CURRENT_SIGNING_KEY',
+    'QSTASH_NEXT_SIGNING_KEY',
+  ])
+    delete process.env[key]
+  process.env.VERCEL_ENV = 'development'
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
   ssr: false,
