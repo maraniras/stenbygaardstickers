@@ -1,0 +1,75 @@
+{
+  "selected": false,
+  "alternativesInSameArea": [
+    {
+      "a": {
+        "word": "CARBS",
+        "x": 6,
+        "y": -27,
+        "d": 0,
+        "cross": [
+          {
+            "word": "KAGE",
+            "letter": "A",
+            "index": 2
+          }
+        ],
+        "newLetters": 4
+      },
+      "b": {
+        "word": "SALDO",
+        "x": 10,
+        "y": -27,
+        "d": 1,
+        "cross": [
+          {
+            "word": "CARBS",
+            "letter": "S",
+            "index": 1
+          },
+          {
+            "word": "LIMBO",
+            "letter": "O",
+            "index": 5
+          }
+        ],
+        "newLetters": 3
+      }
+    },
+    {
+      "a": {
+        "word": "AKTIE",
+        "x": 7,
+        "y": -27,
+        "d": 0,
+        "cross": [
+          {
+            "word": "KAGE",
+            "letter": "A",
+            "index": 1
+          }
+        ],
+        "newLetters": 4
+      },
+      "b": {
+        "word": "RISIKO",
+        "x": 10,
+        "y": -28,
+        "d": 1,
+        "cross": [
+          {
+            "word": "AKTIE",
+            "letter": "I",
+            "index": 2
+          },
+          {
+            "word": "LIMBO",
+            "letter": "O",
+            "index": 6
+          }
+        ],
+        "newLetters": 4
+      }
+    }
+  ]
+}
