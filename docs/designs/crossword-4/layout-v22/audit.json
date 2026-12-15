@@ -1,0 +1,20 @@
+{
+  "words": 130,
+  "crossings": 207,
+  "uniqueLetters": 517,
+  "walls": 0,
+  "connected": true,
+  "width": 25,
+  "height": 39,
+  "rectangles": {
+    "2x2": 26,
+    "2x3": 5,
+    "3x2": 10,
+    "3x3": 1,
+    "2x4": 0,
+    "4x2": 3
+  },
+  "trials": 20000,
+  "completeTrials": 19730,
+  "seconds": 6.225
+}
