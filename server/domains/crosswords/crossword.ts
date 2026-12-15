@@ -58,10 +58,19 @@ import {
   CHRISTMAS_ENTRIES,
 } from '../../data/crossword-christmas'
 
+import { CROSSWORD_4_COLUMNS, CROSSWORD_4_ROWS, CROSSWORD_4_ENTRIES } from '../../data/crossword-4'
+
 const STORE = 'crossword-games'
 const ID = '1'
 function puzzleData(id: CrosswordId = '1') {
   if (!crosswordPuzzleReady(id)) return { entries: [], columns: 0, rows: 0, decorations: undefined }
+  if (id === '4')
+    return {
+      entries: CROSSWORD_4_ENTRIES,
+      columns: CROSSWORD_4_COLUMNS,
+      rows: CROSSWORD_4_ROWS,
+      decorations: undefined,
+    }
   if (id === '3')
     return {
       entries: CROSSWORD_3_ENTRIES,
@@ -107,6 +116,10 @@ const CHRISTMAS_REVISION = createHash('sha256')
   .slice(0, 16)
 const TWO_REVISION = createHash('sha256')
   .update(JSON.stringify(CROSSWORD_2_ENTRIES))
+  .digest('hex')
+  .slice(0, 16)
+const FOUR_REVISION = createHash('sha256')
+  .update(JSON.stringify(CROSSWORD_4_ENTRIES))
   .digest('hex')
   .slice(0, 16)
 const THREE_REVISION = createHash('sha256')
@@ -213,11 +226,13 @@ export function crosswordView(
                 ? REVISION
                 : id === '2'
                   ? TWO_REVISION
-                  : id === '3'
-                    ? THREE_REVISION
-                    : id === 'christmas'
-                      ? CHRISTMAS_REVISION
-                      : MARVEL_REVISION,
+                  : id === '4'
+                    ? FOUR_REVISION
+                    : id === '3'
+                      ? THREE_REVISION
+                      : id === 'christmas'
+                        ? CHRISTMAS_REVISION
+                        : MARVEL_REVISION,
             columns: puzzle.columns,
             rows: puzzle.rows,
             decorations: puzzle.decorations,

@@ -94,8 +94,10 @@ const listed = computed(() =>
       const byName = a.name.localeCompare(b.name, 'da')
       if (sort.value === 'risk-low') return riskOrder[a.risk] - riskOrder[b.risk] || byName
       if (sort.value === 'risk-high') return riskOrder[b.risk] - riskOrder[a.risk] || byName
-      if (sort.value === 'up') return (m.movement(b.id) ?? 0) - (m.movement(a.id) ?? 0)
-      if (sort.value === 'down') return (m.movement(a.id) ?? 0) - (m.movement(b.id) ?? 0)
+      if (sort.value === 'up')
+        return (m.sessionMovement(b.id) ?? 0) - (m.sessionMovement(a.id) ?? 0)
+      if (sort.value === 'down')
+        return (m.sessionMovement(a.id) ?? 0) - (m.sessionMovement(b.id) ?? 0)
       return byName
     }),
 )
@@ -367,8 +369,8 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             aria-label="Sortér firmaer"
           >
             <option value="name">Navn</option>
-            <option value="up">Største stigninger · 24 t.</option>
-            <option value="down">Største fald · 24 t.</option>
+            <option value="up">Største stigninger · i dag</option>
+            <option value="down">Største fald · i dag</option>
             <option value="risk-low">Laveste risiko først</option>
             <option value="risk-high">Højeste risiko først</option>
           </select>
@@ -393,9 +395,12 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             ><span class="company-price"
               ><b>{{ marketNumber(m.price(c.id)) }} 🍌</b
               ><small
-                v-if="m.movement(c.id) !== null"
-                :class="{ positive: m.movement(c.id)! >= 0, negative: m.movement(c.id)! < 0 }"
-                >{{ marketPercent(m.movement(c.id)!) }}</small
+                v-if="m.sessionMovement(c.id) !== null"
+                :class="{
+                  positive: m.sessionMovement(c.id)! >= 0,
+                  negative: m.sessionMovement(c.id)! < 0,
+                }"
+                >{{ marketPercent(m.sessionMovement(c.id)!) }}</small
               ><small v-else>Lukket</small></span
             ></NuxtLink
           ><button

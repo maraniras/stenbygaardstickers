@@ -77,6 +77,14 @@ const cards = computed(() =>
       to: '/spil/krydsord?id=3',
       state: status('3'),
     },
+    {
+      id: '4',
+      kind: 'fourth',
+      title: CROSSWORDS['4'].title,
+      description: '130 ord, nye krydsninger og referencer fra vores univers.',
+      to: '/spil/krydsord?id=4',
+      state: status('4'),
+    },
   ].map((card) => ({ ...card, opening: openingLabel(card.state?.opensAt) })),
 )
 const games = computed(() => (menuReady.value ? sortGameMenu(cards.value, now.value) : []))

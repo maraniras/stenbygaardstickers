@@ -17,7 +17,7 @@ const pushInfo = (state: Pick<CrosswordState, 'id'>) =>
         prize: '500 bananer, en eksklusiv juleprofilramme og et profilbanner',
         url: '/spil/krydsord?id=christmas',
       }
-    : state.id === '2' || state.id === '3'
+    : state.id === '2' || state.id === '3' || state.id === '4'
       ? {
           title: `På Tværs #${state.id}`,
           prize: '1.000 bananer, en eksklusiv profilramme og et profilbanner',

@@ -30,7 +30,7 @@ for (const remote of [false, true]) {
     const items = await h.api.readCrosswordMenu('MATHIAS', now)
     assert.deepEqual(
       Array.from(items, (item) => item.id),
-      ['1', 'marvel', '2', 'christmas', '3'],
+      ['1', 'marvel', '2', 'christmas', '3', '4'],
     )
     const second = items.find((item) => item.id === '2')
     assert.equal(second.completed, true)
@@ -52,7 +52,7 @@ for (const remote of [false, true]) {
     if (remote) {
       assert.equal(calls.length, 3, 'one Redis round trip per menu request')
       assert.ok(
-        calls.every((commands) => commands.length === 5 && commands.every((c) => c[0] === 'HGET')),
+        calls.every((commands) => commands.length === 6 && commands.every((c) => c[0] === 'HGET')),
       )
     }
   })

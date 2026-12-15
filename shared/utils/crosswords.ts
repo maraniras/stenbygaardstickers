@@ -44,10 +44,19 @@ export const CROSSWORDS = {
     profileFrame: 'crossword-3-winner',
     profileBanner: 'crossword-3-winner',
   },
+  '4': {
+    title: 'På Tværs #4',
+    winnerPrize: 1000,
+    completionPrize: 50,
+    badge: '',
+    physicalPrize: false,
+    profileFrame: 'crossword-4-winner',
+    profileBanner: 'crossword-4-winner',
+  },
 } as const
 export type CrosswordId = keyof typeof CROSSWORDS
 // Integer object keys enumerate before named keys; keep the intended menu order explicit.
-export const CROSSWORD_IDS: CrosswordId[] = ['1', 'marvel', '2', 'christmas', '3']
+export const CROSSWORD_IDS: CrosswordId[] = ['1', 'marvel', '2', 'christmas', '3', '4']
 /** Registered puzzles have a complete server-side layout. Opening time still gates play. */
 export function crosswordPuzzleReady(id: CrosswordId = '1') {
   return isCrosswordId(id)

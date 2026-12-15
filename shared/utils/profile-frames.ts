@@ -170,7 +170,22 @@ export const THIRD_FRAME: ProfileFrame = {
   },
 }
 
+export const FOURTH_FRAME: ProfileFrame = {
+  id: 'crossword-4-winner',
+  name: 'På Tværs #4 · Vinder',
+  image: '/games/crossword-4/winner-frame.webp',
+  description: 'Eksklusiv profilramme i guld og smaragdgrøn til vinderen af På Tværs #4.',
+  portrait: {
+    left: 14.5,
+    top: 13.4,
+    width: 68.6,
+    height: 68.1,
+    mask: '/games/crossword-4/winner-portrait-mask.svg',
+  },
+}
+
 export function profileFrame(id: unknown): ProfileFrame | undefined {
+  if (id === FOURTH_FRAME.id) return FOURTH_FRAME
   if (id === THIRD_FRAME.id) return THIRD_FRAME
   if (id === CHRISTMAS_FRAME.id) return CHRISTMAS_FRAME
   if (id === SECOND_FRAME.id) return SECOND_FRAME

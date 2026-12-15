@@ -59,6 +59,11 @@ export const SHOP_PROFILE_BANNERS: ProfileBanner[] = [
 export const PROFILE_BANNERS = [
   ...SHOP_PROFILE_BANNERS,
   {
+    id: 'crossword-4-winner',
+    name: 'På Tværs #4 · Vinder',
+    image: '/games/crossword-4/winner-banner.webp',
+  },
+  {
     id: 'crossword-3-winner',
     name: 'På Tværs #3 · Vinder',
     image: '/games/crossword-3/winner-banner.webp',

@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { crosswordSetup } from './helpers/crossword-harness.mjs'
 
-test('all five boards place down clues below across clues without changing entry identities', (t) => {
+test('all registered boards place down clues below across clues without changing entry identities', (t) => {
   const { api: a } = crosswordSetup(false, ['app/utils/crosswordClues.ts'])
-  for (const id of ['1', 'marvel', '2', 'christmas', '3']) {
+  for (const id of ['1', 'marvel', '2', 'christmas', '3', '4']) {
     const entries = a.crosswordView(a.freshCrossword(id), undefined, true).puzzle.entries
     const before = JSON.stringify(entries)
     const groups = a.crosswordClueCells(entries)

@@ -22,6 +22,19 @@ export const CHANGELOG: Release[] = [
     notes: [],
     sections: [
       {
+        title: 'På Tværs #4',
+        items: [
+          'En ny På Tværs med 130 ord og billedledetråde er klar til at få et åbningstidspunkt.',
+          'Den første, der løser den, vinder 1.000 bananer samt en eksklusiv profilramme og et profilbanner. Øvrige løsninger giver 50 bananer.',
+        ],
+      },
+      {
+        title: 'Bananbørsen',
+        items: [
+          'Firmalisten viser nu dagens procentvise udvikling under kursen. Når børsen er lukket, vises den senest afsluttede handelsdag.',
+        ],
+      },
+      {
         title: 'Kortet',
         items: [
           'Banansaldoen og genvejen til Bananbørsen er fjernet fra kortsiden, så der er mere plads til kortet.',

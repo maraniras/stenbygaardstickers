@@ -568,3 +568,19 @@ test('Marvel push jobs, receipts and destinations are scoped to Marvel', async (
     { statusCode: 400 },
   )
 })
+
+test('crossword four schedules independent reminders, opening and winner notifications', async () => {
+  const h = setup({ id: '4' })
+  h.publicSubs.push(sub('reader'))
+  await h.api.scheduleCrosswordPushes(h.state, new Date(time - 48 * hour))
+  assert.equal(h.jobs.length, 3)
+  assert.ok(h.jobs.every((job) => job.body.id === '4'))
+  assert.match(h.pushes[0].message.title, /På Tværs #4/)
+  assert.match(h.pushes[0].message.body, /1.000 bananer/)
+  await h.api.deliverCrosswordPush({ id: '4', opensAt: opening, kind: 'opened' }, new Date(time))
+  assert.equal(h.pushes.at(-1).message.url, '/spil/krydsord?id=4')
+  h.state.winner = { name: 'Anna', at: opening }
+  await h.api.announceCrosswordWinner(h.state, new Date(time))
+  assert.equal(h.pushes.at(-1).message.tag, 'crossword-4-winner')
+  assert.ok(h.mutateIds.every((id) => id === '4'))
+})
