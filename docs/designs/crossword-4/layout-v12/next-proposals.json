@@ -1,0 +1,30 @@
+{
+  "selected": false,
+  "replace": "GEL",
+  "group": [
+    {
+      "id": 85,
+      "x": -11,
+      "y": 2,
+      "d": 1,
+      "word": "LØBESTIL",
+      "clue": "Sådan bevæger du benene"
+    },
+    {
+      "id": 86,
+      "x": -8,
+      "y": 3,
+      "d": 1,
+      "word": "KALCIUM",
+      "clue": "Til knoglerne"
+    },
+    {
+      "id": 87,
+      "x": -11,
+      "y": 7,
+      "d": 0,
+      "word": "TAXI",
+      "clue": "Betalt lift"
+    }
+  ]
+}
