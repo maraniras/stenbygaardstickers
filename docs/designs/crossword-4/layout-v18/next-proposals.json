@@ -1,0 +1,110 @@
+{
+  "selected": false,
+  "options": [
+    {
+      "a": {
+        "word": "PAS",
+        "x": 9,
+        "y": -8,
+        "d": 0,
+        "cross": [
+          {
+            "word": "TRÆNINGSPLAN",
+            "letter": "S",
+            "index": 3
+          }
+        ],
+        "newLetters": 2
+      },
+      "b": {
+        "word": "PRO",
+        "x": 9,
+        "y": -8,
+        "d": 1,
+        "cross": [
+          {
+            "word": "PAS",
+            "letter": "P",
+            "index": 1
+          },
+          {
+            "word": "COOL",
+            "letter": "O",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    },
+    {
+      "a": {
+        "word": "GEL",
+        "x": -12,
+        "y": 0,
+        "d": 0,
+        "cross": [
+          {
+            "word": "HJEMMEARBEJDE",
+            "letter": "E",
+            "index": 2
+          }
+        ],
+        "newLetters": 2
+      },
+      "b": {
+        "word": "GIK",
+        "x": -12,
+        "y": 0,
+        "d": 1,
+        "cross": [
+          {
+            "word": "GEL",
+            "letter": "G",
+            "index": 1
+          },
+          {
+            "word": "KLOG",
+            "letter": "K",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    },
+    {
+      "a": {
+        "word": "DEN",
+        "x": -12,
+        "y": 0,
+        "d": 0,
+        "cross": [
+          {
+            "word": "HJEMMEARBEJDE",
+            "letter": "E",
+            "index": 2
+          }
+        ],
+        "newLetters": 2
+      },
+      "b": {
+        "word": "DÆK",
+        "x": -12,
+        "y": 0,
+        "d": 1,
+        "cross": [
+          {
+            "word": "DEN",
+            "letter": "D",
+            "index": 1
+          },
+          {
+            "word": "KLOG",
+            "letter": "K",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    }
+  ]
+}
