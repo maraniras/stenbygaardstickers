@@ -1,0 +1,98 @@
+{
+  "selected": false,
+  "bridge": [
+    {
+      "a": {
+        "word": "TÆT",
+        "x": 9,
+        "y": -2,
+        "d": 1,
+        "cross": [
+          {
+            "word": "HEST",
+            "letter": "T",
+            "index": 1
+          }
+        ],
+        "newLetters": 2
+      },
+      "b": {
+        "word": "TRI",
+        "x": 9,
+        "y": 0,
+        "d": 0,
+        "cross": [
+          {
+            "word": "TÆT",
+            "letter": "T",
+            "index": 1
+          },
+          {
+            "word": "BIRKENSTOCK",
+            "letter": "I",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    }
+  ],
+  "longWords": [
+    {
+      "word": "RESTITUTION",
+      "x": 11,
+      "y": -14,
+      "d": 1,
+      "cross": [
+        {
+          "word": "SPORTSHØJSKOLEN",
+          "letter": "N",
+          "index": 11
+        }
+      ],
+      "newLetters": 10
+    },
+    {
+      "word": "TRÆNINGSPLAN",
+      "x": 11,
+      "y": -15,
+      "d": 1,
+      "cross": [
+        {
+          "word": "SPORTSHØJSKOLEN",
+          "letter": "N",
+          "index": 12
+        }
+      ],
+      "newLetters": 11
+    },
+    {
+      "word": "HALVMARATHON",
+      "x": 11,
+      "y": -15,
+      "d": 1,
+      "cross": [
+        {
+          "word": "SPORTSHØJSKOLEN",
+          "letter": "N",
+          "index": 12
+        }
+      ],
+      "newLetters": 11
+    },
+    {
+      "word": "DISTANCE",
+      "x": 10,
+      "y": -11,
+      "d": 1,
+      "cross": [
+        {
+          "word": "SPORTSHØJSKOLEN",
+          "letter": "E",
+          "index": 8
+        }
+      ],
+      "newLetters": 7
+    }
+  ]
+}
