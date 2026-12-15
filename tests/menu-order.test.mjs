@@ -50,6 +50,7 @@ test('Other games reveal no cards until all statuses arrive, then show the final
                   2: { title: '2' },
                   christmas: { title: 'Christmas' },
                   3: { title: '3' },
+                  4: { title: '4' },
                 },
               }
             : {},
@@ -85,11 +86,12 @@ test('Other games reveal no cards until all statuses arrive, then show the final
     { id: '2', open: true, winner: null },
     { id: 'christmas', open: false },
     { id: '3', open: false },
+    { id: '4', open: false },
   ]
   assert.equal(exports.menuReady.value, true)
   assert.deepEqual(
     Array.from(exports.games.value, (g) => g.id),
-    ['2', '1', 'marvel', 'christmas', '3'],
+    ['2', '1', 'marvel', 'christmas', '3', '4'],
   )
   items.value = null
   assert.equal(exports.games.value.length, 0, 'switching user must hide the previous user’s order')

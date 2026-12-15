@@ -167,7 +167,14 @@ test('source mutations and revision change use one atomic Lua call with every Pr
   }).outputText
   vm.runInNewContext(code, {
     exports,
-    process: { env: { VERCEL_ENV: 'preview' } },
+    require: () => ({ cloudServicesEnabled: true }),
+    process: {
+      env: {
+        VERCEL_ENV: 'preview',
+        KV_REST_API_URL: 'https://test.invalid',
+        KV_REST_API_TOKEN: 'fixture',
+      },
+    },
     $fetch: async (_url, options) => {
       sent.push(options.body)
       return [{ result: [1, 1] }]

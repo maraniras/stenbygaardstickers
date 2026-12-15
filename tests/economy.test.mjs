@@ -291,6 +291,7 @@ test('Preview EVAL prefixes keys only and preserves Lua/arguments', async () => 
   const exports = {}
   const context = vm.createContext({
     exports,
+    require: () => ({ cloudServicesEnabled: true }),
     process: {
       env: {
         KV_REST_API_URL: 'https://test.invalid',
