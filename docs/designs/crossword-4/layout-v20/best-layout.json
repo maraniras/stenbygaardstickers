@@ -1,0 +1,1444 @@
+{
+  "placed": [
+    {
+      "id": 0,
+      "x": 3,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 1,
+      "x": -4,
+      "y": -12,
+      "d": 0
+    },
+    {
+      "id": 2,
+      "x": 2,
+      "y": -20,
+      "d": 1
+    },
+    {
+      "id": 3,
+      "x": 2,
+      "y": -19,
+      "d": 0
+    },
+    {
+      "id": 4,
+      "x": 3,
+      "y": -9,
+      "d": 0
+    },
+    {
+      "id": 5,
+      "x": 6,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 6,
+      "x": 6,
+      "y": -9,
+      "d": 1
+    },
+    {
+      "id": 7,
+      "x": 8,
+      "y": -20,
+      "d": 1
+    },
+    {
+      "id": 8,
+      "x": 4,
+      "y": -26,
+      "d": 1
+    },
+    {
+      "id": 9,
+      "x": 4,
+      "y": 6,
+      "d": 0
+    },
+    {
+      "id": 10,
+      "x": 1,
+      "y": -25,
+      "d": 0
+    },
+    {
+      "id": 11,
+      "x": 2,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 12,
+      "x": 0,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 13,
+      "x": -2,
+      "y": -16,
+      "d": 1
+    },
+    {
+      "id": 14,
+      "x": -7,
+      "y": -23,
+      "d": 0
+    },
+    {
+      "id": 15,
+      "x": -1,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 16,
+      "x": 8,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 17,
+      "x": 2,
+      "y": -7,
+      "d": 0
+    },
+    {
+      "id": 18,
+      "x": -11,
+      "y": -8,
+      "d": 0
+    },
+    {
+      "id": 19,
+      "x": 0,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 20,
+      "x": 10,
+      "y": -21,
+      "d": 1
+    },
+    {
+      "id": 21,
+      "x": -1,
+      "y": -28,
+      "d": 0
+    },
+    {
+      "id": 22,
+      "x": -11,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 23,
+      "x": -11,
+      "y": -2,
+      "d": 0
+    },
+    {
+      "id": 24,
+      "x": -4,
+      "y": -10,
+      "d": 1
+    },
+    {
+      "id": 25,
+      "x": 6,
+      "y": -23,
+      "d": 0
+    },
+    {
+      "id": 26,
+      "x": -6,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 27,
+      "x": -7,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 28,
+      "x": -3,
+      "y": -1,
+      "d": 0
+    },
+    {
+      "id": 29,
+      "x": -7,
+      "y": -10,
+      "d": 0
+    },
+    {
+      "id": 30,
+      "x": -1,
+      "y": -17,
+      "d": 0
+    },
+    {
+      "id": 31,
+      "x": -12,
+      "y": -5,
+      "d": 0
+    },
+    {
+      "id": 32,
+      "x": -4,
+      "y": -15,
+      "d": 0
+    },
+    {
+      "id": 33,
+      "x": 11,
+      "y": -1,
+      "d": 1
+    },
+    {
+      "id": 34,
+      "x": -6,
+      "y": -2,
+      "d": 1
+    },
+    {
+      "id": 35,
+      "x": -4,
+      "y": -21,
+      "d": 1
+    },
+    {
+      "id": 36,
+      "x": -3,
+      "y": -4,
+      "d": 1
+    },
+    {
+      "id": 37,
+      "x": -7,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 38,
+      "x": 6,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 39,
+      "x": -6,
+      "y": -20,
+      "d": 0
+    },
+    {
+      "id": 40,
+      "x": 8,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 41,
+      "x": -3,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "id": 42,
+      "x": 8,
+      "y": -6,
+      "d": 1
+    },
+    {
+      "id": 43,
+      "x": 6,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 44,
+      "x": 7,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 45,
+      "x": -1,
+      "y": -6,
+      "d": 1
+    },
+    {
+      "id": 46,
+      "x": 6,
+      "y": -2,
+      "d": 0
+    },
+    {
+      "id": 47,
+      "x": -9,
+      "y": -6,
+      "d": 1
+    },
+    {
+      "id": 48,
+      "x": 8,
+      "y": 9,
+      "d": 0
+    },
+    {
+      "id": 49,
+      "x": -7,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 50,
+      "x": 1,
+      "y": -1,
+      "d": 1
+    },
+    {
+      "id": 51,
+      "x": 5,
+      "y": -14,
+      "d": 0
+    },
+    {
+      "id": 52,
+      "x": -1,
+      "y": 3,
+      "d": 0
+    },
+    {
+      "id": 53,
+      "x": -2,
+      "y": -10,
+      "d": 1
+    },
+    {
+      "id": 54,
+      "x": -11,
+      "y": -25,
+      "d": 0
+    },
+    {
+      "id": 55,
+      "x": -4,
+      "y": -26,
+      "d": 1
+    },
+    {
+      "id": 56,
+      "x": -6,
+      "y": -21,
+      "d": 1
+    },
+    {
+      "id": 57,
+      "x": -6,
+      "y": -18,
+      "d": 0
+    },
+    {
+      "id": 58,
+      "x": -9,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 59,
+      "x": -10,
+      "y": -22,
+      "d": 0
+    },
+    {
+      "id": 60,
+      "x": -1,
+      "y": 2,
+      "d": 1
+    },
+    {
+      "id": 61,
+      "x": -3,
+      "y": 2,
+      "d": 0
+    },
+    {
+      "id": 62,
+      "x": -11,
+      "y": -12,
+      "d": 0
+    },
+    {
+      "id": 63,
+      "x": -1,
+      "y": 5,
+      "d": 0
+    },
+    {
+      "id": 64,
+      "x": -10,
+      "y": -19,
+      "d": 0
+    },
+    {
+      "id": 65,
+      "x": -12,
+      "y": -14,
+      "d": 0
+    },
+    {
+      "id": 66,
+      "x": -9,
+      "y": -15,
+      "d": 1
+    },
+    {
+      "id": 67,
+      "x": 11,
+      "y": -15,
+      "d": 1
+    },
+    {
+      "id": 68,
+      "x": 9,
+      "y": -2,
+      "d": 1
+    },
+    {
+      "id": 69,
+      "x": 9,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "id": 70,
+      "x": 0,
+      "y": 3,
+      "d": 1
+    },
+    {
+      "id": 71,
+      "x": -2,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 72,
+      "x": 8,
+      "y": -10,
+      "d": 0
+    },
+    {
+      "id": 73,
+      "x": 8,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 74,
+      "x": -11,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 75,
+      "x": -12,
+      "y": -28,
+      "d": 0
+    },
+    {
+      "id": 76,
+      "x": -2,
+      "y": -4,
+      "d": 1
+    },
+    {
+      "id": 77,
+      "x": -4,
+      "y": -3,
+      "d": 0
+    },
+    {
+      "id": 78,
+      "x": 9,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 79,
+      "x": 8,
+      "y": 5,
+      "d": 0
+    },
+    {
+      "id": 80,
+      "x": -5,
+      "y": 7,
+      "d": 0
+    },
+    {
+      "id": 81,
+      "x": -4,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 82,
+      "x": -11,
+      "y": 9,
+      "d": 0
+    },
+    {
+      "id": 83,
+      "x": -11,
+      "y": 2,
+      "d": 1
+    },
+    {
+      "id": 84,
+      "x": -4,
+      "y": 5,
+      "d": 0
+    },
+    {
+      "id": 85,
+      "x": 8,
+      "y": -6,
+      "d": 0
+    },
+    {
+      "id": 86,
+      "x": -8,
+      "y": 4,
+      "d": 1
+    },
+    {
+      "id": 87,
+      "x": -11,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 88,
+      "x": -2,
+      "y": 7,
+      "d": 1
+    },
+    {
+      "id": 89,
+      "x": -2,
+      "y": 8,
+      "d": 0
+    },
+    {
+      "id": 90,
+      "x": -1,
+      "y": 7,
+      "d": 1
+    },
+    {
+      "id": 91,
+      "x": 1,
+      "y": 7,
+      "d": 1
+    },
+    {
+      "id": 92,
+      "x": -12,
+      "y": 2,
+      "d": 0
+    },
+    {
+      "id": 93,
+      "x": -9,
+      "y": 2,
+      "d": 1
+    },
+    {
+      "id": 94,
+      "x": -11,
+      "y": 6,
+      "d": 0
+    },
+    {
+      "id": 95,
+      "x": -10,
+      "y": -18,
+      "d": 0
+    },
+    {
+      "id": 96,
+      "x": -10,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 97,
+      "x": -8,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "id": 98,
+      "x": -10,
+      "y": -15,
+      "d": 0
+    },
+    {
+      "id": 99,
+      "x": 0,
+      "y": -13,
+      "d": 0
+    },
+    {
+      "id": 100,
+      "x": 1,
+      "y": -13,
+      "d": 1
+    },
+    {
+      "id": 101,
+      "x": -1,
+      "y": 9,
+      "d": 0
+    },
+    {
+      "id": 102,
+      "x": -2,
+      "y": -23,
+      "d": 1
+    },
+    {
+      "id": 103,
+      "x": -2,
+      "y": -22,
+      "d": 0
+    },
+    {
+      "id": 104,
+      "x": 2,
+      "y": 8,
+      "d": 1
+    },
+    {
+      "id": 105,
+      "x": 7,
+      "y": -27,
+      "d": 0
+    },
+    {
+      "id": 106,
+      "x": 10,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 107,
+      "x": -7,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 108,
+      "x": -7,
+      "y": -27,
+      "d": 0
+    },
+    {
+      "id": 109,
+      "x": -1,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 110,
+      "x": 0,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 111,
+      "x": 1,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 112,
+      "x": -2,
+      "y": -27,
+      "d": 0
+    },
+    {
+      "id": 113,
+      "x": -6,
+      "y": -1,
+      "d": 0
+    },
+    {
+      "id": 114,
+      "x": 10,
+      "y": -25,
+      "d": 0
+    },
+    {
+      "id": 115,
+      "x": 10,
+      "y": -24,
+      "d": 0
+    },
+    {
+      "id": 116,
+      "x": 11,
+      "y": -25,
+      "d": 1
+    },
+    {
+      "id": 117,
+      "x": 5,
+      "y": -28,
+      "d": 1
+    },
+    {
+      "id": 118,
+      "x": 9,
+      "y": -8,
+      "d": 0
+    },
+    {
+      "id": 119,
+      "x": 9,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 120,
+      "x": -12,
+      "y": -9,
+      "d": 0
+    },
+    {
+      "id": 121,
+      "x": -10,
+      "y": -9,
+      "d": 1
+    },
+    {
+      "id": 122,
+      "x": -12,
+      "y": -7,
+      "d": 0
+    },
+    {
+      "id": 123,
+      "x": -12,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "id": 124,
+      "x": -12,
+      "y": 8,
+      "d": 0
+    },
+    {
+      "id": 125,
+      "x": -10,
+      "y": 8,
+      "d": 1
+    },
+    {
+      "id": 126,
+      "x": 4,
+      "y": 6,
+      "d": 1
+    },
+    {
+      "id": 127,
+      "x": 9,
+      "y": 2,
+      "d": 0
+    }
+  ],
+  "crossings": 204,
+  "width": 25,
+  "height": 39,
+  "minX": -13,
+  "minY": -29,
+  "walls": 0,
+  "blocks2": 0,
+  "blocks23": 0,
+  "blocks3": 0,
+  "blocks24": 0,
+  "score": 46066999025,
+  "entries": [
+    {
+      "id": 0,
+      "word": "RUNTOGETHERAALBORG",
+      "clue": "RTA"
+    },
+    {
+      "id": 1,
+      "word": "FYSIOTERAPEUT",
+      "clue": "Moderne"
+    },
+    {
+      "id": 2,
+      "word": "CHAMPAGNE",
+      "clue": "Se ikon",
+      "icon": "🥂"
+    },
+    {
+      "id": 3,
+      "word": "HVALPSUND",
+      "clue": "Tilflugtssted"
+    },
+    {
+      "id": 4,
+      "word": "TISSE",
+      "clue": ".....kone"
+    },
+    {
+      "id": 5,
+      "word": "PUREPOWER",
+      "clue": "Energi"
+    },
+    {
+      "id": 6,
+      "word": "SWEDISHHOUSEMAFIA",
+      "clue": "Göteborg"
+    },
+    {
+      "id": 7,
+      "word": "HULLEDE",
+      "clue": "....... veje"
+    },
+    {
+      "id": 8,
+      "word": "CANNONDALE",
+      "clue": "Cykelmærke"
+    },
+    {
+      "id": 9,
+      "word": "TRIDRAGT",
+      "clue": "Beklædning"
+    },
+    {
+      "id": 10,
+      "word": "MUHAMMED",
+      "clue": "Se ikon",
+      "icon": "lemur"
+    },
+    {
+      "id": 11,
+      "word": "CLAUDE",
+      "clue": "Assistent"
+    },
+    {
+      "id": 12,
+      "word": "TYVESYVOGTYVE",
+      "clue": "Det nye år"
+    },
+    {
+      "id": 13,
+      "word": "COROS",
+      "clue": "Ur"
+    },
+    {
+      "id": 14,
+      "word": "LYNETMCQUEEN",
+      "clue": "The GOAT"
+    },
+    {
+      "id": 15,
+      "word": "FUCK",
+      "clue": "Se ikon",
+      "icon": "🖕"
+    },
+    {
+      "id": 16,
+      "word": "DEMI",
+      "clue": "Forbudt ord"
+    },
+    {
+      "id": 17,
+      "word": "ØGADEN",
+      "clue": "Ruten"
+    },
+    {
+      "id": 18,
+      "word": "MAGNUSDITLEV",
+      "clue": "Verdensrekord"
+    },
+    {
+      "id": 19,
+      "word": "REFLEKSER",
+      "clue": "Løbe I mørke"
+    },
+    {
+      "id": 20,
+      "word": "BUDGET",
+      "clue": "Økonomi"
+    },
+    {
+      "id": 21,
+      "word": "BISCOFF",
+      "clue": "Ikke Nutella"
+    },
+    {
+      "id": 22,
+      "word": "HJEMMEARBEJDE",
+      "clue": "Tid til husholdning"
+    },
+    {
+      "id": 23,
+      "word": "JANUAR",
+      "clue": "1 måned"
+    },
+    {
+      "id": 24,
+      "word": "ASICS",
+      "clue": "Løbesko"
+    },
+    {
+      "id": 25,
+      "word": "LIMBO",
+      "clue": "Dans"
+    },
+    {
+      "id": 26,
+      "word": "SNAPS",
+      "clue": "Til silden"
+    },
+    {
+      "id": 27,
+      "word": "GÆLD",
+      "clue": "Miv"
+    },
+    {
+      "id": 28,
+      "word": "CHELSEA",
+      "clue": "Fodboldhold"
+    },
+    {
+      "id": 29,
+      "word": "BANANDITTEN",
+      "clue": "Hurtige penge"
+    },
+    {
+      "id": 30,
+      "word": "SVØMMEBRILLER",
+      "clue": "Svømmeudstyr"
+    },
+    {
+      "id": 31,
+      "word": "WRAPPED",
+      "clue": "Opsummering"
+    },
+    {
+      "id": 32,
+      "word": "DOOMSDAY",
+      "clue": "Bio"
+    },
+    {
+      "id": 33,
+      "word": "BIRKENSTOCK",
+      "clue": "Vandresko"
+    },
+    {
+      "id": 34,
+      "word": "RTALPEN",
+      "clue": "Virtuelt bjerg"
+    },
+    {
+      "id": 35,
+      "word": "SKÆLDUD",
+      "clue": "Mathias får ......."
+    },
+    {
+      "id": 36,
+      "word": "STICKER",
+      "clue": "På lygtepælen"
+    },
+    {
+      "id": 37,
+      "word": "ULTEGRA",
+      "clue": "Geargruppe"
+    },
+    {
+      "id": 38,
+      "word": "AMAZON",
+      "clue": "Billig slik"
+    },
+    {
+      "id": 39,
+      "word": "OAKLEY",
+      "clue": "Shades"
+    },
+    {
+      "id": 40,
+      "word": "AIRBNB",
+      "clue": "Overnatning"
+    },
+    {
+      "id": 41,
+      "word": "SPORTSHØJSKOLEN",
+      "clue": "Nyt mødested"
+    },
+    {
+      "id": 42,
+      "word": "CROCS",
+      "clue": "Se ikon",
+      "icon": "🐊"
+    },
+    {
+      "id": 43,
+      "word": "MALMØ",
+      "clue": "Sticker by"
+    },
+    {
+      "id": 44,
+      "word": "KAGE",
+      "clue": "Får man af taberen"
+    },
+    {
+      "id": 45,
+      "word": "BROKKER",
+      "clue": "Nicole ....... sig"
+    },
+    {
+      "id": 46,
+      "word": "HEST",
+      "clue": "Se ikon",
+      "icon": "🐎"
+    },
+    {
+      "id": 47,
+      "word": "IPHONE",
+      "clue": "Overpriced"
+    },
+    {
+      "id": 48,
+      "word": "BANK",
+      "clue": "Til pengene"
+    },
+    {
+      "id": 49,
+      "word": "ALBUE",
+      "clue": "Led"
+    },
+    {
+      "id": 50,
+      "word": "SPEED",
+      "clue": "I am ....."
+    },
+    {
+      "id": 51,
+      "word": "POKER",
+      "clue": "Mangler i casino"
+    },
+    {
+      "id": 52,
+      "word": "RADIO",
+      "clue": "Gammeldags"
+    },
+    {
+      "id": 53,
+      "word": "DEL",
+      "clue": "Share"
+    },
+    {
+      "id": 54,
+      "word": "ENERGIBAR",
+      "clue": "Til lange ture"
+    },
+    {
+      "id": 55,
+      "word": "RACE",
+      "clue": "Konkurrence"
+    },
+    {
+      "id": 56,
+      "word": "COMPUTER",
+      "clue": "Pc"
+    },
+    {
+      "id": 57,
+      "word": "PULS",
+      "clue": "Anna har en høj ...."
+    },
+    {
+      "id": 58,
+      "word": "INTERVALLER",
+      "clue": "Torsdage"
+    },
+    {
+      "id": 59,
+      "word": "MAND",
+      "clue": "Tisse...."
+    },
+    {
+      "id": 60,
+      "word": "GRUS",
+      "clue": "....sti"
+    },
+    {
+      "id": 61,
+      "word": "RYG",
+      "clue": "...crawl"
+    },
+    {
+      "id": 62,
+      "word": "HUMMUS",
+      "clue": "Dip"
+    },
+    {
+      "id": 63,
+      "word": "SVING",
+      "clue": "Skarpt ....."
+    },
+    {
+      "id": 64,
+      "word": "SESAM",
+      "clue": "På bollen"
+    },
+    {
+      "id": 65,
+      "word": "MUSKLER",
+      "clue": "Norsk har små ......."
+    },
+    {
+      "id": 66,
+      "word": "SKEMA",
+      "clue": "Strukturering"
+    },
+    {
+      "id": 67,
+      "word": "TRÆNINGSPLAN",
+      "clue": "Strategi"
+    },
+    {
+      "id": 68,
+      "word": "TÆT",
+      "clue": "Nær"
+    },
+    {
+      "id": 69,
+      "word": "TRI",
+      "clue": "Livet"
+    },
+    {
+      "id": 70,
+      "word": "ARVINGE",
+      "clue": "I testamentet"
+    },
+    {
+      "id": 71,
+      "word": "SUR",
+      "clue": "Se ikon",
+      "icon": "😠"
+    },
+    {
+      "id": 72,
+      "word": "REGN",
+      "clue": "Miv vejr"
+    },
+    {
+      "id": 73,
+      "word": "TUR",
+      "clue": "By..."
+    },
+    {
+      "id": 74,
+      "word": "PACE",
+      "clue": "min/km"
+    },
+    {
+      "id": 75,
+      "word": "SPRINT",
+      "clue": "Fuld fart"
+    },
+    {
+      "id": 76,
+      "word": "PI",
+      "clue": "Se ikon",
+      "icon": "π"
+    },
+    {
+      "id": 77,
+      "word": "STIK",
+      "clue": "Gir strøm"
+    },
+    {
+      "id": 78,
+      "word": "ZTA",
+      "clue": "Virtuel fællesskab"
+    },
+    {
+      "id": 79,
+      "word": "IT",
+      "clue": "..-systemer"
+    },
+    {
+      "id": 80,
+      "word": "TRÆNING",
+      "clue": "Meget skal der til"
+    },
+    {
+      "id": 81,
+      "word": "STYRKE",
+      "clue": "Kedeligt"
+    },
+    {
+      "id": 82,
+      "word": "LÅRMUSKEL",
+      "clue": "Cykel motoren"
+    },
+    {
+      "id": 83,
+      "word": "LØBESTIL",
+      "clue": "Emil har en sjov"
+    },
+    {
+      "id": 84,
+      "word": "TO",
+      "clue": "2"
+    },
+    {
+      "id": 85,
+      "word": "COOL",
+      "clue": "Se ikon",
+      "icon": "🥶"
+    },
+    {
+      "id": 86,
+      "word": "SLALOM",
+      "clue": "Mellem portene"
+    },
+    {
+      "id": 87,
+      "word": "BASSIN",
+      "clue": "Indeholder vandet"
+    },
+    {
+      "id": 88,
+      "word": "NO",
+      "clue": "Nej"
+    },
+    {
+      "id": 89,
+      "word": "ORGEL",
+      "clue": "Instrument"
+    },
+    {
+      "id": 90,
+      "word": "IRL",
+      "clue": "Virkeligheden"
+    },
+    {
+      "id": 91,
+      "word": "GED",
+      "clue": "Se ikon",
+      "icon": "🐐"
+    },
+    {
+      "id": 92,
+      "word": "KLOG",
+      "clue": "Mathias er ...."
+    },
+    {
+      "id": 93,
+      "word": "GPS",
+      "clue": "Find vej"
+    },
+    {
+      "id": 94,
+      "word": "STRAND",
+      "clue": "Meget sand"
+    },
+    {
+      "id": 95,
+      "word": "TRO",
+      "clue": "Antage"
+    },
+    {
+      "id": 96,
+      "word": "STATUS",
+      "clue": "Opdatering"
+    },
+    {
+      "id": 97,
+      "word": "SOCIAL",
+      "clue": "...... run"
+    },
+    {
+      "id": 98,
+      "word": "USA",
+      "clue": "Land"
+    },
+    {
+      "id": 99,
+      "word": "VEN",
+      "clue": "Kammerat"
+    },
+    {
+      "id": 100,
+      "word": "ET",
+      "clue": "1"
+    },
+    {
+      "id": 101,
+      "word": "LEDER",
+      "clue": "Chef"
+    },
+    {
+      "id": 102,
+      "word": "MONEY",
+      "clue": "Se ikon",
+      "icon": "💰"
+    },
+    {
+      "id": 103,
+      "word": "OK",
+      "clue": "Se ikon",
+      "icon": "👌"
+    },
+    {
+      "id": 104,
+      "word": "LE",
+      "clue": "Grine"
+    },
+    {
+      "id": 105,
+      "word": "AKTIE",
+      "clue": "Andel i et firma"
+    },
+    {
+      "id": 106,
+      "word": "RISIKO",
+      "clue": "Kan gå galt"
+    },
+    {
+      "id": 107,
+      "word": "TØ",
+      "clue": "..sne"
+    },
+    {
+      "id": 108,
+      "word": "ØL",
+      "clue": "Se ikon",
+      "icon": "🍺"
+    },
+    {
+      "id": 109,
+      "word": "BI",
+      "clue": "Se ikon",
+      "icon": "🐝"
+    },
+    {
+      "id": 110,
+      "word": "IND",
+      "clue": "Ud"
+    },
+    {
+      "id": 111,
+      "word": "SY",
+      "clue": "Lave tøj"
+    },
+    {
+      "id": 112,
+      "word": "VINYL",
+      "clue": "Se ikon",
+      "icon": "💿"
+    },
+    {
+      "id": 113,
+      "word": "TI",
+      "clue": "10"
+    },
+    {
+      "id": 114,
+      "word": "IS",
+      "clue": "Kold snack"
+    },
+    {
+      "id": 115,
+      "word": "KØ",
+      "clue": "På motorvejen"
+    },
+    {
+      "id": 116,
+      "word": "SØ",
+      "clue": "En samling vand"
+    },
+    {
+      "id": 117,
+      "word": "FÅ",
+      "clue": "Ikke mange"
+    },
+    {
+      "id": 118,
+      "word": "PAS",
+      "clue": "Kan ikke svare"
+    },
+    {
+      "id": 119,
+      "word": "PRO",
+      "clue": "Bliver Emil aldrig"
+    },
+    {
+      "id": 120,
+      "word": "SMS",
+      "clue": "Besked"
+    },
+    {
+      "id": 121,
+      "word": "SAS",
+      "clue": "Flyselskab"
+    },
+    {
+      "id": 122,
+      "word": "YES",
+      "clue": "Ja"
+    },
+    {
+      "id": 123,
+      "word": "REN",
+      "clue": "Nyvasket"
+    },
+    {
+      "id": 124,
+      "word": "DIT",
+      "clue": "Ikke mit"
+    },
+    {
+      "id": 125,
+      "word": "TÅ",
+      "clue": "Har 10 af dem"
+    },
+    {
+      "id": 126,
+      "word": "TIP",
+      "clue": "... top"
+    },
+    {
+      "id": 127,
+      "word": "GAK",
+      "clue": "skør"
+    }
+  ],
+  "search": {
+    "trials": 20000,
+    "complete": 19730,
+    "seconds": 6.225
+  }
+}
