@@ -1,0 +1,145 @@
+{
+  "selected": false,
+  "options": [
+    {
+      "a": {
+        "word": "INTERVALLER",
+        "x": -9,
+        "y": -28,
+        "d": 1,
+        "cross": [
+          {
+            "word": "ENERGIBAR",
+            "letter": "E",
+            "index": 4
+          }
+        ],
+        "newLetters": 10
+      },
+      "b": {
+        "word": "MAND",
+        "x": -10,
+        "y": -22,
+        "d": 0,
+        "cross": [
+          {
+            "word": "INTERVALLER",
+            "letter": "A",
+            "index": 2
+          },
+          {
+            "word": "GÆLD",
+            "letter": "D",
+            "index": 4
+          }
+        ],
+        "newLetters": 2
+      }
+    },
+    {
+      "a": {
+        "word": "BADEHÆTTE",
+        "x": -9,
+        "y": -28,
+        "d": 1,
+        "cross": [
+          {
+            "word": "ENERGIBAR",
+            "letter": "E",
+            "index": 4
+          }
+        ],
+        "newLetters": 8
+      },
+      "b": {
+        "word": "TID",
+        "x": -9,
+        "y": -22,
+        "d": 0,
+        "cross": [
+          {
+            "word": "BADEHÆTTE",
+            "letter": "T",
+            "index": 1
+          },
+          {
+            "word": "GÆLD",
+            "letter": "D",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    },
+    {
+      "a": {
+        "word": "LØBEHOLD",
+        "x": -9,
+        "y": -28,
+        "d": 1,
+        "cross": [
+          {
+            "word": "ENERGIBAR",
+            "letter": "E",
+            "index": 4
+          }
+        ],
+        "newLetters": 7
+      },
+      "b": {
+        "word": "LED",
+        "x": -9,
+        "y": -22,
+        "d": 0,
+        "cross": [
+          {
+            "word": "LØBEHOLD",
+            "letter": "L",
+            "index": 1
+          },
+          {
+            "word": "GÆLD",
+            "letter": "D",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    },
+    {
+      "a": {
+        "word": "GRUS",
+        "x": -1,
+        "y": 2,
+        "d": 1,
+        "cross": [
+          {
+            "word": "RADIO",
+            "letter": "R",
+            "index": 2
+          }
+        ],
+        "newLetters": 3
+      },
+      "b": {
+        "word": "RYG",
+        "x": -3,
+        "y": 2,
+        "d": 0,
+        "cross": [
+          {
+            "word": "STICKER",
+            "letter": "R",
+            "index": 1
+          },
+          {
+            "word": "GRUS",
+            "letter": "G",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    }
+  ]
+}
