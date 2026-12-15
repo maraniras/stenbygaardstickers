@@ -1,0 +1,94 @@
+{
+  "selected": false,
+  "strand": {
+    "word": "STRAND",
+    "x": -11,
+    "y": 6,
+    "d": 0,
+    "cross": [
+      {
+        "word": "LØBESTIL",
+        "letter": "S",
+        "index": 1
+      },
+      {
+        "word": "SLALOM",
+        "letter": "A",
+        "index": 4
+      }
+    ],
+    "newLetters": 4
+  },
+  "alternatives": [
+    {
+      "a": {
+        "word": "KLOG",
+        "x": -12,
+        "y": 2,
+        "d": 0,
+        "cross": [
+          {
+            "word": "LØBESTIL",
+            "letter": "L",
+            "index": 2
+          }
+        ],
+        "newLetters": 3
+      },
+      "b": {
+        "word": "GPS",
+        "x": -9,
+        "y": 2,
+        "d": 1,
+        "cross": [
+          {
+            "word": "KLOG",
+            "letter": "G",
+            "index": 1
+          },
+          {
+            "word": "BASSIN",
+            "letter": "S",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    },
+    {
+      "a": {
+        "word": "LUFT",
+        "x": -11,
+        "y": 2,
+        "d": 0,
+        "cross": [
+          {
+            "word": "LØBESTIL",
+            "letter": "L",
+            "index": 1
+          }
+        ],
+        "newLetters": 3
+      },
+      "b": {
+        "word": "FIS",
+        "x": -9,
+        "y": 2,
+        "d": 1,
+        "cross": [
+          {
+            "word": "LUFT",
+            "letter": "F",
+            "index": 1
+          },
+          {
+            "word": "BASSIN",
+            "letter": "S",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    }
+  ]
+}
