@@ -1,38 +1,26 @@
 {
   "selected": false,
-  "alternativesInSameArea": [
-    [
-      {
-        "word": "ETUI",
-        "clue": "Til brillerne",
-        "x": 7,
-        "y": -25,
-        "d": 0
-      }
-    ],
-    [
-      {
-        "word": "GRIS",
-        "clue": "Se ikon",
-        "icon": "🐷",
-        "x": 7,
-        "y": -26,
-        "d": 0
-      },
-      {
-        "word": "KR",
-        "clue": "Danske penge, forkortet",
-        "x": 8,
-        "y": -27,
-        "d": 1
-      },
-      {
-        "word": "TI",
-        "clue": "10",
-        "x": 9,
-        "y": -27,
-        "d": 1
-      }
-    ]
+  "group": [
+    {
+      "word": "GO",
+      "clue": "Start",
+      "x": 10,
+      "y": -10,
+      "d": 1
+    },
+    {
+      "word": "LOG",
+      "clue": "Systemets dagbog",
+      "x": 9,
+      "y": -9,
+      "d": 0
+    },
+    {
+      "word": "ELGKO",
+      "clue": "Hun-elg",
+      "x": 9,
+      "y": -10,
+      "d": 1
+    }
   ]
 }
