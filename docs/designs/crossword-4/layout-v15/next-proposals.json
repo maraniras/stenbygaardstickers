@@ -1,0 +1,33 @@
+{
+  "selected": false,
+  "group": [
+    {
+      "word": "TRO",
+      "clue": "... håb og kærlighed",
+      "x": -10,
+      "y": -18,
+      "d": 0
+    },
+    {
+      "word": "STATUS",
+      "clue": "Hvordan går det?",
+      "x": -10,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "word": "SOCIAL",
+      "clue": "God med andre",
+      "x": -8,
+      "y": -19,
+      "d": 1
+    },
+    {
+      "word": "USA",
+      "clue": "Staterne",
+      "x": -10,
+      "y": -15,
+      "d": 0
+    }
+  ]
+}
