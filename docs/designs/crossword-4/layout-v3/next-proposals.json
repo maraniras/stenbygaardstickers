@@ -1,0 +1,142 @@
+{
+  "selected": false,
+  "proposals": [
+    {
+      "word": "RADIO",
+      "x": -1,
+      "y": 3,
+      "d": 0,
+      "cross": [
+        {
+          "word": "SPEED",
+          "letter": "D",
+          "index": 3
+        },
+        {
+          "word": "RUNTOGETHERAALBORG",
+          "letter": "O",
+          "index": 5
+        }
+      ],
+      "newLetters": 3,
+      "usedBefore": false
+    },
+    {
+      "word": "DEL",
+      "x": -2,
+      "y": -10,
+      "d": 1,
+      "cross": [
+        {
+          "word": "BANANDITTEN",
+          "letter": "D",
+          "index": 1
+        },
+        {
+          "word": "MAGNUSDITLEV",
+          "letter": "L",
+          "index": 3
+        }
+      ],
+      "newLetters": 1,
+      "usedBefore": false
+    },
+    {
+      "word": "ENERGIBAR",
+      "x": -11,
+      "y": -25,
+      "d": 0,
+      "cross": [
+        {
+          "word": "GÆLD",
+          "letter": "G",
+          "index": 5
+        }
+      ],
+      "newLetters": 8
+    },
+    {
+      "word": "RACE",
+      "x": -4,
+      "y": -26,
+      "d": 1,
+      "cross": [
+        {
+          "word": "ENERGIBAR",
+          "letter": "A",
+          "index": 2
+        },
+        {
+          "word": "LYNETMCQUEEN",
+          "letter": "E",
+          "index": 4
+        }
+      ],
+      "newLetters": 2
+    },
+    {
+      "word": "COMPUTER",
+      "x": -6,
+      "y": -21,
+      "d": 1,
+      "cross": [
+        {
+          "word": "OAKLEY",
+          "letter": "O",
+          "index": 2
+        }
+      ],
+      "newLetters": 7
+    },
+    {
+      "word": "PULS",
+      "x": -6,
+      "y": -18,
+      "d": 0,
+      "cross": [
+        {
+          "word": "COMPUTER",
+          "letter": "P",
+          "index": 1
+        },
+        {
+          "word": "SKÆLDUD",
+          "letter": "L",
+          "index": 3
+        }
+      ],
+      "newLetters": 2
+    }
+  ],
+  "validation": {
+    "issues": [],
+    "counts": [
+      {
+        "word": "RADIO",
+        "crossings": 2
+      },
+      {
+        "word": "DEL",
+        "crossings": 2
+      },
+      {
+        "word": "ENERGIBAR",
+        "crossings": 2
+      },
+      {
+        "word": "RACE",
+        "crossings": 2
+      },
+      {
+        "word": "COMPUTER",
+        "crossings": 2
+      },
+      {
+        "word": "PULS",
+        "crossings": 2
+      }
+    ],
+    "width": 25,
+    "height": 39
+  }
+}
