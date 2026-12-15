@@ -136,7 +136,8 @@ export async function sendPush(
 ) {
   const gone: string[] = []
   let failed = 0
-  if (!subs.length) return gone
+  // Fail closed: copied production subscriptions must never send from local or preview builds.
+  if (import.meta.dev || process.env.VERCEL_ENV !== 'production' || !subs.length) return gone
   const keys = await getVapid()
   const payload = JSON.stringify(message)
   await Promise.allSettled(
