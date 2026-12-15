@@ -11,6 +11,16 @@ export function isHotfixRelease(version: string) {
   const parts = version.split('.').map(Number)
   return parts.length === 4 ? parts[3]! > 0 : (parts[2] ?? 0) > 0
 }
+/** Only major/feature releases (X.Y.0.0) send update pushes. Minor/hotfix notes remain available. */
+export function shouldPushRelease(version: string) {
+  return (
+    releaseRank(version) > 0 &&
+    version
+      .split('.')
+      .slice(2)
+      .every((part) => Number(part) === 0)
+  )
+}
 /** Drafts and future releases are never announced. Danish dates match the changelog. */
 export function latestPublishedRelease<T extends { version: string; date?: string }>(
   releases: T[],

@@ -104,9 +104,19 @@ test('release dates follow Danish midnight rather than UTC midnight', async () =
   assert.equal(h.sent.length, 1)
 })
 
-test('hotfixes never send update pushes, even with explicit notification copy', async () => {
+test('minor releases and hotfixes never send update pushes, even with explicit notification copy', async () => {
   const db = { rank: 2009000 }
-  for (const version of ['2.9.1', '2.9.2', '2.9.10', '3.0.1', '2.10.1.1', '3.0.0.1']) {
+  for (const version of [
+    '2.9.1',
+    '2.9.2',
+    '2.9.10',
+    '3.0.1',
+    '2.10.1.1',
+    '3.0.0.1',
+    '3.1.1.0',
+    '3.1.2.0',
+    '2.10.1.0',
+  ]) {
     const h = setup({ db, version, push: { title: 'Hotfix', body: 'Fix', url: '/nyheder' } })
     await h.api.checkReleasePush()
     await h.api.announceRelease()
@@ -123,9 +133,9 @@ test('hotfixes never send update pushes, even with explicit notification copy', 
   assert.equal(major.sent.length, 1)
 })
 
-test('four-part major, feature and minor releases send once, preserving the existing Redis rank', async () => {
+test('four-part major and feature releases send once, preserving the existing Redis rank', async () => {
   const db = { rank: 2010000 }
-  for (const version of ['2.10.1.0', '2.10.2.0', '2.11.0.0', '3.0.0.0']) {
+  for (const version of ['2.11.0.0', '3.0.0.0', '3.1.0.0']) {
     const h = setup({ db, version })
     await h.api.announceRelease()
     await h.api.announceRelease()
