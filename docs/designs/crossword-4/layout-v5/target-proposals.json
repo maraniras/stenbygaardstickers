@@ -1,0 +1,116 @@
+[
+  {
+    "word": "HUMMUS",
+    "x": -11,
+    "y": -12,
+    "d": 0,
+    "cross": [
+      {
+        "word": "HJEMMEARBEJDE",
+        "letter": "H",
+        "index": 1
+      },
+      {
+        "word": "SNAPS",
+        "letter": "S",
+        "index": 6
+      }
+    ],
+    "newLetters": 4
+  },
+  {
+    "word": "HØJHUS",
+    "x": -11,
+    "y": -12,
+    "d": 0,
+    "cross": [
+      {
+        "word": "HJEMMEARBEJDE",
+        "letter": "H",
+        "index": 1
+      },
+      {
+        "word": "SNAPS",
+        "letter": "S",
+        "index": 6
+      }
+    ],
+    "newLetters": 4
+  },
+  {
+    "word": "HERMES",
+    "x": -11,
+    "y": -12,
+    "d": 0,
+    "cross": [
+      {
+        "word": "HJEMMEARBEJDE",
+        "letter": "H",
+        "index": 1
+      },
+      {
+        "word": "SNAPS",
+        "letter": "S",
+        "index": 6
+      }
+    ],
+    "newLetters": 4
+  },
+  {
+    "word": "HOLMES",
+    "x": -11,
+    "y": -12,
+    "d": 0,
+    "cross": [
+      {
+        "word": "HJEMMEARBEJDE",
+        "letter": "H",
+        "index": 1
+      },
+      {
+        "word": "SNAPS",
+        "letter": "S",
+        "index": 6
+      }
+    ],
+    "newLetters": 4
+  },
+  {
+    "word": "HUSETS",
+    "x": -11,
+    "y": -12,
+    "d": 0,
+    "cross": [
+      {
+        "word": "HJEMMEARBEJDE",
+        "letter": "H",
+        "index": 1
+      },
+      {
+        "word": "SNAPS",
+        "letter": "S",
+        "index": 6
+      }
+    ],
+    "newLetters": 4
+  },
+  {
+    "word": "CHASSIS",
+    "x": -12,
+    "y": -12,
+    "d": 0,
+    "cross": [
+      {
+        "word": "HJEMMEARBEJDE",
+        "letter": "H",
+        "index": 2
+      },
+      {
+        "word": "SNAPS",
+        "letter": "S",
+        "index": 7
+      }
+    ],
+    "newLetters": 5
+  }
+]
