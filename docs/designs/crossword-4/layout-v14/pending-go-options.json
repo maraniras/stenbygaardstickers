@@ -1,0 +1,71 @@
+{
+  "selected": false,
+  "go": {
+    "word": "GO",
+    "clue": "Start",
+    "x": 10,
+    "y": -10,
+    "d": 1
+  },
+  "goOptions": [
+    {
+      "horizontal": {
+        "word": "TOG",
+        "x": 9,
+        "y": -9,
+        "d": 0
+      },
+      "vertical": {
+        "word": "ETC",
+        "x": 9,
+        "y": -10,
+        "d": 1,
+        "cross": [
+          {
+            "word": "REGN",
+            "letter": "E",
+            "index": 1
+          },
+          {
+            "word": "TOG",
+            "letter": "T",
+            "index": 2
+          }
+        ],
+        "newLetters": 1
+      }
+    },
+    {
+      "horizontal": {
+        "word": "LOG",
+        "x": 9,
+        "y": -9,
+        "d": 0
+      },
+      "vertical": {
+        "word": "ELGKO",
+        "x": 9,
+        "y": -10,
+        "d": 1,
+        "cross": [
+          {
+            "word": "REGN",
+            "letter": "E",
+            "index": 1
+          },
+          {
+            "word": "LOG",
+            "letter": "L",
+            "index": 2
+          },
+          {
+            "word": "COOL",
+            "letter": "O",
+            "index": 5
+          }
+        ],
+        "newLetters": 2
+      }
+    }
+  ]
+}
