@@ -18,7 +18,7 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '3.1.0.3',
+    version: '3.1.1.0',
     notes: [],
     sections: [
       {
