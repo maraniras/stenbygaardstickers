@@ -1,0 +1,75 @@
+{
+  "selected": false,
+  "alternativesInSameArea": [
+    {
+      "a": {
+        "word": "PACE",
+        "x": -11,
+        "y": -28,
+        "d": 1,
+        "cross": [
+          {
+            "word": "ENERGIBAR",
+            "letter": "E",
+            "index": 4
+          }
+        ],
+        "newLetters": 3
+      },
+      "b": {
+        "word": "SPRINT",
+        "x": -12,
+        "y": -28,
+        "d": 0,
+        "cross": [
+          {
+            "word": "PACE",
+            "letter": "P",
+            "index": 2
+          },
+          {
+            "word": "INTERVALLER",
+            "letter": "I",
+            "index": 4
+          }
+        ],
+        "newLetters": 4
+      }
+    },
+    {
+      "a": {
+        "word": "TRÆNER",
+        "x": -12,
+        "y": -27,
+        "d": 0,
+        "cross": [
+          {
+            "word": "INTERVALLER",
+            "letter": "N",
+            "index": 4
+          }
+        ],
+        "newLetters": 5
+      },
+      "b": {
+        "word": "ARME",
+        "x": -11,
+        "y": -28,
+        "d": 1,
+        "cross": [
+          {
+            "word": "TRÆNER",
+            "letter": "R",
+            "index": 2
+          },
+          {
+            "word": "ENERGIBAR",
+            "letter": "E",
+            "index": 4
+          }
+        ],
+        "newLetters": 2
+      }
+    }
+  ]
+}
