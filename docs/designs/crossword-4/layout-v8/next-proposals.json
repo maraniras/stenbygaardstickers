@@ -1,0 +1,63 @@
+{
+  "selected": false,
+  "arvingGroup": [
+    {
+      "word": "ARVING",
+      "clue": "Næste i testamentet",
+      "x": 0,
+      "y": 3,
+      "d": 1
+    },
+    {
+      "word": "UR",
+      "clue": "På armen",
+      "x": -1,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "word": "CENSUR",
+      "clue": "Forbud",
+      "x": -2,
+      "y": 7,
+      "d": 0
+    }
+  ],
+  "more": [
+    {
+      "a": {
+        "word": "REGN",
+        "x": 8,
+        "y": -10,
+        "d": 0,
+        "cross": [
+          {
+            "word": "TRÆNINGSPLAN",
+            "letter": "N",
+            "index": 4
+          }
+        ],
+        "newLetters": 3
+      },
+      "b": {
+        "word": "TUR",
+        "x": 8,
+        "y": -12,
+        "d": 1,
+        "cross": [
+          {
+            "word": "FYSIOTERAPEUT",
+            "letter": "T",
+            "index": 1
+          },
+          {
+            "word": "REGN",
+            "letter": "R",
+            "index": 3
+          }
+        ],
+        "newLetters": 1
+      }
+    }
+  ]
+}
