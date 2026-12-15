@@ -1,0 +1,111 @@
+{
+  "selected": false,
+  "proposals": [
+    {
+      "word": "SVING",
+      "x": -1,
+      "y": 5,
+      "d": 0,
+      "cross": [
+        {
+          "word": "GRUS",
+          "letter": "S",
+          "index": 1
+        },
+        {
+          "word": "RUNTOGETHERAALBORG",
+          "letter": "G",
+          "index": 5
+        }
+      ],
+      "newLetters": 3
+    },
+    {
+      "word": "SESAM",
+      "x": -10,
+      "y": -19,
+      "d": 0,
+      "cross": [
+        {
+          "word": "INTERVALLER",
+          "letter": "E",
+          "index": 2
+        },
+        {
+          "word": "COMPUTER",
+          "letter": "M",
+          "index": 5
+        }
+      ],
+      "newLetters": 3
+    },
+    {
+      "word": "MUSKLER",
+      "x": -12,
+      "y": -14,
+      "d": 0,
+      "cross": [
+        {
+          "word": "COMPUTER",
+          "letter": "R",
+          "index": 7
+        }
+      ],
+      "newLetters": 6
+    },
+    {
+      "word": "SKEMA",
+      "x": -9,
+      "y": -15,
+      "d": 1,
+      "cross": [
+        {
+          "word": "MUSKLER",
+          "letter": "K",
+          "index": 2
+        },
+        {
+          "word": "HUMMUS",
+          "letter": "M",
+          "index": 4
+        }
+      ],
+      "newLetters": 3
+    }
+  ],
+  "alternative": {
+    "a": {
+      "word": "ATLETER",
+      "x": -12,
+      "y": -14,
+      "d": 0,
+      "cross": [
+        {
+          "word": "COMPUTER",
+          "letter": "R",
+          "index": 7
+        }
+      ],
+      "newLetters": 6
+    },
+    "b": {
+      "word": "TEAM",
+      "x": -9,
+      "y": -15,
+      "d": 1,
+      "cross": [
+        {
+          "word": "ATLETER",
+          "letter": "E",
+          "index": 2
+        },
+        {
+          "word": "HUMMUS",
+          "letter": "M",
+          "index": 4
+        }
+      ],
+      "newLetters": 2
+    }
+  }
+}
