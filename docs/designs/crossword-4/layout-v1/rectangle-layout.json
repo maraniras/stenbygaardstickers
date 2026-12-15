@@ -1,0 +1,527 @@
+{
+  "placed": [
+    {
+      "id": 2,
+      "x": -6,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "id": 32,
+      "x": 0,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 45,
+      "x": 0,
+      "y": -11,
+      "d": 1
+    },
+    {
+      "id": 28,
+      "x": 1,
+      "y": 0,
+      "d": 1
+    },
+    {
+      "id": 8,
+      "x": -9,
+      "y": -6,
+      "d": 0
+    },
+    {
+      "id": 14,
+      "x": -9,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 29,
+      "x": 3,
+      "y": -7,
+      "d": 1
+    },
+    {
+      "id": 1,
+      "x": -2,
+      "y": -11,
+      "d": 0
+    },
+    {
+      "id": 41,
+      "x": -6,
+      "y": -14,
+      "d": 1
+    },
+    {
+      "id": 13,
+      "x": -17,
+      "y": -8,
+      "d": 0
+    },
+    {
+      "id": 3,
+      "x": -17,
+      "y": -14,
+      "d": 1
+    },
+    {
+      "id": 40,
+      "x": -11,
+      "y": -12,
+      "d": 1
+    },
+    {
+      "id": 15,
+      "x": -15,
+      "y": -11,
+      "d": 1
+    },
+    {
+      "id": 30,
+      "x": -20,
+      "y": -3,
+      "d": 0
+    },
+    {
+      "id": 21,
+      "x": -13,
+      "y": -11,
+      "d": 0
+    },
+    {
+      "id": 44,
+      "x": 10,
+      "y": -11,
+      "d": 1
+    },
+    {
+      "id": 23,
+      "x": -19,
+      "y": -1,
+      "d": 0
+    },
+    {
+      "id": 42,
+      "x": 6,
+      "y": -8,
+      "d": 1
+    },
+    {
+      "id": 27,
+      "x": -18,
+      "y": 1,
+      "d": 0
+    },
+    {
+      "id": 25,
+      "x": -3,
+      "y": -10,
+      "d": 1
+    },
+    {
+      "id": 31,
+      "x": -11,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "id": 18,
+      "x": 1,
+      "y": 5,
+      "d": 0
+    },
+    {
+      "id": 10,
+      "x": -3,
+      "y": -2,
+      "d": 0
+    },
+    {
+      "id": 35,
+      "x": 8,
+      "y": -14,
+      "d": 1
+    },
+    {
+      "id": 16,
+      "x": 3,
+      "y": -13,
+      "d": 0
+    },
+    {
+      "id": 5,
+      "x": -12,
+      "y": -2,
+      "d": 0
+    },
+    {
+      "id": 22,
+      "x": -15,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 24,
+      "x": -5,
+      "y": -1,
+      "d": 1
+    },
+    {
+      "id": 33,
+      "x": -12,
+      "y": 1,
+      "d": 1
+    },
+    {
+      "id": 34,
+      "x": 5,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 20,
+      "x": -3,
+      "y": -16,
+      "d": 0
+    },
+    {
+      "id": 12,
+      "x": -6,
+      "y": -13,
+      "d": 0
+    },
+    {
+      "id": 38,
+      "x": -18,
+      "y": 6,
+      "d": 0
+    },
+    {
+      "id": 39,
+      "x": -9,
+      "y": 4,
+      "d": 0
+    },
+    {
+      "id": 37,
+      "x": 4,
+      "y": 3,
+      "d": 0
+    },
+    {
+      "id": 4,
+      "x": -19,
+      "y": -5,
+      "d": 1
+    },
+    {
+      "id": 9,
+      "x": 1,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 43,
+      "x": -20,
+      "y": -12,
+      "d": 0
+    },
+    {
+      "id": 11,
+      "x": -19,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 7,
+      "x": -25,
+      "y": -15,
+      "d": 0
+    },
+    {
+      "id": 26,
+      "x": -7,
+      "y": 2,
+      "d": 0
+    },
+    {
+      "id": 19,
+      "x": -18,
+      "y": -6,
+      "d": 0
+    },
+    {
+      "id": 0,
+      "x": -23,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 6,
+      "x": 3,
+      "y": -17,
+      "d": 1
+    },
+    {
+      "id": 36,
+      "x": -2,
+      "y": -18,
+      "d": 1
+    },
+    {
+      "id": 17,
+      "x": -15,
+      "y": 3,
+      "d": 0
+    }
+  ],
+  "crossings": 60,
+  "width": 37,
+  "height": 26,
+  "minX": -26,
+  "minY": -19,
+  "walls": 0,
+  "blocks2": 1,
+  "blocks23": 0,
+  "blocks3": 0,
+  "blocks24": 0,
+  "score": 46060000038,
+  "entries": [
+    {
+      "id": 0,
+      "word": "BROKKER",
+      "clue": "Nicole ....... sig"
+    },
+    {
+      "id": 1,
+      "word": "FYSIOTERAPEUT",
+      "clue": "Moderne"
+    },
+    {
+      "id": 2,
+      "word": "MUHAMMED",
+      "clue": "Se ikon",
+      "icon": "lemur"
+    },
+    {
+      "id": 3,
+      "word": "SWEDISHHOUSEMAFIA",
+      "clue": "Göteborg"
+    },
+    {
+      "id": 4,
+      "word": "MALMØ",
+      "clue": "Sticker by"
+    },
+    {
+      "id": 5,
+      "word": "TISSE",
+      "clue": ".....kone"
+    },
+    {
+      "id": 6,
+      "word": "LIMBO",
+      "clue": "Dans"
+    },
+    {
+      "id": 7,
+      "word": "DOOMSDAY",
+      "clue": "Bio"
+    },
+    {
+      "id": 8,
+      "word": "RUNTOGETHERAALBORG",
+      "clue": "RTA"
+    },
+    {
+      "id": 9,
+      "word": "SNAPS",
+      "clue": "Til silden"
+    },
+    {
+      "id": 10,
+      "word": "RTALPEN",
+      "clue": "Virtuelt bjerg"
+    },
+    {
+      "id": 11,
+      "word": "CHAMPAGNE",
+      "clue": "Se ikon",
+      "icon": "🥂"
+    },
+    {
+      "id": 12,
+      "word": "AIRBNB",
+      "clue": "Overnatning"
+    },
+    {
+      "id": 13,
+      "word": "HJEMMEARBEJDE",
+      "clue": "Tid til husholdning"
+    },
+    {
+      "id": 14,
+      "word": "BIRKENSTOCK",
+      "clue": "Vandresko"
+    },
+    {
+      "id": 15,
+      "word": "PUREPOWER",
+      "clue": "Energi"
+    },
+    {
+      "id": 16,
+      "word": "OAKLEY",
+      "clue": "Shades"
+    },
+    {
+      "id": 17,
+      "word": "ASICS",
+      "clue": "Løbesko"
+    },
+    {
+      "id": 18,
+      "word": "WRAPPED",
+      "clue": "Opsummering"
+    },
+    {
+      "id": 19,
+      "word": "COROS",
+      "clue": "Ur"
+    },
+    {
+      "id": 20,
+      "word": "BANANDITTEN",
+      "clue": "Hurtige penge"
+    },
+    {
+      "id": 21,
+      "word": "HVALPSUND",
+      "clue": "Tilflugtssted"
+    },
+    {
+      "id": 22,
+      "word": "CLAUDE",
+      "clue": "Assistent"
+    },
+    {
+      "id": 23,
+      "word": "ØGADEN",
+      "clue": "Ruten"
+    },
+    {
+      "id": 24,
+      "word": "HULLEDE",
+      "clue": "....... veje"
+    },
+    {
+      "id": 25,
+      "word": "BUDGET",
+      "clue": "Økonomi"
+    },
+    {
+      "id": 26,
+      "word": "GÆLD",
+      "clue": "Miv"
+    },
+    {
+      "id": 27,
+      "word": "BISCOFF",
+      "clue": "Ikke Nutella"
+    },
+    {
+      "id": 28,
+      "word": "DEMI",
+      "clue": "Forbudt ord"
+    },
+    {
+      "id": 29,
+      "word": "CANNONDALE",
+      "clue": "Cykelmærke"
+    },
+    {
+      "id": 30,
+      "word": "ULTEGRA",
+      "clue": "Geargruppe"
+    },
+    {
+      "id": 31,
+      "word": "CHELSEA",
+      "clue": "Fodboldhold"
+    },
+    {
+      "id": 32,
+      "word": "REFLEKSER",
+      "clue": "Løbe I mørke"
+    },
+    {
+      "id": 33,
+      "word": "FUCK",
+      "clue": "Se ikon",
+      "icon": "🖕"
+    },
+    {
+      "id": 34,
+      "word": "STICKER",
+      "clue": "På lygtepælen"
+    },
+    {
+      "id": 35,
+      "word": "TYVESYVOGTYVE",
+      "clue": "Det nye år"
+    },
+    {
+      "id": 36,
+      "word": "AMAZON",
+      "clue": "Billig slik"
+    },
+    {
+      "id": 37,
+      "word": "CROCS",
+      "clue": "Se ikon",
+      "icon": "🐊"
+    },
+    {
+      "id": 38,
+      "word": "LYNETMCQUEEN",
+      "clue": "The GOAT"
+    },
+    {
+      "id": 39,
+      "word": "SKÆLDUD",
+      "clue": "Mathias får ......."
+    },
+    {
+      "id": 40,
+      "word": "JANUAR",
+      "clue": "1 måned"
+    },
+    {
+      "id": 41,
+      "word": "MAGNUSDITLEV",
+      "clue": "Verdensrekord"
+    },
+    {
+      "id": 42,
+      "word": "SPORTSHØJSKOLEN",
+      "clue": "Nyt mødested"
+    },
+    {
+      "id": 43,
+      "word": "KAGE",
+      "clue": "Får man af taberen"
+    },
+    {
+      "id": 44,
+      "word": "TRIDRAGT",
+      "clue": "Beklædning"
+    },
+    {
+      "id": 45,
+      "word": "SVØMMEBRILLER",
+      "clue": "Svømmeudstyr"
+    }
+  ]
+}
