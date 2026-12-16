@@ -192,7 +192,7 @@ export const CROSSWORD_4_ENTRIES: CrosswordEntry[] = [
   },
   {
     answer: 'JANUAR',
-    clue: '1 måned',
+    clue: 'Måned',
     row: 27,
     col: 2,
     down: false,
@@ -1003,7 +1003,7 @@ export const CROSSWORD_4_ENTRIES: CrosswordEntry[] = [
   },
   {
     answer: 'GAK',
-    clue: 'skør',
+    clue: 'Skør',
     row: 29,
     col: 1,
     down: true,
