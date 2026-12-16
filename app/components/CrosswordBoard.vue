@@ -2,6 +2,7 @@
 import type { CrosswordHelp, CrosswordView } from '../../shared/types/crossword'
 import { DANISH_KEY_ROWS } from '../../shared/utils/danish-keyboard'
 import { crosswordClueCells } from '../utils/crosswordClues'
+import { crosswordClueOptions } from '../utils/crosswordClueOptions'
 import { crosswordDirection } from '../utils/crosswordDirections'
 import {
   crosswordExplosionPlan,
@@ -151,6 +152,34 @@ const cells = Array.from({ length: columns * rows }, (_, index) => {
 )
 const letters = ref<Record<string, string>>({})
 const selected = ref(0)
+const clueSearch = ref('')
+const clueOptions = computed(() => crosswordClueOptions(entries, clueSearch.value))
+const selectedClueOption = computed(() =>
+  clueOptions.value.some((option) => option.index === selected.value) ? String(selected.value) : '',
+)
+
+async function findClue(value: string) {
+  if (!props.readOnly || value === '') return
+  const index = Number(value)
+  if (!Number.isInteger(index) || !entries[index]) return
+  chooseWord(index)
+  cursor.value = wordCells[index]![0]!.key
+  await nextTick()
+  const viewport = boardViewport.value
+  const selectedCells = board.value?.querySelectorAll<HTMLElement>('.letter-cell.in-word')
+  if (!viewport || !selectedCells?.length) return
+  const rects = Array.from(selectedCells, (cell) => cell.getBoundingClientRect())
+  const left = Math.min(...rects.map((rect) => rect.left)),
+    right = Math.max(...rects.map((rect) => rect.right))
+  const top = Math.min(...rects.map((rect) => rect.top)),
+    bottom = Math.max(...rects.map((rect) => rect.bottom))
+  const frame = viewport.getBoundingClientRect()
+  viewport.scrollTo({
+    left: viewport.scrollLeft + (left + right) / 2 - frame.left - frame.width / 2,
+    top: viewport.scrollTop + (top + bottom) / 2 - frame.top - frame.height / 2,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  })
+}
 const cursor = ref(wordCells[0]![0]!.key)
 const lifelinePreview = computed(() => {
   const [row = 0, col = 0] = cursor.value.split(':').map(Number)
@@ -1079,6 +1108,38 @@ function onKey(event: KeyboardEvent) {
       >
         Se vinderanimation
       </button>
+    </div>
+    <div
+      v-if="readOnly"
+      class="admin-clue-finder"
+      role="group"
+      aria-label="Find ord via ledetråd"
+    >
+      <input
+        v-model="clueSearch"
+        type="search"
+        placeholder="Søg ledetråd…"
+        aria-label="Søg i ledetråde"
+      />
+      <select
+        :value="selectedClueOption"
+        aria-label="Vælg ledetråd"
+        @change="findClue(($event.target as HTMLSelectElement).value)"
+      >
+        <option
+          value=""
+          disabled
+        >
+          {{ clueOptions.length ? 'Vælg ledetråd' : 'Ingen ledetråde matcher' }}
+        </option>
+        <option
+          v-for="option in clueOptions"
+          :key="option.index"
+          :value="String(option.index)"
+        >
+          {{ option.label }}
+        </option>
+      </select>
     </div>
     <div class="puzzle-toolbar">
       <div class="puzzle-progress">
@@ -2287,6 +2348,33 @@ function onKey(event: KeyboardEvent) {
   padding: 5px 10px;
   font-size: 11px;
   color: var(--muted);
+}
+.admin-clue-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px;
+  flex: none;
+}
+.admin-clue-finder input,
+.admin-clue-finder select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.admin-clue-finder input::placeholder {
+  color: var(--muted);
+}
+.admin-clue-finder input:focus-visible,
+.admin-clue-finder select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .puzzle-toolbar {
   display: flex;
