@@ -3,6 +3,7 @@ import type { CrosswordHelp, CrosswordView } from '../../shared/types/crossword'
 import { DANISH_KEY_ROWS } from '../../shared/utils/danish-keyboard'
 import { crosswordClueCells } from '../utils/crosswordClues'
 import { crosswordClueOptions } from '../utils/crosswordClueOptions'
+import { crosswordComparisonCells } from '../utils/crosswordComparison'
 import { crosswordDirection } from '../utils/crosswordDirections'
 import {
   crosswordExplosionPlan,
@@ -40,6 +41,7 @@ const props = defineProps<{
   readOnly?: boolean
   solution?: Record<string, string>
   correctLetters?: Record<string, string>
+  comparisonSolution?: Record<string, string>
   readOnlyLabel?: string
   title?: string
   backTo?: string
@@ -151,6 +153,11 @@ const cells = Array.from({ length: columns * rows }, (_, index) => {
     ),
 )
 const letters = ref<Record<string, string>>({})
+const comparisonCells = computed(() =>
+  props.readOnly && props.comparisonSolution
+    ? crosswordComparisonCells(letters.value, props.comparisonSolution)
+    : {},
+)
 const selected = ref(0)
 const clueSearch = ref('')
 const clueOptions = computed(() => crosswordClueOptions(entries, clueSearch.value))
@@ -1410,15 +1417,25 @@ function onKey(event: KeyboardEvent) {
                 current: cursor === cell.key,
                 'correct-letter': correctCell(cell.key),
                 'incorrect-letter': incorrectCell(cell.key),
+                'comparison-own': !!comparisonCells[cell.key]?.entered,
+                'comparison-empty':
+                  !!comparisonCells[cell.key] && !comparisonCells[cell.key]?.entered,
+                'comparison-wrong': !!comparisonCells[cell.key]?.wrong,
                 'completion-light':
                   completionSweep && cell.key in completionDelays && !completionLit[cell.key],
               }"
-              :aria-label="`Række ${cell.row + 1}, felt ${cell.col + 1}: ${letters[cell.key] || 'tomt'}${correctCell(cell.key) ? ', korrekt og låst' : incorrectCell(cell.key) ? ', forkert ved seneste tjek' : ''}`"
+              :aria-label="`Række ${cell.row + 1}, felt ${cell.col + 1}: ${letters[cell.key] || 'tomt'}${correctCell(cell.key) ? ', korrekt og låst' : incorrectCell(cell.key) ? ', forkert ved seneste tjek' : ''}${comparisonCells[cell.key] ? ', facit: ' + comparisonCells[cell.key]!.answer + (comparisonCells[cell.key]!.entered ? ', deltagerens svar: ' + comparisonCells[cell.key]!.entered : ', ikke udfyldt af deltageren') : ''}`"
               :aria-pressed="cursor === cell.key"
               @click="chooseCell(cell.key)"
               @animationend="completionCellFinished(cell.key, $event)"
             >
-              {{ letters[cell.key] }}
+              <span>{{ letters[cell.key] || comparisonCells[cell.key]?.answer }}</span>
+              <small
+                v-if="comparisonCells[cell.key]?.wrong"
+                class="comparison-answer"
+                aria-hidden="true"
+                >{{ comparisonCells[cell.key]!.answer }}</small
+              >
             </button>
             <span
               v-else
@@ -2755,6 +2772,52 @@ function onKey(event: KeyboardEvent) {
 .preview-letter.incorrect-letter.current {
   border-color: var(--puzzle-selection);
   box-shadow: inset 0 0 0 2px var(--puzzle-selection);
+}
+.letter-cell.comparison-own {
+  font-weight: 900;
+}
+.letter-cell.comparison-own::before {
+  content: '';
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.letter-cell.comparison-empty {
+  background: var(--puzzle-field);
+  color: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+}
+.letter-cell.comparison-empty.in-word {
+  background: var(--puzzle-word);
+}
+.letter-cell.comparison-empty.current {
+  background: var(--puzzle-selection);
+  color: var(--puzzle-on-selection);
+}
+.letter-cell.comparison-wrong {
+  grid-template-rows: 1fr 0.65fr;
+  background: light-dark(#fbe0df, #672e35);
+  border-color: light-dark(#ca7774, #d7868b);
+  color: light-dark(#872e2b, #ffe0e1);
+  font-size: calc(100cqi / var(--columns) * 0.45);
+}
+.letter-cell.comparison-wrong.current {
+  box-shadow: inset 0 0 0 2px var(--puzzle-selection);
+}
+.comparison-answer {
+  align-self: stretch;
+  width: 100%;
+  background: light-dark(#e3f2e8, #214331);
+  color: light-dark(#1d5934, #b8f0ca);
+  font-size: 0.65em;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
 }
 .completion-running .board-scroll {
   pointer-events: none;

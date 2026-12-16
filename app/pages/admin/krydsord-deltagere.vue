@@ -6,7 +6,7 @@ const puzzleId = isCrosswordId(requestedId) ? requestedId : '1'
 const definition = CROSSWORDS[puzzleId]
 const puzzleQuery = { id: puzzleId }
 
-import type { CrosswordAdminProgress } from '../../../shared/types/crossword'
+import type { CrosswordAnswerKey, CrosswordAdminProgress } from '../../../shared/types/crossword'
 
 useHead({ title: 'Deltagernes løsninger · ' + definition.title + ' · Admin' })
 const { admin, check } = useAdmin()
@@ -15,6 +15,28 @@ const progress = ref<CrosswordAdminProgress | null>(null)
 const pending = ref(false)
 const error = ref('')
 const revision = ref(0)
+const showFacit = ref(false)
+const answerKey = ref<CrosswordAnswerKey | null>(null)
+const comparisonPending = ref(false)
+const comparisonError = ref('')
+watch(showFacit, async (show) => {
+  if (!show || answerKey.value || !admin.value) return
+  comparisonPending.value = true
+  comparisonError.value = ''
+  try {
+    const key = await $fetch<CrosswordAnswerKey>('/api/admin/crossword/solution', {
+      query: puzzleQuery,
+    })
+    if (key.puzzle.revision !== progress.value?.puzzle.revision)
+      throw new Error('Pladen er ændret. Opdater deltagerens løsning først.')
+    answerKey.value = key
+  } catch (err: any) {
+    comparisonError.value = err?.data?.statusMessage || err?.message || 'Kunne ikke hente facit.'
+    showFacit.value = false
+  } finally {
+    comparisonPending.value = false
+  }
+})
 const selected = computed(() =>
   progress.value?.players.find((player) => player.id === route.query.player),
 )
@@ -64,6 +86,7 @@ onMounted(load)
       read-only-label="Deltager"
       :solution="selected.letters"
       :correct-letters="selected.correctLetters"
+      :comparison-solution="showFacit ? answerKey?.solution : undefined"
     >
       <template #actions>
         <button
@@ -75,8 +98,30 @@ onMounted(load)
         </button>
       </template>
     </CrosswordBoard>
+    <label class="compare-toggle">
+      <input
+        v-model="showFacit"
+        type="checkbox"
+        role="switch"
+        :disabled="comparisonPending"
+      />
+      <span>{{
+        comparisonPending ? 'Henter facit…' : 'Vis facit sammen med deltagerens svar'
+      }}</span>
+    </label>
+    <p
+      v-if="comparisonError"
+      class="legend"
+      role="alert"
+    >
+      {{ comparisonError }}
+    </p>
     <p class="legend">
-      Grønne felter er rigtige. Viser senest gemte bogstaver.
+      <template v-if="showFacit && answerKey"
+        >Deltagerens svar er med fed skrift og en prik. Nedtonede bogstaver er facit til tomme
+        felter. Ved fejl vises facit småt under deltagerens bogstav.</template
+      >
+      <template v-else>Grønne felter er rigtige. Viser senest gemte bogstaver.</template>
       <template v-if="selectedCounts">
         {{ selectedCounts.correct }}/{{ progress.totalLetters }} rigtige ·
         {{ selectedCounts.wrong }} forkerte · {{ selectedCounts.empty }} tomme.
@@ -200,6 +245,23 @@ strong {
   color: var(--text);
   font: inherit;
   font-size: 12px;
+}
+.compare-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: none;
+  min-height: 44px;
+  padding: 4px 16px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+.compare-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
 }
 .legend {
   padding: 0 16px 16px;
