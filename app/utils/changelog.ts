@@ -18,6 +18,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.1.1',
+    notes: [],
+    sections: [
+      {
+        title: 'På Tværs',
+        items: ['Rettede enkelte ledetråde i På Tværs #4.'],
+      },
+    ],
+  },
+  {
     version: '3.1.1.0',
     date: '2026-12-15',
     notes: [],
