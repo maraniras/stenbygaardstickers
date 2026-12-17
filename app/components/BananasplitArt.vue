@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-withDefaults(defineProps<{ level?: number; variant?: number; lost?: boolean }>(), {
-  level: 0,
-  variant: 0,
-  lost: false,
-})
+withDefaults(
+  defineProps<{ level?: number; variant?: number; lost?: boolean; hideStatusMark?: boolean }>(),
+  {
+    level: 0,
+    variant: 0,
+    lost: false,
+    hideStatusMark: false,
+  },
+)
 const id = useId().replaceAll(':', '')
 </script>
 <template>
@@ -345,7 +349,7 @@ const id = useId().replaceAll(':', '')
       />
     </g>
     <g
-      v-if="lost"
+      v-if="lost && !hideStatusMark"
       class="spoil-mark"
     >
       <circle

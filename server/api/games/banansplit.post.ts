@@ -5,10 +5,8 @@ export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'private, no-store')
   if (!useRuntimeConfig(event).public.banansplitEnabled)
     throw createError({ statusCode: 403, statusMessage: 'Bananasplit kommer snart.' })
-  const { user } = await economyUser(event)
-  await requireBananasplitOpen()
-  const body = await readBody<SplitRequest>(event)
-  const context = await economyContext()
+  const [{ user }] = await Promise.all([economyUser(event), requireBananasplitOpen()])
+  const [body, context] = await Promise.all([readBody<SplitRequest>(event), economyContext()])
   const now = new Date()
   const { record } = await mutateEconomy(user.name, (record) => {
     settleEconomy(record, user.name, context)

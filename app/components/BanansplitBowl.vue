@@ -20,11 +20,13 @@ defineEmits<{ more: []; cashout: [] }>()
         :level="bowl.level"
         :variant="index"
         :lost="bowl.status === 'lost'"
+        hide-status-mark
       />
       <span
-        v-if="bowl.status === 'cashed'"
-        class="secured-seal"
-        >✓</span
+        v-if="bowl.status !== 'active'"
+        class="status-seal"
+        :class="bowl.status"
+        >{{ bowl.status === 'cashed' ? '✓' : '×' }}</span
       >
     </div>
     <div
@@ -38,15 +40,6 @@ defineEmits<{ more: []; cashout: [] }>()
       />
     </div>
     <strong class="bowl-value">{{ bowl.value.toLocaleString('da-DK') }} 🍌</strong>
-    <span class="bowl-state">{{
-      bowl.status === 'lost'
-        ? 'Rådden topping'
-        : bowl.status === 'cashed'
-          ? 'Gevinst sikret'
-          : bowl.level
-            ? `${bowl.level}/5 gode toppings`
-            : 'Første topping venter'
-    }}</span>
     <template v-if="bowl.status === 'active'">
       <button
         class="more"
@@ -103,7 +96,7 @@ defineEmits<{ more: []; cashout: [] }>()
 }
 .dessert {
   width: calc(100% + 10px);
-  height: 158px;
+  height: clamp(80px, 16svh, 140px);
   position: relative;
   display: grid;
   place-items: center;
@@ -121,10 +114,16 @@ defineEmits<{ more: []; cashout: [] }>()
   );
   z-index: -1;
 }
-.secured-seal {
+.dessert :deep(.split-art) {
   position: absolute;
-  bottom: 13px;
-  right: 3px;
+  inset: 0;
+  min-width: 0;
+  min-height: 0;
+}
+.status-seal {
+  position: absolute;
+  top: 8px;
+  right: 8px;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -135,6 +134,11 @@ defineEmits<{ more: []; cashout: [] }>()
   border: 2px solid var(--surface);
   font-size: 13px;
   font-weight: 800;
+}
+.status-seal.lost {
+  background: #442a38;
+  border-color: #ee879c;
+  color: #ffa9b9;
 }
 .topping-progress {
   display: flex;
@@ -152,19 +156,14 @@ defineEmits<{ more: []; cashout: [] }>()
   box-shadow: 0 0 7px color-mix(in srgb, var(--bowl-tint) 35%, transparent);
 }
 .bowl-value {
+  margin-top: 12px;
+  margin-bottom: 6px;
   font-size: clamp(16px, 4.7vw, 22px);
   white-space: nowrap;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
-.bowl-state {
-  min-height: 32px;
-  text-align: center;
-  display: grid;
-  place-items: center;
-  font-size: 10px;
-  color: var(--muted);
-}
+
 button {
   width: 100%;
   min-height: 44px;
@@ -205,10 +204,5 @@ button:disabled {
 }
 .cashed {
   border-color: color-mix(in srgb, #53ac7a 45%, var(--hairline));
-}
-@media (max-width: 380px) {
-  .dessert {
-    height: 138px;
-  }
 }
 </style>

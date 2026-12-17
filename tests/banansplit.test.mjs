@@ -259,3 +259,59 @@ test('new stakes divide into whole bananas and pay the correct floored first top
     assert.equal(r.balance, 5000 - bet + payout)
   }
 })
+
+test('eat all settles eligible bowls once, leaving untouched bowls playable', () => {
+  const { a, r, start, act } = fixture()
+  start()
+  const initial = JSON.stringify(r)
+  assert.throws(() => act('cashout-all'))
+  assert.equal(JSON.stringify(r), initial)
+  act('choose', 0)
+  act('choose', 1)
+  const request = { action: 'cashout-all', id, revision: r.banansplit.revision }
+  a.playSplit(r, request, now)
+  assert.equal(r.balance, 4970 + 38)
+  assert.equal(r.banansplit.payout, 38)
+  assert.deepEqual(Array.from(r.banansplit.lastAction.bowls), [0, 1])
+  assert.equal(r.banansplit.bowls[2].status, 'active')
+  const once = JSON.stringify(r)
+  a.playSplit(r, request, now)
+  assert.equal(JSON.stringify(r), once)
+  act('choose', 2)
+  act('cashout-all')
+  assert.equal(r.banansplit.status, 'finished')
+  assert.equal(r.banansplit.payout, 57)
+})
+
+for (const remote of [false, true])
+  test(
+    'concurrent eat-all pays once and records one finished round (' +
+      (remote ? 'Redis' : 'local') +
+      ')',
+    async () => {
+      const { api: a } = setup(remote, ['server/domains/casino/banansplit.ts'])
+      await a.mutateEconomy('Tester', (r) => {
+        r.balance = 5000
+        a.playSplit(r, { action: 'start', id, previous: null, bet: 30 }, now, () => 0)
+        for (let bowl = 0; bowl < 3; bowl++)
+          a.playSplit(
+            r,
+            { action: 'choose', id, revision: r.banansplit.revision, bowl, choice: 0 },
+            now,
+          )
+      })
+      const request = { action: 'cashout-all', id, revision: 3 }
+      await Promise.all(
+        Array.from({ length: 5 }, () =>
+          a.mutateEconomy('Tester', (r) => a.playSplit(r, request, now)),
+        ),
+      )
+      const r = await a.readEconomy('Tester')
+      assert.equal(r.balance, 5027)
+      assert.equal(r.banansplit.status, 'finished')
+      assert.equal(r.banansplit.revision, 4)
+      assert.equal(r.bananasplitStats.rounds, 1)
+      assert.equal(r.bananasplitStats.carefulRounds, 1)
+      assert.equal(r.history.filter((t) => t.id.includes(':bowl:')).length, 3)
+    },
+  )

@@ -24,6 +24,7 @@ export interface SplitResult {
   bowl: number
   kind: 'good' | 'rotten' | 'cashout' | 'maximum'
   value: number
+  bowls?: number[]
   goodChoice?: number
 }
 export interface SplitGame {
@@ -49,6 +50,7 @@ export type SplitPublic = Omit<
 export type SplitRequest =
   | { action: 'start'; id: string; previous: string | null; bet: number }
   | { action: 'choose'; id: string; revision: number; bowl: number; choice: number }
+  | { action: 'cashout-all'; id: string; revision: number }
   | { action: 'cashout'; id: string; revision: number; bowl: number }
 export interface SplitResponse {
   game: SplitPublic | null

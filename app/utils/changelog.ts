@@ -18,6 +18,29 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.2.0',
+    date: '2026-12-17',
+    notes: [],
+    sections: [
+      {
+        title: 'Bananasplit',
+        items: [
+          '**Spis alle** indløser alle skåle med gode toppings med ét tryk.',
+          'Mere kompakt mobilvisning med bedre afstand mellem skåle, beløb og knapper. Kryds og flueben sidder samme sted.',
+          'Hurtigere respons, når du vælger toppings eller spiser dine skåle.',
+        ],
+      },
+      {
+        title: 'Bananbørsen',
+        items: [
+          'Sammenlign din porteføljes afkast med andre investorer direkte på overblikket.',
+          'Fire nye sammenligningsindeks dækker hele Bananbørsen samt lav, mellem og høj risiko.',
+          'Grafen viser procentvis udvikling over en fælles periode.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.1.1.1',
     date: '2026-12-16',
     notes: [],

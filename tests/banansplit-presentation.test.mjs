@@ -156,14 +156,13 @@ test('new balance and game state wait until the topping reveal is finished', asy
   await play
   assert.equal(f.game.game.value.revision, 1)
   assert.equal(f.animation.value, false)
-  assert.equal(f.reloads, 1)
+  assert.equal(f.reloads, 0)
   const cashout = f.game.play('cashout', 0)
   f.pending.shift().resolve(response(2))
   await flush()
-  assert.equal(f.game.data.value.balance, 470)
-  f.finishAnimation()
   await cashout
   assert.equal(f.game.data.value.balance, 489)
+  assert.equal(f.reloads, 1)
   f.close()
 })
 test('an uncertain POST is reconciled with GET, never by repeating the money action', async () => {
@@ -266,8 +265,6 @@ test('result sounds wait for visible reveals; restored rounds remain silent', as
   const cash = f.game.play('cashout', 0)
   f.pending.shift().resolve(response(2))
   await flush()
-  assert.equal(f.soundEvents.includes('cashout'), false)
-  f.finishAnimation()
   await cash
   assert.equal(f.game.data.value.balance, 489)
   assert.equal(f.soundEvents.at(-1), 'cashout')

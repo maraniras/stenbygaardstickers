@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import type { MarketSeries } from '../../../shared/types/market'
+import {
+  MARKET_INDICES,
+  marketIndexSeries,
+  marketComparisonSeries,
+} from '../../../shared/utils/market-comparison'
 import { marketNumber, marketPercent } from '../../utils/marketFormat'
 import { MARKET_RANGES, marketPeriodChange } from '../../../shared/utils/market'
 import { marketHours } from '../../../shared/utils/market-hours'
@@ -72,12 +78,78 @@ const comparison = useViewState('market-portfolio-comparison', () => '')
 const comparisonCompanies = computed(() =>
   [...m.companies.value].sort((a, b) => a.name.localeCompare(b.name, 'da')),
 )
+const { name: currentInvestor } = useUser()
+const comparisonInvestors = computed(() =>
+  m.portfolios.value
+    .filter(
+      (p) => p.name.toLocaleLowerCase('da') !== currentInvestor.value?.toLocaleLowerCase('da'),
+    )
+    .sort((a, b) => a.name.localeCompare(b.name, 'da')),
+)
+const comparisonInvestorNames = computed(() =>
+  comparisonInvestors.value.map((p) => p.name).join('\0'),
+)
+const indices = computed(() => marketIndexSeries(m.companies.value, m.series.value))
+const investorSeries = ref<MarketSeries>()
+const comparisonLoading = ref(false)
+const comparisonError = ref('')
+watch(
+  [comparison, m.range, m.now, currentInvestor, m.demo, comparisonInvestorNames],
+  async (_value, _old, onCleanup) => {
+    let stale = false
+    onCleanup(() => {
+      stale = true
+    })
+    investorSeries.value = undefined
+    comparisonLoading.value = false
+    comparisonError.value = ''
+    if (!comparison.value.startsWith('investor:')) return
+    const name = comparison.value.slice('investor:'.length)
+    if (!comparisonInvestors.value.some((p) => p.name === name)) return
+    comparisonLoading.value = true
+    try {
+      if (m.demo.value) {
+        const portfolio = m.portfolios.value.find((p) => p.name === name)!
+        investorSeries.value = {
+          id: comparison.value,
+          name,
+          points: (m.series.value[0]?.points ?? []).map((point) => ({
+            at: point.at,
+            value: portfolio.holdings.reduce(
+              (sum, h) =>
+                sum +
+                h.quantity *
+                  (m.series.value
+                    .find((s) => s.id === h.companyId)
+                    ?.points.find((p) => p.at === point.at)?.value ?? 0),
+              0,
+            ),
+          })),
+        }
+      } else {
+        const response = await $fetch<{ series: MarketSeries[] }>('/api/market/performance', {
+          query: { name, range: m.range.value },
+          timeout: 15000,
+          retry: 0,
+        })
+        if (stale) return
+        const series = response.series[0]
+        if (series?.points.length) investorSeries.value = { ...series, id: comparison.value, name }
+        else comparisonError.value = 'Investoren har endnu ingen afkastdata i perioden.'
+      }
+    } catch {
+      if (!stale) comparisonError.value = 'Sammenligningen kunne ikke hentes. Prøv at vælge igen.'
+    } finally {
+      if (!stale) comparisonLoading.value = false
+    }
+  },
+  { immediate: true },
+)
 const portfolioChartSeries = computed(() => {
-  const own = portfolioSeries.value
-  const first = own[0]?.points[0]?.at
-  const other = m.series.value.find((s) => s.id === comparison.value)
-  if (!other || first === undefined) return own
-  return [...own, { ...other, points: other.points.filter((p) => p.at >= first) }]
+  const other = comparison.value.startsWith('investor:')
+    ? investorSeries.value
+    : [...m.series.value, ...indices.value].find((s) => s.id === comparison.value)
+  return marketComparisonSeries(portfolioSeries.value, other)
 })
 const riskOrder = { low: 0, medium: 1, high: 2 } as const
 const listed = computed(() =>
@@ -238,15 +310,59 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
             <span>Sammenlign med</span>
             <select v-model="comparison">
               <option value="">Ingen – kun min portefølje</option>
-              <option
-                v-for="c in comparisonCompanies"
-                :key="c.id"
-                :value="c.id"
+              <optgroup label="Indeks">
+                <option
+                  v-for="index in MARKET_INDICES"
+                  :key="index.id"
+                  :value="index.id"
+                >
+                  {{ index.name }}
+                </option>
+              </optgroup>
+              <optgroup
+                v-if="comparisonInvestors.length"
+                label="Investorer"
               >
-                {{ c.name }} ({{ c.ticker }})
-              </option>
+                <option
+                  v-for="investor in comparisonInvestors"
+                  :key="investor.name"
+                  :value="'investor:' + investor.name"
+                >
+                  {{ investor.name }}
+                </option>
+              </optgroup>
+              <optgroup label="Firmaer">
+                <option
+                  v-for="c in comparisonCompanies"
+                  :key="c.id"
+                  :value="c.id"
+                >
+                  {{ c.name }} ({{ c.ticker }})
+                </option>
+              </optgroup>
             </select>
           </label>
+          <p
+            v-if="comparisonLoading"
+            class="comparison-note"
+            role="status"
+          >
+            Henter investorens afkast…
+          </p>
+          <p
+            v-else-if="comparisonError"
+            class="comparison-note"
+            role="status"
+          >
+            {{ comparisonError }}
+          </p>
+          <p
+            v-else-if="comparison.startsWith('index:')"
+            class="comparison-note"
+          >
+            Et lige stort startbeløb i hvert firma. Nye firmaer medregnes fra deres børsåbning uden
+            et kunstigt kurshop. Indekset er kun til sammenligning.
+          </p>
         </section>
         <section
           v-if="m.holdings.value.length"
@@ -438,3 +554,12 @@ const page = computed(() => (route.query.view === 'companies' ? 'companies' : 'p
     </template>
   </div>
 </template>
+
+<style scoped>
+.comparison-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+</style>

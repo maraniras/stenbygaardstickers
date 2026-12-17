@@ -124,13 +124,17 @@ export function playSplit(
     )
     return
   }
-  if (request.action !== 'choose' && request.action !== 'cashout') fail('Ugyldigt valg.')
+  if (
+    request.action !== 'choose' &&
+    request.action !== 'cashout' &&
+    request.action !== 'cashout-all'
+  )
+    fail('Ugyldigt valg.')
   if (
     !Number.isSafeInteger(request.revision) ||
     request.revision < 0 ||
-    !Number.isInteger(request.bowl) ||
-    request.bowl < 0 ||
-    request.bowl > 2 ||
+    (request.action !== 'cashout-all' &&
+      (!Number.isInteger(request.bowl) || request.bowl < 0 || request.bowl > 2)) ||
     (request.action === 'choose' && request.choice !== 0 && request.choice !== 1)
   )
     fail('Ugyldigt valg.')
@@ -138,6 +142,23 @@ export function playSplit(
   const game = old!
   if (request.revision < game.revision) return // Duplicate decision cannot reveal or pay twice.
   if (request.revision !== game.revision) fail('Hent den seneste runde igen.', 409)
+  if (request.action === 'cashout-all') {
+    const bowls = game.bowls.flatMap((bowl, index) =>
+      bowl.status === 'active' && bowl.level > 0 ? [index] : [],
+    )
+    if (game.status !== 'playing' || !bowls.length)
+      fail('Der er ingen skåle klar til at blive spist.', 409)
+    prepareCasinoDay(record, now)
+    game.revision++
+    let value = 0
+    for (const index of bowls) {
+      const payout = game.bowls[index]!.value
+      value += payout
+      settleBowl(record, game, index, payout, now)
+    }
+    game.lastAction = { revision: game.revision, bowl: bowls[0]!, bowls, kind: 'cashout', value }
+    return
+  }
   const bowl = game.bowls[request.bowl]!
   if (game.status !== 'playing' || bowl.status !== 'active')
     fail('Den skål er allerede afsluttet.', 409)

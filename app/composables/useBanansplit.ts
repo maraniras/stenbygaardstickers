@@ -60,7 +60,8 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
       if (!sameOwner(owner, token)) return false
       if (next?.lastAction && next.lastAction.kind !== 'cashout') sound.result(next.lastAction.kind)
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      await pause(reduced ? 100 : next?.lastAction ? 950 : 350)
+      if (next?.lastAction?.kind !== 'cashout')
+        await pause(reduced ? 100 : next?.lastAction ? 600 : 200)
     }
     if (!sameOwner(owner, token)) return false
     data.value = response
@@ -101,16 +102,19 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
       if (alive && owner !== revision) queueMicrotask(refresh)
     }
   }
-  async function play(action: 'start' | 'choose' | 'cashout', bowl?: number, choice?: number) {
+  async function play(action: SplitRequest['action'], bowl?: number, choice?: number) {
     if (!alive || !access.value || busy.value || !name.value || !authoritative) return false
     const old = authoritative.game
+    const previousBalance = authoritative.balance
     if (action !== 'start' && !old) return false
     const body: SplitRequest =
       action === 'start'
         ? { action, id: crypto.randomUUID(), previous: old?.id ?? null, bet: bet.value }
         : action === 'choose'
           ? { action, id: old!.id, revision: old!.revision, bowl: bowl!, choice: choice! }
-          : { action, id: old!.id, revision: old!.revision, bowl: bowl! }
+          : action === 'cashout-all'
+            ? { action, id: old!.id, revision: old!.revision }
+            : { action, id: old!.id, revision: old!.revision, bowl: bowl! }
     const owner = revision,
       token = userToken()
     busy.value = true
@@ -159,7 +163,10 @@ export function useBanansplit(access: Ref<boolean> = ref(true), onClosed?: () =>
       if (owner === revision) {
         animation.value = false
         reveal.value = null
-        if (updated) {
+        if (
+          updated &&
+          (data.value?.balance !== previousBalance || data.value?.game?.status === 'finished')
+        ) {
           void economy.reload()
           void refreshMe()
         }

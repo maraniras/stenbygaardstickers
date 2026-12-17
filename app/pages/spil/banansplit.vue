@@ -40,6 +40,13 @@ const atRisk = computed(
       0,
     ) ?? 0,
 )
+const edible = computed(
+  () =>
+    game.value?.bowls.reduce(
+      (total, bowl) => total + (bowl.status === 'active' && bowl.level > 0 ? bowl.value : 0),
+      0,
+    ) ?? 0,
+)
 const net = computed(() => (game.value?.payout ?? 0) - (game.value?.bet ?? 0))
 const last = computed(() => game.value?.lastAction)
 const caption = computed(() => {
@@ -51,7 +58,7 @@ const caption = computed(() => {
         ? 'Lige op. Skålene er tomme.'
         : 'Den dessert blev dyr.'
   if (!last.value) return 'Vælg en skål og giv den sin første topping.'
-  const prefix = `Skål ${last.value.bowl + 1}: `
+  const prefix = last.value.bowls ? 'Skålene: ' : `Skål ${last.value.bowl + 1}: `
   return (
     prefix +
     (last.value.kind === 'rotten'
@@ -78,7 +85,10 @@ async function choose(choice: number) {
 }
 </script>
 <template>
-  <div class="split-page">
+  <div
+    class="split-page"
+    :class="{ 'round-finished': game?.status === 'finished' }"
+  >
     <CasinoPauseDialog
       v-if="pause.open.value"
       @close="pause.close"
@@ -208,7 +218,16 @@ async function choose(choice: number) {
           :level="3"
         />
       </div>
+      <button
+        v-if="playing"
+        class="eat-all btn"
+        :disabled="busy || !edible"
+        @click="play('cashout-all')"
+      >
+        Spis alle · {{ edible.toLocaleString('da-DK') }} 🍌
+      </button>
       <div
+        v-if="!playing"
         class="round-result"
         role="status"
         aria-live="polite"
@@ -259,8 +278,11 @@ async function choose(choice: number) {
           Vælg en mindre indsats eller vent til dagsgrænsen nulstilles kl. 04.00.
         </p>
       </section>
-      <CasinoLimit :limit="data.dailyLimit" />
       <div class="split-tools">
+        <CasinoLimit
+          :limit="data.dailyLimit"
+          compact
+        />
         <button
           :aria-pressed="soundEnabled"
           aria-label="Spillyd"
@@ -384,7 +406,7 @@ async function choose(choice: number) {
 .split-page {
   max-width: 500px;
   margin: 0 auto;
-  padding: calc(12px + var(--safe-t)) 12px 20px;
+  padding: calc(12px + var(--safe-t)) 12px 6px;
 }
 .launch-panel {
   text-align: center;
@@ -415,10 +437,17 @@ async function choose(choice: number) {
 }
 .split-tools {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.split-tools :deep(.casino-limit) {
+  flex: 1;
+  min-width: 0;
 }
 .split-tools button {
+  flex-shrink: 0;
   min-height: 40px;
   padding: 8px 13px;
   border: 1px solid var(--hairline);
@@ -440,7 +469,7 @@ async function choose(choice: number) {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin: 18px 0 14px;
+  margin: 10px 0 8px;
 }
 .split-totals div {
   display: flex;
@@ -470,7 +499,7 @@ async function choose(choice: number) {
   justify-content: space-between;
   gap: 8px;
   border-top: 1px solid var(--hairline);
-  padding: 12px 0;
+  padding: 8px 0;
   font-size: 12px;
   color: var(--muted);
 }
@@ -479,8 +508,14 @@ async function choose(choice: number) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
 }
+.round-finished :deep(.settled) {
+  display: none;
+}
+.round-finished :deep(.dessert) {
+  height: clamp(65px, 11svh, 110px);
+}
 .dessert-preview {
-  min-height: 180px;
+  min-height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -489,14 +524,14 @@ async function choose(choice: number) {
 }
 .dessert-preview .split-art {
   width: 34%;
-  height: 180px;
+  height: 140px;
 }
 .dessert-preview .split-art:nth-child(2) {
   transform: translateY(-12px) scale(1.12);
 }
 .round-result {
-  min-height: 75px;
-  padding: 12px 4px;
+  min-height: 48px;
+  padding: 6px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -507,6 +542,11 @@ async function choose(choice: number) {
 }
 .round-result strong {
   font-size: 24px;
+}
+.eat-all {
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0;
 }
 .start-controls {
   margin-bottom: 14px;
@@ -549,7 +589,7 @@ async function choose(choice: number) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 14px;
 }
 .bets button {
   min-height: 44px;
