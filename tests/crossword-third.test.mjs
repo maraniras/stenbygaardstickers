@@ -23,7 +23,7 @@ test('#3 has its own complete board and stays locked until its scheduled start',
     preview.puzzle.revision,
     a.crosswordView(a.freshCrossword('1'), undefined, true, now).puzzle.revision,
   )
-  a.scheduleCrossword(state, '2026-12-20T13:00')
+  a.scheduleCrossword(state, '2026-12-20T13:00', new Date(+now - 60_000))
   assert.equal(a.crosswordView(state, undefined, false, new Date(+now - 1)).open, false)
   assert.equal(a.crosswordView(state, undefined, false, now).open, true)
   assert.equal(a.crosswordAdminProgress(state, []).totalLetters, 666)
