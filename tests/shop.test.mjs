@@ -57,7 +57,48 @@ test('opening sale is hidden before 04:00 Copenhagen, active through Dec 31 and 
   assert.equal(opened.items.find((i) => i.id === 'dybhav').price, 638)
   assert.ok((await a.shopView(undefined, END - 1)).items.every((i) => i.discount === 15))
   assert.equal((await a.shopView(undefined, END)).sales.length, 0)
-  assert.ok((await a.shopView(undefined, END)).items.every((i) => i.price === i.basePrice))
+  assert.ok(opened.items.every((i) => !i.featuredOffer))
+  const after = await a.shopView(undefined, END)
+  assert.deepEqual(
+    Array.from(
+      after.items
+        .filter((i) => i.discount)
+        .map((i) => i.discount)
+        .sort(),
+    ),
+    [5, 7.5],
+  )
+})
+test('daily and weekly selections roll at Copenhagen 04:00 and use the same price at checkout', async () => {
+  const h = harness()
+  const a = h.api
+  const monday = Date.parse('2027-03-29T02:00:00Z')
+  const friday = Date.parse('2027-03-26T03:00:00Z')
+  const first = await a.shopView(undefined, friday)
+  const next = await a.shopView(undefined, friday + 86400000)
+  const before = await a.shopView(undefined, monday - 1)
+  const after = await a.shopView(undefined, monday)
+  const pick = (view, kind) => view.items.find((item) => item.featuredOffer === kind)
+  assert.notEqual(pick(first, 'daily').key, pick(next, 'daily').key)
+  assert.equal(pick(first, 'weekly').key, pick(before, 'weekly').key)
+  assert.equal(pick(first, 'weekly').offerEndsAt, new Date(monday).toISOString())
+  assert.equal(before.nextChangeAt, new Date(monday).toISOString())
+  assert.notEqual(pick(before, 'weekly').key, pick(after, 'weekly').key)
+  const item = pick(after, 'weekly')
+  assert.notEqual(item.key, pick(after, 'daily').key)
+  assert.equal(item.discount, 7.5)
+  assert.equal(item.price, Math.ceil(item.basePrice * 0.925))
+  h.time(monday)
+  await a.mutateEconomy('Anna', (record) => {
+    record.balance = 5000
+  })
+  const { purchase } = await a.buyShopItem(h.user, {
+    key: item.key,
+    price: item.price,
+    requestId: 'weekly-offer-123456',
+  })
+  assert.equal(purchase.price, item.price)
+  assert.equal((await a.shopView(h.user)).items.find((i) => i.key === item.key).owned, true)
 })
 test('category, tier and item targets combine correctly; best active discount wins without stacking', () => {
   const { api: a } = harness(),

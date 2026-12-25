@@ -49,6 +49,7 @@ export interface ShopListing extends ShopItem {
   discount: number
   offerEndsAt: string | null
   saleIds: string[]
+  featuredOffer?: 'daily' | 'weekly'
   owned: boolean
 }
 export interface ShopView {

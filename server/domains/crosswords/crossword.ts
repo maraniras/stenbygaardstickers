@@ -538,6 +538,14 @@ export function crosswordHelp(
     progress.startedAt = now.toISOString()
   const completed = !!state.finished[subject]
   const day = gameDay(now)
+  const rememberIncorrect = () => {
+    for (const [cell, value] of Object.entries(progress.incorrectLetters ?? {})) {
+      if (!Object.hasOwn(solution, cell) || value === solution[cell]) continue
+      const rejected = ((progress.rejectedLetters ??= {})[cell] ??= [])
+      if (!rejected.includes(value)) rejected.push(value)
+    }
+  }
+  if (available) rememberIncorrect()
   if (
     available &&
     !completed &&
@@ -560,8 +568,16 @@ export function crosswordHelp(
       ),
     )
     progress.checkedDay = day
+    rememberIncorrect()
   }
   if (available) {
+    for (const [cell, value] of Object.entries(letters)) {
+      if (
+        progress.rejectedLetters?.[cell]?.includes(value) &&
+        progress.incorrectLetters?.[cell] !== value
+      )
+        delete letters[cell]
+    }
     for (const [cell, value] of Object.entries(progress.incorrectLetters ?? {}))
       if (letters[cell] !== value) delete progress.incorrectLetters![cell]
   }
@@ -574,6 +590,7 @@ export function crosswordHelp(
     checkedDay: progress.checkedDay || null,
     correctLetters: available ? { ...progress.correctLetters } : {},
     incorrectLetters: available ? { ...progress.incorrectLetters } : {},
+    rejectedLetters: available ? { ...progress.rejectedLetters } : {},
   }
 }
 /** Never returns individual correctness or the answer key. */

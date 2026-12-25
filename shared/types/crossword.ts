@@ -53,6 +53,7 @@ export interface CrosswordState {
       checkedDay?: string
       correctLetters?: Record<string, string>
       incorrectLetters?: Record<string, string>
+      rejectedLetters?: Record<string, string[]>
     }
   >
 }
@@ -105,6 +106,8 @@ export interface CrosswordAdminProgress {
 }
 
 export interface CrosswordHelp {
+  /** Former guesses already revealed as wrong, grouped by cell. */
+  rejectedLetters?: Record<string, string[]>
   /** Entered wrong values from the daily snapshot, never the correct answer. */
   incorrectLetters?: Record<string, string>
   available: boolean

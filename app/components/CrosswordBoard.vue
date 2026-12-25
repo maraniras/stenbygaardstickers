@@ -353,6 +353,11 @@ function receiveStolenLetter(value: string) {
     stealCell.value = null
     return
   }
+  if (rejectedLetter(cell, value)) {
+    stealCell.value = null
+    stealMessage.value = 'Bogstavet er allerede udelukket i feltet.'
+    return
+  }
   letters.value[cell] = value
   clearIncorrect(cell)
   stealCell.value = null
@@ -497,14 +502,22 @@ function lockedCell(cell: string) {
     !!(dailyHelp.value?.available && dailyHelp.value.correctLetters[cell])
   )
 }
+function rejectedLetter(cell: string, letter: string) {
+  const options = props.lifelines?.fifty[cell]
+  return (
+    !!dailyHelp.value?.rejectedLetters?.[cell]?.includes(letter) ||
+    dailyHelp.value?.incorrectLetters?.[cell] === letter ||
+    (!!options && !options.includes(letter))
+  )
+}
 function incorrectCell(cell: string) {
   return (
     !props.readOnly &&
-    !!dailyHelp.value?.available &&
-    !clearedIncorrect.value[cell] &&
+    !lockedCell(cell) &&
     !!letters.value[cell] &&
-    dailyHelp.value.incorrectLetters?.[cell] === letters.value[cell] &&
-    !lockedCell(cell)
+    (!clearedIncorrect.value[cell] ||
+      dailyHelp.value?.incorrectLetters?.[cell] !== letters.value[cell]) &&
+    rejectedLetter(cell, letters.value[cell]!)
   )
 }
 function clearIncorrect(cell: string) {
@@ -516,6 +529,13 @@ function clearIncorrect(cell: string) {
       JSON.stringify({ day: feedbackDay, cells: Object.keys(clearedIncorrect.value) }),
     )
   } catch {}
+}
+const redCells = computed(() => Object.keys(letters.value).filter(incorrectCell))
+function clearRedLetters() {
+  for (const cell of redCells.value) {
+    clearIncorrect(cell)
+    delete letters.value[cell]
+  }
 }
 function correctCell(cell: string) {
   if (completionPending.value) return !!(completionGreen.value[cell] || completionLit.value[cell])
@@ -668,7 +688,8 @@ function chooseFifty(letter: string) {
   if (
     offer?.kind !== 'fifty' ||
     lockedCell(offer.cell) ||
-    !lifelineResult.value?.options?.includes(letter)
+    !lifelineResult.value?.options?.includes(letter) ||
+    rejectedLetter(offer.cell, letter)
   )
     return
   letters.value[offer.cell] = letter
@@ -1004,7 +1025,7 @@ function typeLetter(letter: string) {
     clearIncorrect(cursor.value)
     delete letters.value[cursor.value]
   } else if (/^[A-ZÆØÅ]$/.test(letter)) {
-    if (lockedCell(cursor.value)) return
+    if (lockedCell(cursor.value) || rejectedLetter(cursor.value, letter)) return
     clearIncorrect(cursor.value)
     letters.value[cursor.value] = letter
     let next = index + 1
@@ -1543,6 +1564,14 @@ function onKey(event: KeyboardEvent) {
         Prøv igen
       </button>
     </p>
+    <button
+      v-if="redCells.length"
+      class="lifelines-trigger clear-red-letters"
+      type="button"
+      @click="clearRedLetters"
+    >
+      Ryd røde bogstaver ({{ redCells.length }})
+    </button>
     <div
       v-if="!readOnly"
       class="keyboard"
@@ -1558,6 +1587,8 @@ function onKey(event: KeyboardEvent) {
           :key="letter"
           type="button"
           :aria-label="letter === '⌫' ? 'Slet bogstav' : letter"
+          :disabled="letter !== '⌫' && rejectedLetter(cursor, letter)"
+          :class="{ 'rejected-key': letter !== '⌫' && rejectedLetter(cursor, letter) }"
           @click="typeLetter(letter)"
         >
           {{ letter }}
@@ -1664,6 +1695,13 @@ function onKey(event: KeyboardEvent) {
                 v-for="letter in lifelineResult.options"
                 :key="letter"
                 type="button"
+                :disabled="
+                  lifelineOffer?.kind === 'fifty' && rejectedLetter(lifelineOffer.cell, letter)
+                "
+                :class="{
+                  'rejected-key':
+                    lifelineOffer?.kind === 'fifty' && rejectedLetter(lifelineOffer.cell, letter),
+                }"
                 @click="chooseFifty(letter)"
               >
                 {{ letter }}
@@ -3083,7 +3121,8 @@ function onKey(event: KeyboardEvent) {
   height: 40px;
   font-size: 28px;
 }
-.active-clue .lifelines-trigger {
+.active-clue .lifelines-trigger,
+.clear-red-letters {
   width: auto;
   min-height: 40px;
   height: auto;
@@ -3117,6 +3156,20 @@ function onKey(event: KeyboardEvent) {
   font-size: 13px;
   font-weight: 750;
   touch-action: manipulation;
+}
+.clear-red-letters {
+  flex: none;
+  align-self: flex-end;
+  border: 0;
+  border-radius: 10px;
+}
+.keyboard-row button.rejected-key,
+.fifty-options button.rejected-key {
+  color: light-dark(#940f23, #ffc2ca);
+  background: light-dark(#fbdce1, #622630);
+  border-color: light-dark(#bd5364, #b45b69);
+  opacity: 1;
+  cursor: not-allowed;
 }
 .keyboard-row:last-child {
   padding-inline: 13.6%;

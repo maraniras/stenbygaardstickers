@@ -18,6 +18,26 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.3.0',
+    date: '2026-12-25',
+    notes: [],
+    sections: [
+      {
+        title: 'Shop',
+        items: [
+          'Når der ikke er udsalg, ligger **Dagens tilbud på 5 %** og **Ugens tilbud på 7,5 %** øverst i shoppen. Begge har deres egen nedtælling.',
+        ],
+      },
+      {
+        title: 'På Tværs',
+        items: [
+          '**Ryd alle røde bogstaver** med ét tryk. Knappen vises kun, når der er røde bogstaver på brættet.',
+          'Hvert felt husker de bogstaver, der er markeret som forkerte. De vises med rødt på tastaturet og kan ikke vælges igen i det felt.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.1.2.0',
     date: '2026-12-17',
     notes: [],

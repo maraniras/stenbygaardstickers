@@ -1,5 +1,10 @@
 import { readShopConfig } from '../platform/shop-config'
-import { SHOP_ITEMS, shopItemPrice, shopNextChange } from '../../../shared/utils/shop'
+import {
+  SHOP_ITEMS,
+  shopConfigWithRecurringOffers,
+  shopItemPrice,
+  shopNextChange,
+} from '../../../shared/utils/shop'
 import type { ShopView, ShopPurchase } from '../../../shared/types/shop'
 import type { UserRecord } from '../../utils/users'
 
@@ -37,7 +42,7 @@ export async function syncShopPurchases(name: string) {
   return user
 }
 export async function shopView(user?: UserRecord, now = Date.now()): Promise<ShopView> {
-  const config = await readShopConfig()
+  const config = shopConfigWithRecurringOffers(await readShopConfig(), now)
   const wallet = user ? await readEconomySlice(user.name, ['shopPurchases']) : null
   const owned = new Set([
     ...(user?.ownedFrames ?? []).map((id) => `frames:${id}`),
@@ -47,9 +52,18 @@ export async function shopView(user?: UserRecord, now = Date.now()): Promise<Sho
     ...Object.keys(wallet?.shopPurchases ?? {}),
   ])
   const open = now >= Date.parse(config.opensAt)
-  const items = SHOP_ITEMS.map((item) => ({
+  const daily = config.offers.find((offer) => offer.id === 'recurring-daily')
+  const weekly = config.offers.find((offer) => offer.id === 'recurring-weekly')
+  const items: ShopView['items'] = SHOP_ITEMS.map((item) => ({
     ...item,
     ...shopItemPrice(item, config, now),
+    featuredOffer: daily?.targets.some(
+      (target) => target.kind === 'item' && target.key === item.key,
+    )
+      ? 'daily'
+      : weekly?.targets.some((target) => target.kind === 'item' && target.key === item.key)
+        ? 'weekly'
+        : undefined,
     owned: owned.has(item.key),
   }))
   const sales = open
@@ -88,7 +102,7 @@ export async function buyShopItem(user: UserRecord, input: unknown, now = Date.n
       : [...(user.ownedBanners ?? []), user.banner]
   if (owns.includes(item.id))
     throw createError({ statusCode: 409, statusMessage: 'Du ejer allerede denne vare' })
-  const config = await readShopConfig()
+  const config = shopConfigWithRecurringOffers(await readShopConfig(), now)
   if (now < Date.parse(config.opensAt))
     throw createError({ statusCode: 409, statusMessage: 'Shoppen er ikke åbnet endnu' })
   const quote = shopItemPrice(item, config, now)

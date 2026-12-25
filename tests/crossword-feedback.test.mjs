@@ -3,7 +3,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { setup } from './helpers/economy-harness.mjs'
 
 test('daily feedback locks correct letters, snapshots only entered mistakes and clears red after editing', () => {
@@ -56,13 +56,23 @@ test('daily feedback locks correct letters, snapshots only entered mistakes and 
     solution[green],
     'deletion cannot remove a locked letter',
   )
-  response = a.crosswordHelp(state, 'u:anna', { [red]: wrong }, new Date('2026-11-19T03:00:00Z'))
+  assert.equal(state.progress['u:anna'].letters[red], undefined)
+  assert.deepEqual(Array.from(response.rejectedLetters[red]), [wrong])
+  const nextWrong = ['A', 'B', 'C'].find((letter) => letter !== solution[red] && letter !== wrong)
+  a.crosswordHelp(state, 'u:anna', { [red]: nextWrong }, new Date('2026-11-18T06:00:00Z'))
+  response = a.crosswordHelp(
+    state,
+    'u:anna',
+    { [red]: nextWrong },
+    new Date('2026-11-19T03:00:00Z'),
+  )
   assert.equal(
     response.incorrectLetters[red],
-    wrong,
-    'next daily check can mark a mistake red again',
+    nextWrong,
+    'next daily check marks the new mistake red',
   )
   assert.equal(response.correctLetters[green], solution[green])
+  assert.deepEqual(Array.from(response.rejectedLetters[red]), [wrong, nextWrong])
 })
 
 function board() {
@@ -76,6 +86,7 @@ function board() {
     source.indexOf('function onKey('),
   )
   const context = vm.createContext({
+    computed,
     props: { readOnly: false },
     completionPending: ref(false),
     completedVisual: ref(false),
@@ -96,7 +107,9 @@ function board() {
   })
   vm.runInContext(
     ts.transpileModule(
-      feedback + typing + '\nglobalThis.api={correctCell,incorrectCell,lockedCell,typeLetter}',
+      feedback +
+        typing +
+        '\nglobalThis.api={correctCell,incorrectCell,lockedCell,typeLetter,rejectedLetter,redCells,clearRedLetters}',
       { compilerOptions: { target: ts.ScriptTarget.ES2022 } },
     ).outputText,
     context,
@@ -132,17 +145,23 @@ test('completed boards stay entirely green and locked; during the sweep only pre
   b.completionLit.value = { '0:1': true }
   assert.equal(b.api.correctCell('0:1'), true)
 })
-test('actual board removes red immediately on typing or deletion, including retyping the same value', () => {
+test('clearing red letters preserves other cells and blocks previous mistakes per cell', () => {
   const b = board()
+  b.dailyHelp.value.rejectedLetters = { '0:1': ['B', 'D'] }
+  b.cursor.value = '0:1'
+  b.api.typeLetter('B')
   assert.equal(b.api.incorrectCell('0:1'), true)
-  b.cursor.value = '0:1'
+  b.api.clearRedLetters()
+  assert.equal(b.letters.value['0:1'], undefined)
+  assert.equal(b.letters.value['0:0'], 'A')
+  assert.equal(b.letters.value['0:2'], 'C')
+  assert.equal(b.api.redCells.value.length, 0)
   b.api.typeLetter('B')
-  assert.equal(b.api.incorrectCell('0:1'), false)
-  b.cursor.value = '0:1'
-  b.api.typeLetter('⌫')
-  assert.equal(b.api.incorrectCell('0:1'), false)
-  b.cursor.value = '0:1'
-  b.api.typeLetter('B')
-  assert.equal(b.api.incorrectCell('0:1'), false)
-  assert.equal(b.api.correctCell('0:0'), true)
+  b.api.typeLetter('D')
+  assert.equal(b.letters.value['0:1'], undefined)
+  assert.equal(b.api.rejectedLetter('0:3', 'B'), false)
+  b.props.lifelines = { fifty: { '0:1': ['D', 'E'] } }
+  assert.equal(b.api.rejectedLetter('0:1', 'A'), true)
+  b.api.typeLetter('E')
+  assert.equal(b.letters.value['0:1'], 'E')
 })

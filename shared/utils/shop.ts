@@ -1,3 +1,4 @@
+import { gameDay, nextGameReset } from './game-day'
 import { SHOP_PROFILE_FRAMES } from './profile-frames'
 import { SHOP_PROFILE_BANNERS } from './profile-banners'
 import type { ShopConfig, ShopItem, ShopOffer, ShopTarget, ShopListing } from '../types/shop'
@@ -54,6 +55,48 @@ export function defaultShopConfig(): ShopConfig {
     ],
   }
 }
+/** Add the same rotating offers to display prices and purchase quotes. */
+export function shopConfigWithRecurringOffers(config: ShopConfig, now: number): ShopConfig {
+  if (
+    now < Date.parse(config.opensAt) ||
+    config.sales.some((sale) => Date.parse(sale.startsAt) <= now && now < Date.parse(sale.endsAt))
+  )
+    return config
+
+  const clock = new Date(now)
+  const day = Date.parse(gameDay(clock) + 'T12:00:00Z')
+  const dayNumber = Math.floor((day - Date.UTC(1970, 0, 5, 12)) / 86400000)
+  const weekNumber = Math.floor(dayNumber / 7)
+  const weekday = ((dayNumber % 7) + 7) % 7
+  const weekly =
+    SHOP_ITEMS[((weekNumber % SHOP_ITEMS.length) + SHOP_ITEMS.length) % SHOP_ITEMS.length]!
+  const dailyPool = SHOP_ITEMS.filter((item) => item.key !== weekly.key)
+  const daily = dailyPool[((dayNumber % dailyPool.length) + dailyPool.length) % dailyPool.length]!
+  const startsAt = clock.toISOString()
+  const offer = (
+    kind: 'daily' | 'weekly',
+    item: ShopItem,
+    percent: number,
+    endsAt: string,
+  ): ShopOffer => ({
+    id: 'recurring-' + kind,
+    name: kind === 'daily' ? 'Dagens tilbud' : 'Ugens tilbud',
+    percent,
+    saleId: null,
+    startsAt,
+    endsAt,
+    targets: [{ kind: 'item', key: item.key }],
+  })
+  return {
+    ...config,
+    offers: [
+      ...config.offers,
+      offer('daily', daily, 5, nextGameReset(clock)),
+      offer('weekly', weekly, 7.5, nextGameReset(new Date(day + (6 - weekday) * 86400000))),
+    ],
+  }
+}
+
 export function shopOfferPeriod(offer: ShopOffer, config: ShopConfig) {
   return offer.saleId ? config.sales.find((s) => s.id === offer.saleId) : offer
 }

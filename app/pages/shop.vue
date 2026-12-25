@@ -59,6 +59,13 @@ async function usePurchase() {
     equipping.value = false
   }
 }
+const featured = computed(() => {
+  const view = data.value
+  if (!view?.open || view.sales.length) return []
+  return ['daily', 'weekly'].flatMap((kind) =>
+    view.items.filter((item) => item.featuredOffer === kind && !item.owned),
+  )
+})
 const listed = computed(() =>
   sortShopItems(
     (data.value?.items ?? []).filter(
@@ -79,7 +86,7 @@ function saleLabel(id: string) {
     min = Math.min(...discounts)
   return items.length === data.value?.items.length && min === max
     ? `${max} % på alt`
-    : `Spar op til ${max} %`
+    : `Spar op til ${max.toLocaleString('da-DK')} %`
 }
 const countdown = computed(() => {
   const ms = Math.max(0, Date.parse(data.value?.opensAt ?? '') - now.value)
@@ -281,6 +288,39 @@ onBeforeUnmount(() => {
         ><span>{{ saleLabel(sale.id) }} · Se alle tilbud →</span
         ><small>Slutter om {{ shopCountdown(sale.endsAt, now) }}</small>
       </button>
+      <div
+        v-if="featured.length"
+        class="featured-offers"
+        aria-label="Fremhævede tilbud"
+      >
+        <button
+          v-for="item in featured"
+          :key="item.key"
+          type="button"
+          class="sale-banner featured-offer"
+          @click="show(item)"
+        >
+          <span class="featured-preview"
+            ><ShopItemPreview
+              :item="item"
+              :name="name"
+          /></span>
+          <span class="featured-details">
+            <span class="eyebrow">{{
+              item.featuredOffer === 'daily' ? 'Dagens tilbud' : 'Ugens tilbud'
+            }}</span>
+            <strong>{{ item.name }}</strong>
+            <span class="prices">
+              <del>{{ item.basePrice.toLocaleString('da-DK') }}</del>
+              <b>{{ item.price.toLocaleString('da-DK') }} 🍌</b>
+              <span class="discount">−{{ item.discount.toLocaleString('da-DK') }} %</span>
+            </span>
+            <small v-if="item.offerEndsAt"
+              >Slutter om {{ shopCountdown(item.offerEndsAt, now) }}</small
+            >
+          </span>
+        </button>
+      </div>
       <nav
         class="shop-sections"
         aria-label="Shopkategorier"
@@ -347,7 +387,7 @@ onBeforeUnmount(() => {
             ><span
               v-if="item.discount"
               class="discount"
-              >−{{ item.discount }} %</span
+              >−{{ item.discount.toLocaleString('da-DK') }} %</span
             ></span
           ><small
             v-if="item.offerEndsAt"
@@ -390,7 +430,7 @@ onBeforeUnmount(() => {
           ><span
             v-if="selected.discount"
             class="discount"
-            >−{{ selected.discount }} %</span
+            >−{{ selected.discount.toLocaleString('da-DK') }} %</span
           >
         </div>
         <p v-if="selected.offerEndsAt">
@@ -498,6 +538,36 @@ onBeforeUnmount(() => {
 }
 .sale-banner small {
   margin-top: auto;
+}
+.featured-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.featured-offer {
+  display: grid;
+  grid-template-columns: clamp(68px, 22%, 100px) minmax(0, 1fr);
+  align-items: center;
+  min-height: 0;
+  padding: 14px;
+  gap: 14px;
+  margin: 0;
+}
+.featured-preview {
+  min-width: 0;
+}
+.featured-details {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.featured-details strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.featured-details .prices {
+  justify-content: flex-start;
 }
 .shop-sections {
   display: flex;
