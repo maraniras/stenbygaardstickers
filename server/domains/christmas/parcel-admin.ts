@@ -10,7 +10,7 @@ import { parcelSchedule } from '../../../shared/utils/parcel-game'
 /** Reading admin never advances a game, draws prizes, changes owners or pays anything. */
 export function parcelPhysicalWinners(
   game: ParcelGame,
-  wallets: Record<string, EconomyRecord>,
+  wallets: Record<string, Pick<EconomyRecord, 'parcelRewards'>>,
 ): ParcelPhysicalWinner[] {
   if (!game.ended || game.cancelled || !game.prizesAssigned) return []
   return game.parcels.flatMap((parcel) => {

@@ -12,6 +12,7 @@ const sections = [
   { id: 'shop', title: 'Shop', icon: '🛍️', description: 'Åbning, tilbud og udsalg' },
   { id: 'marked', title: 'Bananbørsen', icon: '📈', description: 'Firmaer, logoer og åbningstid' },
   { id: 'krydsord', title: 'Krydsord', icon: '🧩', description: 'Starttider, facit og deltagere' },
+  { id: 'praemier', title: 'Præmier', icon: '🎁', description: 'Vindere og afleveringer' },
   { id: 'brugere', title: 'Brugere', icon: '👥', description: 'Profiler og enheder' },
   { id: 'system', title: 'System', icon: '⚙️', description: 'Version, backup og drift' },
 ]
@@ -286,6 +287,7 @@ function submitted(s: StoredSticker) {
           ><span>Åbningstid, facit, deltagere og præmier →</span></NuxtLink
         >
       </template>
+      <AdminPrizes v-else-if="section.id === 'praemier'" />
       <AdminShop v-else-if="section.id === 'shop'" />
       <template v-else-if="section.id === 'system'"
         ><AdminThemeSettings /><AdminScheduledPush /><AdminSystem /><AdminFeatures /><AdminOperations /><AdminUploads /><AdminBackups

@@ -7,3 +7,8 @@ export interface PersonalPrize {
   deliveredAt: string | null
   url: string
 }
+
+export interface AdminPrize extends Omit<PersonalPrize, 'url'> {
+  kind: 'advent' | 'parcels' | 'crossword'
+  winner: string
+}
