@@ -7,18 +7,34 @@ const error = ref('')
 const rowErrors = reactive<Record<string, string>>({})
 const saving = reactive(new Set<string>())
 const showDelivered = ref(false)
+const winnerFilter = ref('')
+
+const winnerKey = (name: string) => name.toLocaleLowerCase('da-DK')
+const winners = computed(() => {
+  const names = new Map<string, string>()
+  for (const { winner } of prizes.value) {
+    const key = winnerKey(winner)
+    if (!names.has(key)) names.set(key, winner)
+  }
+  return [...names].sort((a, b) => a[1].localeCompare(b[1], 'da-DK'))
+})
+const filteredPrizes = computed(() =>
+  winnerFilter.value
+    ? prizes.value.filter((prize) => winnerKey(prize.winner) === winnerFilter.value)
+    : prizes.value,
+)
 
 const groups = computed(() => [
   {
     id: 'pending',
     title: 'Afventer',
-    prizes: prizes.value.filter((prize) => !prize.deliveredAt),
+    prizes: filteredPrizes.value.filter((prize) => !prize.deliveredAt),
     visible: true,
   },
   {
     id: 'delivered',
     title: 'Afleveret',
-    prizes: prizes.value.filter((prize) => prize.deliveredAt),
+    prizes: filteredPrizes.value.filter((prize) => prize.deliveredAt),
     visible: showDelivered.value,
   },
 ])
@@ -90,6 +106,22 @@ onMounted(load)
       </button>
     </div>
     <template v-else>
+      <label
+        v-if="winners.length"
+        class="winner-filter"
+      >
+        <span class="eyebrow">Filtrér efter vinder</span>
+        <select v-model="winnerFilter">
+          <option value="">Alle personer</option>
+          <option
+            v-for="[key, name] in winners"
+            :key="key"
+            :value="key"
+          >
+            {{ name }}
+          </option>
+        </select>
+      </label>
       <section
         v-for="group in groups"
         :key="group.id"
@@ -170,6 +202,20 @@ onMounted(load)
 .prize-list {
   display: grid;
   gap: 12px;
+}
+.winner-filter {
+  display: grid;
+  gap: 6px;
+  max-width: 22rem;
+}
+.winner-filter select {
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
 }
 .prizes h2 {
   font-size: 1.1rem;
