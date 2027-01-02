@@ -21,7 +21,7 @@ const boxesDone = computed(() => Boolean(state.value?.boxes))
     </PageHeader>
     <GameSectionNav
       section="christmas"
-      :christmas-visible="season.visible"
+      :christmas-visible="season.navigationVisible"
     />
     <p
       v-if="!season.visible"

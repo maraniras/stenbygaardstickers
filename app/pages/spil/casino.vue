@@ -17,7 +17,7 @@ const { bananjackEnabled, banandittenEnabled, banansplitEnabled } = useRuntimeCo
     ></PageHeader>
     <GameSectionNav
       section="casino"
-      :christmas-visible="christmasSeason.visible"
+      :christmas-visible="christmasSeason.navigationVisible"
     />
     <CasinoLimit
       class="casino-budget"

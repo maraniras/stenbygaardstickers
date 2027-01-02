@@ -18,6 +18,11 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '3.1.3.3',
+    date: '2027-01-02',
+    notes: ['Fanen Jul under Spil vises kun i julesæsonen.'],
+  },
+  {
     version: '3.1.3.2',
     date: '2026-12-28',
     notes: ['Præmieoversigten kan nu filtreres efter vinder.'],

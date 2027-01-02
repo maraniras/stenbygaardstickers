@@ -36,7 +36,7 @@ const wordleDone = computed(() =>
     </PageHeader>
     <GameSectionNav
       section="daily"
-      :christmas-visible="christmasSeason.visible"
+      :christmas-visible="christmasSeason.navigationVisible"
     />
     <div class="daily-reset">
       <svg

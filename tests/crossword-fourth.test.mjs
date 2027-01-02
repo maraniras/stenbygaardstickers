@@ -29,7 +29,7 @@ test('#4 has its own complete board and stays locked until its scheduled start',
   assert.equal(a.crosswordAdminProgress(state, []).totalLetters, 517)
 })
 
-test('#4 imports the accepted 130 answers, 517 cells, 207 crossings and seven photos and a lemur icon', () => {
+test('#4 imports the accepted 130 answers, 517 cells, 207 crossings and seven photos and a sloth icon', () => {
   const { api: a } = crosswordSetup(false, ['server/data/crossword-4.ts'])
   const es = a.CROSSWORD_4_ENTRIES,
     cells = new Map(),
@@ -102,6 +102,9 @@ test('#4 imports the accepted 130 answers, 517 cells, 207 crossings and seven ph
     const image = es.find((e) => e.answer === answer).image
     assert.deepEqual([image.width, image.height], size)
   }
+  const sloth = es.find((e) => e.answer === 'MUHAMMED').image
+  assert.equal(sloth.src, '/games/crossword-4/dovendyr.svg')
+  assert.equal(sloth.alt, 'Dovendyr')
   const sesam = es.find((e) => e.answer === 'SESAM')
   assert.equal(sesam.image.row + sesam.image.height - 1, sesam.row)
 })

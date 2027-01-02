@@ -17,6 +17,7 @@ test('Christmas navigation counts previews while keeping individual unlock dates
   ]) {
     const result = a.christmasGames(new Date(stamp))
     assert.equal(result.visible, visible, stamp)
+    assert.equal(result.navigationVisible, visible, stamp)
     assert.equal(result.calendar, calendar, stamp)
     assert.equal(result.boxes, visible, stamp)
   }
@@ -26,11 +27,16 @@ test('Christmas navigation counts previews while keeping individual unlock dates
   assert.equal(a.christmasGames(new Date('2026-11-20T03:00:00Z')).boxesOpen, true)
 })
 
-test('Christmas navigation remains available only through the actual January collection deadline', () => {
+test('January parcel collection remains available by direct link while the Christmas tab stays hidden', () => {
   const { api: a } = setup(false, ['shared/utils/christmas-games.ts'])
   const campaign = { phase: 'ended', collectionUntil: '2027-01-08T12:00:00Z' }
   const before = a.christmasGames(new Date('2027-01-08T11:59:59Z'), campaign)
   assert.equal(before.visible, true)
+  assert.equal(before.navigationVisible, false)
+  assert.equal(
+    a.christmasGames(new Date('2027-01-02T09:00:00Z'), campaign).navigationVisible,
+    false,
+  )
   assert.equal(before.parcels, true)
   assert.equal(before.boxes, false)
   assert.equal(before.calendar, false)

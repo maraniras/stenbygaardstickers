@@ -19,8 +19,10 @@ export function christmasGames(now = new Date(), parcel?: ParcelView | null) {
   const boxes = previewSeason && now.getTime() < Date.parse(boxSeason.endAt)
   const calendar = adventPresentation(now)
   const parcels = (previewSeason && parcel?.phase !== 'archived') || collection
+  const visible = boxes || calendar.visible || parcels
   return {
-    visible: boxes || calendar.visible || parcels,
+    visible,
+    navigationVisible: previewSeason && visible,
     boxes,
     boxesOpen: boxSeason.active,
     parcels,

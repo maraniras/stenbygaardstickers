@@ -110,7 +110,7 @@ const archived = computed(() =>
     </PageHeader>
     <GameSectionNav
       section="other"
-      :christmas-visible="season.visible"
+      :christmas-visible="season.navigationVisible"
     />
     <p
       v-if="livePreview"
